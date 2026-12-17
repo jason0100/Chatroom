@@ -147,6 +147,7 @@
     <img id="headImg" alt="">
     <span>家人聊天室</span>
     <span class="who" id="who"></span>
+    <button class="iconBtn" id="pushBtn" title="背景推播開關" aria-label="背景推播開關">📲</button>
     <button class="iconBtn" id="soundBtn" title="新訊息音效開關" aria-label="新訊息音效開關">🔔</button>
     <button class="iconBtn" id="searchBtn" title="搜尋記錄" aria-label="搜尋記錄">🔍</button>
   </header>
@@ -190,6 +191,11 @@ let seen = new Set();
 let allMessages = []; // 已載入訊息（搜尋跳轉與舊版後端備援用）
 let soundOn = localStorage.getItem("fc_sound") !== "off"; // 預設開
 let audioCtx = null;
+let pushOn = localStorage.getItem("fc_push") !== "off"; // 背景推播預設開
+let pushSubscribed = false;
+const swReady = ("serviceWorker" in navigator)
+  ? navigator.serviceWorker.register("sw.js").catch(() => null)
+  : Promise.resolve(null);
 let initialLoad = true; // 登入載入歷史訊息不響鈴
 $("api").value = api;
 $("headImg").src = $("heroImg").src; // 共用同一張圖，不重複佔檔案
@@ -260,7 +266,7 @@ function render(m) {
   $("messages").appendChild(row);
   $("messages").scrollTop = $("messages").scrollHeight;
   if (m.ts > lastTs) lastTs = m.ts;
-  if (m.name !== name && document.hidden && "Notification" in window && Notification.permission === "granted") {
+  if (!pushSubscribed && m.name !== name && document.hidden && "Notification" in window && Notification.permission === "granted") {
     new Notification(m.name, { body: isSticker(m.text) ? "傳了一個貼圖 " + m.text.slice(STICKER_PREFIX.length) : m.text });
   }
   return !initialLoad && m.name !== name; // 是否為家人新訊息（響鈴用）
@@ -419,6 +425,91 @@ $("searchInput").addEventListener("keydown", (e) => {
 $("searchNext").onclick = () => gotoHit(searchIdx + 1);
 $("searchPrev").onclick = () => gotoHit(searchIdx - 1);
 
+
+// ---------- Web Push 背景推播（公鑰向 Worker 取得，金鑰由 Worker 自動產生，不用設定）----------
+function urlBase64ToUint8Array(base64String) {
+  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(base64);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+function updatePushBtn() {
+  const btn = $("pushBtn");
+  btn.textContent = pushOn ? "📲" : "🚫";
+  btn.title = pushOn
+    ? (pushSubscribed ? "背景推播已開（點按關閉）" : "背景推播開啟中…（點按重試）")
+    : "背景推播已關（點按開啟）";
+}
+async function setupPush(interactive) {
+  updatePushBtn();
+  if (!pushOn) return;
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+    $("pushBtn").title = "此瀏覽器不支援背景推播（iPhone 需 iOS 16.4+ 並先加到主畫面）";
+    if (interactive) alert("此瀏覽器不支援背景推播。iPhone 請先用 Safari「加入主畫面」，再從主畫面圖示開啟（需 iOS 16.4 以上）。");
+    return;
+  }
+  try {
+    let perm = Notification.permission;
+    if (perm === "default") perm = await Notification.requestPermission();
+    if (perm !== "granted") {
+      $("pushBtn").title = "通知權限未允許，請到瀏覽器網站設定開啟通知";
+      if (interactive) alert("通知權限未允許，請到瀏覽器網站設定把通知改為允許，再按一次推播按鈕。");
+      return;
+    }
+    const reg = await swReady;
+    if (!reg) throw new Error("service worker 未註冊");
+    // 公鑰向 Worker 取得（金鑰由 Worker 首次啟動自動產生存 D1，零設定）
+    const cfgRes = await fetch(api + "/push-config", { headers: { "X-Room-Password": password } });
+    if (!cfgRes.ok) throw new Error("後端尚未支援推播（請更新 worker.js）");
+    const vapidPublicKey = (await cfgRes.json()).vapidPublicKey;
+    const appKey = urlBase64ToUint8Array(vapidPublicKey);
+    let sub = await reg.pushManager.getSubscription();
+    if (sub) {
+      const cur = sub.options && sub.options.applicationServerKey;
+      const curBytes = cur ? new Uint8Array(cur) : null;
+      const same = curBytes && curBytes.length === appKey.length && curBytes.every((b, i) => b === appKey[i]);
+      if (!same) { await sub.unsubscribe(); sub = null; } // 金鑰換過就重新訂閱
+    }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
+    const r = await fetch(api + "/subscribe", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password, subscription: sub.toJSON() }),
+    });
+    if (!r.ok) throw new Error("訂閱存取失敗");
+    pushSubscribed = true;
+  } catch (e) {
+    pushSubscribed = false;
+    if (interactive) alert("推播開啟失敗：" + (e && e.message ? e.message : e));
+  }
+  updatePushBtn();
+}
+async function disablePush() {
+  pushOn = false;
+  localStorage.setItem("fc_push", "off");
+  try {
+    const reg = await swReady;
+    const sub = reg ? await reg.pushManager.getSubscription() : null;
+    if (sub) {
+      await fetch(api + "/unsubscribe", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password, endpoint: sub.endpoint }),
+      }).catch(() => {});
+      await sub.unsubscribe();
+    }
+  } catch (e) { /* 關閉失敗不擋聊天 */ }
+  pushSubscribed = false;
+  updatePushBtn();
+}
+$("pushBtn").onclick = async () => {
+  if (pushOn && pushSubscribed) { await disablePush(); return; }
+  pushOn = true;
+  localStorage.setItem("fc_push", "on");
+  await setupPush(true);
+};
+updatePushBtn();
+
 // 音效開關
 updateSoundBtn();
 $("soundBtn").onclick = () => {
@@ -450,7 +541,6 @@ $("enter").onclick = async () => {
   localStorage.setItem("fc_api", api);
   const data0 = await r.clone().json().catch(() => ({}));
   name = data0.name || "家人";
-  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
   $("who").textContent = name;
   $("login").classList.add("hidden");
   $("chatHead").classList.remove("hidden");
@@ -460,18 +550,13 @@ $("enter").onclick = async () => {
   data.messages.forEach(render);
   initialLoad = false; // 之後輪詢到的家人新訊息才響鈴
   setInterval(poll, 3000); // 每 3 秒輪詢新訊息
+  setupPush(false); // 登入後訂閱背景推播（手機切背景/鎖屏也收得到）
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
 };
 $("send").onclick = send;
 $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) send(); });
 [$("password")].forEach((el) =>
   el.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) $("enter").click(); }));
-</script>
-<script>
-  // PWA：註冊 service worker，讓 Chrome/Edge 可「安裝為應用程式」
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-  }
 </script>
 </body>
 </html>
