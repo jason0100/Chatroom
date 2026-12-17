@@ -64,7 +64,7 @@
     font-weight: 700; font-size: 17px; backdrop-filter: blur(6px);
   }
   header img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(160,100,55,.3); }
-  header .who { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--muted); }
+  header .who { font-size: 13px; font-weight: 400; color: var(--muted); }
   #messages { flex: 1; overflow-y: auto; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 10px; }
   .day {
     align-self: center; font-size: 12px; color: var(--muted);
@@ -101,6 +101,19 @@
   #composer input { flex: 1; border-radius: 999px; padding: 11px 16px; }
   #composer button { padding: 11px 18px; white-space: nowrap; }
   #stickerBtn { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 20px; padding: 9px 13px; }
+  header .iconBtn { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 17px; padding: 7px 11px; }
+  header .who { margin-left: auto; }
+  /* ---------- 搜尋列 ---------- */
+  #searchBar {
+    display: flex; gap: 6px; align-items: center; padding: 8px 12px;
+    background: rgba(255, 250, 241, .95); border-bottom: 1px solid var(--line);
+  }
+  #searchBar input { flex: 1; border-radius: 999px; padding: 9px 14px; font-size: 15px; }
+  #searchBar button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 8px 12px; }
+  #searchCount { font-size: 13px; color: var(--muted); white-space: nowrap; min-width: 3.2em; text-align: center; }
+  .bubble mark { background: #ffe08a; color: inherit; border-radius: 3px; padding: 0 1px; }
+  .row.hit .bubble, .row.hit .sticker { outline: 2px solid #f0b429; outline-offset: 1px; }
+  .row.current .bubble, .row.current .sticker { outline: 3px solid var(--accent); outline-offset: 1px; }
 </style>
 </head>
 <body>
@@ -127,7 +140,16 @@
     <img id="headImg" alt="">
     <span>家人聊天室</span>
     <span class="who" id="who"></span>
+    <button class="iconBtn" id="soundBtn" title="新訊息音效開關" aria-label="新訊息音效開關">🔔</button>
+    <button class="iconBtn" id="searchBtn" title="搜尋記錄" aria-label="搜尋記錄">🔍</button>
   </header>
+  <div id="searchBar" class="hidden">
+    <input id="searchInput" placeholder="搜尋聊天記錄（關鍵字或名字）" maxlength="100" autocomplete="off">
+    <span id="searchCount"></span>
+    <button id="searchPrev" title="上一筆" aria-label="上一筆">↑</button>
+    <button id="searchNext" title="下一筆" aria-label="下一筆">↓</button>
+    <button id="searchClose" title="關閉搜尋" aria-label="關閉搜尋">✕</button>
+  </div>
   <div id="messages" class="hidden"></div>
   <div id="panel"></div>
   <div id="composer" class="hidden">
@@ -158,6 +180,10 @@ let password = "";
 let lastTs = 0;
 let lastDay = "";
 let seen = new Set();
+let allMessages = []; // 已載入訊息（搜尋跳轉與舊版後端備援用）
+let soundOn = localStorage.getItem("fc_sound") !== "off"; // 預設開
+let audioCtx = null;
+let initialLoad = true; // 登入載入歷史訊息不響鈴
 $("api").value = api;
 $("headImg").src = $("heroImg").src; // 共用同一張圖，不重複佔檔案
 
@@ -174,9 +200,33 @@ function fmtDay(ts) {
 }
 function isSticker(text) { return text.startsWith(STICKER_PREFIX); }
 
+// 新訊息提示音：Web Audio 合成兩聲短音，不用外部檔案
+function ensureAudio() {
+  // 瀏覽器自動播放限制：要在使用者互動（按進入/按開關）後建立並 resume
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+  } catch (e) { /* 不支援就靜默 */ }
+}
+function playDing() {
+  if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
+  const t0 = audioCtx.currentTime;
+  [[880, 0], [1318.5, 0.12]].forEach(([freq, delay]) => {
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = "sine"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t0 + delay);
+    gain.gain.exponentialRampToValueAtTime(0.18, t0 + delay + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + delay + 0.35);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t0 + delay); osc.stop(t0 + delay + 0.4);
+  });
+}
+function updateSoundBtn() { $("soundBtn").textContent = soundOn ? "🔔" : "🔕"; }
+
 function render(m) {
-  if (seen.has(m.id)) return;
+  if (seen.has(m.id)) return false;
   seen.add(m.id);
+  allMessages.push(m);
   const day = fmtDay(m.ts);
   if (day !== lastDay) {
     lastDay = day;
@@ -186,6 +236,7 @@ function render(m) {
   }
   const row = document.createElement("div");
   row.className = "row" + (m.name === name ? " me" : "");
+  row.dataset.id = m.id;
   const meta = document.createElement("div");
   meta.className = "meta";
   meta.textContent = (m.name === name ? "" : m.name + " · ") + fmtTime(m.ts);
@@ -205,6 +256,7 @@ function render(m) {
   if (m.name !== name && document.hidden && "Notification" in window && Notification.permission === "granted") {
     new Notification(m.name, { body: isSticker(m.text) ? "傳了一個貼圖 " + m.text.slice(STICKER_PREFIX.length) : m.text });
   }
+  return !initialLoad && m.name !== name; // 是否為家人新訊息（響鈴用）
 }
 
 async function poll() {
@@ -212,7 +264,9 @@ async function poll() {
     const r = await fetch(api + "/list?since=" + lastTs, { headers: { "X-Room-Password": password } });
     if (!r.ok) return;
     const data = await r.json();
-    data.messages.forEach(render);
+    let hasFamilyNew = false;
+    data.messages.forEach((m) => { if (render(m)) hasFamilyNew = true; });
+    if (hasFamilyNew) playDing(); // 一批只響一次，自己送的不響
   } catch (e) { /* 網路暫時失敗，下次輪詢再試 */ }
 }
 
@@ -240,6 +294,92 @@ async function sendSticker(emoji) {
   if (!(await post(STICKER_PREFIX + emoji))) alert("貼圖送出失敗，檢查密碼或後端網址");
 }
 
+// ---------- 搜尋記錄 ----------
+let searchHits = []; // 符合的訊息 id（依時間順序）
+let searchIdx = -1;
+let searchTimer = null;
+
+function clearSearchMarks() {
+  document.querySelectorAll("#messages .row.hit, #messages .row.current")
+    .forEach((r) => r.classList.remove("hit", "current"));
+  document.querySelectorAll("#messages .bubble mark").forEach((mk) => {
+    mk.replaceWith(document.createTextNode(mk.textContent));
+  });
+}
+function highlightBubble(row, q) {
+  const bubble = row.querySelector(".bubble");
+  if (!bubble) return; // 貼圖只框選，不標字
+  const text = bubble.textContent, lower = text.toLowerCase(), needle = q.toLowerCase();
+  bubble.textContent = "";
+  let i = 0;
+  while (true) {
+    const j = lower.indexOf(needle, i);
+    if (j < 0) { bubble.appendChild(document.createTextNode(text.slice(i))); break; }
+    if (j > i) bubble.appendChild(document.createTextNode(text.slice(i, j)));
+    const mk = document.createElement("mark");
+    mk.textContent = text.slice(j, j + needle.length);
+    bubble.appendChild(mk);
+    i = j + needle.length;
+  }
+}
+function gotoHit(idx) {
+  if (!searchHits.length) { $("searchCount").textContent = "0 筆"; return; }
+  searchIdx = ((idx % searchHits.length) + searchHits.length) % searchHits.length;
+  document.querySelectorAll("#messages .row.current").forEach((r) => r.classList.remove("current"));
+  const row = document.querySelector('#messages .row[data-id="' + CSS.escape(searchHits[searchIdx]) + '"]');
+  if (row) { row.classList.add("current"); row.scrollIntoView({ block: "center", behavior: "smooth" }); }
+  $("searchCount").textContent = (searchIdx + 1) + "/" + searchHits.length;
+}
+async function runSearch() {
+  const q = $("searchInput").value.trim();
+  clearSearchMarks();
+  searchHits = []; searchIdx = -1;
+  if (!q) { $("searchCount").textContent = ""; return; }
+  let msgs = null;
+  try {
+    // 優先用後端搜尋 API，搜 KV 保留的全部 200 則
+    const r = await fetch(api + "/search?q=" + encodeURIComponent(q), { headers: { "X-Room-Password": password } });
+    if (r.ok) msgs = (await r.json()).messages;
+  } catch (e) { /* 落到本機備援 */ }
+  if (!msgs) { // 舊版後端沒有 /search：改搜已載入訊息
+    const needle = q.toLowerCase();
+    msgs = allMessages.filter((m) => m.text.toLowerCase().includes(needle) || m.name.toLowerCase().includes(needle));
+  }
+  searchHits = msgs.map((m) => m.id);
+  searchHits.forEach((id) => {
+    const row = document.querySelector('#messages .row[data-id="' + CSS.escape(id) + '"]');
+    if (row) { row.classList.add("hit"); highlightBubble(row, q); }
+  });
+  if (searchHits.length) gotoHit(searchHits.length - 1); // 先跳到最新一筆
+  else $("searchCount").textContent = "0 筆";
+}
+$("searchBtn").onclick = () => {
+  const bar = $("searchBar");
+  bar.classList.toggle("hidden");
+  if (!bar.classList.contains("hidden")) $("searchInput").focus();
+  else { clearSearchMarks(); $("searchInput").value = ""; $("searchCount").textContent = ""; }
+};
+$("searchClose").onclick = () => $("searchBtn").click();
+$("searchInput").addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(runSearch, 300);
+});
+$("searchInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) gotoHit(searchIdx + 1);
+  if (e.key === "Escape") $("searchClose").click();
+});
+$("searchNext").onclick = () => gotoHit(searchIdx + 1);
+$("searchPrev").onclick = () => gotoHit(searchIdx - 1);
+
+// 音效開關
+updateSoundBtn();
+$("soundBtn").onclick = () => {
+  soundOn = !soundOn;
+  localStorage.setItem("fc_sound", soundOn ? "on" : "off");
+  updateSoundBtn();
+  if (soundOn) { ensureAudio(); playDing(); } // 開啟時試聽一聲
+};
+
 // 貼圖面板
 STICKERS.forEach((e) => {
   const b = document.createElement("button");
@@ -250,6 +390,7 @@ STICKERS.forEach((e) => {
 $("stickerBtn").onclick = () => $("panel").classList.toggle("open");
 
 $("enter").onclick = async () => {
+  ensureAudio(); // 登入互動後啟用音效（自動播放限制）
   api = ($("api").value.trim() || DEFAULT_API).replace(/\/$/, "");
   password = $("password").value;
   if (!password) { $("err").textContent = "請填你的專屬密碼"; return; }
@@ -269,6 +410,7 @@ $("enter").onclick = async () => {
   $("composer").classList.remove("hidden");
   const data = await r.json();
   data.messages.forEach(render);
+  initialLoad = false; // 之後輪詢到的家人新訊息才響鈴
   setInterval(poll, 3000); // 每 3 秒輪詢新訊息
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
 };
