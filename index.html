@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家人聊天室</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, "Microsoft JhengHei", sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+  #app { max-width: 640px; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; background: #fff; }
+  header { padding: 12px 16px; background: #2f6f4e; color: #fff; font-weight: 700; }
+  #login { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  input, button { font-size: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid #ccc; }
+  button { background: #2f6f4e; color: #fff; border: none; cursor: pointer; }
+  #messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 80%; padding: 8px 12px; border-radius: 14px; background: #eef2f0; align-self: flex-start; word-break: break-word; }
+  .msg.me { background: #cdeeda; align-self: flex-end; }
+  .meta { font-size: 12px; color: #777; margin-bottom: 2px; }
+  #composer { display: flex; gap: 8px; padding: 10px; border-top: 1px solid #eee; }
+  #composer input { flex: 1; }
+  .hidden { display: none !important; }
+  #err { color: #c0392b; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>家人聊天室</header>
+  <div id="login">
+    <label>後端網址（Workers）<input id="api" placeholder="https://family-chat.xxx.workers.dev"></label>
+    <label>暱稱<input id="name" placeholder="例如：爸爸"></label>
+    <label>房間密碼<input id="password" type="password"></label>
+    <button id="enter">進入聊天室</button>
+    <div id="err"></div>
+  </div>
+  <div id="messages" class="hidden"></div>
+  <div id="composer" class="hidden">
+    <input id="text" placeholder="輸入訊息，Enter 送出" maxlength="1000">
+    <button id="send">送出</button>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let api = localStorage.getItem("fc_api") || "";
+let name = localStorage.getItem("fc_name") || "";
+let password = "";
+let lastTs = 0;
+let seen = new Set();
+$("api").value = api; $("name").value = name;
+
+function fmt(ts) { return new Date(ts).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }); }
+
+function render(m) {
+  if (seen.has(m.id)) return;
+  seen.add(m.id);
+  const div = document.createElement("div");
+  div.className = "msg" + (m.name === name ? " me" : "");
+  div.innerHTML = '<div class="meta"></div><div class="body"></div>';
+  div.querySelector(".meta").textContent = m.name + " · " + fmt(m.ts);
+  div.querySelector(".body").textContent = m.text;
+  $("messages").appendChild(div);
+  $("messages").scrollTop = $("messages").scrollHeight;
+  if (m.ts > lastTs) lastTs = m.ts;
+  if (m.name !== name && document.hidden && Notification.permission === "granted") {
+    new Notification(m.name, { body: m.text });
+  }
+}
+
+async function poll() {
+  try {
+    const r = await fetch(api + "/list?since=" + lastTs, { headers: { "X-Room-Password": password } });
+    if (!r.ok) return;
+    const data = await r.json();
+    data.messages.forEach(render);
+  } catch (e) { /* 網路暫時失敗，下次輪詢再試 */ }
+}
+
+async function send() {
+  const text = $("text").value.trim();
+  if (!text) return;
+  $("text").value = "";
+  let r = null;
+  try {
+    r = await fetch(api + "/send", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password, name, text }),
+    });
+  } catch (e) { /* 下方統一處理，文字會還原 */ }
+  if (r && r.ok) { const d = await r.json(); render(d.message); }
+  else { $("text").value = text; alert("送出失敗，文字已保留，檢查密碼或後端網址"); }
+}
+
+$("enter").onclick = async () => {
+  api = $("api").value.trim().replace(/\/$/, "");
+  name = $("name").value.trim() || "家人";
+  password = $("password").value;
+  if (!api || !password) { $("err").textContent = "請填後端網址和密碼"; return; }
+  const r = await fetch(api + "/list?since=0", { headers: { "X-Room-Password": password } }).catch(() => null);
+  if (!r || !r.ok) { $("err").textContent = "連不上或密碼錯誤"; return; }
+  localStorage.setItem("fc_api", api); localStorage.setItem("fc_name", name);
+  if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
+  $("login").classList.add("hidden");
+  $("messages").classList.remove("hidden");
+  $("composer").classList.remove("hidden");
+  const data = await r.json();
+  data.messages.forEach(render);
+  setInterval(poll, 3000); // 每 3 秒輪詢新訊息
+};
+$("send").onclick = send;
+$("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) send(); });
+</script>
+</body>
+</html>
