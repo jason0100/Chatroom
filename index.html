@@ -112,8 +112,7 @@
     <h1>家人聊天室</h1>
     <p class="sub">Happy Family <span class="heart">♥</span></p>
     <div class="card">
-      <label>暱稱<input id="name" placeholder="例如：爸爸" autocomplete="nickname"></label>
-      <label>房間密碼<input id="password" type="password" autocomplete="current-password"></label>
+      <label>你的專屬密碼<input id="password" type="password" autocomplete="current-password"></label>
       <button id="enter">進入聊天室</button>
       <div id="err"></div>
       <details class="advanced">
@@ -140,7 +139,7 @@
 
 <script>
 /* ===== 可自訂設定 ===== */
-// 後端網址預設值：家人打開只要填暱稱和密碼；換後端改這一行即可
+// 後端網址預設值：家人打開只要填專屬密碼，名字由後端依密碼決定；換後端改這一行即可
 const DEFAULT_API = "https://snowy-darkness-7964.jasonwaidog.workers.dev";
 // 貼圖清單：自己加減 emoji 就好，點選以大圖送出
 const STICKERS = [
@@ -154,13 +153,12 @@ const STICKERS = [
 const $ = (id) => document.getElementById(id);
 const STICKER_PREFIX = "::sticker::"; // 貼圖以文字代碼傳輸，後端不用改
 let api = localStorage.getItem("fc_api") || DEFAULT_API;
-let name = localStorage.getItem("fc_name") || "";
+let name = "";
 let password = "";
 let lastTs = 0;
 let lastDay = "";
 let seen = new Set();
 $("api").value = api;
-$("name").value = name;
 $("headImg").src = $("heroImg").src; // 共用同一張圖，不重複佔檔案
 
 function fmtTime(ts) {
@@ -223,7 +221,7 @@ async function post(text) {
   try {
     r = await fetch(api + "/send", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password, name, text }),
+      body: JSON.stringify({ password, text }),
     });
   } catch (e) { /* 下方統一處理 */ }
   if (r && r.ok) { const d = await r.json(); render(d.message); return true; }
@@ -253,15 +251,16 @@ $("stickerBtn").onclick = () => $("panel").classList.toggle("open");
 
 $("enter").onclick = async () => {
   api = ($("api").value.trim() || DEFAULT_API).replace(/\/$/, "");
-  name = $("name").value.trim() || "家人";
   password = $("password").value;
-  if (!password) { $("err").textContent = "請填房間密碼"; return; }
+  if (!password) { $("err").textContent = "請填你的專屬密碼"; return; }
   $("enter").disabled = true;
   $("err").textContent = "";
   const r = await fetch(api + "/list?since=0", { headers: { "X-Room-Password": password } }).catch(() => null);
   $("enter").disabled = false;
   if (!r || !r.ok) { $("err").textContent = "連不上或密碼錯誤"; return; }
-  localStorage.setItem("fc_api", api); localStorage.setItem("fc_name", name);
+  localStorage.setItem("fc_api", api);
+  const data0 = await r.clone().json().catch(() => ({}));
+  name = data0.name || "家人";
   if ("Notification" in window && Notification.permission === "default") Notification.requestPermission();
   $("who").textContent = name;
   $("login").classList.add("hidden");
@@ -275,7 +274,7 @@ $("enter").onclick = async () => {
 };
 $("send").onclick = send;
 $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) send(); });
-[$("name"), $("password")].forEach((el) =>
+[$("password")].forEach((el) =>
   el.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) $("enter").click(); }));
 </script>
 </body>

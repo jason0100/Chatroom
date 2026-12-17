@@ -1,8 +1,12 @@
 # 家人聊天室（GitHub Pages + Cloudflare Workers）
 
 公司電腦不能安裝軟體、只能用瀏覽器，也能跟家人聊天。家人手機瀏覽器開同一個網址即可。
+入口頁是全家福插圖（已壓縮嵌入 `index.html`，單檔約 80KB，不用另外上傳圖片），暖色配色；
+聊天室有訊息泡泡、自己/家人分邊、時間與日期分隔，輸入區旁 😊 可送大圖貼圖。
 
-架構：GitHub Pages 放聊天頁 `index.html`；Cloudflare Workers 後端 `worker.js` 存訊息到 KV；房間密碼保護，家人共用一個密碼。
+架構：GitHub Pages 放聊天頁 `index.html`；Cloudflare Workers 後端 `worker.js` 存訊息到 KV；每位家人一組專屬密碼，輸入不同密碼自動顯示不同名字（名字由後端依密碼決定，不能偽造）。
+後端網址已預設填好（`index.html` 裡的 `DEFAULT_API`），家人打開只要填自己的專屬密碼；
+要換後端改那一行，或在登入頁「進階設定」裡改。
 
 ## 設定（全程瀏覽器，約 15 分鐘）
 
@@ -12,23 +16,32 @@
 3. Edit code，把 `worker.js` 全部貼上取代，Deploy。
 4. 建 KV：Workers & Pages → KV → Create namespace，取名 `family-chat-kv`。
 5. 回到 Worker → Settings → Bindings → Add → KV namespace：變數名填 `CHAT_KV`，選剛建的 namespace。
-6. Settings → Variables and Secrets → Add：名稱 `ROOM_PASSWORD`，值填家人共用密碼（選 Secret）。
+6. Settings → Variables and Secrets → Add（選 Secret）：名稱 `MEMBER_PASSWORDS`，值填密碼對應名字的 JSON，一人一組，例如：
+   `{"老公的密碼":"老公","老婆的密碼":"老婆","女兒的密碼":"女兒"}`
+   密碼自己換掉、名字自己改，要加家人就多加一組 `"密碼":"名字"`（逗號分隔）。
+   注意：密碼只放這裡，不要寫進 `index.html`（GitHub repo 是公開的）。
+   舊版共用 `ROOM_PASSWORD` 仍可用，名字顯示「家人」；都設好專屬密碼後可刪掉它。
 7. 記下 Worker 網址，例如 `https://family-chat.你的帳號.workers.dev`。
+   若不是預設那個，把 `index.html` 裡 `DEFAULT_API` 改成你的網址再上傳。
+
+> 已部署過後端的人：這次專屬密碼功能 `worker.js` 和 `index.html` 都要更新（worker 重貼 Deploy、index 重新上傳），並新增 `MEMBER_PASSWORDS` 變數。
 
 ### 2. GitHub Pages 聊天頁
 1. 到 github.com 登入 → New repository，取名例如 `family-chat`，Public。
-2. Add file → Upload files，上傳 `index.html`，Commit。
+2. Add file → Upload files，上傳 `index.html`（全家福圖已內嵌，不用上傳圖片檔），Commit。
+   更新版本時一樣重新上傳 `index.html` 覆蓋即可。
 3. Settings → Pages → Branch 選 `main`、資料夾 `/ (root)`，Save。
 4. 等一兩分鐘，網址是 `https://你的帳號.github.io/family-chat/`。
 
 ### 3. 使用
-家人和你都開 Pages 網址，第一次填後端網址（Workers 網址）、暱稱、房間密碼，進入後就能聊天。後端網址和暱稱會記在瀏覽器，下次只要打密碼。
+家人和你都開 Pages 網址，填自己的專屬密碼就能聊天，名字自動帶入（後端網址已預設，不用填）。按輸入框旁的 😊 選貼圖，點一下就以大圖送出；
+貼圖清單在 `index.html` 裡的 `STICKERS`，自己加減 emoji 即可。
 
 ## 免費額度與限制
 - Cloudflare Workers 免費：每天 10 萬次請求；聊天頁每 3 秒輪詢一次，一人開著一天約 2.9 萬次，家人幾個人夠用（不用時關掉頁面）。
-- KV 免費：每天讀 10 萬次、寫 1,000 次；送一則訊息寫 1 次，一般聊天夠用。
+- KV 免費：每天讀 10 萬次、寫 1,000 次；送一則訊息（含貼圖）寫 1 次，一般聊天夠用。
 - GitHub Pages 免費。
 - 無推播通知：要開著網頁才看得到新訊息；頁面開著但切到背景時，瀏覽器通知會跳（需允許通知）。
-- 只存文字訊息，保留最近 200 則，超過自動刪舊的。
-- 密碼是家人共用的，知道密碼的人都能進；不要用重要密碼。
+- 只存文字訊息（貼圖是 emoji 代碼），保留最近 200 則，超過自動刪舊的。
+- 每人一組專屬密碼，名字由後端依密碼決定，前端改不了；密碼不要用重要密碼，也不要共用同一組給兩個人（名字會一樣）。
 - 訊息存在你自己的 Cloudflare KV，沒有第三方聊天平台。
