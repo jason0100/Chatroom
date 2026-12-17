@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>家人聊天室</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d96f4e">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="家人聊天">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root {
@@ -259,6 +266,47 @@ function render(m) {
   return !initialLoad && m.name !== name; // 是否為家人新訊息（響鈴用）
 }
 
+// 往前分頁載舊訊息：捲到頂自動載更早的 200 則
+let loadingOlder = false, noOlder = false;
+async function loadOlder() {
+  if (loadingOlder || noOlder || !allMessages.length) return;
+  loadingOlder = true;
+  const box = $("messages"), prevHeight = box.scrollHeight;
+  const oldest = Math.min(...allMessages.map((m) => m.ts));
+  try {
+    const r = await fetch(api + "/list?before=" + oldest, { headers: { "X-Room-Password": password } });
+    if (r.ok) {
+      const data = await r.json();
+      const fresh = data.messages.filter((m) => !seen.has(m.id));
+      if (!fresh.length) noOlder = true;
+      else {
+        // 舊訊息插到最前面：暫存現有 DOM 順序，重建日期分隔較複雜，改逐則 prepend 並保留捲動位置
+        fresh.reverse().forEach((m) => {
+          seen.add(m.id); allMessages.unshift(m);
+          const row = document.createElement("div");
+          row.className = "row" + (m.name === name ? " me" : "");
+          row.dataset.id = m.id;
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = (m.name === name ? "" : m.name + " · ") + fmtDay(m.ts) + " " + fmtTime(m.ts);
+          row.appendChild(meta);
+          const body = document.createElement("div");
+          if (isSticker(m.text)) { body.className = "sticker"; body.textContent = m.text.slice(STICKER_PREFIX.length); }
+          else { body.className = "bubble"; body.textContent = m.text; }
+          row.appendChild(body);
+          box.insertBefore(row, box.firstChild);
+        });
+        box.scrollTop += box.scrollHeight - prevHeight;
+      }
+    }
+  } catch (e) { /* 下次再試 */ }
+  loadingOlder = false;
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const box = $("messages");
+  if (box) box.addEventListener("scroll", () => { if (box.scrollTop < 60) loadOlder(); });
+});
+
 async function poll() {
   try {
     const r = await fetch(api + "/list?since=" + lastTs, { headers: { "X-Room-Password": password } });
@@ -418,6 +466,12 @@ $("send").onclick = send;
 $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) send(); });
 [$("password")].forEach((el) =>
   el.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) $("enter").click(); }));
+</script>
+<script>
+  // PWA：註冊 service worker，讓 Chrome/Edge 可「安裝為應用程式」
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
 </script>
 </body>
 </html>
