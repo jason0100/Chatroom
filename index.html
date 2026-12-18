@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>家人聊天室</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#d96f4e">
@@ -18,7 +18,7 @@
     --accent: #d96f4e; --accent-dark: #c25a3a; --peach: #fbe3d3;
     --line: #ecdcc6; --me: #f6c9a8;
   }
-  html, body { height: 100%; }
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
   body {
     font-family: system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
     margin: 0; color: var(--ink);
@@ -27,18 +27,22 @@
       radial-gradient(600px 300px at 90% 0%, #f9dcc8 0%, transparent 55%),
       var(--bg);
   }
-  #app { max-width: 640px; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; }
+  /* 固定貼齊可視範圍：鍵盤彈出時頂欄與輸入區都留在畫面內，不被推走 */
+  #app {
+    position: fixed; inset: 0; max-width: 640px; margin: 0 auto;
+    height: 100dvh; display: flex; flex-direction: column;
+  }
   .hidden { display: none !important; }
 
   /* ---------- 登入入口 ---------- */
   #login { flex: 1; overflow-y: auto; padding: 18px 18px 28px; display: flex; flex-direction: column; align-items: center; }
   .hero {
-    width: min(100%, 400px); border-radius: 22px; overflow: hidden;
+    width: min(62vw, 250px); border-radius: 22px; overflow: hidden;
     box-shadow: 0 14px 34px rgba(160, 100, 55, .28); border: 4px solid #fff;
     background: #fdf6ea;
   }
-  /* 全家福是直式圖：限制高度裁切顯示，避免登入卡被推到畫面外 */
-  .hero img { display: block; width: 100%; height: min(38dvh, 340px); object-fit: cover; object-position: 50% 32%; }
+  /* 全家福完整顯示不裁切，縮小尺寸讓登入卡不用捲太遠 */
+  .hero img { display: block; width: 100%; height: auto; }
   h1 { margin: 16px 0 2px; font-size: 27px; letter-spacing: .06em; }
   .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; letter-spacing: .14em; }
   .sub .heart { color: var(--accent); }
@@ -71,6 +75,7 @@
 
   /* ---------- 聊天室 ---------- */
   header {
+    flex: none;
     display: flex; align-items: center; gap: 6px; padding: 8px 10px;
     background: rgba(255, 250, 241, .92); border-bottom: 1px solid var(--line);
     font-weight: 700; font-size: 17px; backdrop-filter: blur(6px);
@@ -108,13 +113,18 @@
   #panel button:hover, #panel button:active { background: var(--peach); }
   @media (max-width: 420px) { #panel { grid-template-columns: repeat(6, 1fr); } }
   #composer {
-    display: flex; gap: 8px; align-items: center;
+    flex: none;
+    display: flex; gap: 6px; align-items: center;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: rgba(255, 250, 241, .95); border-top: 1px solid var(--line);
   }
-  #composer input { flex: 1; border-radius: 999px; padding: 11px 16px; }
-  #composer button { padding: 11px 18px; white-space: nowrap; }
-  #stickerBtn { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 20px; padding: 9px 13px; }
+  #composer input { flex: 1; min-width: 0; border-radius: 999px; padding: 11px 16px; }
+  #composer button { padding: 11px 16px; white-space: nowrap; flex: none; }
+  #stickerBtn, #locBtn {
+    background: var(--peach); color: var(--accent-dark); box-shadow: none;
+    font-size: 20px; width: 44px; height: 44px; flex: none; padding: 0;
+    display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+  }
   header .iconBtn {
     background: var(--peach); color: var(--accent-dark); box-shadow: none;
     font-size: 18px; width: 40px; height: 40px; flex: none; padding: 0;
@@ -123,6 +133,7 @@
   header .who { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* ---------- 活躍狀態列 ---------- */
   #presenceBar {
+    flex: none;
     display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 12px;
     background: rgba(255, 250, 241, .92); border-bottom: 1px solid var(--line);
     font-size: 12px; color: var(--muted);
@@ -186,7 +197,6 @@
   #replyBar button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 14px; padding: 6px 12px; }
   #mentionBox { flex-wrap: wrap; }
   #mentionBox button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 7px 14px; }
-  #locBtn { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 20px; padding: 9px 13px; }
 </style>
 </head>
 <body>
@@ -374,6 +384,20 @@ let pushSubscribed = false;
 const swReady = ("serviceWorker" in navigator)
   ? navigator.serviceWorker.register("sw.js").catch(() => null)
   : Promise.resolve(null);
+// 鍵盤彈出時把 app 高度貼齊可視範圍，頂欄功能與輸入區同時留在畫面內
+function fitAppToViewport() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const app = $("app");
+  app.style.height = vv.height + "px";
+  app.style.top = vv.offsetTop + "px";
+  window.scrollTo(0, 0);
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", fitAppToViewport);
+  window.visualViewport.addEventListener("scroll", fitAppToViewport);
+  fitAppToViewport();
+}
 let initialLoad = true; // 登入載入歷史訊息不響鈴
 let members = []; // 家人名單（後端給，@標註選單用）
 let readMap = {}; // 已讀位置：名字 -> lastReadTs
