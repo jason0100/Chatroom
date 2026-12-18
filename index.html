@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>家人聊天室</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#d96f4e">
+<meta name="theme-color" content="#f6f3ec">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,18 +14,25 @@
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   :root {
-    --bg: #f7efe1; --card: #fffaf1; --ink: #4a3728; --muted: #9a7f68;
-    --accent: #d96f4e; --accent-dark: #c25a3a; --peach: #fbe3d3;
-    --line: #ecdcc6; --me: #f6c9a8;
+    --bg: #f6f3ec; --card: #fffdf8; --ink: #37332c; --muted: #8a8174;
+    --accent: #b5502f; --accent-dark: #9a4023; --peach: #efe7da;
+    --line: #e3dacb; --me: #e3e8ee; --msg-font: 16px;
+  }
+  html[data-font="large"] { --msg-font: 18px; }
+  html[data-font="xlarge"] { --msg-font: 20px; }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1a17; --card: #26231f; --ink: #ece5d8; --muted: #a79c8c;
+      --accent: #c96a45; --accent-dark: #e08a63; --peach: #332e27;
+      --line: #3a352d; --me: #2e3a47;
+    }
+    input { background: #1c1a17; }
+    .bubble a.url, .bubble a.loc { color: var(--accent-dark); }
   }
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
   body {
-    font-family: system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
-    margin: 0; color: var(--ink);
-    background:
-      radial-gradient(600px 300px at 15% -5%, #fbe8cf 0%, transparent 60%),
-      radial-gradient(600px 300px at 90% 0%, #f9dcc8 0%, transparent 55%),
-      var(--bg);
+    font-family: "Hiragino Sans", "Noto Sans TC", system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
+    margin: 0; color: var(--ink); background: var(--bg);
   }
   /* 固定貼齊可視範圍：鍵盤彈出時頂欄與輸入區都留在畫面內，不被推走 */
   #app {
@@ -37,36 +44,34 @@
   /* ---------- 登入入口 ---------- */
   #login { flex: 1; overflow-y: auto; padding: 18px 18px 28px; display: flex; flex-direction: column; align-items: center; }
   .hero {
-    width: min(62vw, 250px); border-radius: 22px; overflow: hidden;
-    box-shadow: 0 14px 34px rgba(160, 100, 55, .28); border: 4px solid #fff;
-    background: #fdf6ea;
+    width: min(62vw, 250px); border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--card); padding: 6px;
   }
   /* 全家福完整顯示不裁切，縮小尺寸讓登入卡不用捲太遠 */
   .hero img { display: block; width: 100%; height: auto; }
-  h1 { margin: 16px 0 2px; font-size: 27px; letter-spacing: .06em; }
+  h1 { margin: 16px 0 2px; font-size: 25px; font-weight: 600; letter-spacing: .12em; }
   .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; letter-spacing: .14em; }
   .sub .heart { color: var(--accent); }
   .card {
     width: min(100%, 400px); background: var(--card); border: 1px solid var(--line);
-    border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
-    box-shadow: 0 8px 22px rgba(160, 100, 55, .12);
+    border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
   }
   label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
   input {
     font-size: 16px; padding: 12px 14px; border-radius: 12px;
     border: 1.5px solid var(--line); background: #fff; color: var(--ink); outline: none; width: 100%;
   }
-  input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217, 111, 78, .18); }
+  input:focus { border-color: var(--accent); }
   button {
     font-size: 16px; padding: 13px 16px; border-radius: 999px; border: none; cursor: pointer;
-    background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color: #fff; font-weight: 700;
-    box-shadow: 0 6px 16px rgba(194, 90, 58, .35);
+    background: var(--accent); color: #fff; font-weight: 600; letter-spacing: .04em;
   }
   button:active { transform: translateY(1px); }
   button:disabled { opacity: .6; }
   details.advanced { font-size: 13px; color: var(--muted); }
   details.advanced summary { cursor: pointer; padding: 2px 0; }
   details.advanced label { margin-top: 8px; }
+  #registerBox .regInner { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
   #err { color: #c0392b; font-size: 14px; min-height: 1em; text-align: center; }
   button.secondary { background: var(--peach); color: var(--accent-dark); box-shadow: none; }
   .divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
@@ -77,29 +82,32 @@
   header {
     flex: none;
     display: flex; align-items: center; gap: 6px; padding: 8px 10px;
-    background: rgba(255, 250, 241, .92); border-bottom: 1px solid var(--line);
-    font-weight: 700; font-size: 17px; backdrop-filter: blur(6px);
+    background: var(--card); border-bottom: 1px solid var(--line);
+    font-weight: 600; font-size: 16px; letter-spacing: .06em;
   }
-  header img { width: 36px; height: 36px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(160,100,55,.3); }
+  header img { width: 34px; height: 34px; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 1px solid var(--line); }
   header .title { white-space: nowrap; }
   @media (max-width: 520px) { header .title { display: none; } }
   header .who { font-size: 13px; font-weight: 400; color: var(--muted); }
   #messages { flex: 1; overflow-y: auto; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 10px; }
   .day {
+    position: sticky; top: 6px; z-index: 2;
     align-self: center; font-size: 12px; color: var(--muted);
     background: rgba(255,255,255,.65); border: 1px solid var(--line);
     padding: 3px 12px; border-radius: 999px; margin: 4px 0;
   }
   .row { display: flex; flex-direction: column; max-width: 82%; align-self: flex-start; }
   .row.me { align-self: flex-end; align-items: flex-end; }
+  .row.grouped { margin-top: -7px; }
+  .row.grouped .meta { display: none; }
   .meta { font-size: 12px; color: var(--muted); margin: 0 4px 3px; }
   .bubble {
-    padding: 9px 14px; border-radius: 18px; border-bottom-left-radius: 6px;
-    background: #fff; border: 1px solid var(--line); word-break: break-word;
-    line-height: 1.5; box-shadow: 0 2px 6px rgba(160, 100, 55, .08); white-space: pre-wrap;
+    padding: 9px 14px; border-radius: 14px; border-bottom-left-radius: 4px;
+    background: var(--card); border: 1px solid var(--line); word-break: break-word;
+    line-height: 1.6; white-space: pre-wrap; font-size: var(--msg-font); touch-action: pan-y;
   }
-  .row.me .bubble { background: var(--me); border-color: #efb98f; border-radius: 18px; border-bottom-right-radius: 6px; }
-  .sticker { font-size: 64px; line-height: 1.15; padding: 2px 6px; filter: drop-shadow(0 3px 4px rgba(160,100,55,.25)); }
+  .row.me .bubble { background: var(--me); border-color: #c9d3df; border-radius: 14px; border-bottom-right-radius: 4px; }
+  .sticker { font-size: 64px; line-height: 1.15; padding: 2px 6px; }
 
   /* ---------- 輸入區與貼圖面板 ---------- */
   #panel {
@@ -111,48 +119,124 @@
     background: none; box-shadow: none; font-size: 30px; padding: 7px 0; border-radius: 12px; line-height: 1.2;
   }
   #panel button:hover, #panel button:active { background: var(--peach); }
+  #panel button.panelAction {
+    grid-column: 1 / -1; font-size: 16px; font-weight: 700; padding: 10px 0;
+    background: var(--peach); color: var(--accent-dark); border-radius: 999px;
+  }
   @media (max-width: 420px) { #panel { grid-template-columns: repeat(6, 1fr); } }
   #composer {
     flex: none;
     display: flex; gap: 6px; align-items: center;
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(255, 250, 241, .95); border-top: 1px solid var(--line);
+    background: var(--card); border-top: 1px solid var(--line);
   }
-  #composer input { flex: 1; min-width: 0; border-radius: 999px; padding: 11px 16px; }
+  #composer textarea {
+    flex: 1; min-width: 0; border-radius: 20px; padding: 10px 15px;
+    font-size: var(--msg-font); font-family: inherit; line-height: 1.45;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+    outline: none; resize: none; max-height: 118px; overflow-y: auto;
+  }
+  #composer textarea:focus { border-color: var(--accent); }
+  #composer { align-items: flex-end; }
+  #send.dim { opacity: .4; }
   #composer button { padding: 11px 16px; white-space: nowrap; flex: none; }
-  #stickerBtn, #locBtn, #micBtn {
+  #stickerBtn, #micBtn {
     background: var(--peach); color: var(--accent-dark); box-shadow: none;
-    font-size: 20px; width: 44px; height: 44px; flex: none; padding: 0;
+    font-size: 20px; width: 42px; height: 42px; flex: none; padding: 0;
     display: inline-flex; align-items: center; justify-content: center; line-height: 1;
   }
-  #micBtn { background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color: #fff; }
+  #micBtn { background: var(--accent); color: #fff; }
   #micBtn.listening { background: #c0392b; animation: micPulse 1s ease-in-out infinite; }
   @keyframes micPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
   header .iconBtn {
-    background: var(--peach); color: var(--accent-dark); box-shadow: none;
+    background: transparent; color: var(--ink); box-shadow: none; border: 1px solid var(--line);
     font-size: 18px; width: 40px; height: 40px; flex: none; padding: 0;
     display: inline-flex; align-items: center; justify-content: center; line-height: 1;
   }
   header .who { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* 摺疊選單：推播/音效/登出收在 ☰ 裡，頂欄只留搜尋與選單 */
+  #menuPanel {
+    flex: none; display: flex; flex-direction: column;
+    background: var(--card); border-bottom: 1px solid var(--line); padding: 6px 12px;
+  }
+  #menuPanel button {
+    background: none; color: var(--ink); box-shadow: none; text-align: left;
+    font-size: 15px; font-weight: 400; padding: 11px 6px; border-radius: 8px;
+  }
+  #menuPanel button + button { border-top: 1px solid var(--line); }
+  #menuPanel button:active { background: var(--peach); }
+  /* 訊息選單：點 ⋯ 或長按訊息，從底部彈出 */
+  #msgMenu {
+    position: fixed; inset: 0; z-index: 50; background: rgba(55, 51, 44, .35);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  #msgMenu .sheet {
+    width: min(100%, 640px); background: var(--card); border-top: 1px solid var(--line);
+    border-radius: 16px 16px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column;
+  }
+  #msgMenu .preview {
+    font-size: 13px; color: var(--muted); padding: 2px 4px 10px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #msgMenu .sheet button {
+    background: none; color: var(--ink); box-shadow: none; text-align: left;
+    font-size: 16px; font-weight: 400; padding: 13px 6px; border-radius: 8px;
+  }
+  #msgMenu .sheet button + button { border-top: 1px solid var(--line); }
+  #msgMenu .sheet button:active { background: var(--peach); }
+  #msgMenu .sheet button.danger { color: var(--accent-dark); }
+  .emptyState { text-align: center; color: var(--muted); padding: 48px 20px; line-height: 1.9; }
+  .emptyState .big { font-size: 40px; }
+  .skeleton { height: 18px; border-radius: 9px; background: var(--peach); margin: 10px 14px; animation: skPulse 1.2s ease-in-out infinite; }
+  @keyframes skPulse { 0%,100% { opacity: .45; } 50% { opacity: .9; } }
+  #toBottom {
+    position: absolute; right: 14px; bottom: 88px; z-index: 5;
+    background: var(--card); color: var(--ink); border: 1px solid var(--line);
+    box-shadow: 0 4px 14px rgba(55,51,44,.14); font-size: 13px; padding: 8px 14px;
+  }
+  .linkCard {
+    display: block; margin-top: 6px; max-width: 300px; text-decoration: none; color: var(--ink);
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  .linkCard img { display: block; width: 100%; max-height: 150px; object-fit: cover; }
+  .linkCard .lcBody { padding: 8px 11px; }
+  .linkCard .lcTitle { font-size: 14px; font-weight: 600; line-height: 1.45; }
+  .linkCard .lcDesc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-top: 2px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .linkCard .lcHost { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  #presenceBar .avatar {
+    width: 20px; height: 20px; border-radius: 50%; flex: none;
+    background: var(--peach); color: var(--accent-dark);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes slideUp { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+  #menuPanel { animation: slideDown .18s ease-out; }
+  #msgMenu .sheet { animation: slideUp .2s ease-out; }
+  @media (prefers-reduced-motion: reduce) {
+    #menuPanel, #msgMenu .sheet, .skeleton, #micBtn.listening { animation: none; }
+  }
   /* ---------- 活躍狀態列 ---------- */
   #presenceBar {
     flex: none;
     display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 12px;
-    background: rgba(255, 250, 241, .92); border-bottom: 1px solid var(--line);
+    background: var(--card); border-bottom: 1px solid var(--line);
     font-size: 12px; color: var(--muted);
   }
   #presenceBar .chip {
     display: inline-flex; align-items: center; gap: 5px;
-    background: var(--peach); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+    background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
   }
   #presenceBar .chip.me { font-weight: 700; color: var(--accent-dark); }
   #presenceBar .dot { width: 8px; height: 8px; border-radius: 50%; background: #b9a893; flex: none; }
-  #presenceBar .dot.active { background: #3fae5a; box-shadow: 0 0 0 3px rgba(63,174,90,.18); }
-  #presenceBar .dot.idle { background: #e0a52e; }
+  #presenceBar .dot.active { background: #5b8c5a; }
+  #presenceBar .dot.idle { background: #c9a227; }
   /* ---------- 搜尋列 ---------- */
   #searchBar {
     display: flex; gap: 6px; align-items: center; padding: 8px 12px;
-    background: rgba(255, 250, 241, .95); border-bottom: 1px solid var(--line);
+    background: var(--card); border-bottom: 1px solid var(--line);
   }
   #searchBar input { flex: 1; border-radius: 999px; padding: 9px 14px; font-size: 15px; }
   #searchBar button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 8px 12px; }
@@ -169,13 +253,20 @@
   }
   .quote b { color: var(--accent-dark); }
   .row.flash .bubble, .row.flash .sticker { outline: 3px solid #f0b429; outline-offset: 2px; }
-  .actions { display: flex; gap: 10px; margin: 2px 4px 0; }
+  .actions { display: none; gap: 14px; margin: 2px 4px 0; }
+  .metaRow { display: flex; align-items: center; gap: 2px; }
+  .moreBtn {
+    background: none; box-shadow: none; color: var(--muted); font-size: 14px;
+    padding: 0 6px; line-height: 1.4; font-weight: 400;
+  }
   .actions button {
     background: none; box-shadow: none; color: var(--muted); font-size: 12px;
     padding: 2px 0; font-weight: 400;
   }
   .readBy { font-size: 11px; color: var(--muted); margin: 1px 4px 0; }
   .bubble.recalled { color: var(--muted); font-style: italic; background: rgba(255,255,255,.55); }
+  .bubble { cursor: pointer; }
+  .bubble.speaking, .sticker.speaking { outline: 3px solid var(--accent); outline-offset: 2px; }
   .bubble a.loc { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
   .bubble a.url { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
   /* 位置訊息內嵌地圖預覽：點地圖開 Google 地圖 */
@@ -193,7 +284,7 @@
   .bubble.meMention { outline: 2px solid var(--accent); outline-offset: 1px; }
   #replyBar, #mentionBox {
     display: flex; gap: 8px; align-items: center; padding: 8px 12px;
-    background: rgba(255, 250, 241, .97); border-top: 1px solid var(--line);
+    background: var(--card); border-top: 1px solid var(--line);
     font-size: 14px; color: var(--muted);
   }
   #replyBar span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -213,14 +304,21 @@
     <div class="card">
       <button id="fingerBtn" class="hidden">👆 指紋 / 臉部登入</button>
       <div class="divider" id="fingerDivider">或用專屬密碼</div>
-      <label>你的專屬密碼<input id="password" type="password" autocomplete="current-password"></label>
+      <label>你的專屬密碼
+        <span style="position:relative;display:block">
+          <input id="password" type="password" autocomplete="current-password" style="padding-right:46px">
+          <button type="button" id="togglePw" aria-label="顯示或隱藏密碼" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;box-shadow:none;color:var(--muted);font-size:17px;padding:6px 8px">👁</button>
+        </span>
+      </label>
       <button id="enter">進入聊天室</button>
-      <div id="registerBox" class="hidden" style="display:flex;flex-direction:column;gap:12px">
-        <div class="divider">首次使用指紋登入</div>
+      <details id="registerBox" class="hidden advanced">
+        <summary>首次使用指紋登入（點開註冊）</summary>
+        <div class="regInner">
         <label>暱稱（必須和專屬密碼對應的名字相同）<input id="nickname" maxlength="20" autocomplete="nickname" placeholder="例如：老公"></label>
         <button id="registerBtn" class="secondary">註冊指紋 / 臉部登入</button>
         <p class="hint">首次註冊要填暱稱和上面的專屬密碼（只用這一次把關，避免陌生人自己註冊進來）；之後這台裝置按指紋就能進，不用打密碼。</p>
-      </div>
+        </div>
+      </details>
       <div id="err"></div>
       <details class="advanced">
         <summary>進階設定（後端網址）</summary>
@@ -234,11 +332,15 @@
     <img id="headImg" alt="">
     <span class="title">家人聊天室</span>
     <span class="who" id="who"></span>
-    <button class="iconBtn" id="pushBtn" title="背景推播開關" aria-label="背景推播開關">📲</button>
-    <button class="iconBtn" id="soundBtn" title="新訊息音效開關" aria-label="新訊息音效開關">🔔</button>
     <button class="iconBtn" id="searchBtn" title="搜尋記錄" aria-label="搜尋記錄">🔍</button>
-    <button class="iconBtn" id="logoutBtn" title="登出（清除自動登入）" aria-label="登出">🚪</button>
+    <button class="iconBtn" id="menuBtn" title="更多功能" aria-label="更多功能" aria-expanded="false">☰</button>
   </header>
+  <div id="menuPanel" class="hidden">
+    <button id="pushBtn">📲 背景推播</button>
+    <button id="soundBtn">🔔 新訊息音效</button>
+    <button id="fontBtn">🔠 字體大小：標準</button>
+    <button id="logoutBtn">🚪 登出</button>
+  </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="searchBar" class="hidden">
     <input id="searchInput" placeholder="搜尋聊天記錄（關鍵字或名字）" maxlength="100" autocomplete="off">
@@ -248,14 +350,23 @@
     <button id="searchClose" title="關閉搜尋" aria-label="關閉搜尋">✕</button>
   </div>
   <div id="messages" class="hidden"></div>
+  <button id="toBottom" class="hidden">↓ 回到最新</button>
   <div id="panel"></div>
   <div id="mentionBox" class="hidden"></div>
   <div id="replyBar" class="hidden"><span id="replyText"></span><button id="replyCancel">✕ 取消回覆</button></div>
+  <div id="msgMenu" class="hidden" role="menu" aria-label="訊息選單">
+    <div class="sheet">
+      <div class="preview" id="msgMenuPreview"></div>
+      <button id="msgMenuSpeak">🔊 唸出來</button>
+      <button id="msgMenuReply">↩ 回覆</button>
+      <button id="msgMenuRecall" class="danger">收回訊息</button>
+      <button id="msgMenuCancel">取消</button>
+    </div>
+  </div>
   <div id="composer" class="hidden">
     <button id="stickerBtn" title="貼圖" aria-label="貼圖">😊</button>
-    <button id="locBtn" title="分享我的位置（手動）" aria-label="分享位置">📍</button>
     <button id="micBtn" title="語音留言（說話自動轉文字送出）" aria-label="語音留言">🎤</button>
-    <input id="text" placeholder="輸入訊息，Enter 送出；@ 標註家人" maxlength="1000" autocomplete="off">
+    <textarea id="text" rows="1" placeholder="輸入訊息，Enter 送出；@ 標註家人" maxlength="1000" autocomplete="off"></textarea>
     <button id="send">送出</button>
   </div>
 </div>
@@ -464,7 +575,7 @@ function playDing() {
     osc.start(t0 + delay); osc.stop(t0 + delay + 0.4);
   });
 }
-function updateSoundBtn() { $("soundBtn").textContent = soundOn ? "🔔" : "🔕"; }
+function updateSoundBtn() { $("soundBtn").textContent = (soundOn ? "🔔" : "🔕") + " 新訊息音效：" + (soundOn ? "開" : "關"); }
 
 // ---------- 網址自動超連結 + @標註（全用 DOM textContent，不用 innerHTML，防 XSS） ----------
 // 只認 http://、https://、www. 開頭；網址字元限 ASCII，避免把後面的中文一起吞進連結
@@ -533,14 +644,26 @@ function appendRichText(parent, text) {
   }
 }
 
-function buildRow(m) {
+function buildRow(m, grouped) {
   const row = document.createElement("div");
-  row.className = "row" + (m.name === name ? " me" : "");
+  row.className = "row" + (m.name === name ? " me" : "") + (grouped ? " grouped" : "");
   row.dataset.id = m.id;
   const meta = document.createElement("div");
   meta.className = "meta";
   meta.textContent = (m.name === name ? "" : m.name + " · ") + fmtTime(m.ts);
-  row.appendChild(meta);
+  const metaRow = document.createElement("div");
+  metaRow.className = "metaRow";
+  metaRow.appendChild(meta);
+  if (!m.deleted) {
+    const moreBtn = document.createElement("button");
+    moreBtn.className = "moreBtn";
+    moreBtn.textContent = "⋯";
+    moreBtn.title = "訊息選單（唸出來/回覆/收回），也可以長按訊息";
+    moreBtn.setAttribute("aria-label", "更多操作");
+    moreBtn.onclick = () => openMsgMenu(m);
+    metaRow.appendChild(moreBtn);
+  }
+  row.appendChild(metaRow);
   // 引用回覆區塊：點了跳轉到原訊息
   if (m.reply_to) {
     const q = document.createElement("div");
@@ -621,28 +744,151 @@ function buildRow(m) {
     appendRichText(body, m.text); // 網址超連結 + @標註高亮
     if ((m.mentions || []).includes(name)) body.classList.add("meMention");
   }
+  // 點文字唸出來給小孩聽（再點一次停止；點連結/地圖不唸）；長按開訊息選單
+  if (!m.deleted) {
+    body.title = "點我唸出來，長按開選單";
+    body.onclick = (e) => {
+      if (Date.now() < suppressBubbleClickUntil) return;
+      if (e.target.closest("a, button")) return;
+      speakMessage(m, body);
+    };
+    let pressTimer = null, swipeX = null, swipeY = null;
+    const cancelPress = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
+    body.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a, button")) return;
+      swipeX = e.clientX; swipeY = e.clientY;
+      cancelPress();
+      pressTimer = setTimeout(() => {
+        pressTimer = null;
+        suppressBubbleClickUntil = Date.now() + 600;
+        if (navigator.vibrate) navigator.vibrate(15);
+        openMsgMenu(m);
+      }, 500);
+    });
+    body.addEventListener("pointermove", (e) => {
+      if (swipeX === null) return;
+      const dx = e.clientX - swipeX, dy = e.clientY - swipeY;
+      if (Math.abs(dx) > 12 || Math.abs(dy) > 12) cancelPress();
+      if (dx < -8 && Math.abs(dx) > Math.abs(dy)) {
+        body.style.transform = "translateX(" + Math.max(dx, -72) + "px)";
+      }
+    });
+    const endSwipe = (e) => {
+      cancelPress();
+      body.style.transform = "";
+      if (swipeX !== null && e.clientX - swipeX < -60 && Math.abs(e.clientY - swipeY) < 60) {
+        suppressBubbleClickUntil = Date.now() + 600;
+        if (navigator.vibrate) navigator.vibrate(15);
+        startReply(m);
+      }
+      swipeX = null; swipeY = null;
+    };
+    body.addEventListener("pointerup", endSwipe);
+    ["pointerleave", "pointercancel"].forEach((ev) =>
+      body.addEventListener(ev, () => { cancelPress(); body.style.transform = ""; swipeX = null; }));
+    body.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
   row.appendChild(body);
+  // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
+  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text)) {
+    const url = firstUrl(m.text);
+    if (url) row.appendChild(linkPreviewCard(url));
+  }
   // 已讀標示（誰讀到這則之後；不含作者自己）
   const rb = document.createElement("div");
   rb.className = "readBy";
   row.appendChild(rb);
-  // 操作：回覆（所有人）/ 收回（自己、未收回）
-  if (!m.deleted) {
-    const act = document.createElement("div");
-    act.className = "actions";
-    const rbBtn = document.createElement("button");
-    rbBtn.textContent = "↩ 回覆";
-    rbBtn.onclick = () => startReply(m);
-    act.appendChild(rbBtn);
-    if (m.name === name) {
-      const rcBtn = document.createElement("button");
-      rcBtn.textContent = "收回";
-      rcBtn.onclick = () => recallMessage(m);
-      act.appendChild(rcBtn);
-    }
-    row.appendChild(act);
-  }
   return row;
+}
+// 連結預覽：後端 /preview 抓 OG 標題縮圖，前端快取避免重抓
+const previewCache = new Map();
+function firstUrl(text) {
+  URL_RE.lastIndex = 0;
+  let m;
+  while ((m = URL_RE.exec(String(text || "")))) {
+    const href = urlHref(trimUrlEnd(m[0]));
+    if (href) return href;
+  }
+  return null;
+}
+function linkPreviewCard(url) {
+  const card = document.createElement("a");
+  card.className = "linkCard hidden";
+  card.href = url; card.target = "_blank"; card.rel = "noopener noreferrer";
+  if (!previewCache.has(url)) {
+    previewCache.set(url, fetch(api + "/preview?url=" + encodeURIComponent(url), { headers: authHeaders() })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  }
+  previewCache.get(url).then((d) => {
+    if (!d || !d.title) return;
+    if (d.image) {
+      const img = document.createElement("img");
+      img.src = d.image; img.alt = ""; img.loading = "lazy";
+      img.onerror = () => img.remove();
+      card.appendChild(img);
+    }
+    const body = document.createElement("div"); body.className = "lcBody";
+    const t = document.createElement("div"); t.className = "lcTitle"; t.textContent = d.title;
+    body.appendChild(t);
+    if (d.description) {
+      const desc = document.createElement("div"); desc.className = "lcDesc"; desc.textContent = d.description;
+      body.appendChild(desc);
+    }
+    const host = document.createElement("div"); host.className = "lcHost";
+    try { host.textContent = new URL(url).hostname; } catch (e) { host.textContent = url; }
+    body.appendChild(host);
+    card.appendChild(body);
+    card.classList.remove("hidden");
+  });
+  return card;
+}
+
+// 訊息選單：點 ⋯ 或長按訊息彈出（唸出來/回覆/收回）
+let menuMsg = null;
+let suppressBubbleClickUntil = 0;
+function openMsgMenu(m) {
+  menuMsg = m;
+  $("msgMenuPreview").textContent = m.name + "：" + msgPreview(m);
+  $("msgMenuRecall").classList.toggle("hidden", m.name !== name);
+  $("msgMenu").classList.remove("hidden");
+}
+function closeMsgMenu() { menuMsg = null; $("msgMenu").classList.add("hidden"); }
+$("msgMenu").addEventListener("click", (e) => { if (e.target === $("msgMenu")) closeMsgMenu(); });
+$("msgMenuCancel").onclick = closeMsgMenu;
+$("msgMenuSpeak").onclick = () => {
+  const m = menuMsg; closeMsgMenu();
+  if (m) speakMessage(m, document.querySelector('#messages .row[data-id="' + m.id + '"] .bubble, #messages .row[data-id="' + m.id + '"] .sticker'));
+};
+$("msgMenuReply").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) startReply(m); };
+$("msgMenuRecall").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) recallMessage(m); };
+
+// 點訊息唸出來（小孩聽）：瀏覽器內建語音合成，不存錄音；再點同一則停止
+let speakingId = null;
+function speakMessage(m, el) {
+  if (!("speechSynthesis" in window)) { alert("這台裝置不支援唸出來功能。"); return; }
+  if (speakingId === m.id) { speechSynthesis.cancel(); return; }
+  speechSynthesis.cancel();
+  const clean = String(m.text || "")
+    .replace(/https?:\/\/\S+|www\.\S+/g, "網址連結")
+    .replace(/@/g, "");
+  const text = isSticker(m.text) ? m.name + "傳了一個貼圖"
+    : isLocation(m.text) ? m.name + "分享了位置"
+    : (m.name === name ? "" : m.name + "說：") + clean;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "zh-TW";
+  u.rate = 0.92;
+  const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("zh"));
+  if (voice) u.voice = voice;
+  speakingId = m.id;
+  document.querySelectorAll(".speaking").forEach((x) => x.classList.remove("speaking"));
+  if (el) el.classList.add("speaking");
+  const done = () => {
+    if (speakingId === m.id) speakingId = null;
+    if (el) el.classList.remove("speaking");
+  };
+  u.onend = done;
+  u.onerror = done;
+  speechSynthesis.speak(u);
 }
 function updateReadMarks() {
   document.querySelectorAll("#messages .row").forEach((row) => {
@@ -661,21 +907,50 @@ function rebuildMessages(keepScroll) {
   lastDay = "";
   renderedTodayKey = dayKey(Date.now()); // 標籤依「現在」即時計算，跨日重繪就會變昨天
   allMessages.sort((a, b) => a.ts - b.ts);
+  if (!allMessages.length) {
+    const empty = document.createElement("div");
+    empty.className = "emptyState";
+    empty.innerHTML = '<div class="big">🏠</div>還沒有訊息<br>按 🎤 說話，或打字跟家人打招呼吧';
+    box.appendChild(empty);
+  }
+  let prev = null;
   for (const m of allMessages) {
     const key = dayKey(m.ts);
     if (key !== lastDay) {
-      lastDay = key;
+      lastDay = key; prev = null;
       const sep = document.createElement("div");
       sep.className = "day"; sep.textContent = fmtDay(m.ts);
       sep.dataset.dayKey = key;
       box.appendChild(sep);
     }
-    box.appendChild(buildRow(m));
+    // 連續訊息分組：同人、5 分鐘內、非引用回覆，只顯示一次名字時間
+    const grouped = !!(prev && prev.name === m.name && !m.reply_to && !prev.deleted && !m.deleted &&
+      m.ts - prev.ts < 5 * 60 * 1000);
+    box.appendChild(buildRow(m, grouped));
+    prev = m;
   }
   updateReadMarks();
-  if (atBottom || !keepScroll) box.scrollTop = box.scrollHeight;
+  if (atBottom || !keepScroll) { box.scrollTop = box.scrollHeight; newMsgCount = 0; }
   else box.scrollTop = prevTop + (box.scrollHeight - prevH);
+  updateToBottom();
 }
+let newMsgCount = 0;
+function isNearBottom() {
+  const box = $("messages");
+  return box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+}
+function updateToBottom() {
+  const btn = $("toBottom");
+  if (!$("messages").classList.contains("hidden") && !isNearBottom()) {
+    btn.textContent = newMsgCount ? "↓ 新訊息 " + newMsgCount + " 則" : "↓ 回到最新";
+    btn.classList.remove("hidden");
+  } else btn.classList.add("hidden");
+}
+$("toBottom").onclick = () => {
+  const box = $("messages");
+  box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  newMsgCount = 0;
+};
 // 收進一則訊息：新的就顯示；已存在的（被收回等更新）就更新畫面
 function ingest(m, opts) {
   opts = opts || {};
@@ -688,6 +963,7 @@ function ingest(m, opts) {
   }
   seen.add(m.id);
   allMessages.push(m);
+  if (!initialLoad && m.name !== name && !isNearBottom()) newMsgCount++;
   if (m.ts > lastTs) lastTs = m.ts;
   if (!opts.defer) rebuildMessages(false);
   if (!pushSubscribed && !initialLoad && m.name !== name && document.hidden &&
@@ -709,12 +985,16 @@ function fmtAgo(ts, now) {
   return fmtDay(ts) + " " + fmtTime(ts);
 }
 // 活躍狀態列：綠點活躍中（5 分鐘內有操作）/ 黃點閒置（已登入但久沒操作）/ 灰點離線（登出或逾時）
+let presenceExpanded = false;
 function renderPresence() {
   const bar = $("presenceBar");
   if (!presence.length) { bar.classList.add("hidden"); return; }
   const now = presenceNow || Date.now();
   bar.textContent = "";
+  const isOffline = (p) => !(p.state === "online" && (p.sessionValid || (p.lastActiveAt && now - p.lastActiveAt <= 5 * 60 * 1000)));
+  const offlineCount = presence.filter(isOffline).length;
   for (const p of presence) {
+    if (!presenceExpanded && isOffline(p)) continue; // 離線者預設摺疊
     const chip = document.createElement("span");
     chip.className = "chip" + (p.name === name ? " me" : "");
     const dot = document.createElement("span");
@@ -725,11 +1005,26 @@ function renderPresence() {
     } else if (p.state === "online" && p.sessionValid) {
       dot.className = "dot idle"; label = "閒置" + (ago ? " · 最後活躍 " + ago : "");
     } else {
-      dot.className = "dot"; label = "離線" + (ago ? " · 最後活躍 " + ago : "");
+      dot.className = "dot";
+      label = (p.state === "offline" && p.lastLogoutAt)
+        ? "最後登出 " + fmtDay(p.lastLogoutAt) + " " + fmtTime(p.lastLogoutAt)
+        : "離線" + (ago ? " · 最後活躍 " + ago : "");
     }
+    const avatar = document.createElement("span");
+    avatar.className = "avatar";
+    avatar.textContent = (p.name || "家").slice(0, 1);
+    chip.appendChild(avatar);
     chip.appendChild(dot);
     chip.appendChild(document.createTextNode(p.name + " " + label));
     bar.appendChild(chip);
+  }
+  if (offlineCount) {
+    const toggle = document.createElement("button");
+    toggle.className = "chip";
+    toggle.style.cssText = "background:none;box-shadow:none;color:var(--muted);font-size:12px;cursor:pointer";
+    toggle.textContent = presenceExpanded ? "收起 ▴" : "離線 " + offlineCount + " 人 ▾";
+    toggle.onclick = () => { presenceExpanded = !presenceExpanded; renderPresence(); };
+    bar.appendChild(toggle);
   }
   bar.classList.remove("hidden");
 }
@@ -833,7 +1128,11 @@ async function loadOlder() {
 }
 document.addEventListener("DOMContentLoaded", () => {
   const box = $("messages");
-  if (box) box.addEventListener("scroll", () => { if (box.scrollTop < 60) loadOlder(); });
+  if (box) box.addEventListener("scroll", () => {
+    if (box.scrollTop < 60) loadOlder();
+    if (isNearBottom()) newMsgCount = 0;
+    updateToBottom();
+  });
 });
 
 async function poll() {
@@ -875,6 +1174,7 @@ async function send() {
   const text = $("text").value.trim();
   if (!text) return;
   $("text").value = "";
+  autoGrowText();
   if (!(await post(text))) { $("text").value = text; alert("送出失敗，文字已保留，檢查密碼或後端網址"); }
 }
 
@@ -981,7 +1281,7 @@ function urlBase64ToUint8Array(base64String) {
 }
 function updatePushBtn() {
   const btn = $("pushBtn");
-  btn.textContent = pushOn ? "📲" : "🚫";
+  btn.textContent = (pushOn ? "📲" : "🚫") + " 背景推播：" + (pushOn ? (pushSubscribed ? "開" : "開啟中…") : "關");
   btn.title = pushOn
     ? (pushSubscribed ? "背景推播已開（點按關閉）" : "背景推播開啟中…（點按重試）")
     : "背景推播已關（點按開啟）";
@@ -1091,16 +1391,69 @@ $("soundBtn").onclick = () => {
   if (soundOn) { ensureAudio(); playDing(); } // 開啟時試聽一聲
 };
 
-// 貼圖面板
+// 字體大小三段（標準/大/特大），存在這台裝置
+const FONT_SIZES = ["", "large", "xlarge"];
+const FONT_LABELS = ["標準", "大", "特大"];
+function applyFontSize() {
+  const v = localStorage.getItem("fc_font") || "";
+  if (v) document.documentElement.dataset.font = v;
+  else delete document.documentElement.dataset.font;
+  $("fontBtn").textContent = "🔠 字體大小：" + FONT_LABELS[Math.max(0, FONT_SIZES.indexOf(v))];
+}
+$("fontBtn").onclick = () => {
+  const cur = FONT_SIZES.indexOf(localStorage.getItem("fc_font") || "");
+  const next = FONT_SIZES[(cur + 1) % FONT_SIZES.length];
+  localStorage.setItem("fc_font", next);
+  applyFontSize();
+};
+applyFontSize();
+
+// ☰ 摺疊選單開關
+$("menuBtn").onclick = () => {
+  const panel = $("menuPanel");
+  const open = panel.classList.toggle("hidden") === false;
+  $("menuBtn").setAttribute("aria-expanded", String(open));
+};
+$("menuPanel").addEventListener("click", (e) => {
+  if (e.target.closest("button") && e.target.closest("button").id === "logoutBtn") return;
+  // 推播/音效切換後收起選單，畫面乾淨
+  if (e.target.closest("button")) { $("menuPanel").classList.add("hidden"); $("menuBtn").setAttribute("aria-expanded", "false"); }
+});
+
+// 貼圖面板（分享位置也放這裡，輸入區不擠壓）
+const locPanelBtn = document.createElement("button");
+locPanelBtn.id = "locBtn";
+locPanelBtn.className = "panelAction";
+locPanelBtn.textContent = "📍 分享我的位置";
+$("panel").appendChild(locPanelBtn);
 STICKERS.forEach((e) => {
   const b = document.createElement("button");
   b.textContent = e; b.title = "送出貼圖 " + e;
   b.onclick = () => sendSticker(e);
   $("panel").appendChild(b);
 });
-$("stickerBtn").onclick = () => $("panel").classList.toggle("open");
+$("stickerBtn").onclick = () => {
+  const panel = $("panel");
+  const willOpen = !panel.classList.contains("open");
+  panel.classList.toggle("open", willOpen);
+  if (willOpen) $("text").blur(); // 開貼圖面板收鍵盤，畫面不跳
+};
+function autoGrowText() {
+  const t = $("text");
+  t.style.height = "auto";
+  t.style.height = Math.min(t.scrollHeight, 118) + "px";
+  $("send").classList.toggle("dim", !t.value.trim());
+}
+$("text").addEventListener("input", autoGrowText);
+$("text").addEventListener("focus", () => $("panel").classList.remove("open"));
 
 // 進入聊天室（密碼登入與指紋登入共用；data 是 /list 回傳，含名字與最近訊息）
+function showSkeleton() {
+  $("login").classList.add("hidden");
+  const box = $("messages");
+  box.classList.remove("hidden");
+  box.innerHTML = '<div class="skeleton" style="width:55%"></div><div class="skeleton" style="width:70%;margin-left:auto"></div><div class="skeleton" style="width:45%"></div>';
+}
 function enterChat(data) {
   name = data.name || "家人";
   $("who").textContent = name;
@@ -1125,6 +1478,16 @@ async function fetchInitialList() {
   return r.json().catch(() => null);
 }
 
+$("togglePw").onclick = () => {
+  const pw = $("password");
+  pw.type = pw.type === "password" ? "text" : "password";
+  $("togglePw").textContent = pw.type === "password" ? "👁" : "🙈";
+  pw.focus();
+};
+function loginError(msg) {
+  $("err").textContent = msg;
+  if (navigator.vibrate) navigator.vibrate(60);
+}
 $("enter").onclick = async () => {
   ensureAudio(); // 登入互動後啟用音效（自動播放限制）
   api = ($("api").value.trim() || DEFAULT_API).replace(/\/$/, "");
@@ -1143,7 +1506,7 @@ $("enter").onclick = async () => {
   } catch (e) { loginResp = null; }
   if (loginResp && loginResp.status === 401) {
     $("enter").disabled = false;
-    $("err").textContent = "密碼錯誤";
+    loginError("密碼錯誤，請再確認");
     return;
   }
   if (loginResp && loginResp.ok) {
@@ -1152,7 +1515,7 @@ $("enter").onclick = async () => {
   }
   const data = await fetchInitialList();
   $("enter").disabled = false;
-  if (!data) { clearSession(); $("err").textContent = "連不上或密碼錯誤"; return; }
+  if (!data) { clearSession(); loginError("連不上或密碼錯誤"); return; }
   localStorage.setItem("fc_api", api);
   enterChat(data);
 };
@@ -1317,6 +1680,7 @@ $("text").addEventListener("input", () => {
 
 // 手動分享位置：按了才取得定位送出，不背景追蹤
 $("locBtn").onclick = () => {
+  $("panel").classList.remove("open");
   if (!navigator.geolocation) { alert("此瀏覽器不支援定位"); return; }
   $("locBtn").disabled = true;
   navigator.geolocation.getCurrentPosition(async (pos) => {
@@ -1357,7 +1721,7 @@ $("micBtn").onclick = () => {
       const t = e.results[i][0].transcript;
       if (e.results[i].isFinal) voiceFinalText += t; else interim += t;
     }
-    input.value = voiceFinalText + interim;
+    input.value = voiceFinalText + interim; autoGrowText();
   };
   recognition.onerror = (e) => {
     if (e.error === "not-allowed" || e.error === "service-not-allowed") {
@@ -1382,7 +1746,7 @@ $("micBtn").onclick = () => {
 };
 
 $("send").onclick = send;
-$("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) send(); });
+$("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); send(); } });
 [$("password")].forEach((el) =>
   el.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) $("enter").click(); }));
 
@@ -1406,8 +1770,9 @@ $("logoutBtn").onclick = async () => {
 (async () => {
   if (!loadSession()) return;
   $("err").textContent = "自動登入中…";
+  showSkeleton();
   const data = await fetchInitialList();
-  if (!data) { clearSession(); $("err").textContent = "閒置超過 1 小時，請重新登入"; return; }
+  if (!data) { clearSession(); $("messages").classList.add("hidden"); $("login").classList.remove("hidden"); $("err").textContent = "閒置超過 1 小時，請重新登入"; return; }
   $("err").textContent = "";
   enterChat(data);
   markActivity(); // 打開聊天室算一次操作，續期 1 小時
