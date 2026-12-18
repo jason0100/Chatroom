@@ -120,11 +120,14 @@
   }
   #composer input { flex: 1; min-width: 0; border-radius: 999px; padding: 11px 16px; }
   #composer button { padding: 11px 16px; white-space: nowrap; flex: none; }
-  #stickerBtn, #locBtn {
+  #stickerBtn, #locBtn, #micBtn {
     background: var(--peach); color: var(--accent-dark); box-shadow: none;
     font-size: 20px; width: 44px; height: 44px; flex: none; padding: 0;
     display: inline-flex; align-items: center; justify-content: center; line-height: 1;
   }
+  #micBtn { background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color: #fff; }
+  #micBtn.listening { background: #c0392b; animation: micPulse 1s ease-in-out infinite; }
+  @keyframes micPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
   header .iconBtn {
     background: var(--peach); color: var(--accent-dark); box-shadow: none;
     font-size: 18px; width: 40px; height: 40px; flex: none; padding: 0;
@@ -251,6 +254,7 @@
   <div id="composer" class="hidden">
     <button id="stickerBtn" title="貼圖" aria-label="貼圖">😊</button>
     <button id="locBtn" title="分享我的位置（手動）" aria-label="分享位置">📍</button>
+    <button id="micBtn" title="語音留言（說話自動轉文字送出）" aria-label="語音留言">🎤</button>
     <input id="text" placeholder="輸入訊息，Enter 送出；@ 標註家人" maxlength="1000" autocomplete="off">
     <button id="send">送出</button>
   </div>
@@ -1324,6 +1328,57 @@ $("locBtn").onclick = () => {
     $("locBtn").disabled = false;
     alert("取得位置失敗：" + (err.code === 1 ? "定位權限未允許，請到瀏覽器網站設定開啟" : err.message));
   }, { enableHighAccuracy: true, timeout: 10000 });
+};
+
+// 語音留言轉文字（給小孩用）：按 🎤 說話，辨識完自動以文字訊息送出，不存錄音
+let recognition = null;
+let voiceFinalText = "";
+$("micBtn").onclick = () => {
+  if (recognition) { recognition.stop(); return; } // 聆聽中再按一次停止
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert("這台裝置不支援語音轉文字。Android 請用 Chrome 開聊天室；iPhone 請用 Safari 開（主畫面 PWA 可能不支援）。");
+    return;
+  }
+  recognition = new SR();
+  recognition.lang = "zh-TW";
+  recognition.interimResults = true;
+  recognition.continuous = false;
+  voiceFinalText = "";
+  const btn = $("micBtn");
+  const input = $("text");
+  const oldPlaceholder = input.placeholder;
+  btn.classList.add("listening");
+  btn.textContent = "⏹️";
+  input.placeholder = "🎤 聆聽中，請說話…（再按一次停止）";
+  recognition.onresult = (e) => {
+    let interim = "";
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const t = e.results[i][0].transcript;
+      if (e.results[i].isFinal) voiceFinalText += t; else interim += t;
+    }
+    input.value = voiceFinalText + interim;
+  };
+  recognition.onerror = (e) => {
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+      alert("麥克風權限未允許，請到瀏覽器網站設定開啟麥克風，再按一次 🎤。");
+    } else if (e.error === "no-speech") {
+      alert("沒聽到聲音，再按 🎤 說一次。");
+    } else if (e.error !== "aborted") {
+      alert("語音辨識失敗（" + e.error + "），再試一次。");
+    }
+  };
+  recognition.onend = async () => {
+    recognition = null;
+    btn.classList.remove("listening");
+    btn.textContent = "🎤";
+    input.placeholder = oldPlaceholder;
+    const text = voiceFinalText.trim();
+    voiceFinalText = "";
+    if (text) { input.value = text; await send(); } // 辨識完自動送出，小孩不用打字也不用按送出
+    else if (input.value.trim()) input.value = "";
+  };
+  try { recognition.start(); } catch (e) { recognition = null; btn.classList.remove("listening"); btn.textContent = "🎤"; }
 };
 
 $("send").onclick = send;
