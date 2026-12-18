@@ -249,13 +249,13 @@
   #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   #fxLayer .fxEmoji {
     position: absolute; top: 38%; left: 50%; transform: translate(-50%,-50%);
-    font-size: 110px; animation: fxPop 2.6s ease-out forwards;
+    font-size: 110px; animation: fxPop 5.2s ease-out forwards;
   }
   @keyframes fxPop {
     0% { transform: translate(-50%,-50%) scale(.3); opacity: 0; }
-    18% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
-    30% { transform: translate(-50%,-50%) scale(1); }
-    80% { opacity: 1; } 100% { transform: translate(-50%,-58%) scale(1); opacity: 0; }
+    8% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+    14% { transform: translate(-50%,-50%) scale(1); }
+    88% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { transform: translate(-50%,-56%) scale(1); opacity: 0; }
   }
   #fxLayer .particle { position: absolute; top: -40px; animation: fxFall linear forwards; }
   @keyframes fxFall {
@@ -282,6 +282,27 @@
     font-family: ui-monospace, monospace; font-size: 13px;
   }
   #manualClose { width: 100%; margin-top: 12px; }
+  .voiceBubble { min-width: 170px; }
+  .voicePlay {
+    width: 38px; height: 38px; border-radius: 50%; padding: 0; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px; vertical-align: middle; margin-right: 8px;
+  }
+  .voiceLabel { font-size: 14px; vertical-align: middle; }
+  .transcript {
+    margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line);
+    font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+  }
+  .transcript.pending { color: var(--muted); font-size: 12px; }
+  #recordBar {
+    flex: none; display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; background: var(--card); border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  #recordBar .recDot { width: 11px; height: 11px; border-radius: 50%; background: #c0392b; animation: micPulse 1s ease-in-out infinite; flex: none; }
+  #recordBar span { flex: 1; }
+  #recordBar button { padding: 9px 18px; font-size: 15px; }
+  #recordCancel { background: var(--peach); color: var(--accent-dark); }
   /* ---------- 活躍狀態列 ---------- */
   #presenceBar {
     flex: none;
@@ -454,8 +475,9 @@
       <details>
         <summary>🧒 小孩語音</summary>
         <div class="body">
-          按 🎤 說話，自動轉成文字送出，不用打字（第一次要允許麥克風）。<br>
-          點任何一則訊息就會唸出來，再點一次停止。
+          按 🎤 錄音、按送出，家人點 ▶ 就能聽，下方會自動辨識成文字（第一次要允許麥克風）。<br>
+          語音檔只保留 7 天自動刪除，辨識文字會留著。<br>
+          點任何一則文字訊息就會唸出來，再點一次停止。
         </div>
       </details>
       <details>
@@ -485,7 +507,15 @@
           <br><b>日常打氣</b><br>
           <code>coffee</code> ☕ 咖啡　<code>cheers</code> 🍻 乾杯　<code>money</code> 💰 發財<br>
           <code>lucky</code> 🍀 好運　<code>fighting</code> 💪 加油　<code>takecare</code> 🫶 保重<br>
-          <code>home</code> 🏠 回家了
+          <code>home</code> 🏠 回家了<br>
+          <br><b>上班族心聲</b><br>
+          <code>monday</code> 😩 星期一　<code>overtime</code> 🌙 加班　<code>meeting</code> 🗣️ 開會中<br>
+          <code>boss</code> 👀 老闆來了　<code>deadline</code> 🔥 趕工　<code>salary</code> 💸 薪水飛了<br>
+          <code>friday</code> 🎉 週五啦　<code>commute</code> 🚇 通勤中<br>
+          <br><b>顧小孩心聲</b><br>
+          <code>babycry</code> 😭 寶寶哭了　<code>milk</code> 🍼 喝奶　<code>diaper</code> 🧷 換尿布<br>
+          <code>homework</code> 📚 陪寫功課　<code>tantrum</code> 🌋 小孩暴走　<code>babysleep</code> 😴 終於睡了<br>
+          <code>supermom</code> 🦸‍♀️ 超人媽媽　<code>superdad</code> 🦸‍♂️ 超人爸爸
         </div>
       </details>
       <details>
@@ -507,16 +537,21 @@
         <summary>❓ 常見問題</summary>
         <div class="body">
           收不到通知：開一次聊天室重新整理登入，並確認 ☰ 裡背景推播是開的、瀏覽器通知權限允許。<br>
-          語音沒反應：Android 用 Chrome；iPhone 用 Safari 開，允許麥克風。<br>
+          錄音沒反應：Android 用 Chrome；iPhone 用 Safari 開，允許麥克風。<br>
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
       <button id="manualClose">關閉</button>
     </div>
   </div>
+  <div id="recordBar" class="hidden">
+    <div class="recDot"></div><span id="recordTime">錄音中 0:00（最長 60 秒）</span>
+    <button id="recordCancel">取消</button>
+    <button id="recordSend">送出</button>
+  </div>
   <div id="composer" class="hidden">
     <button id="stickerBtn" title="貼圖" aria-label="貼圖">😊</button>
-    <button id="micBtn" title="語音留言（說話自動轉文字送出）" aria-label="語音留言">🎤</button>
+    <button id="micBtn" title="語音訊息（錄音送出，自動辨識文字）" aria-label="語音訊息">🎤</button>
     <textarea id="text" rows="1" placeholder="輸入訊息…（@ 標註家人）" maxlength="1000" autocomplete="off"></textarea>
     <button id="send">送出</button>
   </div>
@@ -538,6 +573,7 @@ const STICKERS = [
 const $ = (id) => document.getElementById(id);
 const STICKER_PREFIX = "::sticker::"; // 貼圖以文字代碼傳輸，後端不用改
 const LOCATION_PREFIX = "::location::"; // 位置訊息：::location::緯度,經度（手動分享，不背景追蹤）
+const VOICE_PREFIX = "::voice::"; // 語音訊息：::voice::語音id:秒數（音檔存 KV，7 天自動刪除）
 let api = localStorage.getItem("fc_api") || DEFAULT_API;
 let name = "";
 let password = "";
@@ -698,10 +734,17 @@ function checkDayRollover() {
 }
 function isSticker(text) { return text.startsWith(STICKER_PREFIX); }
 function isLocation(text) { return text.startsWith(LOCATION_PREFIX); }
+function isVoice(text) { return String(text || "").startsWith(VOICE_PREFIX); }
+function voiceParts(text) {
+  const rest = String(text || "").slice(VOICE_PREFIX.length);
+  const i = rest.lastIndexOf(":");
+  return { id: rest.slice(0, i), duration: Number(rest.slice(i + 1)) || 0 };
+}
 function msgPreview(m) {
   if (!m || m.deleted) return "訊息已收回";
   if (isSticker(m.text)) return "貼圖 " + m.text.slice(STICKER_PREFIX.length);
   if (isLocation(m.text)) return "📍 位置";
+  if (isVoice(m.text)) return "🎙 語音訊息" + (m.transcript ? "：" + m.transcript : "");
   return m.text;
 }
 
@@ -827,6 +870,7 @@ function buildRow(m, grouped) {
       m.reply_deleted ? "訊息已收回"
         : isSticker(m.reply_text || "") ? "貼圖 " + m.reply_text.slice(STICKER_PREFIX.length)
         : isLocation(m.reply_text || "") ? "📍 位置"
+        : isVoice(m.reply_text || "") ? "🎙 語音訊息"
         : (m.reply_text || "")));
     q.onclick = () => jumpToMessage(m.reply_to);
     row.appendChild(q);
@@ -838,6 +882,55 @@ function buildRow(m, grouped) {
   } else if (isSticker(m.text)) {
     body.className = "sticker";
     body.textContent = m.text.slice(STICKER_PREFIX.length);
+  } else if (isVoice(m.text)) {
+    body.className = "bubble voiceBubble";
+    const vp = voiceParts(m.text);
+    const playBtn = document.createElement("button");
+    playBtn.className = "voicePlay";
+    playBtn.textContent = "▶";
+    playBtn.setAttribute("aria-label", "播放語音訊息");
+    const label = document.createElement("span");
+    label.className = "voiceLabel";
+    const voiceExpired = Date.now() - m.ts > 7 * 24 * 3600 * 1000;
+    label.textContent = voiceExpired ? "🎙 語音已過期（只保留 7 天）" : "🎙 " + vp.duration + " 秒";
+    if (voiceExpired) { playBtn.disabled = true; playBtn.style.opacity = ".4"; }
+    body.appendChild(playBtn);
+    body.appendChild(label);
+    let audio = null, objectUrl = null;
+    playBtn.onclick = async (e) => {
+      e.stopPropagation();
+      if (audio && !audio.paused) { audio.pause(); playBtn.textContent = "▶"; return; }
+      if (!audio) {
+        playBtn.textContent = "…";
+        try {
+          const r = await fetch(api + "/voice?id=" + encodeURIComponent(vp.id), { headers: authHeaders() });
+          if (!r.ok) throw new Error("expired");
+          objectUrl = URL.createObjectURL(await r.blob());
+          audio = new Audio(objectUrl);
+          audio.onended = () => { playBtn.textContent = "▶"; label.textContent = "🎙 " + vp.duration + " 秒"; };
+          audio.ontimeupdate = () => {
+            label.textContent = "🎙 " + Math.floor(audio.currentTime) + " / " + vp.duration + " 秒";
+          };
+        } catch (err) {
+          playBtn.textContent = "▶";
+          label.textContent = "🎙 語音已過期（只保留 7 天）";
+          return;
+        }
+      }
+      audio.play();
+      playBtn.textContent = "⏸";
+    };
+    if (m.transcript) {
+      const tr = document.createElement("div");
+      tr.className = "transcript";
+      tr.textContent = m.transcript;
+      body.appendChild(tr);
+    } else {
+      const tr = document.createElement("div");
+      tr.className = "transcript pending";
+      tr.textContent = "辨識文字中…";
+      body.appendChild(tr);
+    }
   } else if (isLocation(m.text)) {
     body.className = "bubble locBubble";
     const coords = m.text.slice(LOCATION_PREFIX.length);
@@ -941,7 +1034,7 @@ function buildRow(m, grouped) {
   }
   row.appendChild(body);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
-  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text)) {
+  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text)) {
     const url = firstUrl(m.text);
     if (url) row.appendChild(linkPreviewCard(url));
   }
@@ -1024,6 +1117,7 @@ function speakMessage(m, el) {
     .replace(/@/g, "");
   const text = isSticker(m.text) ? m.name + "傳了一個貼圖"
     : isLocation(m.text) ? m.name + "分享了位置"
+    : isVoice(m.text) ? (m.transcript ? (m.name === name ? "" : m.name + "說：") + m.transcript : m.name + "傳了一則語音訊息")
     : (m.name === name ? "" : m.name + "說：") + clean;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "zh-TW";
@@ -1133,7 +1227,7 @@ function fmtAgo(ts, now) {
   const diff = Math.max(0, now - ts);
   if (diff < 60 * 1000) return "剛剛";
   if (diff < 3600 * 1000) return Math.floor(diff / 60000) + " 分鐘前";
-  if (diff < 24 * 3600 * 1000 && dayKey(ts) === dayKey(now)) return Math.floor(diff / 3600000) + " 小時前";
+  if (diff < 7 * 24 * 3600 * 1000 && dayKey(ts) === dayKey(now)) return Math.floor(diff / 3600000) + " 小時前";
   return fmtDay(ts) + " " + fmtTime(ts);
 }
 // 活躍狀態列：綠點活躍中（5 分鐘內有操作）/ 黃點閒置（已登入但久沒操作）/ 灰點離線（登出或逾時）
@@ -1609,6 +1703,24 @@ const FX_CODES = {
   fighting:  { emoji: "💪", particles: ["💪", "🔥", "⭐"], kind: "fall" },
   takecare:  { emoji: "🫶", particles: ["🫶", "💛", "🌼"], kind: "fall" },
   home:      { emoji: "🏠", particles: ["🏠", "❤️", "🌿"], kind: "fall" },
+  // 上班族心聲
+  monday:    { emoji: "😩", particles: ["💼", "⏰", "😮‍💨"], kind: "fall" },
+  overtime:  { emoji: "🌙", particles: ["💻", "🌙", "🥱"], kind: "twinkle" },
+  meeting:   { emoji: "🗣️", particles: ["💬", "📊", "🙄"], kind: "fall" },
+  boss:      { emoji: "👀", particles: ["👀", "💦", "📈"], kind: "fall" },
+  deadline:  { emoji: "🔥", particles: ["🔥", "⏳", "💻"], kind: "fall" },
+  salary:    { emoji: "💸", particles: ["💸", "🧾", "😭"], kind: "fall" },
+  friday:    { emoji: "🎉", particles: ["🎉", "🍺", "✨"], kind: "confetti" },
+  commute:   { emoji: "🚇", particles: ["🚇", "🚗", "⏰"], kind: "fall" },
+  // 顧小孩心聲
+  babycry:   { emoji: "😭", particles: ["👶", "💧", "🍼"], kind: "rain" },
+  milk:      { emoji: "🍼", particles: ["🍼", "🤍", "⭐"], kind: "fall" },
+  diaper:    { emoji: "🧷", particles: ["💩", "🧻", "😵"], kind: "fall" },
+  homework:  { emoji: "📚", particles: ["✏️", "📚", "🤯"], kind: "fall" },
+  tantrum:   { emoji: "🌋", particles: ["😤", "💢", "🧸"], kind: "fall" },
+  babysleep: { emoji: "😴", particles: ["💤", "🌙", "⭐"], kind: "twinkle" },
+  supermom:  { emoji: "🦸‍♀️", particles: ["💪", "❤️", "✨"], kind: "confetti" },
+  superdad:  { emoji: "🦸‍♂️", particles: ["💪", "❤️", "✨"], kind: "confetti" },
 };
 let fxTimer = null;
 let fxRaf = null;
@@ -2063,55 +2175,73 @@ $("locBtn").onclick = () => {
   }, { enableHighAccuracy: true, timeout: 10000 });
 };
 
-// 語音留言轉文字（給小孩用）：按 🎤 說話，辨識完自動以文字訊息送出，不存錄音
-let recognition = null;
-let voiceFinalText = "";
-$("micBtn").onclick = () => {
-  if (recognition) { recognition.stop(); return; } // 聆聽中再按一次停止
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) {
-    alert("這台裝置不支援語音轉文字。Android 請用 Chrome 開聊天室；iPhone 請用 Safari 開（主畫面 PWA 可能不支援）。");
+// 語音訊息：按 🎤 開始錄音，送出後音檔存 KV（7 天自動刪除），後端 Whisper 辨識文字回填
+let mediaRecorder = null, recordChunks = [], recordStream = null, recordStartAt = 0, recordTimer = null;
+function stopRecordTracks() {
+  if (recordStream) recordStream.getTracks().forEach((t) => t.stop());
+  recordStream = null;
+  clearInterval(recordTimer); recordTimer = null;
+  $("recordBar").classList.add("hidden");
+  $("micBtn").classList.remove("listening");
+}
+$("micBtn").onclick = async () => {
+  if (mediaRecorder) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) {
+    alert("這台裝置不支援錄音。Android 請用 Chrome；iPhone 請用 Safari 開。");
     return;
   }
-  recognition = new SR();
-  recognition.lang = "zh-TW";
-  recognition.interimResults = true;
-  recognition.continuous = false;
-  voiceFinalText = "";
-  const btn = $("micBtn");
-  const input = $("text");
-  const oldPlaceholder = input.placeholder;
-  btn.classList.add("listening");
-  btn.textContent = "⏹️";
-  input.placeholder = "🎤 聆聽中，請說話…（再按一次停止）";
-  recognition.onresult = (e) => {
-    let interim = "";
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      const t = e.results[i][0].transcript;
-      if (e.results[i].isFinal) voiceFinalText += t; else interim += t;
+  try {
+    recordStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) {
+    alert("麥克風權限未允許，請到瀏覽器網站設定開啟麥克風，再按一次 🎤。");
+    return;
+  }
+  const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"]
+    .find((t) => MediaRecorder.isTypeSupported(t)) || "";
+  mediaRecorder = new MediaRecorder(recordStream, mime ? { mimeType: mime } : undefined);
+  recordChunks = [];
+  mediaRecorder.ondataavailable = (e) => { if (e.data.size) recordChunks.push(e.data); };
+  recordStartAt = Date.now();
+  mediaRecorder.start();
+  $("micBtn").classList.add("listening");
+  $("recordBar").classList.remove("hidden");
+  const tick = () => {
+    const sec = Math.floor((Date.now() - recordStartAt) / 1000);
+    $("recordTime").textContent = "錄音中 0:" + String(sec).padStart(2, "0") + "（最長 60 秒）";
+    if (sec >= 60) $("recordSend").click();
+  };
+  tick();
+  recordTimer = setInterval(tick, 500);
+};
+$("recordCancel").onclick = () => {
+  if (!mediaRecorder) return;
+  mediaRecorder.onstop = () => { mediaRecorder = null; stopRecordTracks(); };
+  mediaRecorder.stop();
+};
+$("recordSend").onclick = () => {
+  if (!mediaRecorder) return;
+  const duration = Math.max(1, Math.round((Date.now() - recordStartAt) / 1000));
+  const mime = mediaRecorder.mimeType || "audio/webm";
+  mediaRecorder.onstop = async () => {
+    mediaRecorder = null;
+    stopRecordTracks();
+    const blob = new Blob(recordChunks, { type: mime });
+    recordChunks = [];
+    if (!blob.size) { alert("沒錄到聲音，再試一次。"); return; }
+    try {
+      const r = await fetch(api + "/voice?duration=" + duration, {
+        method: "POST",
+        headers: { "Content-Type": mime, ...authHeaders() },
+        body: blob,
+      });
+      if (!r.ok) throw new Error("upload failed");
+      const d = await r.json();
+      if (d.message) { ingest(d.message); reportRead(); }
+    } catch (e) {
+      alert("語音送出失敗，檢查網路再試一次。");
     }
-    input.value = voiceFinalText + interim; autoGrowText();
   };
-  recognition.onerror = (e) => {
-    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-      alert("麥克風權限未允許，請到瀏覽器網站設定開啟麥克風，再按一次 🎤。");
-    } else if (e.error === "no-speech") {
-      alert("沒聽到聲音，再按 🎤 說一次。");
-    } else if (e.error !== "aborted") {
-      alert("語音辨識失敗（" + e.error + "），再試一次。");
-    }
-  };
-  recognition.onend = async () => {
-    recognition = null;
-    btn.classList.remove("listening");
-    btn.textContent = "🎤";
-    input.placeholder = oldPlaceholder;
-    const text = voiceFinalText.trim();
-    voiceFinalText = "";
-    if (text) { input.value = text; await send(); } // 辨識完自動送出，小孩不用打字也不用按送出
-    else if (input.value.trim()) input.value = "";
-  };
-  try { recognition.start(); } catch (e) { recognition = null; btn.classList.remove("listening"); btn.textContent = "🎤"; }
+  mediaRecorder.stop();
 };
 
 $("send").onclick = send;
