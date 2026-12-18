@@ -20,15 +20,25 @@
   }
   html[data-font="large"] { --msg-font: 18px; }
   html[data-font="xlarge"] { --msg-font: 20px; }
+  html[data-theme="dark"] {
+    --bg: #1c1a17; --card: #26231f; --ink: #ece5d8; --muted: #a79c8c;
+    --accent: #c96a45; --accent-dark: #e08a63; --peach: #332e27;
+    --line: #3a352d; --me: #2e3a47;
+  }
+  html[data-theme="dark"] input { background: #1c1a17; }
   @media (prefers-color-scheme: dark) {
-    :root {
+    html:not([data-theme]) {
       --bg: #1c1a17; --card: #26231f; --ink: #ece5d8; --muted: #a79c8c;
       --accent: #c96a45; --accent-dark: #e08a63; --peach: #332e27;
       --line: #3a352d; --me: #2e3a47;
     }
-    input { background: #1c1a17; }
-    .bubble a.url, .bubble a.loc { color: var(--accent-dark); }
+    html:not([data-theme]) input { background: #1c1a17; }
   }
+  /* 背景色（淺色模式下換底色氛圍） */
+  html[data-bg="sakura"] { --bg: #faf0f2; --peach: #f6e3e8; --line: #ecd6dd; }
+  html[data-bg="matcha"] { --bg: #f0f4ea; --peach: #e2ead4; --line: #d5dfc2; }
+  html[data-bg="sky"]    { --bg: #edf3f8; --peach: #dbe8f2; --line: #c9dcea; }
+  html[data-bg="yuzu"]   { --bg: #faf6e3; --peach: #f3ead0; --line: #e8dcb8; }
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
   body {
     font-family: "Hiragino Sans", "Noto Sans TC", system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
@@ -93,7 +103,7 @@
   .day {
     position: sticky; top: 6px; z-index: 2;
     align-self: center; font-size: 12px; color: var(--muted);
-    background: rgba(255,255,255,.65); border: 1px solid var(--line);
+    background: var(--card); border: 1px solid var(--line);
     padding: 3px 12px; border-radius: 999px; margin: 4px 0;
   }
   .row { display: flex; flex-direction: column; max-width: 82%; align-self: flex-start; }
@@ -110,11 +120,27 @@
   .sticker { font-size: 64px; line-height: 1.15; padding: 2px 6px; }
 
   /* ---------- 輸入區與貼圖面板 ---------- */
-  #panel {
-    display: none; grid-template-columns: repeat(8, 1fr); gap: 4px;
-    padding: 10px 12px; background: var(--card); border-top: 1px solid var(--line);
+  #panelWrap { display: none; flex: none; background: var(--card); border-top: 1px solid var(--line); }
+  #panelWrap.open { display: block; }
+  #panelTabs { display: flex; gap: 6px; padding: 8px 12px 0; }
+  #panelTabs button {
+    background: none; box-shadow: none; color: var(--muted); font-size: 14px;
+    padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); font-weight: 400;
   }
-  #panel.open { display: grid; }
+  #panelTabs button.active { background: var(--peach); color: var(--accent-dark); font-weight: 700; }
+  #panel {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+    padding: 10px 12px; max-height: 42dvh; overflow-y: auto;
+  }
+  #fxPanel {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    padding: 12px; max-height: 42dvh; overflow-y: auto;
+  }
+  #fxPanel button {
+    background: var(--peach); color: var(--ink); box-shadow: none;
+    font-size: 24px; padding: 10px 4px 8px; border-radius: 14px; line-height: 1.25;
+  }
+  #fxPanel button small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
   #panel button {
     background: none; box-shadow: none; font-size: 30px; padding: 7px 0; border-radius: 12px; line-height: 1.2;
   }
@@ -218,6 +244,44 @@
   @media (prefers-reduced-motion: reduce) {
     #menuPanel, #msgMenu .sheet, .skeleton, #micBtn.listening { animation: none; }
   }
+  /* 特殊代號特效 */
+  #fxLayer { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+  #fxCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #fxLayer .fxEmoji {
+    position: absolute; top: 38%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 110px; animation: fxPop 2.6s ease-out forwards;
+  }
+  @keyframes fxPop {
+    0% { transform: translate(-50%,-50%) scale(.3); opacity: 0; }
+    18% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+    30% { transform: translate(-50%,-50%) scale(1); }
+    80% { opacity: 1; } 100% { transform: translate(-50%,-58%) scale(1); opacity: 0; }
+  }
+  #fxLayer .particle { position: absolute; top: -40px; animation: fxFall linear forwards; }
+  @keyframes fxFall {
+    to { transform: translateY(110vh) rotate(320deg); opacity: .15; }
+  }
+  @media (prefers-reduced-motion: reduce) { #fxLayer { display: none; } }
+  /* 說明書 */
+  #manual {
+    position: fixed; inset: 0; z-index: 55; background: rgba(55,51,44,.4);
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  #manual .sheet {
+    width: min(100%, 640px); max-height: 86dvh; overflow-y: auto;
+    background: var(--card); color: var(--ink); border-radius: 16px 16px 0 0;
+    padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+    animation: slideUp .2s ease-out;
+  }
+  #manual h2 { margin: 2px 0 10px; font-size: 18px; letter-spacing: .08em; }
+  #manual details { border-top: 1px solid var(--line); padding: 10px 2px; }
+  #manual summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  #manual .body { font-size: 14px; line-height: 1.85; color: var(--ink); padding: 8px 2px 2px; }
+  #manual code {
+    background: var(--peach); border-radius: 6px; padding: 1px 7px;
+    font-family: ui-monospace, monospace; font-size: 13px;
+  }
+  #manualClose { width: 100%; margin-top: 12px; }
   /* ---------- 活躍狀態列 ---------- */
   #presenceBar {
     flex: none;
@@ -246,7 +310,7 @@
   .row.current .bubble, .row.current .sticker { outline: 3px solid var(--accent); outline-offset: 1px; }
   /* ---------- 引用回覆 / 已讀 / 位置 / @標註 ---------- */
   .quote {
-    font-size: 13px; color: var(--muted); background: rgba(255,255,255,.6);
+    font-size: 13px; color: var(--ink); background: var(--peach);
     border-left: 3px solid var(--accent); border-radius: 8px; padding: 5px 9px;
     margin-bottom: 4px; cursor: pointer; max-width: 100%;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -264,7 +328,7 @@
     padding: 2px 0; font-weight: 400;
   }
   .readBy { font-size: 11px; color: var(--muted); margin: 1px 4px 0; }
-  .bubble.recalled { color: var(--muted); font-style: italic; background: rgba(255,255,255,.55); }
+  .bubble.recalled { color: var(--muted); font-style: italic; background: var(--peach); }
   .bubble { cursor: pointer; }
   .bubble.speaking, .sticker.speaking { outline: 3px solid var(--accent); outline-offset: 2px; }
   .bubble a.loc { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
@@ -338,7 +402,10 @@
   <div id="menuPanel" class="hidden">
     <button id="pushBtn">📲 背景推播</button>
     <button id="soundBtn">🔔 新訊息音效</button>
+    <button id="themeBtn">🎨 顏色模式：米白</button>
+    <button id="bgBtn">🖼 背景：米白</button>
     <button id="fontBtn">🔠 字體大小：標準</button>
+    <button id="manualBtn">📖 說明書</button>
     <button id="logoutBtn">🚪 登出</button>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
@@ -351,7 +418,14 @@
   </div>
   <div id="messages" class="hidden"></div>
   <button id="toBottom" class="hidden">↓ 回到最新</button>
-  <div id="panel"></div>
+  <div id="panelWrap">
+    <div id="panelTabs">
+      <button id="tabSticker" class="active">😊 貼圖</button>
+      <button id="tabFx">✨ 特效</button>
+    </div>
+    <div id="panel"></div>
+    <div id="fxPanel" class="hidden"></div>
+  </div>
   <div id="mentionBox" class="hidden"></div>
   <div id="replyBar" class="hidden"><span id="replyText"></span><button id="replyCancel">✕ 取消回覆</button></div>
   <div id="msgMenu" class="hidden" role="menu" aria-label="訊息選單">
@@ -363,10 +437,87 @@
       <button id="msgMenuCancel">取消</button>
     </div>
   </div>
+  <div id="fxLayer" class="hidden"><canvas id="fxCanvas"></canvas></div>
+  <div id="manual" class="hidden" role="dialog" aria-label="說明書">
+    <div class="sheet">
+      <h2>📖 家人聊天室說明書</h2>
+      <details open>
+        <summary>💬 基本操作</summary>
+        <div class="body">
+          打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
+          😊 貼圖面板裡也有 📍 分享我的位置（按了才定位，不背景追蹤）。<br>
+          輸入 @ 可以標註家人，對方會收到特別通知。<br>
+          往上翻看舊訊息，右下角「↓ 回到最新」跳回底部。<br>
+          🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。
+        </div>
+      </details>
+      <details>
+        <summary>🧒 小孩語音</summary>
+        <div class="body">
+          按 🎤 說話，自動轉成文字送出，不用打字（第一次要允許麥克風）。<br>
+          點任何一則訊息就會唸出來，再點一次停止。
+        </div>
+      </details>
+      <details>
+        <summary>👆 訊息選單</summary>
+        <div class="body">
+          點訊息旁的 ⋯ 或長按訊息：唸出來／回覆／收回（自己的訊息）。<br>
+          訊息往左滑也可以快速回覆。點引用區塊跳到原訊息。
+        </div>
+      </details>
+      <details>
+        <summary>✨ 特殊代號（輸入送出，或 😊 面板切「✨ 特效」分頁點選）</summary>
+        <div class="body">
+          <code>xmas</code> 🎄 聖誕樹＋下雪<br>
+          <code>snow</code> ❄️ 下雪<br>
+          <code>sakura</code> 🌸 櫻花飄落<br>
+          <code>fireworks</code> 🎆 煙火<br>
+          <code>birthday</code> 🎂 生日彩帶<br>
+          <code>love</code> ❤️ 愛心雨<br>
+          <code>halloween</code> 🎃 萬聖節<br>
+          <code>newyear</code> 🧧 新年紅包雨<br>
+          <code>star</code> ✨ 星星閃爍<br>
+          <code>rain</code> 🌧️ 下雨<br>
+          <br><b>夫妻甜蜜</b><br>
+          <code>kiss</code> 💋 親親　<code>hug</code> 🤗 抱抱　<code>missyou</code> 🥺 想你<br>
+          <code>rose</code> 🌹 玫瑰　<code>anniversary</code> 💍 紀念日　<code>sweet</code> 🍬 甜甜的<br>
+          <code>goodnight</code> 🌙 晚安　<code>morning</code> ☀️ 早安<br>
+          <br><b>日常打氣</b><br>
+          <code>coffee</code> ☕ 咖啡　<code>cheers</code> 🍻 乾杯　<code>money</code> 💰 發財<br>
+          <code>lucky</code> 🍀 好運　<code>fighting</code> 💪 加油　<code>takecare</code> 🫶 保重<br>
+          <code>home</code> 🏠 回家了
+        </div>
+      </details>
+      <details>
+        <summary>🎨 外觀設定</summary>
+        <div class="body">
+          ☰ 選單裡可以切換：顏色模式（米白／深色／跟隨系統）、背景色、字體大小。<br>
+          設定存在這台裝置，每個人可以不一樣。
+        </div>
+      </details>
+      <details>
+        <summary>🔔 通知與登入</summary>
+        <div class="body">
+          ☰ 選單開關背景推播和新訊息音效。iPhone 要先「加入主畫面」再從圖示開啟，推播才會動。<br>
+          指紋／臉部登入：登入頁下方「首次使用指紋登入」註冊一次，之後按指紋就進。<br>
+          閒置 1 小時自動登出，操作會自動續期。
+        </div>
+      </details>
+      <details>
+        <summary>❓ 常見問題</summary>
+        <div class="body">
+          收不到通知：開一次聊天室重新整理登入，並確認 ☰ 裡背景推播是開的、瀏覽器通知權限允許。<br>
+          語音沒反應：Android 用 Chrome；iPhone 用 Safari 開，允許麥克風。<br>
+          名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
+        </div>
+      </details>
+      <button id="manualClose">關閉</button>
+    </div>
+  </div>
   <div id="composer" class="hidden">
     <button id="stickerBtn" title="貼圖" aria-label="貼圖">😊</button>
     <button id="micBtn" title="語音留言（說話自動轉文字送出）" aria-label="語音留言">🎤</button>
-    <textarea id="text" rows="1" placeholder="輸入訊息，Enter 送出；@ 標註家人" maxlength="1000" autocomplete="off"></textarea>
+    <textarea id="text" rows="1" placeholder="輸入訊息…（@ 標註家人）" maxlength="1000" autocomplete="off"></textarea>
     <button id="send">送出</button>
   </div>
 </div>
@@ -964,6 +1115,7 @@ function ingest(m, opts) {
   seen.add(m.id);
   allMessages.push(m);
   if (!initialLoad && m.name !== name && !isNearBottom()) newMsgCount++;
+  if (!initialLoad && m.name !== name) { const fx = fxCodeOf(m.text); if (fx) playFx(fx); }
   if (m.ts > lastTs) lastTs = m.ts;
   if (!opts.defer) rebuildMessages(false);
   if (!pushSubscribed && !initialLoad && m.name !== name && document.hidden &&
@@ -1173,13 +1325,15 @@ async function post(text) {
 async function send() {
   const text = $("text").value.trim();
   if (!text) return;
+  const fx = fxCodeOf(text);
+  if (fx) playFx(fx);
   $("text").value = "";
   autoGrowText();
   if (!(await post(text))) { $("text").value = text; alert("送出失敗，文字已保留，檢查密碼或後端網址"); }
 }
 
 async function sendSticker(emoji) {
-  $("panel").classList.remove("open");
+  $("panelWrap").classList.remove("open");
   if (!(await post(STICKER_PREFIX + emoji))) alert("貼圖送出失敗，檢查密碼或後端網址");
 }
 
@@ -1391,6 +1545,194 @@ $("soundBtn").onclick = () => {
   if (soundOn) { ensureAudio(); playDing(); } // 開啟時試聽一聲
 };
 
+// 顏色模式（預設米白淺色）+ 背景色，存在這台裝置
+const THEMES = ["light", "dark", "system"];
+const THEME_LABELS = { light: "米白", dark: "深色", system: "跟隨系統" };
+function applyTheme() {
+  const v = localStorage.getItem("fc_theme") || "light";
+  if (v === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = v;
+  $("themeBtn").textContent = "🎨 顏色模式：" + THEME_LABELS[v];
+}
+$("themeBtn").onclick = () => {
+  const cur = THEMES.indexOf(localStorage.getItem("fc_theme") || "light");
+  localStorage.setItem("fc_theme", THEMES[(cur + 1) % THEMES.length]);
+  applyTheme();
+};
+applyTheme();
+const BGS = ["", "sakura", "matcha", "sky", "yuzu"];
+const BG_LABELS = { "": "米白", sakura: "櫻花粉", matcha: "抹茶綠", sky: "天空藍", yuzu: "柚子黃" };
+function applyBg() {
+  const v = localStorage.getItem("fc_bg") || "";
+  if (v) document.documentElement.dataset.bg = v;
+  else delete document.documentElement.dataset.bg;
+  $("bgBtn").textContent = "🖼 背景：" + BG_LABELS[v];
+}
+$("bgBtn").onclick = () => {
+  const cur = BGS.indexOf(localStorage.getItem("fc_bg") || "");
+  localStorage.setItem("fc_bg", BGS[(cur + 1) % BGS.length]);
+  applyBg();
+};
+applyBg();
+
+// 說明書開關
+$("manualBtn").onclick = () => { $("manual").classList.remove("hidden"); $("menuPanel").classList.add("hidden"); };
+$("manualClose").onclick = () => $("manual").classList.add("hidden");
+$("manual").addEventListener("click", (e) => { if (e.target === $("manual")) $("manual").classList.add("hidden"); });
+
+// 特殊代號特效：送出代號訊息時全家觸發（自己送、別人收到新訊息都播）
+const FX_CODES = {
+  xmas:      { emoji: "🎄", particles: ["❄️", "⭐", "🎁"], kind: "fall" },
+  snow:      { emoji: "⛄", particles: ["❄️", "❄", "🤍"], kind: "fall" },
+  sakura:    { emoji: "🌸", particles: ["🌸", "💮", "🌷"], kind: "fall" },
+  fireworks: { emoji: "🎆", particles: ["✨", "🎇", "⭐"], kind: "fireworks" },
+  birthday:  { emoji: "🎂", particles: ["🎉", "🎈", "🎊"], kind: "confetti" },
+  love:      { emoji: "❤️", particles: ["❤️", "💗", "💖"], kind: "fall" },
+  halloween: { emoji: "🎃", particles: ["🦇", "👻", "🕸️"], kind: "fall" },
+  newyear:   { emoji: "🧧", particles: ["🧧", "🏮", "✨"], kind: "confetti" },
+  star:      { emoji: "⭐", particles: ["⭐", "✨", "🌟"], kind: "twinkle" },
+  rain:      { emoji: "🌧️", particles: ["💧", "☔", "💦"], kind: "rain" },
+  // 夫妻親密／甜蜜類
+  kiss:      { emoji: "💋", particles: ["💋", "❤️", "💗"], kind: "fall" },
+  hug:       { emoji: "🤗", particles: ["💛", "🤍", "✨"], kind: "fall" },
+  missyou:   { emoji: "🥺", particles: ["💭", "💗", "🌙"], kind: "fall" },
+  rose:      { emoji: "🌹", particles: ["🌹", "🌺", "💗"], kind: "fall" },
+  anniversary:{ emoji: "💍", particles: ["💍", "✨", "🥂"], kind: "confetti" },
+  sweet:     { emoji: "🍬", particles: ["🍬", "🍭", "🧁"], kind: "fall" },
+  goodnight: { emoji: "🌙", particles: ["⭐", "💤", "🌙"], kind: "twinkle" },
+  morning:   { emoji: "☀️", particles: ["☀️", "🌤️", "🐦"], kind: "fall" },
+  // 日常打氣類
+  coffee:    { emoji: "☕", particles: ["☕", "🤎", "✨"], kind: "fall" },
+  cheers:    { emoji: "🍻", particles: ["🍻", "🥂", "🎉"], kind: "confetti" },
+  money:     { emoji: "💰", particles: ["💰", "🪙", "💵"], kind: "fall" },
+  lucky:     { emoji: "🍀", particles: ["🍀", "🌿", "✨"], kind: "fall" },
+  fighting:  { emoji: "💪", particles: ["💪", "🔥", "⭐"], kind: "fall" },
+  takecare:  { emoji: "🫶", particles: ["🫶", "💛", "🌼"], kind: "fall" },
+  home:      { emoji: "🏠", particles: ["🏠", "❤️", "🌿"], kind: "fall" },
+};
+let fxTimer = null;
+let fxRaf = null;
+function playFx(code) {
+  const fx = FX_CODES[code];
+  if (!fx) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const layer = $("fxLayer");
+  const canvas = $("fxCanvas");
+  layer.querySelectorAll(".fxEmoji").forEach((e) => e.remove());
+  layer.classList.remove("hidden");
+  const big = document.createElement("div");
+  big.className = "fxEmoji";
+  big.textContent = fx.emoji;
+  layer.appendChild(big);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = window.innerWidth, H = window.innerHeight;
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const kind = fx.kind || "fall";
+  const parts = [];
+  const spawnFall = () => ({
+    x: Math.random() * W, y: -30 - Math.random() * H * 0.4,
+    r: 12 + Math.random() * 20, vy: 55 + Math.random() * 95,
+    sway: Math.random() * Math.PI * 2, swayAmp: 18 + Math.random() * 34,
+    rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 1.6,
+    ch: fx.particles[Math.floor(Math.random() * fx.particles.length)],
+  });
+  if (kind === "fall" || kind === "rain") {
+    for (let i = 0; i < 90; i++) { const p = spawnFall(); p.y = Math.random() * H; parts.push(p); }
+  } else if (kind === "confetti") {
+    const colors = ["#b5502f", "#c9a227", "#5b8c5a", "#31556f", "#d98cb3"];
+    for (let i = 0; i < 160; i++) parts.push({
+      x: Math.random() * W, y: -20 - Math.random() * H * 0.5,
+      w: 6 + Math.random() * 7, h: 9 + Math.random() * 9,
+      vy: 90 + Math.random() * 130, sway: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 6,
+      color: colors[i % colors.length],
+    });
+  } else if (kind === "fireworks") {
+    const colors = ["#ffd166", "#ef476f", "#06d6a0", "#8ecae6", "#f9c74f", "#ffffff"];
+    for (let b = 0; b < 7; b++) {
+      const cx = W * (0.15 + Math.random() * 0.7), cy = H * (0.18 + Math.random() * 0.4);
+      const delay = b * 0.55;
+      for (let i = 0; i < 70; i++) {
+        const a = (i / 70) * Math.PI * 2, sp = 90 + Math.random() * 190;
+        parts.push({ x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          delay, life: 1.5 + Math.random() * 0.7, color: colors[b % colors.length] });
+      }
+    }
+  } else if (kind === "twinkle") {
+    for (let i = 0; i < 130; i++) parts.push({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 8 + Math.random() * 18, phase: Math.random() * Math.PI * 2,
+      ch: fx.particles[i % fx.particles.length],
+    });
+  }
+  const t0 = performance.now();
+  let last = t0;
+  cancelAnimationFrame(fxRaf);
+  const frame = (now) => {
+    const t = (now - t0) / 1000;
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    ctx.clearRect(0, 0, W, H);
+    if (kind === "fireworks") { ctx.fillStyle = "rgba(16,18,32,0.35)"; ctx.fillRect(0, 0, W, H); }
+    for (const p of parts) {
+      if (kind === "fall") {
+        p.y += p.vy * dt; p.sway += dt * 1.6; p.rot += p.vr * dt;
+        if (p.y > H + 40) Object.assign(p, spawnFall());
+        ctx.save();
+        ctx.translate(p.x + Math.sin(p.sway) * p.swayAmp, p.y);
+        ctx.rotate(p.rot);
+        ctx.font = p.r + "px serif"; ctx.textAlign = "center";
+        ctx.fillText(p.ch, 0, 0);
+        ctx.restore();
+      } else if (kind === "rain") {
+        p.y += (p.vy + 260) * dt;
+        if (p.y > H + 30) { p.y = -30; p.x = Math.random() * W; }
+        ctx.strokeStyle = "rgba(120,160,200,0.55)"; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - 4, p.y + 18); ctx.stroke();
+      } else if (kind === "confetti") {
+        p.y += p.vy * dt; p.sway += dt * 2.4; p.rot += p.vr * dt;
+        if (p.y > H + 30) p.y = -30;
+        ctx.save();
+        ctx.translate(p.x + Math.sin(p.sway) * 26, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      } else if (kind === "fireworks") {
+        const age = t - p.delay;
+        if (age < 0 || age > p.life) continue;
+        if (!p.started) { p.started = true; p.px = p.x; p.py = p.y; }
+        p.vy += 130 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        ctx.globalAlpha = Math.max(0, 1 - age / p.life);
+        ctx.strokeStyle = p.color; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+        ctx.globalAlpha = 1;
+        p.px = p.x; p.py = p.y;
+      } else if (kind === "twinkle") {
+        const a = 0.25 + 0.75 * Math.abs(Math.sin(t * 2.2 + p.phase));
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.font = p.r + "px serif"; ctx.textAlign = "center";
+        ctx.fillText(p.ch, p.x, p.y);
+        ctx.restore();
+      }
+    }
+    if (t < 5.2) fxRaf = requestAnimationFrame(frame);
+    else { layer.classList.add("hidden"); ctx.clearRect(0, 0, W, H); }
+  };
+  fxRaf = requestAnimationFrame(frame);
+  clearTimeout(fxTimer);
+  fxTimer = setTimeout(() => { cancelAnimationFrame(fxRaf); layer.classList.add("hidden"); }, 5600);
+}
+buildFxPanel();
+function fxCodeOf(text) {
+  const t = String(text || "").trim().toLowerCase();
+  return FX_CODES[t] ? t : null;
+}
+
 // 字體大小三段（標準/大/特大），存在這台裝置
 const FONT_SIZES = ["", "large", "xlarge"];
 const FONT_LABELS = ["標準", "大", "特大"];
@@ -1415,10 +1757,37 @@ $("menuBtn").onclick = () => {
   $("menuBtn").setAttribute("aria-expanded", String(open));
 };
 $("menuPanel").addEventListener("click", (e) => {
-  if (e.target.closest("button") && e.target.closest("button").id === "logoutBtn") return;
-  // 推播/音效切換後收起選單，畫面乾淨
-  if (e.target.closest("button")) { $("menuPanel").classList.add("hidden"); $("menuBtn").setAttribute("aria-expanded", "false"); }
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  // 外觀切換類留在選單裡方便連按比較；推播/音效切換後收起
+  if (["themeBtn", "bgBtn", "fontBtn", "logoutBtn", "manualBtn"].includes(btn.id)) return;
+  $("menuPanel").classList.add("hidden"); $("menuBtn").setAttribute("aria-expanded", "false");
 });
+
+// 貼圖/特效分頁切換
+function switchPanelTab(fx) {
+  $("tabSticker").classList.toggle("active", !fx);
+  $("tabFx").classList.toggle("active", fx);
+  $("panel").classList.toggle("hidden", fx);
+  $("fxPanel").classList.toggle("hidden", !fx);
+}
+$("tabSticker").onclick = () => switchPanelTab(false);
+$("tabFx").onclick = () => switchPanelTab(true);
+function buildFxPanel() {
+  const box = $("fxPanel");
+  if (box.childElementCount) return;
+  for (const [code, fx] of Object.entries(FX_CODES)) {
+    const b = document.createElement("button");
+    b.innerHTML = fx.emoji + "<small>" + code + "</small>";
+    b.title = "送出特效 " + code;
+    b.onclick = async () => {
+      $("panelWrap").classList.remove("open");
+      playFx(code);
+      if (!(await post(code))) alert("特效送出失敗，檢查網路");
+    };
+    box.appendChild(b);
+  }
+}
 
 // 貼圖面板（分享位置也放這裡，輸入區不擠壓）
 const locPanelBtn = document.createElement("button");
@@ -1433,7 +1802,7 @@ STICKERS.forEach((e) => {
   $("panel").appendChild(b);
 });
 $("stickerBtn").onclick = () => {
-  const panel = $("panel");
+  const panel = $("panelWrap");
   const willOpen = !panel.classList.contains("open");
   panel.classList.toggle("open", willOpen);
   if (willOpen) $("text").blur(); // 開貼圖面板收鍵盤，畫面不跳
@@ -1680,7 +2049,7 @@ $("text").addEventListener("input", () => {
 
 // 手動分享位置：按了才取得定位送出，不背景追蹤
 $("locBtn").onclick = () => {
-  $("panel").classList.remove("open");
+  $("panelWrap").classList.remove("open");
   if (!navigator.geolocation) { alert("此瀏覽器不支援定位"); return; }
   $("locBtn").disabled = true;
   navigator.geolocation.getCurrentPosition(async (pos) => {
