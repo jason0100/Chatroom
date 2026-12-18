@@ -1,6 +1,6 @@
-// 家人聊天室 service worker（最小版，讓 Chrome/Edge 可安裝為應用程式）
+// 佳話 service worker（最小版，讓 Chrome/Edge 可安裝為應用程式）
 // 只快取聊天頁本身的外殼檔案；聊天 API（workers.dev）完全不快取，永遠走網路。
-const CACHE = "family-chat-v3";
+const CACHE = "jia-hua-v4";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -40,9 +40,9 @@ self.addEventListener("fetch", (e) => {
 self.addEventListener("push", (e) => {
   let data = {};
   try { data = e.data ? e.data.json() : {}; } catch (err) {
-    data = { title: "家人聊天室", body: e.data ? e.data.text() : "有新訊息" };
+    data = { title: "佳話", body: e.data ? e.data.text() : "有新訊息" };
   }
-  const title = data.title || "家人聊天室";
+  const title = data.title || "佳話";
   e.waitUntil(self.registration.showNotification(title, {
     body: data.body || "有新訊息",
     icon: "icon-192.png",
