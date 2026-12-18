@@ -63,6 +63,10 @@
   details.advanced summary { cursor: pointer; padding: 2px 0; }
   details.advanced label { margin-top: 8px; }
   #err { color: #c0392b; font-size: 14px; min-height: 1em; text-align: center; }
+  button.secondary { background: var(--peach); color: var(--accent-dark); box-shadow: none; }
+  .divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+  .divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+  .hint { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
 
   /* ---------- 聊天室 ---------- */
   header {
@@ -110,6 +114,20 @@
   #stickerBtn { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 20px; padding: 9px 13px; }
   header .iconBtn { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 17px; padding: 7px 11px; }
   header .who { margin-left: auto; }
+  /* ---------- 活躍狀態列 ---------- */
+  #presenceBar {
+    display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 12px;
+    background: rgba(255, 250, 241, .92); border-bottom: 1px solid var(--line);
+    font-size: 12px; color: var(--muted);
+  }
+  #presenceBar .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--peach); border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+  }
+  #presenceBar .chip.me { font-weight: 700; color: var(--accent-dark); }
+  #presenceBar .dot { width: 8px; height: 8px; border-radius: 50%; background: #b9a893; flex: none; }
+  #presenceBar .dot.active { background: #3fae5a; box-shadow: 0 0 0 3px rgba(63,174,90,.18); }
+  #presenceBar .dot.idle { background: #e0a52e; }
   /* ---------- 搜尋列 ---------- */
   #searchBar {
     display: flex; gap: 6px; align-items: center; padding: 8px 12px;
@@ -121,6 +139,47 @@
   .bubble mark { background: #ffe08a; color: inherit; border-radius: 3px; padding: 0 1px; }
   .row.hit .bubble, .row.hit .sticker { outline: 2px solid #f0b429; outline-offset: 1px; }
   .row.current .bubble, .row.current .sticker { outline: 3px solid var(--accent); outline-offset: 1px; }
+  /* ---------- 引用回覆 / 已讀 / 位置 / @標註 ---------- */
+  .quote {
+    font-size: 13px; color: var(--muted); background: rgba(255,255,255,.6);
+    border-left: 3px solid var(--accent); border-radius: 8px; padding: 5px 9px;
+    margin-bottom: 4px; cursor: pointer; max-width: 100%;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .quote b { color: var(--accent-dark); }
+  .row.flash .bubble, .row.flash .sticker { outline: 3px solid #f0b429; outline-offset: 2px; }
+  .actions { display: flex; gap: 10px; margin: 2px 4px 0; }
+  .actions button {
+    background: none; box-shadow: none; color: var(--muted); font-size: 12px;
+    padding: 2px 0; font-weight: 400;
+  }
+  .readBy { font-size: 11px; color: var(--muted); margin: 1px 4px 0; }
+  .bubble.recalled { color: var(--muted); font-style: italic; background: rgba(255,255,255,.55); }
+  .bubble a.loc { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+  .bubble a.url { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+  /* 位置訊息內嵌地圖預覽：點地圖開 Google 地圖 */
+  .bubble.locBubble { padding: 6px; }
+  .mapWrap { position: relative; width: min(280px, 68vw); }
+  .mapWrap iframe {
+    display: block; width: 100%; height: 180px; border: 0;
+    border-radius: 12px; background: #e8e2d5;
+  }
+  .mapWrap a.mapCover { position: absolute; inset: 0; border-radius: 12px; }
+  .locCaption { padding: 6px 8px 2px; }
+  .locAttr { font-size: 10px; color: var(--muted); padding: 0 8px 4px; }
+  .locAttr a { color: var(--muted); }
+  .bubble .mention { color: var(--accent-dark); font-weight: 700; background: rgba(217,111,78,.14); border-radius: 4px; padding: 0 2px; }
+  .bubble.meMention { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #replyBar, #mentionBox {
+    display: flex; gap: 8px; align-items: center; padding: 8px 12px;
+    background: rgba(255, 250, 241, .97); border-top: 1px solid var(--line);
+    font-size: 14px; color: var(--muted);
+  }
+  #replyBar span { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #replyBar button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 14px; padding: 6px 12px; }
+  #mentionBox { flex-wrap: wrap; }
+  #mentionBox button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 7px 14px; }
+  #locBtn { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 20px; padding: 9px 13px; }
 </style>
 </head>
 <body>
@@ -132,8 +191,16 @@
     <h1>家人聊天室</h1>
     <p class="sub">Happy Family <span class="heart">♥</span></p>
     <div class="card">
+      <button id="fingerBtn" class="hidden">👆 指紋 / 臉部登入</button>
+      <div class="divider" id="fingerDivider">或用專屬密碼</div>
       <label>你的專屬密碼<input id="password" type="password" autocomplete="current-password"></label>
       <button id="enter">進入聊天室</button>
+      <div id="registerBox" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+        <div class="divider">首次使用指紋登入</div>
+        <label>暱稱（聊天室顯示的名字）<input id="nickname" maxlength="20" autocomplete="nickname" placeholder="例如：老公"></label>
+        <button id="registerBtn" class="secondary">註冊指紋 / 臉部登入</button>
+        <p class="hint">首次註冊要填暱稱和上面的專屬密碼（只用這一次把關，避免陌生人自己註冊進來）；之後這台裝置按指紋就能進，不用打密碼。</p>
+      </div>
       <div id="err"></div>
       <details class="advanced">
         <summary>進階設定（後端網址）</summary>
@@ -150,7 +217,9 @@
     <button class="iconBtn" id="pushBtn" title="背景推播開關" aria-label="背景推播開關">📲</button>
     <button class="iconBtn" id="soundBtn" title="新訊息音效開關" aria-label="新訊息音效開關">🔔</button>
     <button class="iconBtn" id="searchBtn" title="搜尋記錄" aria-label="搜尋記錄">🔍</button>
+    <button class="iconBtn" id="logoutBtn" title="登出（清除自動登入）" aria-label="登出">🚪</button>
   </header>
+  <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="searchBar" class="hidden">
     <input id="searchInput" placeholder="搜尋聊天記錄（關鍵字或名字）" maxlength="100" autocomplete="off">
     <span id="searchCount"></span>
@@ -160,9 +229,12 @@
   </div>
   <div id="messages" class="hidden"></div>
   <div id="panel"></div>
+  <div id="mentionBox" class="hidden"></div>
+  <div id="replyBar" class="hidden"><span id="replyText"></span><button id="replyCancel">✕ 取消回覆</button></div>
   <div id="composer" class="hidden">
     <button id="stickerBtn" title="貼圖" aria-label="貼圖">😊</button>
-    <input id="text" placeholder="輸入訊息，Enter 送出" maxlength="1000" autocomplete="off">
+    <button id="locBtn" title="分享我的位置（手動）" aria-label="分享位置">📍</button>
+    <input id="text" placeholder="輸入訊息，Enter 送出；@ 標註家人" maxlength="1000" autocomplete="off">
     <button id="send">送出</button>
   </div>
 </div>
@@ -182,9 +254,108 @@ const STICKERS = [
 
 const $ = (id) => document.getElementById(id);
 const STICKER_PREFIX = "::sticker::"; // 貼圖以文字代碼傳輸，後端不用改
+const LOCATION_PREFIX = "::location::"; // 位置訊息：::location::緯度,經度（手動分享，不背景追蹤）
 let api = localStorage.getItem("fc_api") || DEFAULT_API;
 let name = "";
 let password = "";
+let sessionToken = ""; // 登入後後端發的 session token
+let sessionExpiresAt = 0; // session 到期時間（ms）
+let pollTimer = null;
+const IDLE_MS = 3600 * 1000; // 閒置計時：連續 1 小時沒操作才登出，有操作就延長
+let lastActivityAt = 0; // 最後一次操作時間
+let lastRenewAt = 0; // 最後一次向後端續期時間（節流，避免一直打 API）
+// 自動登入：session 存 localStorage，閒置未滿 1 小時重開/點推播進來直接進聊天室
+function saveSession(token, expiresAt) {
+  sessionToken = token || "";
+  sessionExpiresAt = Number(expiresAt) || (Date.now() + IDLE_MS);
+  lastActivityAt = Date.now();
+  lastRenewAt = Date.now();
+  if (sessionToken) {
+    localStorage.setItem("fc_session_token", sessionToken);
+    localStorage.setItem("fc_session_expires", String(sessionExpiresAt));
+    localStorage.setItem("fc_last_activity", String(lastActivityAt));
+  }
+}
+function clearSession() {
+  sessionToken = ""; sessionExpiresAt = 0; lastActivityAt = 0; lastRenewAt = 0;
+  localStorage.removeItem("fc_session_token");
+  localStorage.removeItem("fc_session_expires");
+  localStorage.removeItem("fc_last_activity");
+}
+function loadSession() {
+  const token = localStorage.getItem("fc_session_token") || "";
+  const expires = Number(localStorage.getItem("fc_session_expires") || 0);
+  const lastAct = Number(localStorage.getItem("fc_last_activity") || 0);
+  // session 過期，或連續閒置滿 1 小時，就不自動登入
+  if (!token || !expires || expires <= Date.now() || (lastAct && Date.now() - lastAct >= IDLE_MS)) {
+    clearSession(); return false;
+  }
+  sessionToken = token; sessionExpiresAt = expires;
+  lastActivityAt = lastAct || Date.now();
+  return true;
+}
+// 有操作就延長：更新最後操作時間，並節流向後端續期（最多每 30 秒打一次，確保到期時間跟著最後操作延後 1 小時）
+async function renewSession() {
+  if (!sessionToken) return;
+  lastRenewAt = Date.now();
+  try {
+    const r = await fetch(api + "/session/renew", {
+      method: "POST", headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify({}),
+    });
+    if (r.status === 401) { expireToLogin("閒置超過 1 小時，已自動登出，請重新登入"); return; }
+    if (r.ok) {
+      const d = await r.json().catch(() => null);
+      if (d && d.expiresAt) {
+        sessionExpiresAt = d.expiresAt;
+        localStorage.setItem("fc_session_expires", String(sessionExpiresAt));
+      }
+    }
+  } catch (e) { /* 網路暫時失敗，下次操作再續期 */ }
+}
+function markActivity() {
+  if (!sessionToken) return; // 還沒登入的操作不算
+  const now = Date.now();
+  lastActivityAt = now;
+  localStorage.setItem("fc_last_activity", String(now));
+  if (now - lastRenewAt >= 30 * 1000) renewSession();
+}
+// 活動偵測：點按、打字、觸控、捲動、輸入都算操作（送訊息/讀訊息的互動都涵蓋）
+["pointerdown", "keydown", "touchstart", "wheel", "input"].forEach((ev) =>
+  document.addEventListener(ev, markActivity, { passive: true }));
+document.addEventListener("scroll", markActivity, { passive: true, capture: true });
+// 閒置檢查：每 30 秒看一次，連續 1 小時沒操作就登出（頁面開著輪詢也不算操作）
+setInterval(() => {
+  if (sessionToken && lastActivityAt && Date.now() - lastActivityAt >= IDLE_MS) {
+    const token = sessionToken;
+    expireToLogin("閒置超過 1 小時，已自動登出，請重新登入");
+    fetch(api + "/logout", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionToken: token }),
+    }).catch(() => {});
+  }
+}, 30000);
+// session 過期/被登出：清掉並回登入頁
+function expireToLogin(msg) {
+  clearSession();
+  password = "";
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  $("chatHead").classList.add("hidden");
+  $("presenceBar").classList.add("hidden");
+  $("messages").classList.add("hidden");
+  $("composer").classList.add("hidden");
+  $("searchBar").classList.add("hidden");
+  $("replyBar").classList.add("hidden");
+  $("mentionBox").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  if (msg) $("err").textContent = msg;
+}
+function authHeaders() {
+  return sessionToken ? { "X-Session-Token": sessionToken } : { "X-Room-Password": password };
+}
+function bodyAuth() {
+  return sessionToken ? { sessionToken } : { password };
+}
 let lastTs = 0;
 let lastDay = "";
 let seen = new Set();
@@ -197,6 +368,12 @@ const swReady = ("serviceWorker" in navigator)
   ? navigator.serviceWorker.register("sw.js").catch(() => null)
   : Promise.resolve(null);
 let initialLoad = true; // 登入載入歷史訊息不響鈴
+let members = []; // 家人名單（後端給，@標註選單用）
+let readMap = {}; // 已讀位置：名字 -> lastReadTs
+let replyToMsg = null; // 目前引用回覆的訊息
+let presence = []; // 家人活躍狀態（後端 presence：state/lastActiveAt/sessionValid）
+let presenceNow = 0; // 後端回傳當下的時間（算「幾分鐘前」用，避免裝置時鐘誤差）
+let lastReadSent = 0; // 已回報後端的已讀位置
 $("api").value = api;
 $("headImg").src = $("heroImg").src; // 共用同一張圖，不重複佔檔案
 
@@ -211,7 +388,25 @@ function fmtDay(ts) {
   if (same(d, y)) return "昨天";
   return d.toLocaleDateString("zh-TW", { month: "long", day: "numeric", weekday: "short" });
 }
+// 日期分隔的判定鍵：用實際日期（不是「今天/昨天」標籤），跨午夜標籤才會正確變成昨天
+function dayKey(ts) {
+  const d = new Date(ts);
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+let renderedTodayKey = ""; // 上次重繪訊息時的「今天」日期鍵
+// 跨日檢查：午夜過後不用重新登入，日期分隔自動更新（輪詢/定時/回到前景時呼叫）
+function checkDayRollover() {
+  if (!allMessages.length) return;
+  if (renderedTodayKey && renderedTodayKey !== dayKey(Date.now())) rebuildMessages(true);
+}
 function isSticker(text) { return text.startsWith(STICKER_PREFIX); }
+function isLocation(text) { return text.startsWith(LOCATION_PREFIX); }
+function msgPreview(m) {
+  if (!m || m.deleted) return "訊息已收回";
+  if (isSticker(m.text)) return "貼圖 " + m.text.slice(STICKER_PREFIX.length);
+  if (isLocation(m.text)) return "📍 位置";
+  return m.text;
+}
 
 // 新訊息提示音：Web Audio 合成兩聲短音，不用外部檔案
 function ensureAudio() {
@@ -236,17 +431,74 @@ function playDing() {
 }
 function updateSoundBtn() { $("soundBtn").textContent = soundOn ? "🔔" : "🔕"; }
 
-function render(m) {
-  if (seen.has(m.id)) return false;
-  seen.add(m.id);
-  allMessages.push(m);
-  const day = fmtDay(m.ts);
-  if (day !== lastDay) {
-    lastDay = day;
-    const sep = document.createElement("div");
-    sep.className = "day"; sep.textContent = day;
-    $("messages").appendChild(sep);
+// ---------- 網址自動超連結 + @標註（全用 DOM textContent，不用 innerHTML，防 XSS） ----------
+// 只認 http://、https://、www. 開頭；網址字元限 ASCII，避免把後面的中文一起吞進連結
+const URL_RE = /(?:https?:\/\/|www\.)[A-Za-z0-9\-._~:\/?#\[\]@!$&()*+,;=%]+/gi;
+// 去掉網址尾巴的標點（句號、逗號、括號等通常是句子的一部分，不是網址）
+function trimUrlEnd(url) {
+  let u = url;
+  while (u.length) {
+    const last = u[u.length - 1];
+    if (".,!?;:、。！？；：…」』】》".includes(last)) { u = u.slice(0, -1); continue; }
+    if (last === ")" && (u.split("(").length - 1) < (u.split(")").length - 1)) { u = u.slice(0, -1); continue; }
+    if (last === "]" && (u.split("[").length - 1) < (u.split("]").length - 1)) { u = u.slice(0, -1); continue; }
+    break;
   }
+  return u;
+}
+// 回傳正規化 href；不像真網址（主機名沒點）回 null，當一般文字
+function urlHref(raw) {
+  const href = /^www\./i.test(raw) ? "https://" + raw : raw;
+  try {
+    const u = new URL(href);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+    if (!u.hostname.includes(".") && u.hostname !== "localhost") return null;
+    return u.href;
+  } catch (e) { return null; }
+}
+// 把文字加進泡泡：網址變超連結（新分頁）、@家人名高亮，其餘純文字
+function appendRichText(parent, text) {
+  const names = [...members].sort((a, b) => b.length - a.length);
+  let rest = text;
+  while (rest) {
+    // 找最早出現的 @標註
+    let hit = null, hitAt = -1;
+    for (const n of names) {
+      const i = rest.indexOf("@" + n);
+      if (i >= 0 && (hitAt < 0 || i < hitAt)) { hit = n; hitAt = i; }
+    }
+    // 找最早出現的網址（尾巴標點不算、驗證不過就跳過往後找）
+    URL_RE.lastIndex = 0;
+    let urlMatch = null, urlText = "", urlLink = null, m;
+    while ((m = URL_RE.exec(rest))) {
+      const trimmed = trimUrlEnd(m[0]);
+      const href = trimmed && urlHref(trimmed);
+      if (href) { urlMatch = m; urlText = trimmed; urlLink = href; break; }
+    }
+    const urlAt = urlMatch ? urlMatch.index : -1;
+    if (hitAt < 0 && urlAt < 0) { parent.appendChild(document.createTextNode(rest)); break; }
+    if (urlAt >= 0 && (hitAt < 0 || urlAt <= hitAt)) {
+      if (urlAt > 0) parent.appendChild(document.createTextNode(rest.slice(0, urlAt)));
+      const a = document.createElement("a");
+      a.className = "url";
+      a.href = urlLink;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = urlText;
+      parent.appendChild(a);
+      rest = rest.slice(urlAt + urlText.length);
+    } else {
+      if (hitAt > 0) parent.appendChild(document.createTextNode(rest.slice(0, hitAt)));
+      const sp = document.createElement("span");
+      sp.className = "mention";
+      sp.textContent = "@" + hit;
+      parent.appendChild(sp);
+      rest = rest.slice(hitAt + hit.length + 1);
+    }
+  }
+}
+
+function buildRow(m) {
   const row = document.createElement("div");
   row.className = "row" + (m.name === name ? " me" : "");
   row.dataset.id = m.id;
@@ -254,22 +506,273 @@ function render(m) {
   meta.className = "meta";
   meta.textContent = (m.name === name ? "" : m.name + " · ") + fmtTime(m.ts);
   row.appendChild(meta);
+  // 引用回覆區塊：點了跳轉到原訊息
+  if (m.reply_to) {
+    const q = document.createElement("div");
+    q.className = "quote";
+    q.title = "點我跳到原訊息";
+    const who = document.createElement("b");
+    who.textContent = (m.reply_name || "家人") + "：";
+    q.appendChild(who);
+    q.appendChild(document.createTextNode(
+      m.reply_deleted ? "訊息已收回"
+        : isSticker(m.reply_text || "") ? "貼圖 " + m.reply_text.slice(STICKER_PREFIX.length)
+        : isLocation(m.reply_text || "") ? "📍 位置"
+        : (m.reply_text || "")));
+    q.onclick = () => jumpToMessage(m.reply_to);
+    row.appendChild(q);
+  }
   const body = document.createElement("div");
-  if (isSticker(m.text)) {
+  if (m.deleted) {
+    body.className = "bubble recalled";
+    body.textContent = "訊息已收回";
+  } else if (isSticker(m.text)) {
     body.className = "sticker";
     body.textContent = m.text.slice(STICKER_PREFIX.length);
+  } else if (isLocation(m.text)) {
+    body.className = "bubble locBubble";
+    const coords = m.text.slice(LOCATION_PREFIX.length);
+    const [lat, lng] = coords.split(",").map(Number);
+    const gmaps = "https://www.google.com/maps?q=" + encodeURIComponent(coords);
+    if (Number.isFinite(lat) && Number.isFinite(lng) &&
+        lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      // 內嵌 OpenStreetMap 地圖預覽（免金鑰）；透明覆蓋連結讓點地圖開 Google 地圖
+      const dLat = 0.004;
+      const dLng = dLat / Math.max(0.2, Math.cos(lat * Math.PI / 180));
+      const bbox = [lng - dLng, lat - dLat, lng + dLng, lat + dLat]
+        .map((v) => v.toFixed(6)).join(",");
+      const wrap = document.createElement("div");
+      wrap.className = "mapWrap";
+      const frame = document.createElement("iframe");
+      frame.src = "https://www.openstreetmap.org/export/embed.html?bbox=" +
+        encodeURIComponent(bbox) + "&layer=mapnik&marker=" +
+        encodeURIComponent(lat + "," + lng);
+      frame.loading = "lazy";
+      frame.title = m.name + " 的位置地圖";
+      wrap.appendChild(frame);
+      const cover = document.createElement("a");
+      cover.className = "mapCover";
+      cover.href = gmaps;
+      cover.target = "_blank"; cover.rel = "noopener noreferrer";
+      cover.setAttribute("aria-label", "點開 Google 地圖看 " + m.name + " 的位置");
+      wrap.appendChild(cover);
+      body.appendChild(wrap);
+    }
+    const cap = document.createElement("div");
+    cap.className = "locCaption";
+    const a = document.createElement("a");
+    a.className = "loc";
+    a.href = gmaps;
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.textContent = "📍 " + m.name + " 的位置（點開 Google 地圖）";
+    cap.appendChild(a);
+    const sub = document.createElement("div");
+    sub.style.cssText = "font-size:12px;color:var(--muted)";
+    sub.textContent = coords;
+    cap.appendChild(sub);
+    body.appendChild(cap);
+    const attr = document.createElement("div");
+    attr.className = "locAttr";
+    attr.appendChild(document.createTextNode("地圖 © "));
+    const attrA = document.createElement("a");
+    attrA.href = "https://www.openstreetmap.org/copyright";
+    attrA.target = "_blank"; attrA.rel = "noopener noreferrer";
+    attrA.textContent = "OpenStreetMap";
+    attr.appendChild(attrA);
+    attr.appendChild(document.createTextNode(" 貢獻者"));
+    body.appendChild(attr);
   } else {
     body.className = "bubble";
-    body.textContent = m.text;
+    appendRichText(body, m.text); // 網址超連結 + @標註高亮
+    if ((m.mentions || []).includes(name)) body.classList.add("meMention");
   }
   row.appendChild(body);
-  $("messages").appendChild(row);
-  $("messages").scrollTop = $("messages").scrollHeight;
+  // 已讀標示（誰讀到這則之後；不含作者自己）
+  const rb = document.createElement("div");
+  rb.className = "readBy";
+  row.appendChild(rb);
+  // 操作：回覆（所有人）/ 收回（自己、未收回）
+  if (!m.deleted) {
+    const act = document.createElement("div");
+    act.className = "actions";
+    const rbBtn = document.createElement("button");
+    rbBtn.textContent = "↩ 回覆";
+    rbBtn.onclick = () => startReply(m);
+    act.appendChild(rbBtn);
+    if (m.name === name) {
+      const rcBtn = document.createElement("button");
+      rcBtn.textContent = "收回";
+      rcBtn.onclick = () => recallMessage(m);
+      act.appendChild(rcBtn);
+    }
+    row.appendChild(act);
+  }
+  return row;
+}
+function updateReadMarks() {
+  document.querySelectorAll("#messages .row").forEach((row) => {
+    const m = allMessages.find((x) => x.id === row.dataset.id);
+    const el = row.querySelector(".readBy");
+    if (!m || !el) return;
+    const readers = Object.keys(readMap).filter((n) => n !== m.name && readMap[n] >= m.ts);
+    el.textContent = readers.length ? "已讀：" + readers.join("、") : "";
+  });
+}
+function rebuildMessages(keepScroll) {
+  const box = $("messages");
+  const prevTop = box.scrollTop, prevH = box.scrollHeight;
+  const atBottom = prevH - prevTop - box.clientHeight < 80;
+  box.textContent = "";
+  lastDay = "";
+  renderedTodayKey = dayKey(Date.now()); // 標籤依「現在」即時計算，跨日重繪就會變昨天
+  allMessages.sort((a, b) => a.ts - b.ts);
+  for (const m of allMessages) {
+    const key = dayKey(m.ts);
+    if (key !== lastDay) {
+      lastDay = key;
+      const sep = document.createElement("div");
+      sep.className = "day"; sep.textContent = fmtDay(m.ts);
+      sep.dataset.dayKey = key;
+      box.appendChild(sep);
+    }
+    box.appendChild(buildRow(m));
+  }
+  updateReadMarks();
+  if (atBottom || !keepScroll) box.scrollTop = box.scrollHeight;
+  else box.scrollTop = prevTop + (box.scrollHeight - prevH);
+}
+// 收進一則訊息：新的就顯示；已存在的（被收回等更新）就更新畫面
+function ingest(m, opts) {
+  opts = opts || {};
+  const idx = allMessages.findIndex((x) => x.id === m.id);
+  if (idx >= 0) {
+    const changed = JSON.stringify(allMessages[idx]) !== JSON.stringify(m);
+    allMessages[idx] = m;
+    if (changed && !opts.defer) rebuildMessages(true);
+    return false;
+  }
+  seen.add(m.id);
+  allMessages.push(m);
   if (m.ts > lastTs) lastTs = m.ts;
-  if (!pushSubscribed && m.name !== name && document.hidden && "Notification" in window && Notification.permission === "granted") {
-    new Notification(m.name, { body: isSticker(m.text) ? "傳了一個貼圖 " + m.text.slice(STICKER_PREFIX.length) : m.text });
+  if (!opts.defer) rebuildMessages(false);
+  if (!pushSubscribed && !initialLoad && m.name !== name && document.hidden &&
+      "Notification" in window && Notification.permission === "granted") {
+    const mentioned = (m.mentions || []).includes(name);
+    new Notification(mentioned ? "🔔 " + m.name + " 標註了你" : m.name,
+      { body: msgPreview(m) });
   }
   return !initialLoad && m.name !== name; // 是否為家人新訊息（響鈴用）
+}
+function render(m) { return ingest(m); }
+// 最後活躍的相對時間（剛剛 / N 分鐘前 / N 小時前 / 昨天 HH:mm / M/D HH:mm）
+function fmtAgo(ts, now) {
+  if (!ts) return "";
+  const diff = Math.max(0, now - ts);
+  if (diff < 60 * 1000) return "剛剛";
+  if (diff < 3600 * 1000) return Math.floor(diff / 60000) + " 分鐘前";
+  if (diff < 24 * 3600 * 1000 && dayKey(ts) === dayKey(now)) return Math.floor(diff / 3600000) + " 小時前";
+  return fmtDay(ts) + " " + fmtTime(ts);
+}
+// 活躍狀態列：綠點活躍中（5 分鐘內有操作）/ 黃點閒置（已登入但久沒操作）/ 灰點離線（登出或逾時）
+function renderPresence() {
+  const bar = $("presenceBar");
+  if (!presence.length) { bar.classList.add("hidden"); return; }
+  const now = presenceNow || Date.now();
+  bar.textContent = "";
+  for (const p of presence) {
+    const chip = document.createElement("span");
+    chip.className = "chip" + (p.name === name ? " me" : "");
+    const dot = document.createElement("span");
+    const ago = fmtAgo(p.lastActiveAt, now);
+    let label;
+    if (p.state === "online" && p.lastActiveAt && now - p.lastActiveAt <= 5 * 60 * 1000) {
+      dot.className = "dot active"; label = "活躍中";
+    } else if (p.state === "online" && p.sessionValid) {
+      dot.className = "dot idle"; label = "閒置" + (ago ? " · 最後活躍 " + ago : "");
+    } else {
+      dot.className = "dot"; label = "離線" + (ago ? " · 最後活躍 " + ago : "");
+    }
+    chip.appendChild(dot);
+    chip.appendChild(document.createTextNode(p.name + " " + label));
+    bar.appendChild(chip);
+  }
+  bar.classList.remove("hidden");
+}
+function applyMeta(data) {
+  if (data.members) members = data.members;
+  if (data.presence) { presence = data.presence; presenceNow = data.now || Date.now(); renderPresence(); }
+  if (data.reads) {
+    readMap = {};
+    data.reads.forEach((r) => { readMap[r.name] = r.lastReadTs; });
+    updateReadMarks();
+  }
+}
+// 回報已讀：頁面看得到時，把已讀位置推到最新一則
+async function reportRead() {
+  if (document.hidden || !allMessages.length) return;
+  const maxTs = Math.max(...allMessages.map((m) => m.ts));
+  if (maxTs <= lastReadSent) return;
+  lastReadSent = maxTs;
+  readMap[name] = maxTs;
+  updateReadMarks();
+  try {
+    const r = await fetch(api + "/read", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), lastReadTs: maxTs }),
+    });
+    if (r.ok) applyMeta(await r.json());
+  } catch (e) { /* 下次再報 */ }
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { checkDayRollover(); reportRead(); }
+});
+
+// 點引用跳轉到原訊息：不在已載入範圍就向後端載前後文再定位
+async function jumpToMessage(id) {
+  let row = document.querySelector('#messages .row[data-id="' + CSS.escape(id) + '"]');
+  if (!row) {
+    try {
+      const r = await fetch(api + "/around?id=" + encodeURIComponent(id), { headers: authHeaders() });
+      if (r.ok) {
+        const data = await r.json();
+        applyMeta(data);
+        data.messages.forEach((m) => ingest(m, { defer: true }));
+        rebuildMessages(true);
+        row = document.querySelector('#messages .row[data-id="' + CSS.escape(id) + '"]');
+      }
+    } catch (e) { /* 下方提示 */ }
+  }
+  if (!row) { alert("原訊息不在保留範圍內（可能太舊已被刪除）"); return; }
+  row.scrollIntoView({ block: "center", behavior: "smooth" });
+  row.classList.add("flash");
+  setTimeout(() => row.classList.remove("flash"), 1800);
+}
+
+// 回覆某則訊息
+function startReply(m) {
+  replyToMsg = m;
+  $("replyText").textContent = "↩ 回覆 " + m.name + "：" + msgPreview(m);
+  $("replyBar").classList.remove("hidden");
+  $("text").focus();
+}
+function cancelReply() {
+  replyToMsg = null;
+  $("replyBar").classList.add("hidden");
+}
+$("replyCancel").onclick = cancelReply;
+
+// 收回自己送的訊息（不限時）
+async function recallMessage(m) {
+  if (!confirm("收回這則訊息？家人畫面會顯示「訊息已收回」。")) return;
+  try {
+    const r = await fetch(api + "/recall", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), id: m.id }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.message) { ingest(d.message); return; }
+    alert(d.error || "收回失敗");
+  } catch (e) { alert("收回失敗，檢查網路"); }
 }
 
 // 往前分頁載舊訊息：捲到頂自動載更早的 200 則
@@ -277,32 +780,17 @@ let loadingOlder = false, noOlder = false;
 async function loadOlder() {
   if (loadingOlder || noOlder || !allMessages.length) return;
   loadingOlder = true;
-  const box = $("messages"), prevHeight = box.scrollHeight;
   const oldest = Math.min(...allMessages.map((m) => m.ts));
   try {
-    const r = await fetch(api + "/list?before=" + oldest, { headers: { "X-Room-Password": password } });
+    const r = await fetch(api + "/list?before=" + oldest, { headers: authHeaders() });
     if (r.ok) {
       const data = await r.json();
+      applyMeta(data);
       const fresh = data.messages.filter((m) => !seen.has(m.id));
       if (!fresh.length) noOlder = true;
       else {
-        // 舊訊息插到最前面：暫存現有 DOM 順序，重建日期分隔較複雜，改逐則 prepend 並保留捲動位置
-        fresh.reverse().forEach((m) => {
-          seen.add(m.id); allMessages.unshift(m);
-          const row = document.createElement("div");
-          row.className = "row" + (m.name === name ? " me" : "");
-          row.dataset.id = m.id;
-          const meta = document.createElement("div");
-          meta.className = "meta";
-          meta.textContent = (m.name === name ? "" : m.name + " · ") + fmtDay(m.ts) + " " + fmtTime(m.ts);
-          row.appendChild(meta);
-          const body = document.createElement("div");
-          if (isSticker(m.text)) { body.className = "sticker"; body.textContent = m.text.slice(STICKER_PREFIX.length); }
-          else { body.className = "bubble"; body.textContent = m.text; }
-          row.appendChild(body);
-          box.insertBefore(row, box.firstChild);
-        });
-        box.scrollTop += box.scrollHeight - prevHeight;
+        fresh.forEach((m) => ingest(m, { defer: true }));
+        rebuildMessages(true);
       }
     }
   } catch (e) { /* 下次再試 */ }
@@ -314,25 +802,37 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 async function poll() {
+  checkDayRollover(); // 跨午夜先更新日期分隔，不用等新訊息、不用重新登入
   try {
-    const r = await fetch(api + "/list?since=" + lastTs, { headers: { "X-Room-Password": password } });
+    // act = 最後操作時間，後端據此顯示活躍狀態（輪詢本身不算操作）
+    const act = lastActivityAt ? "&act=" + lastActivityAt : "";
+    const r = await fetch(api + "/list?since=" + lastTs + act, { headers: authHeaders() });
+    if (r.status === 401 && sessionToken) { expireToLogin("閒置超過 1 小時，已自動登出，請重新登入"); return; }
     if (!r.ok) return;
     const data = await r.json();
+    applyMeta(data); // 已讀位置 / 家人名單
     let hasFamilyNew = false;
-    data.messages.forEach((m) => { if (render(m)) hasFamilyNew = true; });
+    data.messages.forEach((m) => { if (ingest(m, { defer: true })) hasFamilyNew = true; });
+    if (data.messages.length) rebuildMessages(false);
+    reportRead();
     if (hasFamilyNew) playDing(); // 一批只響一次，自己送的不響
   } catch (e) { /* 網路暫時失敗，下次輪詢再試 */ }
 }
 
 async function post(text) {
   let r = null;
+  // @標註：從文字裡認家人名字
+  const mentions = members.filter((n) => n !== name && text.includes("@" + n));
   try {
     r = await fetch(api + "/send", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password, text }),
+      body: JSON.stringify({ ...bodyAuth(), text,
+        pushEndpoint: localStorage.getItem("fc_push_endpoint") || undefined,
+        replyTo: replyToMsg ? replyToMsg.id : undefined, mentions }),
     });
   } catch (e) { /* 下方統一處理 */ }
-  if (r && r.ok) { const d = await r.json(); render(d.message); return true; }
+  if (r && r.ok) { const d = await r.json(); ingest(d.message); cancelReply(); reportRead(); return true; }
+  if (r && r.status === 401 && sessionToken) expireToLogin("閒置超過 1 小時，已自動登出，請重新登入");
   return false;
 }
 
@@ -363,17 +863,26 @@ function clearSearchMarks() {
 function highlightBubble(row, q) {
   const bubble = row.querySelector(".bubble");
   if (!bubble) return; // 貼圖只框選，不標字
-  const text = bubble.textContent, lower = text.toLowerCase(), needle = q.toLowerCase();
-  bubble.textContent = "";
-  let i = 0;
-  while (true) {
-    const j = lower.indexOf(needle, i);
-    if (j < 0) { bubble.appendChild(document.createTextNode(text.slice(i))); break; }
-    if (j > i) bubble.appendChild(document.createTextNode(text.slice(i, j)));
-    const mk = document.createElement("mark");
-    mk.textContent = text.slice(j, j + needle.length);
-    bubble.appendChild(mk);
-    i = j + needle.length;
+  const needle = q.toLowerCase();
+  // 逐個文字節點標記，保留超連結/@標註/地圖結構（清除時把 mark 還原成文字即可）
+  const walker = document.createTreeWalker(bubble, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const node of nodes) {
+    const text = node.nodeValue, lower = text.toLowerCase();
+    if (!lower.includes(needle)) continue;
+    const frag = document.createDocumentFragment();
+    let i = 0;
+    while (true) {
+      const j = lower.indexOf(needle, i);
+      if (j < 0) { frag.appendChild(document.createTextNode(text.slice(i))); break; }
+      if (j > i) frag.appendChild(document.createTextNode(text.slice(i, j)));
+      const mk = document.createElement("mark");
+      mk.textContent = text.slice(j, j + needle.length);
+      frag.appendChild(mk);
+      i = j + needle.length;
+    }
+    node.parentNode.replaceChild(frag, node);
   }
 }
 function gotoHit(idx) {
@@ -392,12 +901,12 @@ async function runSearch() {
   let msgs = null;
   try {
     // 優先用後端搜尋 API，搜 KV 保留的全部 200 則
-    const r = await fetch(api + "/search?q=" + encodeURIComponent(q), { headers: { "X-Room-Password": password } });
+    const r = await fetch(api + "/search?q=" + encodeURIComponent(q), { headers: authHeaders() });
     if (r.ok) msgs = (await r.json()).messages;
   } catch (e) { /* 落到本機備援 */ }
   if (!msgs) { // 舊版後端沒有 /search：改搜已載入訊息
     const needle = q.toLowerCase();
-    msgs = allMessages.filter((m) => m.text.toLowerCase().includes(needle) || m.name.toLowerCase().includes(needle));
+    msgs = allMessages.filter((m) => !m.deleted && (m.text.toLowerCase().includes(needle) || m.name.toLowerCase().includes(needle)));
   }
   searchHits = msgs.map((m) => m.id);
   searchHits.forEach((id) => {
@@ -461,7 +970,7 @@ async function setupPush(interactive) {
     const reg = await swReady;
     if (!reg) throw new Error("service worker 未註冊");
     // 公鑰向 Worker 取得（金鑰由 Worker 首次啟動自動產生存 D1，零設定）
-    const cfgRes = await fetch(api + "/push-config", { headers: { "X-Room-Password": password } });
+    const cfgRes = await fetch(api + "/push-config", { headers: authHeaders() });
     if (!cfgRes.ok) throw new Error("後端尚未支援推播（請更新 worker.js）");
     const vapidPublicKey = (await cfgRes.json()).vapidPublicKey;
     const appKey = urlBase64ToUint8Array(vapidPublicKey);
@@ -475,9 +984,10 @@ async function setupPush(interactive) {
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
     const r = await fetch(api + "/subscribe", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password, subscription: sub.toJSON() }),
+      body: JSON.stringify({ ...bodyAuth(), subscription: sub.toJSON() }),
     });
     if (!r.ok) throw new Error("訂閱存取失敗");
+    localStorage.setItem("fc_push_endpoint", sub.endpoint);
     pushSubscribed = true;
   } catch (e) {
     pushSubscribed = false;
@@ -488,13 +998,14 @@ async function setupPush(interactive) {
 async function disablePush() {
   pushOn = false;
   localStorage.setItem("fc_push", "off");
+  localStorage.removeItem("fc_push_endpoint");
   try {
     const reg = await swReady;
     const sub = reg ? await reg.pushManager.getSubscription() : null;
     if (sub) {
       await fetch(api + "/unsubscribe", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password, endpoint: sub.endpoint }),
+        body: JSON.stringify({ ...bodyAuth(), endpoint: sub.endpoint }),
       }).catch(() => {});
       await sub.unsubscribe();
     }
@@ -509,6 +1020,32 @@ $("pushBtn").onclick = async () => {
   await setupPush(true);
 };
 updatePushBtn();
+
+// 久未開啟時瀏覽器可能換發或撤銷推播訂閱，舊 endpoint 會失效而收不到通知。
+// 開頁與回到前景時主動續訂一次：還沒登入也能用舊 endpoint 對應回原家人（/resubscribe），
+// 已登入則走完整 setupPush（訂閱不見了會重新訂閱）。節流 10 分鐘一次。
+let lastPushRefreshAt = 0;
+async function refreshPushOnOpen() {
+  if (!pushOn || Date.now() - lastPushRefreshAt < 10 * 60 * 1000) return;
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) ||
+      !("Notification" in window) || Notification.permission !== "granted") return;
+  lastPushRefreshAt = Date.now();
+  try {
+    if (sessionToken || password) { await setupPush(false); return; }
+    const reg = await swReady;
+    const sub = reg ? await reg.pushManager.getSubscription() : null;
+    if (!sub) return; // 訂閱已消失，等登入後 setupPush 重新訂閱
+    localStorage.setItem("fc_push_endpoint", sub.endpoint);
+    await fetch(api + "/resubscribe", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ oldEndpoint: sub.endpoint, subscription: sub.toJSON() }),
+    }).catch(() => {});
+  } catch (e) { /* 續訂失敗不擋聊天，登入後還會再訂一次 */ }
+}
+refreshPushOnOpen();
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshPushOnOpen();
+});
 
 // 音效開關
 updateSoundBtn();
@@ -528,35 +1065,268 @@ STICKERS.forEach((e) => {
 });
 $("stickerBtn").onclick = () => $("panel").classList.toggle("open");
 
+// 進入聊天室（密碼登入與指紋登入共用；data 是 /list 回傳，含名字與最近訊息）
+function enterChat(data) {
+  name = data.name || "家人";
+  $("who").textContent = name;
+  $("login").classList.add("hidden");
+  $("chatHead").classList.remove("hidden");
+  renderPresence();
+  $("messages").classList.remove("hidden");
+  $("composer").classList.remove("hidden");
+  applyMeta(data);
+  (data.messages || []).forEach((m) => ingest(m, { defer: true }));
+  rebuildMessages(false);
+  initialLoad = false; // 之後輪詢到的家人新訊息才響鈴
+  reportRead();
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(poll, 3000); // 每 3 秒輪詢新訊息
+  setupPush(false); // 登入後訂閱背景推播（手機切背景/鎖屏也收得到）
+  if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
+}
+async function fetchInitialList() {
+  const r = await fetch(api + "/list?since=0", { headers: authHeaders() }).catch(() => null);
+  if (!r || !r.ok) return null;
+  return r.json().catch(() => null);
+}
+
 $("enter").onclick = async () => {
   ensureAudio(); // 登入互動後啟用音效（自動播放限制）
   api = ($("api").value.trim() || DEFAULT_API).replace(/\/$/, "");
   password = $("password").value;
+  clearSession();
   if (!password) { $("err").textContent = "請填你的專屬密碼"; return; }
   $("enter").disabled = true;
   $("err").textContent = "";
-  const r = await fetch(api + "/list?since=0", { headers: { "X-Room-Password": password } }).catch(() => null);
+  // 先用密碼換 session（自動登入用，閒置 1 小時才過期）；舊版後端沒有 /login 時退回密碼直接登入
+  let loginResp = null;
+  try {
+    loginResp = await fetch(api + "/login", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password }),
+    });
+  } catch (e) { loginResp = null; }
+  if (loginResp && loginResp.status === 401) {
+    $("enter").disabled = false;
+    $("err").textContent = "密碼錯誤";
+    return;
+  }
+  if (loginResp && loginResp.ok) {
+    const result = await loginResp.json().catch(() => null);
+    if (result && result.token) { saveSession(result.token, result.expiresAt); password = ""; }
+  }
+  const data = await fetchInitialList();
   $("enter").disabled = false;
-  if (!r || !r.ok) { $("err").textContent = "連不上或密碼錯誤"; return; }
+  if (!data) { clearSession(); $("err").textContent = "連不上或密碼錯誤"; return; }
   localStorage.setItem("fc_api", api);
-  const data0 = await r.clone().json().catch(() => ({}));
-  name = data0.name || "家人";
-  $("who").textContent = name;
-  $("login").classList.add("hidden");
-  $("chatHead").classList.remove("hidden");
-  $("messages").classList.remove("hidden");
-  $("composer").classList.remove("hidden");
-  const data = await r.json();
-  data.messages.forEach(render);
-  initialLoad = false; // 之後輪詢到的家人新訊息才響鈴
-  setInterval(poll, 3000); // 每 3 秒輪詢新訊息
-  setupPush(false); // 登入後訂閱背景推播（手機切背景/鎖屏也收得到）
-  if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
+  enterChat(data);
 };
+
+// ---------- WebAuthn 指紋/臉部登入（passkey）----------
+const webauthnSupported = "PublicKeyCredential" in window && !!navigator.credentials;
+function b64uToBytes(str) {
+  const b64 = String(str).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4));
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+function bytesToB64u(buf) {
+  const bytes = new Uint8Array(buf);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function webauthnPost(path, payload) {
+  const r = await fetch(api + path, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  }).catch(() => null);
+  const data = r ? await r.json().catch(() => ({})) : {};
+  if (!r || !r.ok) throw new Error(data.error || "連不上後端，請檢查後端網址");
+  return data;
+}
+async function finishFingerprintLogin(result) {
+  saveSession(result.token, result.expiresAt);
+  password = "";
+  if (result.credentialId) localStorage.setItem("fc_credential_id", result.credentialId);
+  if (result.name) localStorage.setItem("fc_nickname", result.name);
+  localStorage.setItem("fc_api", api);
+  const data = await fetchInitialList();
+  if (!data) { clearSession(); throw new Error("登入成功但載入訊息失敗，請重試"); }
+  enterChat(data);
+}
+if (webauthnSupported) {
+  $("fingerBtn").classList.remove("hidden");
+  $("registerBox").classList.remove("hidden");
+  const savedNickname = localStorage.getItem("fc_nickname");
+  if (savedNickname) $("nickname").value = savedNickname;
+} else {
+  $("fingerDivider").classList.add("hidden");
+}
+$("fingerBtn").onclick = async () => {
+  ensureAudio();
+  api = ($("api").value.trim() || DEFAULT_API).replace(/\/$/, "");
+  $("fingerBtn").disabled = true;
+  $("err").textContent = "";
+  try {
+    const opts = await webauthnPost("/webauthn/login/options", {
+      credentialId: localStorage.getItem("fc_credential_id") || undefined,
+    });
+    const cred = await navigator.credentials.get({
+      publicKey: {
+        challenge: b64uToBytes(opts.challenge),
+        rpId: opts.rpId,
+        timeout: opts.timeout,
+        userVerification: opts.userVerification || "preferred",
+        allowCredentials: (opts.allowCredentials || []).map((c) => ({
+          type: "public-key", id: b64uToBytes(c.id), transports: c.transports,
+        })),
+      },
+    });
+    if (!cred) throw new Error("已取消指紋登入");
+    const result = await webauthnPost("/webauthn/login/verify", {
+      credential: {
+        id: cred.id, type: cred.type,
+        response: {
+          clientDataJSON: bytesToB64u(cred.response.clientDataJSON),
+          authenticatorData: bytesToB64u(cred.response.authenticatorData),
+          signature: bytesToB64u(cred.response.signature),
+          userHandle: cred.response.userHandle ? bytesToB64u(cred.response.userHandle) : null,
+        },
+      },
+    });
+    await finishFingerprintLogin(result);
+  } catch (e) {
+    $("err").textContent = (e && e.name === "NotAllowedError")
+      ? "指紋登入已取消或逾時；這台裝置還沒註冊的話，請先填暱稱和專屬密碼註冊"
+      : ((e && e.message) || "指紋登入失敗");
+  }
+  $("fingerBtn").disabled = false;
+};
+$("registerBtn").onclick = async () => {
+  ensureAudio();
+  api = ($("api").value.trim() || DEFAULT_API).replace(/\/$/, "");
+  const nickname = $("nickname").value.trim();
+  password = $("password").value;
+  if (!nickname) { $("err").textContent = "請先輸入暱稱"; return; }
+  if (!password) { $("err").textContent = "首次註冊請填你的專屬密碼（只用這一次）"; return; }
+  $("registerBtn").disabled = true;
+  $("err").textContent = "";
+  try {
+    const opts = await webauthnPost("/webauthn/register/options", { password, nickname });
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        challenge: b64uToBytes(opts.challenge),
+        rp: opts.rp,
+        user: { id: b64uToBytes(opts.user.id), name: opts.user.name, displayName: opts.user.displayName },
+        pubKeyCredParams: opts.pubKeyCredParams,
+        timeout: opts.timeout,
+        attestation: opts.attestation || "none",
+        authenticatorSelection: opts.authenticatorSelection,
+        excludeCredentials: (opts.excludeCredentials || []).map((c) => ({
+          type: "public-key", id: b64uToBytes(c.id), transports: c.transports,
+        })),
+      },
+    });
+    if (!cred) throw new Error("已取消註冊");
+    const result = await webauthnPost("/webauthn/register/verify", {
+      password, nickname,
+      credential: {
+        id: cred.id, type: cred.type,
+        response: {
+          clientDataJSON: bytesToB64u(cred.response.clientDataJSON),
+          attestationObject: bytesToB64u(cred.response.attestationObject),
+          transports: typeof cred.response.getTransports === "function" ? cred.response.getTransports() : [],
+        },
+      },
+    });
+    await finishFingerprintLogin(result);
+  } catch (e) {
+    $("err").textContent = (e && e.name === "NotAllowedError")
+      ? "指紋註冊已取消或逾時，請重試"
+      : (e && e.name === "InvalidStateError"
+        ? "這台裝置已經註冊過這個暱稱，直接按指紋登入即可"
+        : ((e && e.message) || "指紋註冊失敗"));
+  }
+  $("registerBtn").disabled = false;
+};
+
+// @標註選單：輸入 @ 跳家人名單，點選插入
+$("text").addEventListener("input", () => {
+  const box = $("mentionBox");
+  const val = $("text").value;
+  const caret = $("text").selectionStart || val.length;
+  const m = val.slice(0, caret).match(/@([^\s@]*)$/);
+  if (!m || !members.length) { box.classList.add("hidden"); return; }
+  const cands = members.filter((n) => n !== name && n.startsWith(m[1]));
+  if (!cands.length) { box.classList.add("hidden"); return; }
+  box.textContent = "";
+  const label = document.createElement("span");
+  label.textContent = "標註：";
+  box.appendChild(label);
+  cands.forEach((n) => {
+    const b = document.createElement("button");
+    b.textContent = "@" + n;
+    b.onclick = () => {
+      const before = val.slice(0, caret - m[0].length);
+      const after = val.slice(caret);
+      $("text").value = before + "@" + n + " " + after;
+      box.classList.add("hidden");
+      $("text").focus();
+    };
+    box.appendChild(b);
+  });
+  box.classList.remove("hidden");
+});
+
+// 手動分享位置：按了才取得定位送出，不背景追蹤
+$("locBtn").onclick = () => {
+  if (!navigator.geolocation) { alert("此瀏覽器不支援定位"); return; }
+  $("locBtn").disabled = true;
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    $("locBtn").disabled = false;
+    const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
+    if (!confirm("分享你目前的位置給家人？\n座標：" + lat + ", " + lng)) return;
+    if (!(await post(LOCATION_PREFIX + lat + "," + lng))) alert("位置送出失敗，檢查網路");
+  }, (err) => {
+    $("locBtn").disabled = false;
+    alert("取得位置失敗：" + (err.code === 1 ? "定位權限未允許，請到瀏覽器網站設定開啟" : err.message));
+  }, { enableHighAccuracy: true, timeout: 10000 });
+};
+
 $("send").onclick = send;
 $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) send(); });
 [$("password")].forEach((el) =>
   el.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) $("enter").click(); }));
+
+// 登出：清除本機 session 並通知後端刪 session，回到登入頁（推播訂閱不受影響）
+$("logoutBtn").onclick = async () => {
+  const token = sessionToken;
+  clearSession();
+  password = "";
+  if (token) {
+    try {
+      await fetch(api + "/logout", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionToken: token }),
+      });
+    } catch (e) { /* 後端沒刪到也沒關係，session 1 小時後自動過期 */ }
+  }
+  location.reload();
+};
+
+// 自動登入：閒置未滿 1 小時，開聊天室/點推播進來直接進聊天室；閒置滿 1 小時停在登入頁
+(async () => {
+  if (!loadSession()) return;
+  $("err").textContent = "自動登入中…";
+  const data = await fetchInitialList();
+  if (!data) { clearSession(); $("err").textContent = "閒置超過 1 小時，請重新登入"; return; }
+  $("err").textContent = "";
+  enterChat(data);
+  markActivity(); // 打開聊天室算一次操作，續期 1 小時
+  renewSession();
+})();
 </script>
 </body>
 </html>

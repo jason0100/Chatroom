@@ -1,6 +1,6 @@
 // 家人聊天室 service worker（最小版，讓 Chrome/Edge 可安裝為應用程式）
 // 只快取聊天頁本身的外殼檔案；聊天 API（workers.dev）完全不快取，永遠走網路。
-const CACHE = "family-chat-v2";
+const CACHE = "family-chat-v3";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
@@ -63,5 +63,33 @@ self.addEventListener("notificationclick", (e) => {
       if (win.url.startsWith(self.registration.scope) && "focus" in win) return win.focus();
     }
     return self.clients.openWindow(url);
+  })());
+});
+
+// 瀏覽器久未開啟會換發推播訂閱：立刻用舊訂閱的金鑰重新訂閱，
+// 並把新 endpoint 交給後端換掉舊的（/resubscribe 以舊 endpoint 對應原家人），
+// 不用等家人下次打開聊天室登入才恢復通知。
+const PUSH_API = "https://snowy-darkness-7964.jasonwaidog.workers.dev";
+self.addEventListener("pushsubscriptionchange", (e) => {
+  e.waitUntil((async () => {
+    try {
+      const oldSub = e.oldSubscription;
+      let newSub = e.newSubscription || null;
+      if (!newSub) {
+        const key = oldSub && oldSub.options && oldSub.options.applicationServerKey;
+        if (!key) return;
+        newSub = await self.registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: key,
+        });
+      }
+      if (oldSub && newSub) {
+        await fetch(PUSH_API + "/resubscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ oldEndpoint: oldSub.endpoint, subscription: newSub.toJSON() }),
+        });
+      }
+    } catch (err) { /* 續訂失敗時，下次開聊天室登入會重新訂閱 */ }
   })());
 });
