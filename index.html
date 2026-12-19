@@ -2046,6 +2046,7 @@ async function acceptInvite() {
 }
 async function handleSignal(sig) {
   if (sig.type === "invite") {
+    if (Date.now() - sig.ts > 45000) return; // 過期邀請不重播（避免重開頁面一直跳來電）
     if (call) { await sendSignal(sig.from, "reject", { reason: "busy" }, sig.callId); return; }
     incomingInvite = { callId: sig.callId, from: sig.from, mode: (sig.payload && sig.payload.mode) || "two" };
     startRingtone("ring");
@@ -2670,6 +2671,14 @@ $("menuBtn").onclick = () => {
   const open = panel.classList.toggle("hidden") === false;
   $("menuBtn").setAttribute("aria-expanded", String(open));
 };
+// 選單開啟時點選單外（訊息區等）自動關閉
+document.addEventListener("click", (e) => {
+  const panel = $("menuPanel");
+  if (panel.classList.contains("hidden")) return;
+  if (e.target.closest("#menuPanel") || e.target.closest("#menuBtn")) return;
+  panel.classList.add("hidden");
+  $("menuBtn").setAttribute("aria-expanded", "false");
+});
 $("menuPanel").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
