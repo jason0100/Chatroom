@@ -311,6 +311,36 @@
   .callMember .btns button small { font-size: 11px; font-weight: 400; opacity: .75; }
   .callMember .btns button .row1 { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
   #manual .groupTitle { margin: 16px 2px 4px; font-size: 13px; font-weight: 700; letter-spacing: .12em; color: var(--muted); }
+  /* 置頂列 / 照片 / 待辦 / 相簿 */
+  #pinBar { flex: none; padding: 6px 14px; background: var(--peach); border-bottom: 1px solid var(--line); font-size: 13px; }
+  #pinBar .pinItem { display: flex; gap: 8px; align-items: center; padding: 3px 0; cursor: pointer; }
+  #pinBar .pinItem .pinText { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #pinBar .pinItem button { padding: 2px 8px; font-size: 12px; background: transparent; color: var(--muted); }
+  .photoBubble { padding: 4px !important; }
+  .photoBubble img { display: block; max-width: min(72vw, 320px); max-height: 360px; border-radius: 10px; cursor: zoom-in; }
+  .photoExpired { padding: 18px 14px; color: var(--muted); font-size: 14px; }
+  #photoViewer { position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.92);
+    display: flex; align-items: center; justify-content: center; }
+  #photoViewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .sheetOverlay { position: fixed; inset: 0; z-index: 56; background: rgba(55,51,44,.45);
+    display: flex; align-items: flex-end; justify-content: center; }
+  .sheetOverlay .sheet { width: min(100%, 640px); background: var(--card); color: var(--ink);
+    border-radius: 16px 16px 0 0; padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
+    animation: slideUp .2s ease-out; max-height: 86dvh; overflow-y: auto; }
+  .sheetOverlay h2 { margin: 2px 0 10px; font-size: 18px; letter-spacing: .06em; }
+  .todoItem { display: flex; gap: 10px; align-items: center; padding: 10px 2px; border-top: 1px solid var(--line); }
+  .todoItem .tTitle { flex: 1; min-width: 0; }
+  .todoItem.done .tTitle { text-decoration: line-through; color: var(--muted); }
+  .todoItem .tMeta { font-size: 12px; color: var(--muted); }
+  .todoItem input[type=checkbox] { width: 22px; height: 22px; flex: none; }
+  .todoItem button { padding: 6px 10px; font-size: 13px; background: var(--peach); color: var(--accent-dark); }
+  .todoForm { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .todoForm .row2 { display: flex; gap: 8px; flex-wrap: wrap; }
+  .todoForm select, .todoForm input { padding: 10px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--ink); font-size: 15px; }
+  .todoForm #todoTitle { width: 100%; box-sizing: border-box; }
+  #albumGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  #albumGrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; cursor: zoom-in; }
   /* 視訊 */
   #callSheet, #incomingCall {
     position: fixed; inset: 0; z-index: 56; background: rgba(55,51,44,.45);
@@ -479,10 +509,15 @@
     <button id="themeBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 20.5c-1 0-1.5-.8-1.5-1.7 0-1.2 1-1.8 2.3-1.8H16a4.5 4.5 0 0 0 4.5-4.5"/></svg><span>顏色模式：米白</span></button>
     <button id="bgBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>背景：米白</span></button>
     <button id="fontBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6M12 4.5V20M9.5 20h5"/></svg><span>字體大小：標準</span></button>
+    <button id="todoBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 3.5 3.5L13 10.5"/><path d="m4 19 3.5 3.5L13 17"/><path d="M16 6h5M16 12.5h5M16 19h5"/></svg><span>待辦清單</span></button>
+    <button id="albumBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg><span>精選相簿</span></button>
+    <button id="homeBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>到家了（通知家人）</span></button>
+    <button id="awayBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>出門了（通知家人）</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
+  <div id="pinBar" class="hidden" aria-label="置頂訊息"></div>
   <div id="searchBar" class="hidden">
     <input id="searchInput" placeholder="搜尋聊天記錄（關鍵字或名字）" maxlength="100" autocomplete="off">
     <span id="searchCount"></span>
@@ -508,6 +543,8 @@
       <button id="msgMenuSpeak"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><span>唸出來</span></button>
       <button id="msgMenuReply"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a6 6 0 0 1 6 6v2"/></svg><span>回覆</span></button>
       <button id="msgMenuRecall" class="danger">收回訊息</button>
+      <button id="msgMenuPin"><span>置頂訊息</span></button>
+      <button id="msgMenuFeature" class="hidden"><span>精選照片（永久保留）</span></button>
       <button id="msgMenuCancel">取消</button>
     </div>
   </div>
@@ -572,13 +609,33 @@
           <code>supermom</code> 🦸‍♀️ 超人媽媽　<code>superdad</code> 🦸‍♂️ 超人爸爸
         </div>
       </details>
+      <details>
+        <summary>🖼 照片與精選相簿</summary>
+        <div class="body">
+          貼圖面板按「傳照片」，照片自動壓縮並清除拍攝位置，保留 7 天過期。<br>
+          長按照片訊息選「精選照片」永久保留（上限 300 張），在 ☰ 選單「精選相簿」瀏覽，點圖看大圖。
+        </div>
+      </details>
+      <details>
+        <summary>✅ 待辦清單與置頂</summary>
+        <div class="body">
+          ☰ 選單「待辦清單」：分購物／待辦、可指定負責人、填到期時間會推播提醒，打勾完成。<br>
+          長按訊息選「置頂訊息」，上方常駐顯示（最多 3 則），點置頂跳到原訊息。
+        </div>
+      </details>
+      <details>
+        <summary>🏠 到家／出門通知</summary>
+        <div class="body">
+          ☰ 選單按「到家了」或「出門了」，家人會收到通知，聊天室也會留一則訊息。
+        </div>
+      </details>
       <div class="groupTitle">通話</div>
       <details>
         <summary>📹 視訊</summary>
         <div class="body">
           點狀態列的家人，或頂欄視訊圖示選家人：<b>面對面</b>雙方開鏡頭；<b>探望</b>只看對方（公司電腦沒鏡頭用這個）；<b>現場分享</b>你開鏡頭給對方看。<br>
           程式會偵測這台裝置鏡頭權限，沒鏡頭時自動把「探望」放第一個。<br>
-          畫面聲音點對點直連加密，不經過伺服器儲存。現場分享必須由分享的人主動開啟。
+          畫面聲音點對點直連加密，不經過伺服器儲存。現場分享必須由分享的人主動開啟。<br>來電會響鈴（跟新訊息音效開關連動）；App 在背景時靠推播通知聲，點進來電畫面後鈴聲接著響。
         </div>
       </details>
       <div class="groupTitle">個人化</div>
@@ -655,6 +712,32 @@
       <button id="hangupBtn" title="掛斷" aria-label="掛斷"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10 19.5 4.5 14 3.5 5.6A1.5 1.5 0 0 1 5 4Z"/></svg></button>
     </div>
   </div>
+  <div id="todoSheet" class="sheetOverlay hidden" role="dialog" aria-label="待辦清單">
+    <div class="sheet">
+      <h2>待辦清單</h2>
+      <div class="todoForm">
+        <input id="todoTitle" placeholder="要做什麼？例如：買牛奶" maxlength="100">
+        <div class="row2">
+          <select id="todoCat"><option>待辦</option><option>購物</option></select>
+          <select id="todoAssignee"></select>
+          <input id="todoDue" type="datetime-local" title="到期提醒（可不填）">
+          <button id="todoAdd">加入</button>
+        </div>
+      </div>
+      <div id="todoList"></div>
+      <button id="todoClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="albumSheet" class="sheetOverlay hidden" role="dialog" aria-label="精選相簿">
+    <div class="sheet">
+      <h2>精選相簿</h2>
+      <p class="hint">標記精選的照片永久保留（上限 300 張），一般照片 7 天過期。</p>
+      <div id="albumGrid"></div>
+      <button id="albumClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="photoViewer" class="hidden"><img id="photoViewerImg" alt="照片大圖"></div>
+  <input id="photoInput" type="file" accept="image/*" class="hidden">
   <div id="composer" class="hidden">
     <button id="stickerBtn" title="貼圖" aria-label="貼圖"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
     <button id="micBtn" title="語音訊息（錄音送出，自動辨識文字）" aria-label="語音訊息"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
@@ -679,7 +762,8 @@ const STICKERS = [
 const $ = (id) => document.getElementById(id);
 const STICKER_PREFIX = "::sticker::"; // 貼圖以文字代碼傳輸，後端不用改
 const LOCATION_PREFIX = "::location::"; // 位置訊息：::location::緯度,經度（手動分享，不背景追蹤）
-const VOICE_PREFIX = "::voice::"; // 語音訊息：::voice::語音id:秒數（音檔存 KV，7 天自動刪除）
+const VOICE_PREFIX = "::voice::";
+const PHOTO_PREFIX = "::photo::"; // 照片：KV 存 7 天，精選永久保留 // 語音訊息：::voice::語音id:秒數（音檔存 KV，7 天自動刪除）
 let api = localStorage.getItem("fc_api") || DEFAULT_API;
 let name = "";
 let password = "";
@@ -841,6 +925,7 @@ function checkDayRollover() {
 function isSticker(text) { return text.startsWith(STICKER_PREFIX); }
 function isLocation(text) { return text.startsWith(LOCATION_PREFIX); }
 function isVoice(text) { return String(text || "").startsWith(VOICE_PREFIX); }
+function isPhoto(text) { return String(text || "").startsWith(PHOTO_PREFIX); }
 function voiceParts(text) {
   const rest = String(text || "").slice(VOICE_PREFIX.length);
   const i = rest.lastIndexOf(":");
@@ -851,6 +936,7 @@ function msgPreview(m) {
   if (isSticker(m.text)) return "貼圖 " + m.text.slice(STICKER_PREFIX.length);
   if (isLocation(m.text)) return "📍 位置";
   if (isVoice(m.text)) return "🎙 語音訊息" + (m.transcript ? "：" + m.transcript : "");
+  if (isPhoto(m.text)) return "🖼 照片";
   return m.text;
 }
 
@@ -978,6 +1064,7 @@ function buildRow(m, grouped) {
         : isSticker(m.reply_text || "") ? "貼圖 " + m.reply_text.slice(STICKER_PREFIX.length)
         : isLocation(m.reply_text || "") ? "📍 位置"
         : isVoice(m.reply_text || "") ? "🎙 語音訊息"
+        : isPhoto(m.reply_text || "") ? "🖼 照片"
         : (m.reply_text || "")));
     q.onclick = () => jumpToMessage(m.reply_to);
     row.appendChild(q);
@@ -1038,6 +1125,19 @@ function buildRow(m, grouped) {
       tr.textContent = "辨識文字中…";
       body.appendChild(tr);
     }
+  } else if (isPhoto(m.text)) {
+    body.className = "bubble photoBubble";
+    const pid = m.text.slice(PHOTO_PREFIX.length);
+    const expired = Date.now() - m.ts > 7 * 24 * 3600 * 1000;
+    const img = document.createElement("img");
+    img.alt = m.name + " 傳的照片";
+    img.loading = "lazy";
+    body.appendChild(img);
+    loadPhoto(pid, img, body, expired);
+    img.onclick = (e) => {
+      e.stopPropagation();
+      if (img.src) { $("photoViewerImg").src = img.src; $("photoViewer").classList.remove("hidden"); }
+    };
   } else if (isLocation(m.text)) {
     body.className = "bubble locBubble";
     const coords = m.text.slice(LOCATION_PREFIX.length);
@@ -1141,7 +1241,7 @@ function buildRow(m, grouped) {
   }
   row.appendChild(body);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
-  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text)) {
+  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text)) {
     const url = firstUrl(m.text);
     if (url) row.appendChild(linkPreviewCard(url));
   }
@@ -1201,6 +1301,14 @@ function openMsgMenu(m) {
   menuMsg = m;
   $("msgMenuPreview").textContent = m.name + "：" + msgPreview(m);
   $("msgMenuRecall").classList.toggle("hidden", m.name !== name);
+  $("msgMenuPin").querySelector("span").textContent =
+    pinnedIds.includes(m.id) ? "取消置頂" : "置頂訊息";
+  $("msgMenuFeature").classList.toggle("hidden", !isPhoto(m.text));
+  if (isPhoto(m.text)) {
+    $("msgMenuFeature").querySelector("span").textContent =
+      featuredIds.includes(m.text.slice(PHOTO_PREFIX.length))
+        ? "取消精選" : "精選照片（永久保留）";
+  }
   $("msgMenu").classList.remove("hidden");
 }
 function closeMsgMenu() { menuMsg = null; $("msgMenu").classList.add("hidden"); }
@@ -1225,6 +1333,7 @@ function speakMessage(m, el) {
   const text = isSticker(m.text) ? m.name + "傳了一個貼圖"
     : isLocation(m.text) ? m.name + "分享了位置"
     : isVoice(m.text) ? (m.transcript ? (m.name === name ? "" : m.name + "說：") + m.transcript : m.name + "傳了一則語音訊息")
+    : isPhoto(m.text) ? m.name + "傳了一張照片"
     : (m.name === name ? "" : m.name + "說：") + clean;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "zh-TW";
@@ -1826,6 +1935,7 @@ function makePeer() {
   };
   pc.ontrack = (e) => {
     $("remoteVideo").srcObject = e.streams[0];
+    stopRingtone();
     callStatusText("📹 與 " + call.remoteName + " 通話中");
   };
   pc.onconnectionstatechange = () => {
@@ -1859,6 +1969,7 @@ function showCallScreen(status) {
   callStatusText(status);
 }
 function endCall(notify) {
+  stopRingtone();
   if (!call) { $("callScreen").classList.add("hidden"); return; }
   if (notify) sendSignal(call.remoteName, "hangup", {}, call.id);
   if (call.localStream) call.localStream.getTracks().forEach((t) => t.stop());
@@ -1874,6 +1985,7 @@ function endCall(notify) {
 async function startCall(remoteName, mode) {
   if (call) { alert("通話中，先掛斷再撥。"); return; }
   const publish = mode !== "view";
+  startRingtone("ringback");
   call = { id: Date.now() + "-" + Math.random().toString(36).slice(2, 8),
     remoteName, mode, publish, pc: null, localStream: null, pendingIce: [] };
   $("callSheet").classList.add("hidden");
@@ -1891,6 +2003,7 @@ async function acceptInvite() {
   const inv = incomingInvite;
   if (!inv) return;
   $("incomingCall").classList.add("hidden");
+  stopRingtone();
   // 對方 view（想看我）→ 我 publish；share（分享給我看）→ 我只看；two → 雙向
   const publish = inv.mode !== "share";
   call = { id: inv.callId, remoteName: inv.from, mode: inv.mode, publish,
@@ -1910,6 +2023,7 @@ async function handleSignal(sig) {
   if (sig.type === "invite") {
     if (call) { await sendSignal(sig.from, "reject", { reason: "busy" }, sig.callId); return; }
     incomingInvite = { callId: sig.callId, from: sig.from, mode: (sig.payload && sig.payload.mode) || "two" };
+    startRingtone("ring");
     const modeText = incomingInvite.mode === "view" ? sig.from + " 想探望你那邊（接聽後你開鏡頭）"
       : incomingInvite.mode === "share" ? sig.from + " 現場分享給你看（你不用開鏡頭）"
       : sig.from + " 邀請你面對面視訊";
@@ -1920,6 +2034,7 @@ async function handleSignal(sig) {
   }
   if (!call || sig.callId !== call.id) return;
   if (sig.type === "accept") {
+    stopRingtone();
     callStatusText("對方已接聽，連線中…");
     const offer = await call.pc.createOffer();
     await call.pc.setLocalDescription(offer);
@@ -1961,6 +2076,7 @@ async function pollSignals() {
 setInterval(pollSignals, 1500);
 $("acceptCall").onclick = acceptInvite;
 $("rejectCall").onclick = async () => {
+  stopRingtone();
   if (incomingInvite) await sendSignal(incomingInvite.from, "reject", {}, incomingInvite.callId);
   incomingInvite = null;
   $("incomingCall").classList.add("hidden");
@@ -2020,6 +2136,244 @@ async function openCallSheet(onlyName) {
     box.appendChild(div);
   }
 };
+
+
+// ---------- 照片 / 精選 / 待辦 / 置頂 / 到家通知 / 鈴聲 ----------
+const photoUrlCache = new Map();
+let featuredIds = [];
+let pinnedIds = [];
+async function loadPhoto(pid, img, body, expired) {
+  if (photoUrlCache.has(pid)) { img.src = photoUrlCache.get(pid); return; }
+  try {
+    const r = await fetch(api + "/photo?id=" + encodeURIComponent(pid), { headers: authHeaders() });
+    if (!r.ok) throw new Error("expired");
+    const url = URL.createObjectURL(await r.blob());
+    photoUrlCache.set(pid, url);
+    img.src = url;
+  } catch (e) {
+    img.remove();
+    const div = document.createElement("div");
+    div.className = "photoExpired";
+    div.textContent = "🖼 照片已過期（只保留 7 天，精選照片永久保留）";
+    body.appendChild(div);
+  }
+}
+async function refreshFeaturedIds() {
+  try {
+    const r = await fetch(api + "/featured", { headers: authHeaders() });
+    if (r.ok) featuredIds = ((await r.json()).featured || []).map((f) => f.photoId);
+  } catch (e) { /* 忽略 */ }
+}
+// 照片上傳：壓縮 1600px JPEG（canvas 重繪自動清除 EXIF 位置）
+async function sendPhoto(file) {
+  try {
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * scale);
+    canvas.height = Math.round(bmp.height * scale);
+    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.82));
+    if (!blob) throw new Error("轉換失敗");
+    const r = await fetch(api + "/photo", { method: "POST", headers: authHeaders(), body: blob });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "上傳失敗");
+    ingest(d.message, { scroll: true });
+  } catch (e) { alert("照片傳送失敗：" + (e && e.message ? e.message : e)); }
+}
+$("photoInput").addEventListener("change", (e) => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = "";
+  if (f) sendPhoto(f);
+});
+$("photoViewer").onclick = () => $("photoViewer").classList.add("hidden");
+// 貼圖面板加「傳照片」按鈕（跟分享位置並列）
+const photoPanelBtn = document.createElement("button");
+photoPanelBtn.className = "panelAction";
+photoPanelBtn.textContent = "🖼 傳照片（保留 7 天）";
+photoPanelBtn.onclick = () => { $("photoInput").click(); };
+$("panel").appendChild(photoPanelBtn);
+// 精選相簿
+$("albumBtn").onclick = async () => {
+  $("menuPanel").classList.add("hidden");
+  $("albumSheet").classList.remove("hidden");
+  const grid = $("albumGrid");
+  grid.textContent = "載入中…";
+  try {
+    const r = await fetch(api + "/featured", { headers: authHeaders() });
+    const list = r.ok ? ((await r.json()).featured || []) : [];
+    featuredIds = list.map((f) => f.photoId);
+    grid.textContent = "";
+    if (!list.length) { grid.innerHTML = '<p class="hint">還沒有精選照片。長按照片訊息選「精選照片」。</p>'; return; }
+    for (const f of list) {
+      const img = document.createElement("img");
+      img.alt = "精選照片";
+      img.loading = "lazy";
+      grid.appendChild(img);
+      loadPhoto(f.photoId, img, grid, false);
+      img.onclick = () => {
+        if (img.src) { $("photoViewerImg").src = img.src; $("photoViewer").classList.remove("hidden"); }
+      };
+    }
+  } catch (e) { grid.textContent = "載入失敗"; }
+};
+$("albumClose").onclick = () => $("albumSheet").classList.add("hidden");
+// 訊息選單：置頂 / 精選
+$("msgMenuPin").onclick = async () => {
+  const m = menuMsg; closeMsgMenu();
+  if (!m) return;
+  const on = !pinnedIds.includes(m.id);
+  const r = await fetch(api + "/pins", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), msgId: m.id, on }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) alert(d.error || "置頂失敗");
+  refreshPins();
+};
+$("msgMenuFeature").onclick = async () => {
+  const m = menuMsg; closeMsgMenu();
+  if (!m || !isPhoto(m.text)) return;
+  const pid = m.text.slice(PHOTO_PREFIX.length);
+  const on = !featuredIds.includes(pid);
+  const r = await fetch(api + "/photo/feature", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), photoId: pid, msgId: m.id, on }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) alert(d.error || "精選失敗");
+  refreshFeaturedIds();
+};
+// 置頂列
+async function refreshPins() {
+  if (!name) return;
+  try {
+    const r = await fetch(api + "/pins", { headers: authHeaders() });
+    if (!r.ok) return;
+    const pins = (await r.json()).pins || [];
+    pinnedIds = pins.map((x) => x.msgId);
+    const bar = $("pinBar");
+    bar.textContent = "";
+    bar.classList.toggle("hidden", !pins.length || $("chatHead").classList.contains("hidden"));
+    for (const pin of pins) {
+      const div = document.createElement("div");
+      div.className = "pinItem";
+      const txt = document.createElement("span");
+      txt.className = "pinText";
+      txt.textContent = "📌 " + pin.name + "：" + msgPreview({ text: pin.text, deleted: pin.deleted });
+      const btn = document.createElement("button");
+      btn.textContent = "取消";
+      btn.onclick = async (e) => {
+        e.stopPropagation();
+        await fetch(api + "/pins", { method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...bodyAuth(), msgId: pin.msgId, on: false }) });
+        refreshPins();
+      };
+      div.appendChild(txt); div.appendChild(btn);
+      div.onclick = () => jumpToMessage(pin.msgId);
+      bar.appendChild(div);
+    }
+  } catch (e) { /* 忽略 */ }
+}
+setInterval(refreshPins, 15000);
+// 待辦清單
+async function refreshTodos() {
+  const list = $("todoList");
+  try {
+    const r = await fetch(api + "/todos", { headers: authHeaders() });
+    const todos = r.ok ? ((await r.json()).todos || []) : [];
+    list.textContent = "";
+    if (!todos.length) { list.innerHTML = '<p class="hint">清單是空的，加入第一項吧。</p>'; return; }
+    for (const t of todos) {
+      const div = document.createElement("div");
+      div.className = "todoItem" + (t.done ? " done" : "");
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = t.done;
+      cb.onchange = async () => { await todoAction({ action: "toggle", id: t.id }); refreshTodos(); };
+      const mid = document.createElement("div");
+      mid.className = "tTitle";
+      const title = document.createElement("div");
+      title.textContent = (t.cat === "購物" ? "🛒 " : "✅ ") + t.title;
+      const meta = document.createElement("div");
+      meta.className = "tMeta";
+      meta.textContent = "負責：" + (t.assignee || "全家") + " · " + t.createdBy + " 加入" +
+        (t.dueAt ? " · 到期 " + fmtDay(t.dueAt) + " " + fmtTime(t.dueAt) : "");
+      mid.appendChild(title); mid.appendChild(meta);
+      const del = document.createElement("button");
+      del.textContent = "刪除";
+      del.onclick = async () => { await todoAction({ action: "delete", id: t.id }); refreshTodos(); };
+      div.appendChild(cb); div.appendChild(mid); div.appendChild(del);
+      list.appendChild(div);
+    }
+  } catch (e) { list.textContent = "載入失敗"; }
+}
+async function todoAction(payload) {
+  await fetch(api + "/todos", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), ...payload }) }).catch(() => {});
+}
+$("todoBtn").onclick = () => {
+  $("menuPanel").classList.add("hidden");
+  const sel = $("todoAssignee");
+  sel.textContent = "";
+  for (const n of ["全家", ...members]) {
+    const o = document.createElement("option"); o.textContent = n; sel.appendChild(o);
+  }
+  $("todoSheet").classList.remove("hidden");
+  refreshTodos();
+};
+$("todoAdd").onclick = async () => {
+  const title = $("todoTitle").value.trim();
+  if (!title) return;
+  const dueVal = $("todoDue").value;
+  await todoAction({ action: "add", title, cat: $("todoCat").value,
+    assignee: $("todoAssignee").value, dueAt: dueVal ? new Date(dueVal).getTime() : null });
+  $("todoTitle").value = ""; $("todoDue").value = "";
+  refreshTodos();
+};
+$("todoClose").onclick = () => $("todoSheet").classList.add("hidden");
+// 到家／離家一鍵通知
+async function sendHomeStatus(status) {
+  $("menuPanel").classList.add("hidden");
+  try {
+    const r = await fetch(api + "/home", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), status,
+        pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }) });
+    const d = await r.json();
+    if (r.ok && d.message) ingest(d.message, { scroll: true });
+  } catch (e) { alert("通知失敗，請再試一次"); }
+}
+$("homeBtn").onclick = () => sendHomeStatus("home");
+$("awayBtn").onclick = () => sendHomeStatus("away");
+// 視訊鈴聲（WebAudio 合成，跟新訊息音效開關連動）
+let ringTimer = null;
+function ringTone(freq, at, dur) {
+  if (!audioCtx) return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(0.18, at + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+  o.connect(g).connect(audioCtx.destination);
+  o.start(at); o.stop(at + dur + 0.05);
+}
+function startRingtone(kind) {
+  stopRingtone();
+  if (!soundOn) return;
+  ensureAudio();
+  if (!audioCtx) return;
+  const play = () => {
+    const t = audioCtx.currentTime + 0.05;
+    if (kind === "ringback") { ringTone(440, t, 1.0); }
+    else { ringTone(880, t, 0.35); ringTone(1174, t + 0.4, 0.35); ringTone(880, t + 0.8, 0.35); }
+  };
+  play();
+  ringTimer = setInterval(play, kind === "ringback" ? 3000 : 2200);
+  setTimeout(stopRingtone, 45000);
+}
+function stopRingtone() {
+  if (ringTimer) { clearInterval(ringTimer); ringTimer = null; }
+}
 
 // 說明書開關
 $("manualBtn").onclick = () => { $("manual").classList.remove("hidden"); $("menuPanel").classList.add("hidden"); };
@@ -2302,6 +2656,7 @@ function enterChat(data) {
   reportRead();
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = setInterval(poll, 3000); // 每 3 秒輪詢新訊息
+  refreshPins(); refreshFeaturedIds();
   setupPush(false); // 登入後訂閱背景推播（手機切背景/鎖屏也收得到）
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
 }
