@@ -798,7 +798,7 @@
           車道攝影機偵測到人時，只推播通知爸爸並附截圖，不會出現在聊天室，家人看不到。<br>
           ☰ 選單「家裡警報」看紀錄，點截圖放大；截圖和紀錄保留 7 天自動刪除。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
-          警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（約 30 秒內，不是即時串流）；只存最新一張、1 小時後自動刪，不進警報紀錄。
+          警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（約 30 秒內，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
         </div>
       </details>
       <div class="groupTitle">系統</div>
@@ -947,6 +947,7 @@
         <div id="snapStatus">按「即時截圖」，家裡攝影機會拍一張現在的畫面（約 30 秒內）。</div>
         <img id="snapImg" class="hidden" alt="車道即時截圖">
       </div>
+      <div id="snapHist"></div>
       <div id="alertList"></div>
       <button id="alertClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
@@ -2024,7 +2025,14 @@ function rebuildMessages(keepScroll, forceBottom) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (!anchorUserMoved) positionInitial();
     }));
-  } else if (forceBottom || atBottom) { box.scrollTop = box.scrollHeight; newMsgCount = 0; }
+    // 版面後續變化（置頂橫幅、字體、圖片）會改變高度：錨定期間定時重新定位，
+    // 使用者一觸控/滾輪就停，不搶位置
+    const anchorTimer = setInterval(() => {
+      if (anchorUserMoved || Date.now() >= anchorHoldUntil) { clearInterval(anchorTimer); return; }
+      positionInitial();
+    }, 250);
+  } else if (!anchorUserMoved && Date.now() < anchorHoldUntil) positionInitial();
+  else if (forceBottom || atBottom) { box.scrollTop = box.scrollHeight; newMsgCount = 0; }
   else if (keepScroll) box.scrollTop = prevTop + (box.scrollHeight - prevH); // 載舊訊息往前補，維持原位置
   else box.scrollTop = prevTop; // 看歷史時新訊息進來不捲走，靠右下角提示
   updateToBottom();
@@ -3489,6 +3497,7 @@ async function openAlerts() {
   $("menuPanel").classList.add("hidden");
   $("alertSheet").classList.remove("hidden");
   loadLatestSnapshot();
+  loadSnapHistory();
   const list = $("alertList");
   list.innerHTML = '<p class="hint">載入中…</p>';
   let alerts = [];
@@ -3567,6 +3576,39 @@ async function showSnapshotPhoto(ts, camera) {
   img.onclick = () => { $("photoViewerImg").src = u; openPhotoViewer(); };
   $("snapStatus").textContent = "截圖時間 " + snapTimeText(ts) + "，點圖放大。";
 }
+async function loadSnapHistory() {
+  const box = $("snapHist");
+  const camera = snapCamera;
+  try {
+    const r = await fetch(api + "/alerts/snapshot-history?camera=" + encodeURIComponent(camera), { headers: authHeaders() });
+    const d = await r.json();
+    if (!r.ok || camera !== snapCamera) return;
+    const hist = d.history || [];
+    if (!hist.length) { box.innerHTML = ""; return; }
+    box.innerHTML = '<p class="hint" style="margin:12px 0 6px">即時截圖歷史（保留 7 天）</p>';
+    for (const h of hist) {
+      const row = document.createElement("div");
+      row.className = "alertItem";
+      const img = document.createElement("img");
+      img.alt = "即時截圖歷史";
+      const meta = document.createElement("div");
+      meta.className = "aMeta";
+      meta.innerHTML = '<div class="aTitle"></div><div class="aTime"></div>';
+      meta.querySelector(".aTitle").textContent = (h.cameraName || "攝影機") + "即時截圖";
+      meta.querySelector(".aTime").textContent = snapTimeText(h.ts);
+      row.append(img, meta);
+      box.appendChild(row);
+      fetch(api + "/alerts/snapshot-history-photo?camera=" + encodeURIComponent(camera) + "&ts=" + h.ts, { headers: authHeaders() })
+        .then((r) => (r.ok ? r.blob() : null))
+        .then((b) => {
+          if (!b) { img.alt = "截圖已過期"; return; }
+          const u = URL.createObjectURL(b);
+          img.src = u;
+          img.onclick = () => { $("photoViewerImg").src = u; openPhotoViewer(); };
+        }).catch(() => { img.alt = "截圖載入失敗"; });
+    }
+  } catch (e) { /* 歷史載入失敗不影響警報頁 */ }
+}
 async function loadLatestSnapshot() {
   try {
     const camera = snapCamera;
@@ -3592,7 +3634,7 @@ async function requestSnapshot() {
       const sr = await fetch(api + "/alerts/snapshot-status?camera=" + encodeURIComponent(camera) + "&after=" + after, { headers: authHeaders() }).catch(() => null);
       if (!sr || !sr.ok) continue;
       const sd = await sr.json();
-      if (sd.ready) { await showSnapshotPhoto(sd.ts, camera); return; }
+      if (sd.ready) { await showSnapshotPhoto(sd.ts, camera); loadSnapHistory(); return; }
     }
     if (token === snapPollToken)
       status.textContent = "等不到截圖（家裡 HA 可能離線），再按一次重試。";
