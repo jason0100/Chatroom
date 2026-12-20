@@ -173,6 +173,33 @@
   .gameCell.x { color: #4a6b8a; }
   .gameStatus { font-size: 13px; color: var(--muted); }
   .gameRematch { margin-top: 6px; padding: 7px 16px; border-radius: 999px; font-size: 14px; }
+  .gameBoardWrap { position: relative; width: fit-content; }
+  .gameWinLine { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .gameWinLine line { stroke: var(--accent); stroke-width: 5; stroke-linecap: round; opacity: .85; }
+  .rpsChoices { display: flex; gap: 8px; margin: 8px 0; }
+  .rpsChoices button { font-size: 30px; width: 58px; height: 58px; border-radius: 14px; background: var(--bg);
+    border: 1.5px solid var(--line); box-shadow: none; padding: 0; }
+  .rpsChoices button.picked { border-color: var(--accent); background: var(--peach); }
+  .rpsChoices button:disabled { opacity: .55; }
+  #presenceBar { padding: 4px 12px; cursor: pointer; }
+  #presenceBar .chip.mini { padding: 2px 7px 2px 3px; gap: 4px; font-size: 11px; }
+  #presenceBar .chip.mini .avatar { width: 18px; height: 18px; font-size: 11px; }
+  #presenceBar .expandHint { margin-left: auto; font-size: 11px; color: var(--muted); flex: none; }
+  .memGrid { display: grid; grid-template-columns: repeat(4, 52px); gap: 6px; margin: 8px 0; }
+  .memCard { height: 62px; border-radius: 10px; font-size: 28px; padding: 0; box-shadow: none;
+    background: var(--peach); border: 1.5px solid var(--line); color: var(--accent-dark); }
+  .memCard.open { background: var(--card); }
+  .memCard.done { background: #e6efe2; border-color: #b9d2ae; }
+  .memCard:disabled { opacity: 1; }
+  .gamePick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
+  .gamePick button { padding: 16px 4px; border-radius: 14px; background: var(--card);
+    border: 1.5px solid var(--line); box-shadow: none; font-size: 15px; color: var(--ink); }
+  .gamePick button.sel { border-color: var(--accent); background: var(--peach); font-weight: 700; }
+  .gamePick .gEmoji { display: block; font-size: 34px; margin-bottom: 6px; }
+  .oppPick { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .oppPick button { padding: 10px 18px; border-radius: 999px; background: var(--card);
+    border: 1.5px solid var(--line); box-shadow: none; font-size: 16px; color: var(--ink); }
+  .oppPick button.sel { border-color: var(--accent); background: var(--peach); font-weight: 700; }
   #composer textarea {
     flex: 1; min-width: 0; border-radius: 20px; padding: 10px 15px;
     font-size: var(--msg-font); font-family: inherit; line-height: 1.45;
@@ -679,7 +706,7 @@
       <details>
         <summary>🎮 井字遊戲</summary>
         <div class="body">
-          輸入區工具列按遊戲圖示，選家人開局；棋盤出現在聊天室，點空格自動填 O／X，不用打字。連成一線獲勝跳特效，可按「再來一局」。
+          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得分並再翻一次，配對多的人贏，語音播報輪到誰。<br>結束後可按「再來一局／再來一場」。
         </div>
       </details>
       <details>
@@ -816,6 +843,21 @@
       <p class="hint">標記精選的照片永久保留（上限 300 張），一般照片 7 天過期。</p>
       <div id="albumGrid"></div>
       <button id="albumClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="gameSheet" class="sheetOverlay hidden" role="dialog" aria-label="遊戲選單">
+    <div class="sheet">
+      <h2>🎮 玩遊戲</h2>
+      <p class="hint">選遊戲，再選跟誰玩。</p>
+      <div class="gamePick">
+        <button data-game-kind="game"><span class="gEmoji">⭕❌</span>井字遊戲</button>
+        <button data-game-kind="rps"><span class="gEmoji">✊✌️</span>猜拳對戰</button>
+        <button data-game-kind="memory"><span class="gEmoji">🃏</span>記憶翻牌</button>
+      </div>
+      <p class="hint">跟誰玩？</p>
+      <div class="oppPick" id="oppPick"></div>
+      <button id="gameStart" style="width:100%">開始</button>
+      <button id="gameCancel" style="width:100%;margin-top:8px">取消</button>
     </div>
   </div>
   <div id="alertSheet" class="sheetOverlay hidden" role="dialog" aria-label="家裡警報">
@@ -1055,6 +1097,39 @@ async function fetchGame(gid) {
   if (d && d.game) { gameStates.set(gid, d.game); return d.game; }
   return null;
 }
+function speakText(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "zh-TW"; u.rate = 0.95;
+  const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("zh"));
+  if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
+function playTone(freq, delay, dur, vol) {
+  if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
+  const t0 = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = "sine"; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(vol || 0.16, t0 + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.05);
+}
+function gameSound(kind) {
+  ensureAudio();
+  if (kind === "move") playTone(660, 0, 0.15);
+  else if (kind === "win") [523, 659, 784, 1047].forEach((f, i) => playTone(f, i * 0.12, 0.35));
+  else if (kind === "draw") { playTone(392, 0, 0.3); playTone(330, 0.18, 0.4); }
+  else if (kind === "reveal") { playTone(880, 0, 0.15); playTone(1175, 0.1, 0.25); }
+}
+const GAME_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function gameAnnounce(g) {
+  if (!g) return "棋盤載入中";
+  if (g.winner) return g.winner === "平手" ? "井字遊戲平手" : g.winner + "贏了";
+  return "輪到" + g.turn + "下棋";
+}
 function paintGame(body, gid) {
   const g = gameStates.get(gid);
   body.textContent = "";
@@ -1069,6 +1144,10 @@ function paintGame(body, gid) {
     (g.winner ? (g.winner === "平手" ? "平手！" : "🏆 " + g.winner + " 贏了！")
               : (g.turn === name ? "輪到你，點空格下棋" : "等 " + g.turn + " 下棋"));
   body.appendChild(status);
+  title.style.cursor = "pointer"; status.style.cursor = "pointer";
+  title.onclick = status.onclick = (e) => { e.stopPropagation(); speakText(gameAnnounce(g)); };
+  const wrap = document.createElement("div");
+  wrap.className = "gameBoardWrap";
   const board = document.createElement("div");
   board.className = "gameBoard";
   for (let i = 0; i < 9; i++) {
@@ -1085,12 +1164,33 @@ function paintGame(body, gid) {
       if (r.ok && d.game) {
         gameStates.set(gid, d.game);
         paintGame(body, gid);
-        if (d.game.winner === name) playFx("fireworks");
+        if (d.game.winner === name) { playFx("fireworks"); gameSound("win"); }
+        else if (d.game.winner === "平手") gameSound("draw");
+        else gameSound("move");
+        speakText(gameAnnounce(d.game));
       } else if (d.error) alert(d.error);
     };
     board.appendChild(c);
   }
-  body.appendChild(board);
+  wrap.appendChild(board);
+  if (g.winner && g.winner !== "平手") {
+    const sym = g.winner === g.p1 ? "O" : "X";
+    const line = GAME_LINES.find((l) => l.every((i) => g.board[i] === sym));
+    if (line) {
+      const cell = 56, gap = 6, step = cell + gap;
+      const ctr = (i) => [(i % 3) * step + cell / 2, Math.floor(i / 3) * step + cell / 2];
+      const [x1, y1] = ctr(line[0]), [x2, y2] = ctr(line[2]);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "gameWinLine");
+      svg.setAttribute("viewBox", "0 0 " + (cell * 3 + gap * 2) + " " + (cell * 3 + gap * 2));
+      const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      ln.setAttribute("x1", x1); ln.setAttribute("y1", y1);
+      ln.setAttribute("x2", x2); ln.setAttribute("y2", y2);
+      svg.appendChild(ln);
+      wrap.appendChild(svg);
+    }
+  }
+  body.appendChild(wrap);
   if (g.winner && (name === g.p1 || name === g.p2)) {
     const again = document.createElement("button");
     again.className = "gameRematch";
@@ -1111,7 +1211,214 @@ async function refreshGames() {
     const gid = el.dataset.game;
     const before = JSON.stringify(gameStates.get(gid) || {});
     const g = await fetchGame(gid);
-    if (g && JSON.stringify(g) !== before) paintGame(el, gid);
+    if (g && JSON.stringify(g) !== before) {
+      paintGame(el, gid);
+      const had = before !== "{}";
+      if (had && (name === g.p1 || name === g.p2)) {
+        if (g.winner) { gameSound(g.winner === "平手" ? "draw" : "win"); speakText(gameAnnounce(g)); }
+        else if (g.turn === name) { gameSound("move"); speakText(gameAnnounce(g)); }
+      }
+    }
+    refreshRpsOne(gid);
+  }
+}
+const RPS_PREFIX = "::rps::";
+function isRps(text) { return String(text || "").startsWith(RPS_PREFIX); }
+const rpsStates = new Map();
+const RPS_EMOJI = { rock: "✊", scissors: "✌️", paper: "🖐️" };
+const RPS_NAME = { rock: "石頭", scissors: "剪刀", paper: "布" };
+async function fetchRps(rid) {
+  const r = await fetch(api + "/rps?id=" + encodeURIComponent(rid), { headers: authHeaders() }).catch(() => null);
+  if (!r || !r.ok) return null;
+  const d = await r.json().catch(() => null);
+  if (d && d.rps) { rpsStates.set(rid, d.rps); return d.rps; }
+  return null;
+}
+function rpsAnnounce(g) {
+  if (!g) return "猜拳載入中";
+  if (g.winner) return g.winner + "贏了猜拳對戰，比分" + g.p1score + "比" + g.p2score;
+  if (g.last_result) {
+    const [a, b] = g.last_result.split(":");
+    const who = a === b ? "平手，再來" : ((a === "rock" && b === "scissors") || (a === "scissors" && b === "paper") || (a === "paper" && b === "rock") ? g.p1 : g.p2) + "贏這一拳";
+    return g.p1 + "出" + RPS_NAME[a] + "，" + g.p2 + "出" + RPS_NAME[b] + "，" + who + "。比分" + g.p1score + "比" + g.p2score;
+  }
+  return g.p1 + "對" + g.p2 + "猜拳，三戰兩勝，比分" + g.p1score + "比" + g.p2score;
+}
+function paintRps(body, rid) {
+  const g = rpsStates.get(rid);
+  body.textContent = "";
+  const title = document.createElement("div");
+  title.textContent = "✊✌️🖐️ 猜拳對戰";
+  title.style.fontWeight = "700"; title.style.cursor = "pointer";
+  title.onclick = (e) => { e.stopPropagation(); speakText(rpsAnnounce(g)); };
+  body.appendChild(title);
+  const status = document.createElement("div");
+  status.className = "gameStatus"; status.style.cursor = "pointer";
+  status.onclick = title.onclick;
+  if (!g) { status.textContent = "載入中…"; body.appendChild(status); return; }
+  const mine = name === g.p1 ? g.p1choice : name === g.p2 ? g.p2choice : "";
+  const iPicked = name === g.p1 ? g.p1picked : name === g.p2 ? g.p2picked : false;
+  let last = "";
+  if (g.last_result) {
+    const [a, b] = g.last_result.split(":");
+    last = "上一拳：" + g.p1 + " " + RPS_EMOJI[a] + " vs " + g.p2 + " " + RPS_EMOJI[b] + "　";
+  }
+  status.textContent = g.p1 + " " + g.p1score + " : " + g.p2score + " " + g.p2 + "（三戰兩勝）・" +
+    (g.winner ? "🏆 " + g.winner + " 贏了！" : last +
+      (name !== g.p1 && name !== g.p2 ? "觀戰中" : iPicked ? "已出拳，等對方…" : "選一個出拳"));
+  body.appendChild(status);
+  if (!g.winner && (name === g.p1 || name === g.p2)) {
+    const row = document.createElement("div");
+    row.className = "rpsChoices";
+    for (const c of ["rock", "scissors", "paper"]) {
+      const btn = document.createElement("button");
+      btn.textContent = RPS_EMOJI[c];
+      btn.title = RPS_NAME[c];
+      if (iPicked && mine === c) btn.className = "picked";
+      btn.disabled = iPicked;
+      btn.onclick = async (e) => {
+        e.stopPropagation();
+        ensureAudio();
+        const r = await fetch(api + "/rps", { method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...bodyAuth(), action: "choice", rpsId: rid, choice: c }) });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.rps) {
+          const prev = rpsStates.get(rid);
+          rpsStates.set(rid, d.rps);
+          paintRps(body, rid);
+          if (d.rps.last_result && (!prev || prev.last_result !== d.rps.last_result || d.rps.round !== prev.round)) {
+            gameSound(d.rps.winner ? "win" : "reveal");
+            speakText(rpsAnnounce(d.rps));
+            if (d.rps.winner === name) playFx("fireworks");
+          } else gameSound("move");
+        } else if (d.error) alert(d.error);
+      };
+      row.appendChild(btn);
+    }
+    body.appendChild(row);
+  }
+  if (g.winner && (name === g.p1 || name === g.p2)) {
+    const again = document.createElement("button");
+    again.className = "gameRematch";
+    again.textContent = "再來一場";
+    again.onclick = async (e) => {
+      e.stopPropagation();
+      const r = await fetch(api + "/rps", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...bodyAuth(), action: "rematch", rpsId: rid }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.rps) { rpsStates.set(rid, d.rps); paintRps(body, rid); }
+    };
+    body.appendChild(again);
+  }
+}
+async function refreshRpsOne() { /* 由 refreshRps 統一處理 */ }
+async function refreshRps() {
+  for (const el of document.querySelectorAll("[data-rps]")) {
+    const rid = el.dataset.rps;
+    const before = JSON.stringify(rpsStates.get(rid) || {});
+    const g = await fetchRps(rid);
+    if (g && JSON.stringify(g) !== before) {
+      paintRps(el, rid);
+      const prev = before === "{}" ? null : JSON.parse(before);
+      if (prev && (name === g.p1 || name === g.p2) &&
+          g.last_result && (g.last_result !== prev.last_result || g.round !== prev.round || g.winner !== prev.winner)) {
+        gameSound(g.winner ? "win" : "reveal");
+        speakText(rpsAnnounce(g));
+        if (g.winner === name) playFx("fireworks");
+      }
+    }
+  }
+}
+const MEM_PREFIX = "::memory::";
+function isMemory(text) { return String(text || "").startsWith(MEM_PREFIX); }
+const memStates = new Map();
+async function fetchMemory(mid) {
+  const r = await fetch(api + "/memory?id=" + encodeURIComponent(mid), { headers: authHeaders() }).catch(() => null);
+  if (!r || !r.ok) return null;
+  const d = await r.json().catch(() => null);
+  if (d && d.memory) { memStates.set(mid, d.memory); return d.memory; }
+  return null;
+}
+function memAnnounce(g) {
+  if (!g) return "記憶翻牌載入中";
+  if (g.winner) return g.winner === "平手" ? "記憶翻牌平手" : g.winner + "贏了記憶翻牌";
+  return "輪到" + g.turn + "翻牌，" + g.p1 + "配對" + g.p1score + "組，" + g.p2 + "配對" + g.p2score + "組";
+}
+function paintMemory(body, mid) {
+  const g = memStates.get(mid);
+  body.textContent = "";
+  const title = document.createElement("div");
+  title.textContent = "🃏 記憶翻牌";
+  title.style.fontWeight = "700"; title.style.cursor = "pointer";
+  title.onclick = (e) => { e.stopPropagation(); speakText(memAnnounce(g)); };
+  body.appendChild(title);
+  const status = document.createElement("div");
+  status.className = "gameStatus"; status.style.cursor = "pointer";
+  status.onclick = title.onclick;
+  if (!g) { status.textContent = "載入中…"; body.appendChild(status); return; }
+  status.textContent = g.p1 + " " + g.p1score + " 組 vs " + g.p2 + " " + g.p2score + " 組・" +
+    (g.winner ? (g.winner === "平手" ? "平手！" : "🏆 " + g.winner + " 贏了！")
+              : (g.turn === name ? "輪到你，翻兩張一樣的" : "等 " + g.turn + " 翻牌"));
+  body.appendChild(status);
+  const grid = document.createElement("div");
+  grid.className = "memGrid";
+  g.cards.forEach((face, i) => {
+    const c = document.createElement("button");
+    const done = g.matched.includes(i), open = face !== null;
+    c.className = "memCard" + (done ? " done" : open ? " open" : "");
+    c.textContent = open ? face : "？";
+    c.disabled = !!g.winner || g.turn !== name || done || (open && g.flipped.length < 2);
+    c.onclick = async (e) => {
+      e.stopPropagation(); ensureAudio();
+      const r = await fetch(api + "/memory", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...bodyAuth(), action: "flip", memoryId: mid, cell: i }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.memory) {
+        const prev = memStates.get(mid);
+        memStates.set(mid, d.memory);
+        paintMemory(body, mid);
+        const matchedNow = prev && d.memory.matched.length > prev.matched.length;
+        if (d.memory.winner) { gameSound("win"); speakText(memAnnounce(d.memory)); if (d.memory.winner === name) playFx("fireworks"); }
+        else if (matchedNow) { gameSound("reveal"); speakText("配對成功，" + name + "再翻一次"); }
+        else if (d.memory.turn !== name) { gameSound("move"); speakText(memAnnounce(d.memory)); }
+        else gameSound("move");
+      } else if (d.error) alert(d.error);
+    };
+    grid.appendChild(c);
+  });
+  body.appendChild(grid);
+  if (g.winner && (name === g.p1 || name === g.p2)) {
+    const again = document.createElement("button");
+    again.className = "gameRematch"; again.textContent = "再來一局";
+    again.onclick = async (e) => {
+      e.stopPropagation();
+      const r = await fetch(api + "/memory", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...bodyAuth(), action: "rematch", memoryId: mid }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.memory) { memStates.set(mid, d.memory); paintMemory(body, mid); }
+    };
+    body.appendChild(again);
+  }
+}
+async function refreshMemory() {
+  for (const el of document.querySelectorAll("[data-memory]")) {
+    const mid = el.dataset.memory;
+    const before = JSON.stringify(memStates.get(mid) || {});
+    const g = await fetchMemory(mid);
+    if (g && JSON.stringify(g) !== before) {
+      paintMemory(el, mid);
+      const prev = before === "{}" ? null : JSON.parse(before);
+      if (prev && (name === g.p1 || name === g.p2) && g.turn === name && prev.turn !== name && !g.winner) {
+        gameSound("move"); speakText(memAnnounce(g));
+      } else if (prev && g.winner && !prev.winner && (name === g.p1 || name === g.p2)) {
+        gameSound("win"); speakText(memAnnounce(g));
+        if (g.winner === name) playFx("fireworks");
+      }
+    }
   }
 }
 function voiceParts(text) {
@@ -1125,6 +1432,9 @@ function msgPreview(m) {
   if (isLocation(m.text)) return "📍 位置";
   if (isVoice(m.text)) return "🎙 語音訊息" + (m.transcript ? "：" + m.transcript : "");
   if (isPhoto(m.text)) return "🖼 照片";
+  if (isGame(m.text)) return "🎮 井字遊戲";
+  if (isRps(m.text)) return "✊ 猜拳對戰";
+  if (isMemory(m.text)) return "🃏 記憶翻牌";
   return m.text;
 }
 
@@ -1319,6 +1629,18 @@ function buildRow(m, grouped) {
     body.dataset.game = gid;
     paintGame(body, gid);
     if (!gameStates.has(gid)) fetchGame(gid).then(() => paintGame(body, gid));
+  } else if (isRps(m.text)) {
+    body.className = "bubble gameBubble";
+    const rid = m.text.slice(RPS_PREFIX.length);
+    body.dataset.rps = rid;
+    paintRps(body, rid);
+    if (!rpsStates.has(rid)) fetchRps(rid).then(() => paintRps(body, rid));
+  } else if (isMemory(m.text)) {
+    body.className = "bubble gameBubble";
+    const mid = m.text.slice(MEM_PREFIX.length);
+    body.dataset.memory = mid;
+    paintMemory(body, mid);
+    if (!memStates.has(mid)) fetchMemory(mid).then(() => paintMemory(body, mid));
   } else if (isPhoto(m.text)) {
     body.className = "bubble photoBubble";
     const pid = m.text.slice(PHOTO_PREFIX.length);
@@ -1530,6 +1852,9 @@ function speakMessage(m, el) {
     : isLocation(m.text) ? m.name + "分享了位置"
     : isVoice(m.text) ? (m.transcript ? (m.name === name ? "" : m.name + "說：") + m.transcript : m.name + "傳了一則語音訊息")
     : isPhoto(m.text) ? m.name + "傳了一張照片"
+    : isGame(m.text) ? gameAnnounce(gameStates.get(m.text.slice(GAME_PREFIX.length)))
+    : isRps(m.text) ? rpsAnnounce(rpsStates.get(m.text.slice(RPS_PREFIX.length)))
+    : isMemory(m.text) ? memAnnounce(memStates.get(m.text.slice(MEM_PREFIX.length)))
     : (m.name === name ? "" : m.name + "說：") + clean;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "zh-TW";
@@ -1649,12 +1974,9 @@ function renderPresence() {
   if (!presence.length) { bar.classList.add("hidden"); return; }
   const now = presenceNow || Date.now();
   bar.textContent = "";
-  const isOffline = (p) => !(p.state === "online" && (p.sessionValid || (p.lastActiveAt && now - p.lastActiveAt <= 5 * 60 * 1000)));
-  const offlineCount = presence.filter(isOffline).length;
+  bar.onclick = () => { presenceExpanded = !presenceExpanded; renderPresence(); };
   for (const p of presence) {
-    if (!presenceExpanded && isOffline(p)) continue; // 離線者預設摺疊
     const chip = document.createElement("span");
-    chip.className = "chip" + (p.name === name ? " me" : "");
     const dot = document.createElement("span");
     const ago = fmtAgo(p.lastActiveAt, now);
     let label;
@@ -1673,22 +1995,24 @@ function renderPresence() {
     avatar.textContent = (p.name || "家").slice(0, 1);
     chip.appendChild(avatar);
     chip.appendChild(dot);
-    chip.appendChild(document.createTextNode(p.name + " " + label));
-    if (p.name !== name) {
-      chip.title = "點我視訊 " + p.name;
-      chip.style.cursor = "pointer";
-      chip.onclick = () => openCallSheet(p.name);
+    if (presenceExpanded) {
+      chip.className = "chip" + (p.name === name ? " me" : "");
+      chip.appendChild(document.createTextNode(p.name + " " + label));
+      if (p.name !== name) {
+        chip.title = "點我視訊 " + p.name;
+        chip.style.cursor = "pointer";
+        chip.onclick = (e) => { e.stopPropagation(); openCallSheet(p.name); };
+      }
+    } else {
+      chip.className = "chip mini" + (p.name === name ? " me" : "");
+      chip.title = p.name + " " + label;
     }
     bar.appendChild(chip);
   }
-  if (offlineCount) {
-    const toggle = document.createElement("button");
-    toggle.className = "chip";
-    toggle.style.cssText = "background:none;box-shadow:none;color:var(--muted);font-size:12px;cursor:pointer";
-    toggle.textContent = presenceExpanded ? "收起 ▴" : "離線 " + offlineCount + " 人 ▾";
-    toggle.onclick = () => { presenceExpanded = !presenceExpanded; renderPresence(); };
-    bar.appendChild(toggle);
-  }
+  const hint = document.createElement("span");
+  hint.className = "expandHint";
+  hint.textContent = presenceExpanded ? "收起 ▴" : "狀態 ▾";
+  bar.appendChild(hint);
   bar.classList.remove("hidden");
 }
 function applyMeta(data) {
@@ -2729,16 +3053,32 @@ $("trustBtn").onclick = async () => {
 
 
 // 井字遊戲開局 + 貼圖選單點外收起
-$("gameBtn").onclick = async () => {
+let gameKindPick = "game", gameOppPick = "";
+$("gameBtn").onclick = () => {
   const others = members.filter((n) => n !== name);
   if (!others.length) { alert("還沒有其他家人"); return; }
-  const pick = prompt("跟誰玩井字遊戲？輸入名字：\n" + others.join("、"), others[0]);
-  if (!pick) return;
-  const to = pick.trim();
-  if (!others.includes(to)) { alert("沒有這位家人：" + to); return; }
-  const r = await fetch(api + "/game", { method: "POST",
+  if (!others.includes(gameOppPick)) gameOppPick = others[0];
+  const box = $("oppPick"); box.textContent = "";
+  for (const n of others) {
+    const b = document.createElement("button");
+    b.textContent = n;
+    b.className = n === gameOppPick ? "sel" : "";
+    b.onclick = () => { gameOppPick = n; $("gameBtn").onclick(); };
+    box.appendChild(b);
+  }
+  document.querySelectorAll("[data-game-kind]").forEach((b) => {
+    b.className = b.dataset.gameKind === gameKindPick ? "sel" : "";
+    b.onclick = () => { gameKindPick = b.dataset.gameKind; $("gameBtn").onclick(); };
+  });
+  $("gameSheet").classList.remove("hidden");
+};
+$("gameCancel").onclick = () => $("gameSheet").classList.add("hidden");
+$("gameStart").onclick = async () => {
+  $("gameSheet").classList.add("hidden");
+  const path = gameKindPick === "rps" ? "/rps" : gameKindPick === "memory" ? "/memory" : "/game";
+  const r = await fetch(api + path, { method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...bodyAuth(), action: "create", to,
+    body: JSON.stringify({ ...bodyAuth(), action: "create", to: gameOppPick,
       pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }) });
   const d = await r.json().catch(() => ({}));
   if (r.ok && d.message) ingest(d.message);
