@@ -596,6 +596,29 @@
   #replyBar button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 14px; padding: 6px 12px; }
   #mentionBox { flex-wrap: wrap; }
   #mentionBox button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 7px 14px; }
+
+  /* v14：照片群組/待辦篩選/月曆待辦/檢視器工具列 */
+  .photoGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: min(72vw, 320px); }
+  .photoGrid.n2 { grid-template-columns: repeat(2, 1fr); }
+  .photoGrid .photoCell { position: relative; aspect-ratio: 1; background: var(--peach); border-radius: 6px; overflow: hidden; }
+  .photoGrid img { width: 100%; height: 100%; aspect-ratio: auto; max-height: none; object-fit: cover; border-radius: 6px; cursor: zoom-in; display: block; }
+  .photoGrid .photoExpired { padding: 8px 4px; font-size: 11px; text-align: center; }
+  .photoDlAll { display: block; width: min(72vw, 320px); margin-top: 6px; padding: 8px 0; font-size: 14px;
+    background: var(--peach); color: var(--accent-dark); box-shadow: none; border-radius: 10px; }
+  #pvBar { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 2;
+    display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; padding: 0 12px; }
+  #pvBar button { background: rgba(255,255,255,.16); color: #fff; box-shadow: none; padding: 10px 16px; font-size: 15px; border-radius: 999px; }
+  #pvCount { color: #fff; font-size: 14px; min-width: 3.5em; text-align: center; }
+  .todoFilter { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .todoFilter button { background: var(--card); color: var(--ink); border: 1.5px solid var(--line);
+    box-shadow: none; padding: 7px 14px; font-size: 14px; border-radius: 999px; }
+  .todoFilter button.sel { background: var(--peach); border-color: var(--accent); color: var(--accent-dark); font-weight: 700; }
+  .calChip.todo { background: #e8f0e4; color: #37512c; border: 1px dashed #7a9a6d; cursor: pointer; }
+  .calNav button:disabled { opacity: .35; }
+  .sheetOverlay .sheet, #manual .sheet, #msgMenu .sheet, #callSheet .sheet, #incomingCall .sheet { position: relative; }
+  .sheetOverlay .sheet::before, #manual .sheet::before, #msgMenu .sheet::before {
+    content: ""; display: block; width: 44px; height: 5px; border-radius: 999px;
+    background: var(--line); margin: -6px auto 10px; }
 </style>
 </head>
 <body>
@@ -664,13 +687,11 @@
     <button id="bgBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>背景：米白</span></button>
     <button id="fontBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6M12 4.5V20M9.5 20h5"/></svg><span>字體大小：標準</span></button>
     <button id="albumBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg><span>精選相簿</span></button>
-    <button id="homeBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>到家了（通知家人）</span></button>
-    <button id="awayBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>出門了（通知家人）</span></button>
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
     <button id="alertBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>家裡警報</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v13</div>
+    <div class="versionTag">佳話 v14</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
@@ -702,6 +723,9 @@
       <button id="msgMenuRecall" class="danger">收回訊息</button>
       <button id="msgMenuPin"><span>置頂訊息</span></button>
       <button id="msgMenuFeature" class="hidden"><span>精選照片（永久保留）</span></button>
+      <button id="msgMenuDownload" class="hidden"><span>下載圖片</span></button>
+      <button id="msgMenuShare" class="hidden"><span>分享圖片（可傳 LINE）</span></button>
+      <button id="msgMenuDownloadAll" class="hidden"><span>下載全部圖片</span></button>
       <button id="msgMenuCancel">取消</button>
     </div>
   </div>
@@ -718,7 +742,8 @@
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部。<br>
           打開會自動到第一則未讀（「以下未讀」分隔線）；看舊訊息時新訊息進來不會捲走畫面，點右下角提示跳下去。<br>
-          🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。
+          🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。<br>
+          手機返回鍵：先收摺選單／彈窗，全部收完再按才離開 App；底部選單往下滑、☰ 選單往上滑也能收摺。
         </div>
       </details>
       <details>
@@ -770,20 +795,20 @@
       <details>
         <summary>🎮 井字遊戲</summary>
         <div class="body">
-          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程、可新增（自己加的可刪除），點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
+          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
         </div>
       </details>
       <details>
         <summary>🖼 照片與精選相簿</summary>
         <div class="body">
-          輸入區工具列按照片圖示傳照片，照片自動壓縮並清除拍攝位置，保留 7 天過期。<br>
-          長按照片訊息選「精選照片」永久保留（上限 300 張），在 ☰ 選單「精選相簿」瀏覽，點圖看大圖。
+          輸入區工具列按照片圖示傳照片，可一次選多張；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換，泡泡下方可下載全部。<br>
+          照片自動壓縮並清除拍攝位置，保留 7 天過期。長按照片選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張），在 ☰ 選單「精選相簿」瀏覽。
         </div>
       </details>
       <details>
         <summary>✅ 待辦清單與置頂</summary>
         <div class="body">
-          頂列待辦圖示：分購物／待辦、可指定負責人、填到期時間；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，置頂當日有效、隔天自動取消，打勾完成。<br>
+          頂列待辦圖示：分購物／待辦、可指定負責人、到期預設明日上午 10 點；清單上方可用負責人篩選；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，置頂當日有效、隔天自動取消，打勾完成。<br>
           長按訊息選「置頂訊息」，上方常駐顯示（最多 3 則），點置頂跳到原訊息。
         </div>
       </details>
@@ -792,14 +817,9 @@
         <div class="body">
           ☰ 選單「家庭行事曆」看月曆，事件直接寫在日期格子裡，不同事件不同顏色；多日行程會跨格子連成橫條。<br>
           點事件或日期跳出小視窗看完整標題、時間、地點；格子塞不下會顯示 +N，點那天在下方看全部。<br>
-          行事曆每天早上從 Google「我們的行事曆」同步進來；佳話內新增的行程只存在佳話，不會寫回 Google。<br>
+          行事曆每天早上從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增。<br>
+          待辦到期日也會列進月曆格子（綠色虛線 ✓），點開看負責人。<br>
           警報與即時截圖歷史（僅爸爸）最新在最上面。車道警報連拍 3 張（間隔 2 秒），只推播一次，歷史三張都留。
-        </div>
-      </details>
-      <details>
-        <summary>🏠 到家／出門通知</summary>
-        <div class="body">
-          ☰ 選單按「到家了」或「出門了」，家人會收到通知，聊天室也會留一則訊息。
         </div>
       </details>
       <div class="groupTitle">通話</div>
@@ -858,7 +878,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v13</div>
+      <div class="versionTag">佳話 v14</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -912,6 +932,7 @@
           <button id="todoAdd">加入</button>
         </div>
       </div>
+      <div class="todoFilter" id="todoFilter"></div>
       <div id="todoList"></div>
       <button id="todoClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
@@ -936,14 +957,6 @@
       <div class="calWeek"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
       <div class="calGrid" id="calGrid"></div>
       <div id="calList" style="margin-top:12px"></div>
-      <div class="todoForm" style="margin-top:14px">
-        <input id="calNewTitle" placeholder="新增行程（加在選的日期）" maxlength="100">
-        <div class="row2">
-          <input id="calNewTime" type="time" title="時間（不填=全天）">
-          <input id="calNewLoc" placeholder="地點（可不填）" maxlength="50">
-          <button id="calAdd">加入</button>
-        </div>
-      </div>
       <button id="calClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
@@ -997,8 +1010,16 @@
       <button id="memberClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
-  <div id="photoViewer" class="hidden"><img id="photoViewerImg" alt="照片大圖"></div>
-  <input id="photoInput" type="file" accept="image/*" class="hidden">
+  <div id="photoViewer" class="hidden"><img id="photoViewerImg" alt="照片大圖">
+    <div id="pvBar">
+      <button id="pvPrev" aria-label="上一張">‹ 上一張</button>
+      <span id="pvCount"></span>
+      <button id="pvNext" aria-label="下一張">下一張 ›</button>
+      <button id="pvDownload">下載</button>
+      <button id="pvShare">分享</button>
+    </div>
+  </div>
+  <input id="photoInput" type="file" accept="image/*" multiple class="hidden">
   <div id="composer" class="hidden">
     <div id="toolRow">
       <button id="stickerBtn" title="貼圖" aria-label="貼圖"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
@@ -1031,7 +1052,8 @@ const $ = (id) => document.getElementById(id);
 const STICKER_PREFIX = "::sticker::"; // 貼圖以文字代碼傳輸，後端不用改
 const LOCATION_PREFIX = "::location::"; // 位置訊息：::location::緯度,經度（手動分享，不背景追蹤）
 const VOICE_PREFIX = "::voice::";
-const PHOTO_PREFIX = "::photo::"; // 照片：KV 存 7 天，精選永久保留 // 語音訊息：::voice::語音id:秒數（音檔存 KV，7 天自動刪除）
+const PHOTO_PREFIX = "::photo::";
+const PHOTOS_PREFIX = "::photos::"; // 同批多張：::photos::id1,id2,... // 照片：KV 存 7 天，精選永久保留 // 語音訊息：::voice::語音id:秒數（音檔存 KV，7 天自動刪除）
 let api = localStorage.getItem("fc_api") || DEFAULT_API;
 let name = "";
 let password = "";
@@ -1042,6 +1064,104 @@ const IDLE_MS = 3600 * 1000; // 閒置計時：連續 1 小時沒操作才登出
 const isParent = () => ["爸爸", "媽媽"].includes(name || localStorage.getItem("fc_name") || ""); // 爸爸媽媽不閒置登出
 let lastActivityAt = 0; // 最後一次操作時間
 let lastRenewAt = 0; // 最後一次向後端續期時間（節流，避免一直打 API）
+
+// ---------- v14：返回鍵先收摺選單、滑動收摺 ----------
+// 最上層優先：行程彈窗 > 照片大圖 > 來電/視訊選單 > 各底部面板 > 說明書 > 訊息選單 > 搜尋列 > ☰選單 > 貼圖面板 > @選單 > 狀態列展開
+function closeTopOverlay() {
+  const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
+  if (vis("calPop")) { $("calPop").classList.add("hidden"); return true; }
+  if (vis("photoViewer")) { closePhotoViewer(); return true; }
+  if (vis("incomingCall")) return true; // 來電中返回不掛斷也不離開，先擋下
+  if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
+  const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
+    ["gameSheet","gameCancel"],["alertSheet","alertClose"],["memberSheet","memberClose"],
+    ["callSheet","callSheetClose"],["manual","manualClose"]];
+  for (const [sheetId, closeId] of sheets) {
+    if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
+  }
+  if (vis("msgMenu")) { closeMsgMenu(); return true; }
+  if (vis("searchBar")) { $("searchClose").click(); return true; }
+  if (vis("menuPanel")) { $("menuPanel").classList.add("hidden"); $("menuBtn").setAttribute("aria-expanded", "false"); return true; }
+  if ($("panelWrap").classList.contains("open")) { $("panelWrap").classList.remove("open"); return true; }
+  if (vis("mentionBox")) { $("mentionBox").classList.add("hidden"); return true; }
+  if (typeof presenceExpanded !== "undefined" && presenceExpanded) { presenceExpanded = false; renderPresence(); return true; }
+  return false;
+}
+function anyOverlayOpen() {
+  const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
+  return ["calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
+    "gameSheet","alertSheet","memberSheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox"]
+    .some(vis) || $("panelWrap").classList.contains("open");
+}
+// 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
+let backGuardArmed = false;
+function armBackGuard() {
+  if (backGuardArmed) return;
+  try { history.pushState({ jiahuaGuard: 1 }, ""); backGuardArmed = true; } catch (e) { /* 忽略 */ }
+}
+window.addEventListener("popstate", () => {
+  if (!backGuardArmed) return;
+  backGuardArmed = false;
+  if (closeTopOverlay()) armBackGuard(); // 還有選單：收一層並重新守衛
+  else history.back(); // 全部收完了：這次返回直接離開/關閉 App
+});
+(function watchOverlays() {
+  const ids = ["calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
+    "gameSheet","alertSheet","memberSheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox","panelWrap"];
+  const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
+  for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
+})();
+// 滑動收摺：底部面板下滑關閉、☰選單上滑關閉；面板捲到頂才觸發，不干擾內部捲動
+function addSwipeClose(el, dir, closeFn, scrollEl) {
+  if (!el) return;
+  let startY = null, dy = 0, dragging = false;
+  el.addEventListener("touchstart", (e) => {
+    startY = e.touches[0].clientY; dy = 0; dragging = false;
+  }, { passive: true });
+  el.addEventListener("touchmove", (e) => {
+    if (startY === null) return;
+    dy = e.touches[0].clientY - startY;
+    const scrolled = scrollEl && scrollEl.scrollTop > 0;
+    if (dir === "down" && dy > 8 && !scrolled) {
+      dragging = true;
+      e.preventDefault();
+      el.style.transform = "translateY(" + dy + "px)";
+    } else if (dir === "up" && dy < -8) {
+      dragging = true;
+      e.preventDefault();
+      el.style.transform = "translateY(" + dy + "px)";
+    }
+  }, { passive: false });
+  const end = () => {
+    if (startY === null) return;
+    const shouldClose = dragging && ((dir === "down" && dy > 70) || (dir === "up" && dy < -50));
+    el.style.transition = "transform .18s ease-out";
+    el.style.transform = "";
+    setTimeout(() => { el.style.transition = ""; }, 200);
+    startY = null; dy = 0; dragging = false;
+    if (shouldClose) closeFn();
+  };
+  el.addEventListener("touchend", end);
+  el.addEventListener("touchcancel", end);
+}
+(function initSwipeClose() {
+  const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
+    gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
+    callSheet: "callSheetClose", manual: "manualClose" };
+  for (const [sheetId, closeId] of Object.entries(sheetClose)) {
+    const sheet = document.querySelector("#" + sheetId + " .sheet");
+    if (sheet) addSwipeClose(sheet, "down", () => $(sheetId).classList.add("hidden"), sheet);
+  }
+  const msgSheet = document.querySelector("#msgMenu .sheet");
+  if (msgSheet) addSwipeClose(msgSheet, "down", closeMsgMenu, msgSheet);
+  addSwipeClose($("menuPanel"), "up", () => {
+    $("menuPanel").classList.add("hidden");
+    $("menuBtn").setAttribute("aria-expanded", "false");
+  }, null);
+  addSwipeClose($("panelWrap"), "down", () => $("panelWrap").classList.remove("open"),
+    $("panel").classList.contains("hidden") ? $("fxPanel") : $("panel"));
+})();
+
 // 自動登入：session 存 localStorage，閒置未滿 1 小時重開/點推播進來直接進聊天室
 function saveSession(token, expiresAt) {
   sessionToken = token || "";
@@ -1198,7 +1318,13 @@ function checkDayRollover() {
 function isSticker(text) { return text.startsWith(STICKER_PREFIX); }
 function isLocation(text) { return text.startsWith(LOCATION_PREFIX); }
 function isVoice(text) { return String(text || "").startsWith(VOICE_PREFIX); }
-function isPhoto(text) { return String(text || "").startsWith(PHOTO_PREFIX); }
+function isPhoto(text) { const t = String(text || ""); return t.startsWith(PHOTO_PREFIX) || t.startsWith(PHOTOS_PREFIX); }
+function photoIdsOf(text) {
+  const t = String(text || "");
+  if (t.startsWith(PHOTOS_PREFIX)) return t.slice(PHOTOS_PREFIX.length).split(",").filter(Boolean);
+  if (t.startsWith(PHOTO_PREFIX)) return [t.slice(PHOTO_PREFIX.length)];
+  return [];
+}
 const GAME_PREFIX = "::game::";
 function isGame(text) { return String(text || "").startsWith(GAME_PREFIX); }
 const gameStates = new Map(); // gameId -> game
@@ -1549,7 +1675,7 @@ function msgPreview(m) {
   if (isSticker(m.text)) return "貼圖 " + m.text.slice(STICKER_PREFIX.length);
   if (isLocation(m.text)) return "📍 位置";
   if (isVoice(m.text)) return "🎙 語音訊息" + (m.transcript ? "：" + m.transcript : "");
-  if (isPhoto(m.text)) return "🖼 照片";
+  if (isPhoto(m.text)) { const n = photoIdsOf(m.text).length; return n > 1 ? "🖼 " + n + " 張照片" : "🖼 照片"; }
   if (isGame(m.text)) return "🎮 井字遊戲";
   if (isRps(m.text)) return "✊ 猜拳對戰";
   if (isMemory(m.text)) return "🃏 記憶翻牌";
@@ -1680,7 +1806,7 @@ function buildRow(m, grouped) {
         : isSticker(m.reply_text || "") ? "貼圖 " + m.reply_text.slice(STICKER_PREFIX.length)
         : isLocation(m.reply_text || "") ? "📍 位置"
         : isVoice(m.reply_text || "") ? "🎙 語音訊息"
-        : isPhoto(m.reply_text || "") ? "🖼 照片"
+        : isPhoto(m.reply_text || "") ? (photoIdsOf(m.reply_text).length > 1 ? "🖼 " + photoIdsOf(m.reply_text).length + " 張照片" : "🖼 照片")
         : (m.reply_text || "")));
     q.onclick = () => jumpToMessage(m.reply_to);
     row.appendChild(q);
@@ -1761,18 +1887,44 @@ function buildRow(m, grouped) {
     if (!memStates.has(mid)) fetchMemory(mid).then(() => paintMemory(body, mid));
   } else if (isPhoto(m.text)) {
     body.className = "bubble photoBubble";
-    const pid = m.text.slice(PHOTO_PREFIX.length);
+    const pids = photoIdsOf(m.text);
     const expired = Date.now() - m.ts > 7 * 24 * 3600 * 1000;
-    const img = document.createElement("img");
-    img.alt = m.name + " 傳的照片";
-    img.loading = "lazy";
-    body.appendChild(img);
-    img.addEventListener("load", () => { if (img.naturalWidth && img.naturalHeight) img.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight; }, { once: true });
-    loadPhoto(pid, img, body, expired);
-    img.onclick = (e) => {
-      e.stopPropagation();
-      if (img.src) { $("photoViewerImg").src = img.src; openPhotoViewer(); }
-    };
+    if (pids.length <= 1) {
+      const img = document.createElement("img");
+      img.alt = m.name + " 傳的照片";
+      img.loading = "lazy";
+      body.appendChild(img);
+      img.addEventListener("load", () => { if (img.naturalWidth && img.naturalHeight) img.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight; }, { once: true });
+      loadPhoto(pids[0], img, body, expired);
+      img.onclick = (e) => {
+        e.stopPropagation();
+        if (img.src) openPhotoViewer(pids, 0);
+      };
+    } else {
+      const grid = document.createElement("div");
+      grid.className = "photoGrid" + (pids.length === 2 ? " n2" : "");
+      pids.forEach((pid, idx) => {
+        const cell = document.createElement("div");
+        cell.className = "photoCell";
+        cell.dataset.expiredText = "已過期";
+        const img = document.createElement("img");
+        img.alt = m.name + " 傳的照片 " + (idx + 1) + "/" + pids.length;
+        img.loading = "lazy";
+        cell.appendChild(img);
+        grid.appendChild(cell);
+        loadPhoto(pid, img, cell, expired);
+        img.onclick = (e) => {
+          e.stopPropagation();
+          if (img.src) openPhotoViewer(pids, idx);
+        };
+      });
+      body.appendChild(grid);
+      const dl = document.createElement("button");
+      dl.className = "photoDlAll";
+      dl.textContent = "⬇ 下載全部 " + pids.length + " 張";
+      dl.onclick = (e) => { e.stopPropagation(); downloadPhotos(pids); };
+      body.appendChild(dl);
+    }
   } else if (isLocation(m.text)) {
     body.className = "bubble locBubble";
     const coords = m.text.slice(LOCATION_PREFIX.length);
@@ -1940,12 +2092,16 @@ function openMsgMenu(m) {
   $("msgMenuRecall").classList.toggle("hidden", m.name !== name);
   $("msgMenuPin").querySelector("span").textContent =
     pinnedIds.includes(m.id) ? "取消置頂" : "置頂訊息";
-  $("msgMenuFeature").classList.toggle("hidden", !isPhoto(m.text));
-  if (isPhoto(m.text)) {
+  const pids = photoIdsOf(m.text);
+  $("msgMenuFeature").classList.toggle("hidden", !(pids.length === 1 && m.text.startsWith(PHOTO_PREFIX)));
+  if (pids.length === 1) {
     $("msgMenuFeature").querySelector("span").textContent =
-      featuredIds.includes(m.text.slice(PHOTO_PREFIX.length))
-        ? "取消精選" : "精選照片（永久保留）";
+      featuredIds.includes(pids[0]) ? "取消精選" : "精選照片（永久保留）";
   }
+  $("msgMenuDownload").classList.toggle("hidden", !pids.length);
+  $("msgMenuShare").classList.toggle("hidden", !pids.length);
+  $("msgMenuDownloadAll").classList.toggle("hidden", pids.length <= 1);
+  if (pids.length > 1) $("msgMenuDownloadAll").querySelector("span").textContent = "下載全部 " + pids.length + " 張圖片";
   $("msgMenu").classList.remove("hidden");
 }
 function closeMsgMenu() { menuMsg = null; $("msgMenu").classList.add("hidden"); }
@@ -1970,7 +2126,7 @@ function speakMessage(m, el) {
   const text = isSticker(m.text) ? m.name + "傳了一個貼圖"
     : isLocation(m.text) ? m.name + "分享了位置"
     : isVoice(m.text) ? (m.transcript ? (m.name === name ? "" : m.name + "說：") + m.transcript : m.name + "傳了一則語音訊息")
-    : isPhoto(m.text) ? m.name + "傳了一張照片"
+    : isPhoto(m.text) ? m.name + "傳了" + (photoIdsOf(m.text).length > 1 ? photoIdsOf(m.text).length + "張照片" : "一張照片")
     : isGame(m.text) ? gameAnnounce(gameStates.get(m.text.slice(GAME_PREFIX.length)))
     : isRps(m.text) ? rpsAnnounce(rpsStates.get(m.text.slice(RPS_PREFIX.length)))
     : isMemory(m.text) ? memAnnounce(memStates.get(m.text.slice(MEM_PREFIX.length)))
@@ -2902,7 +3058,7 @@ async function loadPhoto(pid, img, body, expired) {
     img.remove();
     const div = document.createElement("div");
     div.className = "photoExpired";
-    div.textContent = "🖼 照片已過期（只保留 7 天，精選照片永久保留）";
+    div.textContent = body.dataset.expiredText || "🖼 照片已過期（只保留 7 天，精選照片永久保留）";
     body.appendChild(div);
   }
 }
@@ -2912,33 +3068,137 @@ async function refreshFeaturedIds() {
     if (r.ok) featuredIds = ((await r.json()).featured || []).map((f) => f.photoId);
   } catch (e) { /* 忽略 */ }
 }
-// 照片上傳：壓縮 1600px JPEG（canvas 重繪自動清除 EXIF 位置）
-async function sendPhoto(file) {
+// 照片上傳：壓縮 1600px JPEG（canvas 重繪自動清除 EXIF 位置）；可多選，同批一則訊息
+async function compressPhoto(file) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bmp.width * scale);
+  canvas.height = Math.round(bmp.height * scale);
+  canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+  const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.82));
+  if (!blob) throw new Error("轉換失敗");
+  return blob;
+}
+async function sendPhotos(files) {
+  const list = [...files].slice(0, 20);
+  if (files.length > 20) alert("一次最多傳 20 張，先傳前 20 張。");
   try {
-    const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.round(bmp.width * scale);
-    canvas.height = Math.round(bmp.height * scale);
-    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
-    const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.82));
-    if (!blob) throw new Error("轉換失敗");
-    const r = await fetch(api + "/photo", { method: "POST", headers: authHeaders(), body: blob });
+    if (list.length === 1) {
+      const blob = await compressPhoto(list[0]);
+      const r = await fetch(api + "/photo", { method: "POST", headers: authHeaders(), body: blob });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || "上傳失敗");
+      ingest(d.message, { scroll: true });
+      return;
+    }
+    const pids = [];
+    let failed = 0;
+    for (const f of list) {
+      try {
+        const blob = await compressPhoto(f);
+        const r = await fetch(api + "/photo?batch=1", { method: "POST", headers: authHeaders(), body: blob });
+        const d = await r.json();
+        if (!r.ok || !d.pid) throw new Error(d.error || "上傳失敗");
+        pids.push(d.pid);
+      } catch (e) { failed++; }
+    }
+    if (!pids.length) throw new Error("全部上傳失敗");
+    const r = await fetch(api + "/photos", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), ids: pids,
+        pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }) });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || "上傳失敗");
+    if (!r.ok) throw new Error(d.error || "送出失敗");
     ingest(d.message, { scroll: true });
+    if (failed) alert(failed + " 張上傳失敗，其餘 " + pids.length + " 張已送出。");
   } catch (e) { alert("照片傳送失敗：" + (e && e.message ? e.message : e)); }
 }
 $("photoInput").addEventListener("change", (e) => {
-  const f = e.target.files && e.target.files[0];
+  const files = e.target.files ? [...e.target.files] : [];
   e.target.value = "";
-  if (f) sendPhoto(f);
+  if (files.length) sendPhotos(files);
 });
+// 下載/分享圖片（長按選單與大圖工具列共用；分享走 Web Share，可選 LINE）
+async function photoBlob(pid) {
+  if (photoUrlCache.has(pid)) {
+    const r = await fetch(photoUrlCache.get(pid));
+    if (r.ok) return r.blob();
+  }
+  const r = await fetch(api + "/photo?id=" + encodeURIComponent(pid), { headers: authHeaders() });
+  if (!r.ok) throw new Error("照片已過期");
+  const blob = await r.blob();
+  photoUrlCache.set(pid, URL.createObjectURL(blob));
+  return blob;
+}
+async function downloadPhotos(pids) {
+  let failed = 0;
+  for (let i = 0; i < pids.length; i++) {
+    try {
+      const blob = await photoBlob(pids[i]);
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "jiahua-" + pids[i] + ".jpg";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      if (i < pids.length - 1) await new Promise((res) => setTimeout(res, 350));
+    } catch (e) { failed++; }
+  }
+  if (failed) alert(failed + " 張下載失敗（可能已過期，只保留 7 天）。");
+}
+async function sharePhotos(pids) {
+  try {
+    const files = [];
+    for (const pid of pids) {
+      files.push(new File([await photoBlob(pid)], "jiahua-" + pid + ".jpg", { type: "image/jpeg" }));
+    }
+    if (navigator.canShare && navigator.canShare({ files })) {
+      await navigator.share({ files, title: "佳話照片" });
+      return;
+    }
+    throw new Error("unsupported");
+  } catch (e) {
+    if (e && e.name === "AbortError") return; // 使用者取消分享
+    alert("這台裝置不支援直接分享圖片，改為下載。");
+    downloadPhotos(pids);
+  }
+}
 // 照片檢視：雙指縮放/拖曳只放大照片本身，不放大介面；雙擊切換、單擊關閉（放大時單擊先還原）
 let pvScale = 1, pvX = 0, pvY = 0;
+let pvList = [], pvIndex = 0; // 同批照片清單與目前張數（左右切換）
 function pvApply() { $("photoViewerImg").style.transform = "translate(" + pvX + "px," + pvY + "px) scale(" + pvScale + ")"; }
 function pvReset() { pvScale = 1; pvX = 0; pvY = 0; pvApply(); }
-function openPhotoViewer() { pvReset(); $("photoViewer").classList.remove("hidden"); }
+async function pvShow() {
+  pvReset();
+  const pid = pvList[pvIndex];
+  $("pvCount").textContent = pvList.length > 1 ? (pvIndex + 1) + " / " + pvList.length : "";
+  $("pvPrev").style.visibility = pvIndex > 0 ? "visible" : "hidden";
+  $("pvNext").style.visibility = pvIndex < pvList.length - 1 ? "visible" : "hidden";
+  if (!pid) return;
+  if (photoUrlCache.has(pid)) { $("photoViewerImg").src = photoUrlCache.get(pid); return; }
+  try { $("photoViewerImg").src = URL.createObjectURL(await photoBlob(pid)); }
+  catch (e) { alert("照片已過期（只保留 7 天）"); }
+}
+function pvNav(step) {
+  const next = pvIndex + step;
+  if (next < 0 || next >= pvList.length) return;
+  pvIndex = next;
+  pvShow();
+}
+function openPhotoViewer(pids, index) {
+  if (Array.isArray(pids) && pids.length) { pvList = pids; pvIndex = index || 0; }
+  else { pvList = []; pvIndex = 0; $("pvCount").textContent = ""; $("pvPrev").style.visibility = "hidden"; $("pvNext").style.visibility = "hidden"; }
+  pvReset();
+  $("photoViewer").classList.remove("hidden");
+  if (pvList.length) pvShow();
+}
+$("pvPrev").onclick = (e) => { e.stopPropagation(); pvNav(-1); };
+$("pvNext").onclick = (e) => { e.stopPropagation(); pvNav(1); };
+$("pvDownload").onclick = (e) => { e.stopPropagation(); if (pvList[pvIndex]) downloadPhotos([pvList[pvIndex]]); };
+$("pvShare").onclick = (e) => { e.stopPropagation(); if (pvList[pvIndex]) sharePhotos([pvList[pvIndex]]); };
+$("pvBar").addEventListener("pointerdown", (e) => e.stopPropagation());
 function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(); }
 (function initPhotoViewerGestures() {
   const viewer = $("photoViewer"), img = $("photoViewerImg");
@@ -2978,6 +3238,12 @@ function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(
     const wasSingle = pointers.size === 1;
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinchDist = 0;
+    // 未放大時左右滑切換同批照片
+    if (wasSingle && moved && pvScale <= 1.05 && pvList.length > 1 &&
+        Math.abs(e.clientX - downX) > 60 && Math.abs(e.clientY - downY) < 80) {
+      pvNav(e.clientX < downX ? 1 : -1);
+      return;
+    }
     if (!wasSingle || moved || Date.now() - downAt > 350) return;
     const now = Date.now();
     if (now - lastTapAt < 300) { // 雙擊：放大/還原切換
@@ -3086,10 +3352,13 @@ $("msgMenuPin").onclick = async () => {
   if (!r.ok) alert(d.error || "置頂失敗");
   refreshPins();
 };
+$("msgMenuDownload").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) downloadPhotos(photoIdsOf(m.text).slice(0, 1)); };
+$("msgMenuShare").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) sharePhotos(photoIdsOf(m.text)); };
+$("msgMenuDownloadAll").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) downloadPhotos(photoIdsOf(m.text)); };
 $("msgMenuFeature").onclick = async () => {
   const m = menuMsg; closeMsgMenu();
   if (!m || !isPhoto(m.text)) return;
-  const pid = m.text.slice(PHOTO_PREFIX.length);
+  const pid = photoIdsOf(m.text)[0];
   const on = !featuredIds.includes(pid);
   const r = await fetch(api + "/photo/feature", { method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -3131,36 +3400,64 @@ async function refreshPins() {
   } catch (e) { /* 忽略 */ }
 }
 setInterval(refreshPins, 15000);
-// 待辦清單
-async function refreshTodos() {
+// 待辦清單（負責人篩選；新增日期預設明日上午 10 點）
+let allTodos = [], todoFilter = "全部";
+function setTodoDueDefault() {
+  const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0);
+  const pad = (n) => String(n).padStart(2, "0");
+  $("todoDue").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T10:00";
+}
+function renderTodoFilter() {
+  const box = $("todoFilter");
+  box.textContent = "";
+  const names = ["全部", "全家", ...members.filter((n) => n !== "全家")];
+  if (!names.includes(todoFilter)) todoFilter = "全部";
+  for (const n of names) {
+    const b = document.createElement("button");
+    b.textContent = n;
+    b.className = n === todoFilter ? "sel" : "";
+    b.onclick = () => { todoFilter = n; renderTodoFilter(); renderTodoList(); };
+    box.appendChild(b);
+  }
+}
+function renderTodoList() {
   const list = $("todoList");
+  list.textContent = "";
+  const todos = todoFilter === "全部" ? allTodos
+    : allTodos.filter((t) => (t.assignee || "全家") === todoFilter);
+  if (!todos.length) {
+    list.innerHTML = '<p class="hint">' + (todoFilter === "全部" ? "清單是空的，加入第一項吧。" : todoFilter + "目前沒有待辦。") + '</p>';
+    return;
+  }
+  for (const t of todos) {
+    const div = document.createElement("div");
+    div.className = "todoItem" + (t.done ? " done" : "");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = t.done;
+    cb.onchange = async () => { await todoAction({ action: "toggle", id: t.id }); refreshTodos(); loadCalendar(); };
+    const mid = document.createElement("div");
+    mid.className = "tTitle";
+    const title = document.createElement("div");
+    title.textContent = (t.cat === "購物" ? "🛒 " : "✅ ") + t.title;
+    const meta = document.createElement("div");
+    meta.className = "tMeta";
+    meta.textContent = "負責：" + (t.assignee || "全家") + " · " + t.createdBy + " 加入" +
+      (t.dueAt ? " · 到期 " + fmtDay(t.dueAt) + " " + fmtTime(t.dueAt) : "");
+    mid.appendChild(title); mid.appendChild(meta);
+    const del = document.createElement("button");
+    del.textContent = "刪除";
+    del.onclick = async () => { await todoAction({ action: "delete", id: t.id }); refreshTodos(); loadCalendar(); };
+    div.appendChild(cb); div.appendChild(mid); div.appendChild(del);
+    list.appendChild(div);
+  }
+}
+async function refreshTodos() {
   try {
     const r = await fetch(api + "/todos", { headers: authHeaders() });
-    const todos = r.ok ? ((await r.json()).todos || []) : [];
-    list.textContent = "";
-    if (!todos.length) { list.innerHTML = '<p class="hint">清單是空的，加入第一項吧。</p>'; return; }
-    for (const t of todos) {
-      const div = document.createElement("div");
-      div.className = "todoItem" + (t.done ? " done" : "");
-      const cb = document.createElement("input");
-      cb.type = "checkbox"; cb.checked = t.done;
-      cb.onchange = async () => { await todoAction({ action: "toggle", id: t.id }); refreshTodos(); };
-      const mid = document.createElement("div");
-      mid.className = "tTitle";
-      const title = document.createElement("div");
-      title.textContent = (t.cat === "購物" ? "🛒 " : "✅ ") + t.title;
-      const meta = document.createElement("div");
-      meta.className = "tMeta";
-      meta.textContent = "負責：" + (t.assignee || "全家") + " · " + t.createdBy + " 加入" +
-        (t.dueAt ? " · 到期 " + fmtDay(t.dueAt) + " " + fmtTime(t.dueAt) : "");
-      mid.appendChild(title); mid.appendChild(meta);
-      const del = document.createElement("button");
-      del.textContent = "刪除";
-      del.onclick = async () => { await todoAction({ action: "delete", id: t.id }); refreshTodos(); };
-      div.appendChild(cb); div.appendChild(mid); div.appendChild(del);
-      list.appendChild(div);
-    }
-  } catch (e) { list.textContent = "載入失敗"; }
+    allTodos = r.ok ? ((await r.json()).todos || []) : [];
+    renderTodoFilter();
+    renderTodoList();
+  } catch (e) { $("todoList").textContent = "載入失敗"; }
 }
 async function todoAction(payload) {
   await fetch(api + "/todos", { method: "POST",
@@ -3174,6 +3471,7 @@ $("todoBtn").onclick = () => {
   for (const n of ["全家", ...members]) {
     const o = document.createElement("option"); o.textContent = n; sel.appendChild(o);
   }
+  setTodoDueDefault();
   $("todoSheet").classList.remove("hidden");
   refreshTodos();
 };
@@ -3183,24 +3481,12 @@ $("todoAdd").onclick = async () => {
   const dueVal = $("todoDue").value;
   await todoAction({ action: "add", title, cat: $("todoCat").value,
     assignee: $("todoAssignee").value, dueAt: dueVal ? new Date(dueVal).getTime() : null });
-  $("todoTitle").value = ""; $("todoDue").value = "";
+  $("todoTitle").value = "";
+  setTodoDueDefault();
   refreshTodos();
+  loadCalendar();
 };
 $("todoClose").onclick = () => $("todoSheet").classList.add("hidden");
-// 到家／離家一鍵通知
-async function sendHomeStatus(status) {
-  $("menuPanel").classList.add("hidden");
-  try {
-    const r = await fetch(api + "/home", { method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth(), status,
-        pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }) });
-    const d = await r.json();
-    if (r.ok && d.message) ingest(d.message, { scroll: true });
-  } catch (e) { alert("通知失敗，請再試一次"); }
-}
-$("homeBtn").onclick = () => sendHomeStatus("home");
-$("awayBtn").onclick = () => sendHomeStatus("away");
 // 視訊鈴聲（WebAudio 合成，跟新訊息音效開關連動）
 let ringTimer = null;
 function ringTone(freq, at, dur) {
@@ -3432,20 +3718,21 @@ function calTimeLabel(e) {
   const d = new Date(e.start_ts);
   return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
 }
-function calRange() {
-  const v = calView || new Date();
-  const from = new Date(v.getFullYear(), v.getMonth(), 1).getTime() - 7 * 86400000;
-  const to = new Date(v.getFullYear(), v.getMonth() + 1, 1).getTime() + 7 * 86400000;
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  return { from: Math.min(from, today.getTime()), to: Math.max(to, today.getTime() + 86400000) };
+function calRange() { // 前後各半年
+  const t = new Date();
+  return { from: new Date(t.getFullYear(), t.getMonth() - 6, 1).getTime(),
+           to: new Date(t.getFullYear(), t.getMonth() + 7, 1).getTime() };
 }
+let calLoadedAt = 0;
 async function loadCalendar() {
-  try {
-    const r0 = calRange();
-    const r = await fetch(api + "/calendar?from=" + r0.from + "&to=" + r0.to, { headers: authHeaders() });
-    const d = await r.json();
-    if (r.ok) calEvents = d.events || [];
-  } catch (e) { /* 離線就維持舊資料 */ }
+  if (Date.now() - calLoadedAt > 5 * 60 * 1000) { // 半年資料快取 5 分鐘，翻月不重抓
+    try {
+      const r0 = calRange();
+      const r = await fetch(api + "/calendar?from=" + r0.from + "&to=" + r0.to, { headers: authHeaders() });
+      const d = await r.json();
+      if (r.ok) { calEvents = d.events || []; calLoadedAt = Date.now(); }
+    } catch (e) { /* 離線就維持舊資料 */ }
+  }
   try {
     const r = await fetch(api + "/todos", { headers: authHeaders() });
     if (r.ok) todayTodos = ((await r.json()).todos || []).filter((t) => !t.done && t.dueAt);
@@ -3483,6 +3770,12 @@ function calEventDays(e) { // 事件涵蓋的日期（本地午夜時間戳陣�
   for (let t = d.getTime(); t <= last.getTime() && days.length < 62; t += 86400000) days.push(t);
   return days;
 }
+function showTodoPop(t, dayTs) {
+  $("calPopTitle").textContent = "✓ " + t.title;
+  $("calPopTime").textContent = "🕐 到期 " + calDayLabel(new Date(dayTs)) + " " + fmtTime(t.dueAt);
+  $("calPopLoc").textContent = "👤 負責：" + (t.assignee || "全家");
+  $("calPop").classList.remove("hidden");
+}
 function showCalPop(e, dayTs) {
   $("calPopTitle").textContent = e.title;
   const days = calEventDays(e);
@@ -3498,9 +3791,13 @@ function showCalPop(e, dayTs) {
 $("calPopClose").onclick = () => $("calPop").classList.add("hidden");
 $("calPop").addEventListener("click", (ev) => { if (ev.target === $("calPop")) $("calPop").classList.add("hidden"); });
 function renderCalendar() {
-  if (!calView) { const t = new Date(); calView = new Date(t.getFullYear(), t.getMonth(), 1); }
+  const today0 = new Date();
+  if (!calView) { calView = new Date(today0.getFullYear(), today0.getMonth(), 1); }
   if (!calSel) { const t = new Date(); calSel = new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
   $("calMonthTitle").textContent = calView.getFullYear() + " 年 " + (calView.getMonth() + 1) + " 月";
+  const off = (calView.getFullYear() - today0.getFullYear()) * 12 + (calView.getMonth() - today0.getMonth());
+  $("calPrev").disabled = off <= -6;
+  $("calNext").disabled = off >= 6;
   const grid = $("calGrid"); grid.textContent = "";
   const first = new Date(calView.getFullYear(), calView.getMonth(), 1);
   const start = new Date(first); start.setDate(1 - first.getDay());
@@ -3510,6 +3807,7 @@ function renderCalendar() {
     const dayStart = d.getTime(), dayEnd = dayStart + 86400000;
     const evs = calEvents.filter((e) => e.start_ts < dayEnd && e.end_ts > dayStart)
       .sort((a, b) => (calEventDays(b).length - calEventDays(a).length) || (a.start_ts - b.start_ts));
+    const dayTodos = todayTodos.filter((t) => t.dueAt >= dayStart && t.dueAt < dayEnd);
     const cell = document.createElement("button");
     cell.className = "calCell" + (d.getMonth() !== calView.getMonth() ? " other" : "")
       + (dayStart === today.getTime() ? " today" : "")
@@ -3533,21 +3831,33 @@ function renderCalendar() {
       chip.onclick = (ev) => { ev.stopPropagation(); calSel = new Date(d); renderCalendar(); showCalPop(e, dayStart); };
       cell.appendChild(chip);
     }
-    if (evs.length > 3) {
+    const todoSlots = Math.max(0, 3 - Math.min(evs.length, 3));
+    for (const t of dayTodos.slice(0, todoSlots)) {
+      const chip = document.createElement("span");
+      chip.className = "calChip todo";
+      chip.textContent = "✓ " + t.title;
+      chip.onclick = (ev) => { ev.stopPropagation(); calSel = new Date(d); renderCalendar(); showTodoPop(t, dayStart); };
+      cell.appendChild(chip);
+    }
+    const hiddenCount = (evs.length - Math.min(evs.length, 3)) + (dayTodos.length - Math.min(dayTodos.length, todoSlots));
+    if (hiddenCount > 0) {
       const more = document.createElement("span"); more.className = "calMore";
-      more.textContent = "+" + (evs.length - 3);
+      more.textContent = "+" + hiddenCount;
       cell.appendChild(more);
     }
-    cell.onclick = () => { calSel = new Date(d); renderCalendar(); if (evs.length) showCalPop(evs[0], dayStart); };
+    cell.onclick = () => { calSel = new Date(d); renderCalendar();
+      if (evs.length) showCalPop(evs[0], dayStart);
+      else if (dayTodos.length) showTodoPop(dayTodos[0], dayStart); };
     grid.appendChild(cell);
   }
   const list = $("calList"); list.textContent = "";
   const h = document.createElement("div"); h.className = "calDay";
-  h.textContent = calDayLabel(calSel) + " 的行程"; list.appendChild(h);
+  h.textContent = calDayLabel(calSel) + " 的行程與待辦"; list.appendChild(h);
   const dayStart = calSel.getTime(), dayEnd = dayStart + 86400000;
   const evs = calEvents.filter((e) => e.start_ts < dayEnd && e.end_ts > dayStart);
-  if (!evs.length) {
-    const p = document.createElement("p"); p.className = "hint"; p.textContent = "這天沒有行程。";
+  const selTodos = todayTodos.filter((t) => t.dueAt >= dayStart && t.dueAt < dayEnd);
+  if (!evs.length && !selTodos.length) {
+    const p = document.createElement("p"); p.className = "hint"; p.textContent = "這天沒有行程或待辦。";
     list.appendChild(p);
   }
   for (const e of evs) {
@@ -3571,22 +3881,24 @@ function renderCalendar() {
     }
     list.appendChild(row);
   }
+  for (const t of selTodos) {
+    const row = document.createElement("div"); row.className = "calEvent";
+    const time = document.createElement("span"); time.className = "calTime"; time.textContent = "✓ " + fmtTime(t.dueAt);
+    const title = document.createElement("span"); title.className = "calTitle";
+    title.textContent = t.title + "（負責：" + (t.assignee || "全家") + "）";
+    row.style.borderLeft = "4px solid #a9c49b"; row.style.paddingLeft = "8px";
+    row.append(time, title);
+    row.onclick = () => showTodoPop(t, dayStart);
+    list.appendChild(row);
+  }
 }
-$("calPrev").onclick = () => { calView = new Date(calView.getFullYear(), calView.getMonth() - 1, 1); renderCalendar(); loadCalendar(); };
-$("calNext").onclick = () => { calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1); renderCalendar(); loadCalendar(); };
+function calMonthOffset() { // 目前檢視月份與本月差幾個月
+  const t = new Date();
+  return (calView.getFullYear() - t.getFullYear()) * 12 + (calView.getMonth() - t.getMonth());
+}
+$("calPrev").onclick = () => { if (calMonthOffset() <= -6) return; calView = new Date(calView.getFullYear(), calView.getMonth() - 1, 1); renderCalendar(); loadCalendar(); };
+$("calNext").onclick = () => { if (calMonthOffset() >= 6) return; calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1); renderCalendar(); loadCalendar(); };
 $("calTodayBtn").onclick = () => { const t = new Date(); calView = new Date(t.getFullYear(), t.getMonth(), 1); calSel = new Date(t.getFullYear(), t.getMonth(), t.getDate()); renderCalendar(); loadCalendar(); };
-$("calAdd").onclick = async () => {
-  const title = $("calNewTitle").value.trim(); if (!title) return;
-  const timeVal = $("calNewTime").value;
-  let startTs = calSel.getTime(), allDay = 1;
-  if (timeVal) { const [hh, mm] = timeVal.split(":").map(Number); startTs += hh * 3600000 + mm * 60000; allDay = 0; }
-  await fetch(api + "/calendar", { method: "POST", headers: authHeaders(),
-    body: JSON.stringify({ action: "add", title, start_ts: startTs,
-      end_ts: startTs + (allDay ? 86400000 : 3600000), all_day: allDay,
-      location: $("calNewLoc").value.trim() }) }).catch(() => {});
-  $("calNewTitle").value = ""; $("calNewLoc").value = ""; $("calNewTime").value = "";
-  loadCalendar();
-};
 $("calBtn").onclick = () => { $("menuPanel").classList.add("hidden"); $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
 $("calClose").onclick = () => $("calSheet").classList.add("hidden");
 $("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
@@ -4048,6 +4360,7 @@ function showSkeleton() {
 function enterChat(data) {
   name = data.name || "家人"; localStorage.setItem("fc_name", name);
   $("who").textContent = name;
+  if (typeof FAMILY_AVATARS !== "undefined" && FAMILY_AVATARS[name]) $("headImg").src = FAMILY_AVATARS[name];
   $("login").classList.add("hidden");
   $("chatHead").classList.remove("hidden");
   renderPresence();
