@@ -465,9 +465,24 @@
   .calNav button { padding: 6px 12px; background: var(--peach); color: var(--accent-dark); box-shadow: none; }
   .calWeek, .calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
   .calWeek div { text-align: center; font-size: 13px; color: var(--muted); padding: 4px 0; }
-  .calCell { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px;
-    background: var(--card); color: var(--ink); box-shadow: none; font-size: 15px; padding: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .calCell { position: relative; min-height: 64px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--ink); box-shadow: none; font-size: 14px; padding: 3px 2px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 2px; overflow: hidden; text-align: left; }
+  .calCell .calNum { text-align: center; line-height: 1.2; }
+  .calChip { font-size: 10px; line-height: 1.35; padding: 1px 4px; border-radius: 4px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calChip.span { margin: 0 -3px; border-radius: 0; min-height: 15px; }
+  .calChip.spanStart { border-radius: 4px 0 0 4px; margin-left: 0; }
+  .calChip.spanEnd { border-radius: 0 4px 4px 0; margin-right: 0; }
+  .calChip.spanStart.spanEnd { border-radius: 4px; margin: 0; }
+  .calMore { font-size: 10px; color: var(--muted); text-align: center; line-height: 1.3; }
+  #calPop { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 60;
+    display: flex; align-items: center; justify-content: center; padding: 20px; }
+  #calPop .calPopCard { background: var(--card); color: var(--ink); border-radius: 14px;
+    padding: 18px; max-width: 340px; width: 100%; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  #calPop .calPopCard h3 { margin: 0 0 8px; font-size: 17px; }
+  #calPop .calPopCard p { margin: 4px 0; font-size: 14px; color: var(--muted); }
+  #calPop .calPopCard button { width: 100%; margin-top: 14px; }
   .calCell.other { opacity: .35; }
   .calCell.today { border-color: var(--accent); font-weight: 700; color: var(--accent-dark); }
   .calCell.sel { background: var(--peach); border-color: var(--accent); }
@@ -655,7 +670,7 @@
     <button id="alertBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>家裡警報</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v12</div>
+    <div class="versionTag">佳話 v13</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
@@ -768,8 +783,17 @@
       <details>
         <summary>✅ 待辦清單與置頂</summary>
         <div class="body">
-          頂列待辦圖示：分購物／待辦、可指定負責人、填到期時間；到期當天頂部置頂顯示，前一天晚上系統通知＋推播，打勾完成。<br>
+          頂列待辦圖示：分購物／待辦、可指定負責人、填到期時間；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，置頂當日有效、隔天自動取消，打勾完成。<br>
           長按訊息選「置頂訊息」，上方常駐顯示（最多 3 則），點置頂跳到原訊息。
+        </div>
+      </details>
+      <details>
+        <summary>📅 家庭行事曆</summary>
+        <div class="body">
+          ☰ 選單「家庭行事曆」看月曆，事件直接寫在日期格子裡，不同事件不同顏色；多日行程會跨格子連成橫條。<br>
+          點事件或日期跳出小視窗看完整標題、時間、地點；格子塞不下會顯示 +N，點那天在下方看全部。<br>
+          行事曆每天早上從 Google「我們的行事曆」同步進來；佳話內新增的行程只存在佳話，不會寫回 Google。<br>
+          警報與即時截圖歷史（僅爸爸）最新在最上面。車道警報連拍 3 張（間隔 2 秒），只推播一次，歷史三張都留。
         </div>
       </details>
       <details>
@@ -810,7 +834,7 @@
         <div class="body">
           ☰ 選單開關背景推播和新訊息音效。iPhone 要先「加入主畫面」再從圖示開啟，推播才會動。<br>
           指紋／臉部登入：登入頁下方「首次使用指紋登入」註冊一次，之後按指紋就進。<br>新家人加入：登入頁「新家人註冊」填名字、自設密碼、家庭邀請碼並選頭像（邀請碼由爸爸在 ☰ 成員管理設定、用一次就失效，成員管理只有爸爸看得到）。<br>平板免密碼：爸爸在平板的成員管理啟用後，登入頁出現家人頭像，小孩點頭像直接進，爸爸媽媽仍要密碼。<br>
-          閒置 1 小時自動登出，操作會自動續期。
+          爸爸、媽媽不會閒置登出，一直保持登入（手動登出照常）；小孩閒置 1 小時自動登出，操作會自動續期。登出後推播和來電通知照樣收到。
         </div>
       </details>
       <details>
@@ -834,7 +858,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v12</div>
+      <div class="versionTag">佳話 v13</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -922,6 +946,10 @@
       </div>
       <button id="calClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
+  </div>
+  <div id="calPop" class="hidden" role="dialog" aria-label="行程內容">
+    <div class="calPopCard"><h3 id="calPopTitle"></h3><p id="calPopTime"></p><p id="calPopLoc"></p>
+    <button id="calPopClose">關閉</button></div>
   </div>
   <div id="gameSheet" class="sheetOverlay hidden" role="dialog" aria-label="遊戲選單">
     <div class="sheet">
@@ -1011,6 +1039,7 @@ let sessionToken = ""; // 登入後後端發的 session token
 let sessionExpiresAt = 0; // session 到期時間（ms）
 let pollTimer = null;
 const IDLE_MS = 3600 * 1000; // 閒置計時：連續 1 小時沒操作才登出，有操作就延長
+const isParent = () => ["爸爸", "媽媽"].includes(name || localStorage.getItem("fc_name") || ""); // 爸爸媽媽不閒置登出
 let lastActivityAt = 0; // 最後一次操作時間
 let lastRenewAt = 0; // 最後一次向後端續期時間（節流，避免一直打 API）
 // 自動登入：session 存 localStorage，閒置未滿 1 小時重開/點推播進來直接進聊天室
@@ -1036,7 +1065,7 @@ function loadSession() {
   const expires = Number(localStorage.getItem("fc_session_expires") || 0);
   const lastAct = Number(localStorage.getItem("fc_last_activity") || 0);
   // session 過期，或連續閒置滿 1 小時，就不自動登入
-  if (!token || !expires || expires <= Date.now() || (lastAct && Date.now() - lastAct >= IDLE_MS)) {
+  if (!token || !expires || expires <= Date.now() || (!isParent() && lastAct && Date.now() - lastAct >= IDLE_MS)) {
     clearSession(); return false;
   }
   sessionToken = token; sessionExpiresAt = expires;
@@ -1075,7 +1104,7 @@ function markActivity() {
 document.addEventListener("scroll", markActivity, { passive: true, capture: true });
 // 閒置檢查：每 30 秒看一次，連續 1 小時沒操作就登出（頁面開著輪詢也不算操作）
 setInterval(() => {
-  if (sessionToken && lastActivityAt && Date.now() - lastActivityAt >= IDLE_MS) {
+  if (sessionToken && !isParent() && lastActivityAt && Date.now() - lastActivityAt >= IDLE_MS) {
     const token = sessionToken;
     expireToLogin("閒置超過 1 小時，已自動登出，請重新登入");
     fetch(api + "/logout", {
@@ -3437,6 +3466,37 @@ function renderCalBanner() {
   $("calBannerText").textContent = parts.join("；");
   $("calBanner").classList.remove("hidden");
 }
+const CAL_COLORS = [
+  ["#f3d9cf", "#8a3b22"], ["#d9e6d0", "#3f5a2e"], ["#d3e0ee", "#2e4a6b"],
+  ["#f0e3c0", "#6b5518"], ["#e6d6ea", "#5a3a6b"], ["#cfe6e0", "#24584c"],
+  ["#f3d3dc", "#7a2e44"], ["#dde3c8", "#4c5527"],
+];
+function calColor(e) {
+  let x = 0; const s = String(e.id || e.title || "");
+  for (let i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) >>> 0;
+  return CAL_COLORS[x % CAL_COLORS.length];
+}
+function calEventDays(e) { // 事件涵蓋的日期（本地午夜時間戳陣列）
+  const days = [];
+  const d = new Date(e.start_ts); d.setHours(0, 0, 0, 0);
+  const last = new Date(Math.max(e.start_ts, e.end_ts - 1)); last.setHours(0, 0, 0, 0);
+  for (let t = d.getTime(); t <= last.getTime() && days.length < 62; t += 86400000) days.push(t);
+  return days;
+}
+function showCalPop(e, dayTs) {
+  $("calPopTitle").textContent = e.title;
+  const days = calEventDays(e);
+  let time = calDayLabel(new Date(dayTs)) + " " + calTimeLabel(e);
+  if (days.length > 1) {
+    const f = (t) => { const d = new Date(t); return (d.getMonth() + 1) + "/" + d.getDate(); };
+    time = f(days[0]) + " ～ " + f(days[days.length - 1]) + (e.all_day ? "（全天）" : " " + calTimeLabel(e) + " 起");
+  }
+  $("calPopTime").textContent = "🕐 " + time;
+  $("calPopLoc").textContent = e.location ? "📍 " + e.location : "";
+  $("calPop").classList.remove("hidden");
+}
+$("calPopClose").onclick = () => $("calPop").classList.add("hidden");
+$("calPop").addEventListener("click", (ev) => { if (ev.target === $("calPop")) $("calPop").classList.add("hidden"); });
 function renderCalendar() {
   if (!calView) { const t = new Date(); calView = new Date(t.getFullYear(), t.getMonth(), 1); }
   if (!calSel) { const t = new Date(); calSel = new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
@@ -3448,15 +3508,37 @@ function renderCalendar() {
   for (let i = 0; i < 42; i++) {
     const d = new Date(start); d.setDate(start.getDate() + i);
     const dayStart = d.getTime(), dayEnd = dayStart + 86400000;
-    const has = calEvents.some((e) => e.start_ts < dayEnd && e.end_ts > dayStart);
+    const evs = calEvents.filter((e) => e.start_ts < dayEnd && e.end_ts > dayStart)
+      .sort((a, b) => (calEventDays(b).length - calEventDays(a).length) || (a.start_ts - b.start_ts));
     const cell = document.createElement("button");
     cell.className = "calCell" + (d.getMonth() !== calView.getMonth() ? " other" : "")
       + (dayStart === today.getTime() ? " today" : "")
       + (dayStart === calSel.getTime() ? " sel" : "");
-    const num = document.createElement("span"); num.textContent = d.getDate();
-    const dot = document.createElement("span"); dot.className = "dot" + (has ? "" : " none");
-    cell.append(num, dot);
-    cell.onclick = () => { calSel = new Date(d); renderCalendar(); };
+    const num = document.createElement("span"); num.className = "calNum"; num.textContent = d.getDate();
+    cell.appendChild(num);
+    for (const e of evs.slice(0, 3)) {
+      const chip = document.createElement("span");
+      const days = calEventDays(e);
+      const [bg, fg] = calColor(e);
+      chip.style.background = bg; chip.style.color = fg;
+      if (days.length > 1) {
+        const isStart = dayStart === days[0] || d.getDay() === 0;
+        const isEnd = dayStart === days[days.length - 1] || d.getDay() === 6;
+        chip.className = "calChip span" + (isStart ? " spanStart" : "") + (isEnd ? " spanEnd" : "");
+        chip.textContent = isStart ? e.title : "\u00a0";
+      } else {
+        chip.className = "calChip";
+        chip.textContent = e.title;
+      }
+      chip.onclick = (ev) => { ev.stopPropagation(); calSel = new Date(d); renderCalendar(); showCalPop(e, dayStart); };
+      cell.appendChild(chip);
+    }
+    if (evs.length > 3) {
+      const more = document.createElement("span"); more.className = "calMore";
+      more.textContent = "+" + (evs.length - 3);
+      cell.appendChild(more);
+    }
+    cell.onclick = () => { calSel = new Date(d); renderCalendar(); if (evs.length) showCalPop(evs[0], dayStart); };
     grid.appendChild(cell);
   }
   const list = $("calList"); list.textContent = "";
@@ -3473,8 +3555,10 @@ function renderCalendar() {
     const time = document.createElement("span"); time.className = "calTime"; time.textContent = calTimeLabel(e);
     const title = document.createElement("span"); title.className = "calTitle";
     title.textContent = e.title + (e.location ? "（" + e.location + "）" : "");
+    const [bg] = calColor(e);
+    row.style.borderLeft = "4px solid " + bg; row.style.paddingLeft = "8px";
     row.append(time, title);
-    row.onclick = () => speakText(calDayLabel(calSel) + calTimeLabel(e) + "，" + e.title);
+    row.onclick = () => showCalPop(e, dayStart);
     if (e.source === "manual") {
       const del = document.createElement("button"); del.className = "calDel"; del.textContent = "刪除";
       del.onclick = async (ev) => {
@@ -3536,7 +3620,7 @@ async function openAlerts() {
     const r = await fetch(api + "/alerts", { headers: authHeaders() });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "載入失敗");
-    alerts = d.alerts || [];
+    alerts = (d.alerts || []).sort((a, b) => b.ts - a.ts); // 新→舊
   } catch (e) { list.innerHTML = '<p class="hint">載入失敗，請再試一次。</p>'; return; }
   if (!alerts.length) { list.innerHTML = '<p class="hint">還沒有警報紀錄。</p>'; return; }
   list.innerHTML = "";
@@ -3614,7 +3698,7 @@ async function loadSnapHistory() {
     const r = await fetch(api + "/alerts/snapshot-history?camera=" + encodeURIComponent(camera), { headers: authHeaders() });
     const d = await r.json();
     if (!r.ok || camera !== snapCamera) return;
-    const hist = d.history || [];
+    const hist = (d.history || []).sort((a, b) => b.ts - a.ts); // 新→舊
     if (!hist.length) { box.innerHTML = ""; return; }
     box.innerHTML = '<p class="hint" style="margin:12px 0 6px">即時截圖歷史（保留 7 天）</p>';
     for (const h of hist) {
@@ -3962,7 +4046,7 @@ function showSkeleton() {
   box.innerHTML = '<div class="skeleton" style="width:55%"></div><div class="skeleton" style="width:70%;margin-left:auto"></div><div class="skeleton" style="width:45%"></div>';
 }
 function enterChat(data) {
-  name = data.name || "家人";
+  name = data.name || "家人"; localStorage.setItem("fc_name", name);
   $("who").textContent = name;
   $("login").classList.add("hidden");
   $("chatHead").classList.remove("hidden");
