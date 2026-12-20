@@ -530,6 +530,14 @@
     padding: 2px 0; font-weight: 400;
   }
   .readBy { font-size: 11px; color: var(--muted); margin: 1px 4px 0; }
+  .unreadSep {
+    align-self: stretch; display: flex; align-items: center; gap: 10px;
+    margin: 10px 2px 6px; color: var(--accent-dark);
+    font-size: 12px; font-weight: 700; letter-spacing: .08em; white-space: nowrap;
+  }
+  .unreadSep::before, .unreadSep::after {
+    content: ""; flex: 1; border-top: 1px solid var(--accent); opacity: .55;
+  }
   .bubble.recalled { color: var(--muted); font-style: italic; background: var(--peach); }
   .bubble { cursor: pointer; }
   .bubble.speaking, .sticker.speaking { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -677,6 +685,7 @@
           😊 貼圖面板裡也有 📍 分享我的位置（按了才定位，不背景追蹤）。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部。<br>
+          打開會自動到第一則未讀（「以下未讀」分隔線）；看舊訊息時新訊息進來不會捲走畫面，點右下角提示跳下去。<br>
           🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。
         </div>
       </details>
@@ -1099,6 +1108,10 @@ let replyToMsg = null; // 目前引用回覆的訊息
 let presence = []; // 家人活躍狀態（後端 presence：state/lastActiveAt/sessionValid）
 let presenceNow = 0; // 後端回傳當下的時間（算「幾分鐘前」用，避免裝置時鐘誤差）
 let lastReadSent = 0; // 已回報後端的已讀位置
+let unreadAnchorId = null; // 本次打開的第一則未讀 id（分隔線位置；下次打開重算）
+let pendingInitialPosition = false; // 登入後第一次定位（未讀或底部）
+let anchorHoldUntil = 0; // 圖片載入期間維持錨定位置的截止時間
+let anchorUserMoved = false; // 使用者已自己捲動就不再錨定
 $("api").value = api;
 $("headImg").src = $("heroImg").src; // 共用同一張圖，不重複佔檔案
 
@@ -1925,7 +1938,15 @@ function updateReadMarks() {
     el.textContent = readers.length ? "已讀：" + readers.join("、") : "";
   });
 }
-function rebuildMessages(keepScroll) {
+// 登入定位：有未讀到「以下未讀」分隔線，沒有未讀到底部
+function positionInitial() {
+  const box = $("messages");
+  const sep = $("unreadSep");
+  if (sep) box.scrollTop = Math.max(0, box.scrollTop + sep.getBoundingClientRect().top - box.getBoundingClientRect().top - 10);
+  else box.scrollTop = box.scrollHeight;
+  updateToBottom();
+}
+function rebuildMessages(keepScroll, forceBottom) {
   const box = $("messages");
   const prevTop = box.scrollTop, prevH = box.scrollHeight;
   const atBottom = prevH - prevTop - box.clientHeight < 80;
@@ -1952,12 +1973,33 @@ function rebuildMessages(keepScroll) {
     // 連續訊息分組：同人、5 分鐘內、非引用回覆，只顯示一次名字時間
     const grouped = !!(prev && prev.name === m.name && !m.reply_to && !prev.deleted && !m.deleted &&
       m.ts - prev.ts < 5 * 60 * 1000);
+    if (unreadAnchorId && m.id === unreadAnchorId) {
+      const sep = document.createElement("div");
+      sep.className = "unreadSep"; sep.id = "unreadSep";
+      sep.textContent = "以下未讀";
+      box.appendChild(sep);
+    }
     box.appendChild(buildRow(m, grouped));
     prev = m;
   }
   updateReadMarks();
-  if (atBottom || !keepScroll) { box.scrollTop = box.scrollHeight; newMsgCount = 0; }
-  else box.scrollTop = prevTop + (box.scrollHeight - prevH);
+  if (pendingInitialPosition) {
+    pendingInitialPosition = false;
+    anchorUserMoved = false;
+    anchorHoldUntil = Date.now() + 4000; // 圖片陸續載入時維持定位
+    positionInitial();
+    // 圖片載入會改變高度：使用者還沒自己捲動前，載入完成就重新錨定
+    box.querySelectorAll("img").forEach((img) => {
+      if (!img.complete) img.addEventListener("load", () => {
+        if (!anchorUserMoved && Date.now() < anchorHoldUntil) positionInitial();
+      }, { once: true });
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!anchorUserMoved) positionInitial();
+    }));
+  } else if (forceBottom || atBottom) { box.scrollTop = box.scrollHeight; newMsgCount = 0; }
+  else if (keepScroll) box.scrollTop = prevTop + (box.scrollHeight - prevH); // 載舊訊息往前補，維持原位置
+  else box.scrollTop = prevTop; // 看歷史時新訊息進來不捲走，靠右下角提示
   updateToBottom();
 }
 let newMsgCount = 0;
@@ -1992,7 +2034,7 @@ function ingest(m, opts) {
   if (!initialLoad && m.name !== name && !isNearBottom()) newMsgCount++;
   if (!initialLoad && m.name !== name) { const fx = fxCodeOf(m.text); if (fx) playFx(fx); }
   if (m.ts > lastTs) lastTs = m.ts;
-  if (!opts.defer) rebuildMessages(false);
+  if (!opts.defer) rebuildMessages(false, !initialLoad && m.name === name);
   if (!pushSubscribed && !initialLoad && m.name !== name && document.hidden &&
       "Notification" in window && Notification.permission === "granted") {
     const mentioned = (m.mentions || []).includes(name);
@@ -2071,10 +2113,21 @@ function applyMeta(data) {
 // 回報已讀：頁面看得到時，把已讀位置推到最新一則
 async function reportRead() {
   if (document.hidden || !allMessages.length) return;
-  const maxTs = Math.max(...allMessages.map((m) => m.ts));
+  // 只回報實際看得到的範圍：停在未讀分隔線時，不把下面還沒看的標已讀
+  const box = $("messages");
+  let maxTs = 0;
+  if (isNearBottom()) maxTs = Math.max(...allMessages.map((m) => m.ts));
+  else {
+    const viewBottom = box.getBoundingClientRect().bottom;
+    const byId = new Map(allMessages.map((m) => [m.id, m.ts]));
+    box.querySelectorAll(".row").forEach((row) => {
+      if (row.getBoundingClientRect().top < viewBottom) maxTs = Math.max(maxTs, byId.get(row.dataset.id) || 0);
+    });
+  }
+  if (!maxTs) return;
   if (maxTs <= lastReadSent) return;
   lastReadSent = maxTs;
-  readMap[name] = maxTs;
+  readMap[name] = Math.max(readMap[name] || 0, maxTs);
   updateReadMarks();
   try {
     const r = await fetch(api + "/read", {
@@ -2159,11 +2212,19 @@ async function loadOlder() {
 }
 document.addEventListener("DOMContentLoaded", () => {
   const box = $("messages");
-  if (box) box.addEventListener("scroll", () => {
-    if (box.scrollTop < 60) loadOlder();
-    if (isNearBottom()) newMsgCount = 0;
-    updateToBottom();
-  });
+  if (box) {
+    let readTimer = null;
+    box.addEventListener("scroll", () => {
+      if (box.scrollTop < 60) loadOlder();
+      if (isNearBottom()) newMsgCount = 0;
+      updateToBottom();
+      clearTimeout(readTimer);
+      readTimer = setTimeout(reportRead, 800); // 捲到哪讀到哪
+    });
+    // 使用者自己捲動（觸控/滾輪）就停止圖片載入錨定，不跟使用者搶位置
+    ["touchstart", "wheel"].forEach((ev) =>
+      box.addEventListener(ev, () => { anchorUserMoved = true; }, { passive: true }));
+  }
 });
 
 async function poll() {
@@ -3727,6 +3788,14 @@ function enterChat(data) {
   $("composer").classList.remove("hidden");
   applyMeta(data);
   (data.messages || []).forEach((m) => ingest(m, { defer: true }));
+  // 未讀判定：自己上次已讀位置之後、家人送的第一則；沒有已讀紀錄（新成員）直接到底部
+  const myLastRead = readMap[name];
+  const firstUnread = myLastRead
+    ? [...allMessages].sort((a, b) => a.ts - b.ts).find((m) => m.name !== name && m.ts > myLastRead)
+    : null;
+  unreadAnchorId = firstUnread ? firstUnread.id : null;
+  lastReadSent = myLastRead || 0;
+  pendingInitialPosition = true;
   rebuildMessages(false);
   initialLoad = false; // 之後輪詢到的家人新訊息才響鈴
   reportRead();
