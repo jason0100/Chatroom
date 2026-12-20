@@ -449,6 +449,26 @@
     object-fit: cover; border-radius: 12px; border: 2px solid rgba(255,255,255,.7);
     transform: scaleX(-1); background: #222;
   }
+  #callCenterNotice {
+    position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px;
+    align-items: center; justify-content: center; text-align: center;
+    background: rgba(0,0,0,.55); color: #fff; z-index: 3; padding: 20px;
+  }
+  #callCenterNotice .bigIcon { font-size: 84px; line-height: 1; }
+  #callCenterNotice .bigText { font-size: 26px; font-weight: 700; }
+  #callCenterNotice .subText { font-size: 16px; opacity: .85; }
+  #calBanner { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 14px;
+    background: var(--peach); border-bottom: 1px solid var(--line); font-size: 14px; cursor: pointer; }
+  #calBanner .calBannerText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #calBanner button { background: none; box-shadow: none; color: var(--muted); padding: 2px 6px; font-size: 16px; }
+  .calTabs { display: flex; gap: 8px; margin: 10px 0; }
+  .calTabs button { flex: 1; padding: 10px 0; border-radius: 999px; background: var(--card);
+    border: 1.5px solid var(--line); box-shadow: none; color: var(--ink); font-size: 15px; }
+  .calTabs button.sel { border-color: var(--accent); background: var(--peach); font-weight: 700; }
+  .calDay { font-weight: 700; margin: 14px 0 6px; color: var(--accent-dark); }
+  .calEvent { display: flex; gap: 10px; padding: 9px 2px; border-top: 1px solid var(--line); cursor: pointer; }
+  .calEvent .calTime { flex: none; width: 92px; color: var(--muted); font-size: 14px; }
+  .calEvent .calTitle { flex: 1; min-width: 0; }
   #callStatus {
     position: absolute; left: 14px; top: 14px; color: #fff; font-size: 14px;
     background: rgba(0,0,0,.45); padding: 6px 12px; border-radius: 999px;
@@ -606,11 +626,13 @@
     <button id="homeBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>到家了（通知家人）</span></button>
     <button id="awayBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>出門了（通知家人）</span></button>
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
+    <button id="calBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.8" cy="14" r="1" fill="currentColor"/></svg><span>家庭行事曆</span></button>
     <button id="alertBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>家裡警報</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
+  <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
   <div id="pinBar" class="hidden" aria-label="置頂訊息"></div>
   <div id="searchBar" class="hidden">
     <input id="searchInput" placeholder="搜尋聊天記錄（關鍵字或名字）" maxlength="100" autocomplete="off">
@@ -706,7 +728,7 @@
       <details>
         <summary>🎮 井字遊戲</summary>
         <div class="body">
-          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得分並再翻一次，配對多的人贏，語音播報輪到誰。<br>結束後可按「再來一局／再來一場」。
+          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得分並再翻一次，配對多的人贏，語音播報輪到誰。<br>結束後可按「再來一局／再來一場」。<br>家庭行事曆：☰ 選單「家庭行事曆」看今天／未來三天／未來一周，點行程語音唸出來；今天有行程打開佳話會跳提示，每天早上推播提醒全家。
         </div>
       </details>
       <details>
@@ -815,6 +837,11 @@
     <video id="remoteVideo" autoplay playsinline></video>
     <video id="localVideo" autoplay playsinline muted class="hidden"></video>
     <div id="callStatus">連線中…</div>
+    <div id="callCenterNotice" class="hidden">
+      <div class="bigIcon" id="callNoticeIcon">📵</div>
+      <div class="bigText" id="callNoticeText">連線中斷</div>
+      <div class="subText" id="callNoticeSub">嘗試重新連線中…</div>
+    </div>
     <div id="callControls">
       <button id="muteBtn" title="靜音" aria-label="靜音"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
       <button id="camBtn" title="開關鏡頭" aria-label="開關鏡頭"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.8 20.5 7.5v9L15 13.2"/></svg></button>
@@ -843,6 +870,19 @@
       <p class="hint">標記精選的照片永久保留（上限 300 張），一般照片 7 天過期。</p>
       <div id="albumGrid"></div>
       <button id="albumClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="calSheet" class="sheetOverlay hidden" role="dialog" aria-label="家庭行事曆">
+    <div class="sheet">
+      <h2>📅 家庭行事曆</h2>
+      <p class="hint">我們的行事曆，點行程可語音唸出來。</p>
+      <div class="calTabs">
+        <button data-cal-days="1">今天</button>
+        <button data-cal-days="3">未來三天</button>
+        <button data-cal-days="7">未來一周</button>
+      </div>
+      <div id="calList"></div>
+      <button id="calClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
   <div id="gameSheet" class="sheetOverlay hidden" role="dialog" aria-label="遊戲選單">
@@ -1097,10 +1137,13 @@ async function fetchGame(gid) {
   if (d && d.game) { gameStates.set(gid, d.game); return d.game; }
   return null;
 }
+function stripEmoji(t) {
+  return String(t || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "").replace(/\s+/g, " ").trim();
+}
 function speakText(text) {
   if (!("speechSynthesis" in window) || !text) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
+  const u = new SpeechSynthesisUtterance(stripEmoji(text));
   u.lang = "zh-TW"; u.rate = 0.95;
   const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("zh"));
   if (voice) u.voice = voice;
@@ -1845,9 +1888,9 @@ function speakMessage(m, el) {
   if (!("speechSynthesis" in window)) { alert("這台裝置不支援唸出來功能。"); return; }
   if (speakingId === m.id) { speechSynthesis.cancel(); return; }
   speechSynthesis.cancel();
-  const clean = String(m.text || "")
+  const clean = stripEmoji(String(m.text || "")
     .replace(/https?:\/\/\S+|www\.\S+/g, "網址連結")
-    .replace(/@/g, "");
+    .replace(/@/g, ""));
   const text = isSticker(m.text) ? m.name + "傳了一個貼圖"
     : isLocation(m.text) ? m.name + "分享了位置"
     : isVoice(m.text) ? (m.transcript ? (m.name === name ? "" : m.name + "說：") + m.transcript : m.name + "傳了一則語音訊息")
@@ -2438,6 +2481,13 @@ async function sendSignal(to, type, payload, callId) {
   }).catch(() => {});
 }
 function callStatusText(t) { $("callStatus").textContent = t; }
+function callNotice(icon, text, sub) {
+  if (!icon) { $("callCenterNotice").classList.add("hidden"); return; }
+  $("callNoticeIcon").textContent = icon;
+  $("callNoticeText").textContent = text;
+  $("callNoticeSub").textContent = sub || "";
+  $("callCenterNotice").classList.remove("hidden");
+}
 async function startLocalMedia(publish) {
   if (!publish) return null;
   return navigator.mediaDevices.getUserMedia({
@@ -2458,13 +2508,15 @@ function makePeer() {
   pc.ontrack = (e) => {
     $("remoteVideo").srcObject = e.streams[0];
     stopRingtone();
+    callNotice(null);
     callStatusText("📹 與 " + call.remoteName + " 通話中");
   };
   pc.onconnectionstatechange = () => {
     if (!call) return;
-    if (pc.connectionState === "connected") callStatusText("📹 與 " + call.remoteName + " 通話中");
+    if (pc.connectionState === "connected") { callNotice(null); callStatusText("📹 與 " + call.remoteName + " 通話中"); }
     if (["failed", "disconnected"].includes(pc.connectionState)) {
       callStatusText("連線中斷，嘗試重連…");
+      callNotice("📵", "連線中斷", "嘗試重新連線中，請稍等…");
     }
   };
   return pc;
@@ -2498,6 +2550,7 @@ function endCall(notify) {
   if (call.pc) call.pc.close();
   $("remoteVideo").srcObject = null;
   $("localVideo").srcObject = null;
+  callNotice(null);
   $("callScreen").classList.add("hidden");
   call = null;
   incomingInvite = null;
@@ -3092,6 +3145,76 @@ document.addEventListener("click", (e) => {
 });
 
 // 說明書開關
+// ---------- 家庭行事曆（我們的行事曆，後端同步）----------
+let calEvents = [], calDays = 3;
+function calDayLabel(d) {
+  const t = new Date(); const key = (x) => x.getFullYear() + "-" + x.getMonth() + "-" + x.getDate();
+  const tom = new Date(t); tom.setDate(t.getDate() + 1);
+  const wk = "日一二三四五六"[d.getDay()];
+  if (key(d) === key(t)) return "今天（週" + wk + "）";
+  if (key(d) === key(tom)) return "明天（週" + wk + "）";
+  return (d.getMonth() + 1) + "/" + d.getDate() + "（週" + wk + "）";
+}
+function calTimeLabel(e) {
+  if (e.all_day) return "全天";
+  const d = new Date(e.start_ts);
+  return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+}
+async function loadCalendar() {
+  try {
+    const r = await fetch(api + "/calendar", { headers: authHeaders() });
+    const d = await r.json();
+    if (r.ok) calEvents = d.events || [];
+  } catch (e) { /* 離線就維持舊資料 */ }
+  renderCalBanner();
+  if (!$("calSheet").classList.contains("hidden")) renderCalendar();
+}
+function renderCalBanner() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const tomorrow = today.getTime() + 86400000;
+  const todays = calEvents.filter((e) => e.start_ts < tomorrow && e.end_ts > today.getTime());
+  const dismissed = localStorage.getItem("fc_cal_banner") === today.toDateString();
+  if (!todays.length || dismissed) { $("calBanner").classList.add("hidden"); return; }
+  $("calBannerText").textContent = "今天：" + todays.map((e) => calTimeLabel(e) + " " + e.title).join("、");
+  $("calBanner").classList.remove("hidden");
+}
+function renderCalendar() {
+  document.querySelectorAll("[data-cal-days]").forEach((b) =>
+    b.className = Number(b.dataset.calDays) === calDays ? "sel" : "");
+  const list = $("calList"); list.textContent = "";
+  const start = new Date(); start.setHours(0, 0, 0, 0);
+  const end = start.getTime() + calDays * 86400000;
+  const evs = calEvents.filter((e) => e.start_ts < end && e.end_ts > start.getTime());
+  if (!evs.length) { list.innerHTML = '<p class="hint">這段時間沒有行程。</p>'; return; }
+  let lastDay = "";
+  for (const e of evs) {
+    const d = new Date(Math.max(e.start_ts, start.getTime()));
+    const label = calDayLabel(d);
+    if (label !== lastDay) {
+      lastDay = label;
+      const h = document.createElement("div"); h.className = "calDay"; h.textContent = label;
+      list.appendChild(h);
+    }
+    const row = document.createElement("div"); row.className = "calEvent";
+    const time = document.createElement("span"); time.className = "calTime"; time.textContent = calTimeLabel(e);
+    const title = document.createElement("span"); title.className = "calTitle";
+    title.textContent = e.title + (e.location ? "（" + e.location + "）" : "");
+    row.append(time, title);
+    row.onclick = () => speakText(label + calTimeLabel(e) + "，" + e.title);
+    list.appendChild(row);
+  }
+}
+document.querySelectorAll("[data-cal-days]").forEach((b) =>
+  b.onclick = () => { calDays = Number(b.dataset.calDays); renderCalendar(); });
+$("calBtn").onclick = () => { $("menuPanel").classList.add("hidden"); $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
+$("calClose").onclick = () => $("calSheet").classList.add("hidden");
+$("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); };
+$("calBannerClose").onclick = (e) => {
+  e.stopPropagation();
+  localStorage.setItem("fc_cal_banner", new Date().toDateString());
+  $("calBanner").classList.add("hidden");
+};
+
 // ---------- 家裡警報（僅爸爸）----------
 // 推播點開帶 ?view=alerts：未登入先登入，enterChat 後自動開警報頁；
 // 已開著佳話時 service worker 用 postMessage 通知直接開。
@@ -3525,6 +3648,7 @@ function enterChat(data) {
   refreshPins(); refreshFeaturedIds();
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
   $("alertBtn").classList.toggle("hidden", name !== "爸爸");
+  loadCalendar();
   $("manualAlert").classList.toggle("hidden", name !== "爸爸");
   if (pendingAlertView && name === "爸爸") { pendingAlertView = false; openAlerts(); }
   setupPush(false); // 登入後訂閱背景推播（手機切背景/鎖屏也收得到）
