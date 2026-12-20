@@ -655,7 +655,7 @@
     <button id="alertBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>家裡警報</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v10</div>
+    <div class="versionTag">佳話 v11</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
@@ -834,7 +834,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v10</div>
+      <div class="versionTag">佳話 v11</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1971,11 +1971,19 @@ function updateReadMarks() {
   });
 }
 // 登入定位：有未讀到「以下未讀」分隔線，沒有未讀到底部
+// 雙保險：最後一則 scrollIntoView + 容器 scrollTop=scrollHeight（遊戲卡片/圖片非同步長高時靠錨定持續修正）
 function positionInitial() {
   const box = $("messages");
   const sep = $("unreadSep");
-  if (sep) box.scrollTop = Math.max(0, box.scrollTop + sep.getBoundingClientRect().top - box.getBoundingClientRect().top - 10);
-  else box.scrollTop = box.scrollHeight;
+  if (sep) {
+    sep.scrollIntoView({ block: "start" });
+    box.scrollTop = Math.max(0, box.scrollTop + sep.getBoundingClientRect().top - box.getBoundingClientRect().top - 10);
+  } else {
+    const rows = box.querySelectorAll(".row");
+    const last = rows[rows.length - 1];
+    if (last) last.scrollIntoView({ block: "end" });
+    box.scrollTop = box.scrollHeight;
+  }
   updateToBottom();
 }
 function rebuildMessages(keepScroll, forceBottom) {
@@ -2018,7 +2026,7 @@ function rebuildMessages(keepScroll, forceBottom) {
   if (pendingInitialPosition) {
     pendingInitialPosition = false;
     anchorUserMoved = false;
-    anchorHoldUntil = Date.now() + 4000; // 圖片陸續載入時維持定位
+    anchorHoldUntil = Date.now() + 12000; // 圖片/遊戲卡片非同步長高：錨定到版面高度連續穩定為止（最長12秒）
     positionInitial();
     // 圖片載入會改變高度：使用者還沒自己捲動前，載入完成就重新錨定
     box.querySelectorAll("img").forEach((img) => {
@@ -2033,10 +2041,14 @@ function rebuildMessages(keepScroll, forceBottom) {
     setTimeout(() => box.classList.remove("prePosition"), 1500); // 保險：rAF 卡住也顯示
     // 版面後續變化（置頂橫幅、字體、圖片）會改變高度：錨定期間定時重新定位，
     // 使用者一觸控/滾輪就停，不搶位置
+    let lastH = -1, stableTicks = 0; const anchorStart = Date.now();
     const anchorTimer = setInterval(() => {
       if (anchorUserMoved || Date.now() >= anchorHoldUntil) { clearInterval(anchorTimer); return; }
       positionInitial();
-    }, 250);
+      const h = box.scrollHeight + "|" + box.clientHeight;
+      if (h === lastH) { if (++stableTicks >= 8 && Date.now() - anchorStart > 6000) { clearInterval(anchorTimer); anchorHoldUntil = 0; } } // 至少錨定6秒：等遊戲卡片輪詢刷新長高
+      else { lastH = h; stableTicks = 0; }
+    }, 200);
   } else if (!anchorUserMoved && Date.now() < anchorHoldUntil) positionInitial();
   else if (forceBottom || atBottom) { box.scrollTop = box.scrollHeight; newMsgCount = 0; }
   else if (keepScroll) box.scrollTop = prevTop + (box.scrollHeight - prevH); // 載舊訊息往前補，維持原位置
@@ -3961,6 +3973,7 @@ function enterChat(data) {
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = setInterval(poll, 3000); // 每 3 秒輪詢新訊息
   refreshPins(); refreshFeaturedIds();
+  refreshGames().catch(() => {}); refreshRps().catch(() => {}); refreshMemory().catch(() => {}); // 遊戲卡片提早定高，定位錨定才準
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
   $("alertBtn").classList.toggle("hidden", name !== "爸爸");
   loadCalendar();
