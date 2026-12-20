@@ -220,7 +220,7 @@
   @keyframes micPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
   header .iconBtn {
     background: transparent; color: var(--ink); box-shadow: none; border: 1px solid var(--line);
-    font-size: 18px; width: 40px; height: 40px; flex: none; padding: 0;
+    font-size: 18px; width: 36px; height: 36px; flex: none; padding: 0;
     display: inline-flex; align-items: center; justify-content: center; line-height: 1;
   }
   header .who { margin-right: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -458,6 +458,20 @@
   #callCenterNotice .bigIcon { font-size: 84px; line-height: 1; }
   #callCenterNotice .bigText { font-size: 26px; font-weight: 700; }
   #callCenterNotice .subText { font-size: 16px; opacity: .85; }
+  .calNav { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; }
+  .calNav .calMonthTitle { flex: 1; text-align: center; font-size: 18px; font-weight: 700; }
+  .calNav button { padding: 6px 12px; background: var(--peach); color: var(--accent-dark); box-shadow: none; }
+  .calWeek, .calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .calWeek div { text-align: center; font-size: 13px; color: var(--muted); padding: 4px 0; }
+  .calCell { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--ink); box-shadow: none; font-size: 15px; padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .calCell.other { opacity: .35; }
+  .calCell.today { border-color: var(--accent); font-weight: 700; color: var(--accent-dark); }
+  .calCell.sel { background: var(--peach); border-color: var(--accent); }
+  .calCell .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .calCell .dot.none { background: transparent; }
+  .calEvent .calDel { margin-left: auto; padding: 4px 10px; font-size: 13px; background: var(--peach); color: var(--accent-dark); box-shadow: none; }
   #calBanner { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 14px;
     background: var(--peach); border-bottom: 1px solid var(--line); font-size: 14px; cursor: pointer; }
   #calBanner .calBannerText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -620,6 +634,8 @@
     <img id="headImg" alt="">
     <span class="title">佳話</span>
     <span class="who" id="who"></span>
+    <button class="iconBtn" id="todoBtn" title="待辦清單" aria-label="待辦清單"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 3.5 3.5L13 10.5"/><path d="m4 19 3.5 3.5L13 17"/><path d="M16 6h5M16 12.5h5M16 19h5"/></svg></button>
+    <button class="iconBtn" id="calBtn" title="家庭行事曆" aria-label="家庭行事曆"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.8" cy="14" r="1" fill="currentColor"/></svg></button>
     <button class="iconBtn" id="callBtn" title="視訊" aria-label="視訊"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.8 20.5 7.5v9L15 13.2"/></svg></button>
     <button class="iconBtn" id="searchBtn" title="搜尋記錄" aria-label="搜尋記錄"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></svg></button>
     <button class="iconBtn" id="menuBtn" title="更多功能" aria-label="更多功能" aria-expanded="false"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -630,12 +646,10 @@
     <button id="themeBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 20.5c-1 0-1.5-.8-1.5-1.7 0-1.2 1-1.8 2.3-1.8H16a4.5 4.5 0 0 0 4.5-4.5"/></svg><span>顏色模式：米白</span></button>
     <button id="bgBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>背景：米白</span></button>
     <button id="fontBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6M12 4.5V20M9.5 20h5"/></svg><span>字體大小：標準</span></button>
-    <button id="todoBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 3.5 3.5L13 10.5"/><path d="m4 19 3.5 3.5L13 17"/><path d="M16 6h5M16 12.5h5M16 19h5"/></svg><span>待辦清單</span></button>
     <button id="albumBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg><span>精選相簿</span></button>
     <button id="homeBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 11 8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>到家了（通知家人）</span></button>
     <button id="awayBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>出門了（通知家人）</span></button>
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
-    <button id="calBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.8" cy="14" r="1" fill="currentColor"/></svg><span>家庭行事曆</span></button>
     <button id="alertBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>家裡警報</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
@@ -738,7 +752,7 @@
       <details>
         <summary>🎮 井字遊戲</summary>
         <div class="body">
-          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>家庭行事曆：☰ 選單「家庭行事曆」看今天／未來三天／未來一周，點行程語音唸出來；今天有行程打開佳話會跳提示，每天早上推播提醒全家。
+          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程、可新增（自己加的可刪除），點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
         </div>
       </details>
       <details>
@@ -751,7 +765,7 @@
       <details>
         <summary>✅ 待辦清單與置頂</summary>
         <div class="body">
-          ☰ 選單「待辦清單」：分購物／待辦、可指定負責人、填到期時間會推播提醒，打勾完成。<br>
+          頂列待辦圖示：分購物／待辦、可指定負責人、填到期時間；到期當天頂部置頂顯示，前一天晚上系統通知＋推播，打勾完成。<br>
           長按訊息選「置頂訊息」，上方常駐顯示（最多 3 則），點置頂跳到原訊息。
         </div>
       </details>
@@ -884,14 +898,24 @@
   </div>
   <div id="calSheet" class="sheetOverlay hidden" role="dialog" aria-label="家庭行事曆">
     <div class="sheet">
-      <h2>📅 家庭行事曆</h2>
-      <p class="hint">我們的行事曆，點行程可語音唸出來。</p>
-      <div class="calTabs">
-        <button data-cal-days="1">今天</button>
-        <button data-cal-days="3">未來三天</button>
-        <button data-cal-days="7">未來一周</button>
+      <h2>家庭行事曆</h2>
+      <div class="calNav">
+        <button id="calPrev" aria-label="上個月">‹</button>
+        <span class="calMonthTitle" id="calMonthTitle"></span>
+        <button id="calTodayBtn">今天</button>
+        <button id="calNext" aria-label="下個月">›</button>
       </div>
-      <div id="calList"></div>
+      <div class="calWeek"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+      <div class="calGrid" id="calGrid"></div>
+      <div id="calList" style="margin-top:12px"></div>
+      <div class="todoForm" style="margin-top:14px">
+        <input id="calNewTitle" placeholder="新增行程（加在選的日期）" maxlength="100">
+        <div class="row2">
+          <input id="calNewTime" type="time" title="時間（不填=全天）">
+          <input id="calNewLoc" placeholder="地點（可不填）" maxlength="50">
+          <button id="calAdd">加入</button>
+        </div>
+      </div>
       <button id="calClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
@@ -3325,8 +3349,8 @@ document.addEventListener("click", (e) => {
 });
 
 // 說明書開關
-// ---------- 家庭行事曆（我們的行事曆，後端同步）----------
-let calEvents = [], calDays = 3;
+// ---------- 家庭行事曆（月曆，後端同步＋手動新增）----------
+let calEvents = [], calView = null, calSel = null, todayTodos = [];
 function calDayLabel(d) {
   const t = new Date(); const key = (x) => x.getFullYear() + "-" + x.getMonth() + "-" + x.getDate();
   const tom = new Date(t); tom.setDate(t.getDate() + 1);
@@ -3340,12 +3364,24 @@ function calTimeLabel(e) {
   const d = new Date(e.start_ts);
   return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
 }
+function calRange() {
+  const v = calView || new Date();
+  const from = new Date(v.getFullYear(), v.getMonth(), 1).getTime() - 7 * 86400000;
+  const to = new Date(v.getFullYear(), v.getMonth() + 1, 1).getTime() + 7 * 86400000;
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  return { from: Math.min(from, today.getTime()), to: Math.max(to, today.getTime() + 86400000) };
+}
 async function loadCalendar() {
   try {
-    const r = await fetch(api + "/calendar", { headers: authHeaders() });
+    const r0 = calRange();
+    const r = await fetch(api + "/calendar?from=" + r0.from + "&to=" + r0.to, { headers: authHeaders() });
     const d = await r.json();
     if (r.ok) calEvents = d.events || [];
   } catch (e) { /* 離線就維持舊資料 */ }
+  try {
+    const r = await fetch(api + "/todos", { headers: authHeaders() });
+    if (r.ok) todayTodos = ((await r.json()).todos || []).filter((t) => !t.done && t.dueAt);
+  } catch (e) { /* 忽略 */ }
   renderCalBanner();
   if (!$("calSheet").classList.contains("hidden")) renderCalendar();
 }
@@ -3353,42 +3389,84 @@ function renderCalBanner() {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const tomorrow = today.getTime() + 86400000;
   const todays = calEvents.filter((e) => e.start_ts < tomorrow && e.end_ts > today.getTime());
+  const dues = todayTodos.filter((t) => t.dueAt >= today.getTime() && t.dueAt < tomorrow);
   const dismissed = localStorage.getItem("fc_cal_banner") === today.toDateString();
-  if (!todays.length || dismissed) { $("calBanner").classList.add("hidden"); return; }
-  $("calBannerText").textContent = "今天：" + todays.map((e) => calTimeLabel(e) + " " + e.title).join("、");
+  if ((!todays.length && !dues.length) || dismissed) { $("calBanner").classList.add("hidden"); return; }
+  const parts = [];
+  if (todays.length) parts.push("今天：" + todays.map((e) => calTimeLabel(e) + " " + e.title).join("、"));
+  if (dues.length) parts.push("待辦到期：" + dues.map((t) => t.title).join("、"));
+  $("calBannerText").textContent = parts.join("；");
   $("calBanner").classList.remove("hidden");
 }
 function renderCalendar() {
-  document.querySelectorAll("[data-cal-days]").forEach((b) =>
-    b.className = Number(b.dataset.calDays) === calDays ? "sel" : "");
+  if (!calView) { const t = new Date(); calView = new Date(t.getFullYear(), t.getMonth(), 1); }
+  if (!calSel) { const t = new Date(); calSel = new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
+  $("calMonthTitle").textContent = calView.getFullYear() + " 年 " + (calView.getMonth() + 1) + " 月";
+  const grid = $("calGrid"); grid.textContent = "";
+  const first = new Date(calView.getFullYear(), calView.getMonth(), 1);
+  const start = new Date(first); start.setDate(1 - first.getDay());
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const dayStart = d.getTime(), dayEnd = dayStart + 86400000;
+    const has = calEvents.some((e) => e.start_ts < dayEnd && e.end_ts > dayStart);
+    const cell = document.createElement("button");
+    cell.className = "calCell" + (d.getMonth() !== calView.getMonth() ? " other" : "")
+      + (dayStart === today.getTime() ? " today" : "")
+      + (dayStart === calSel.getTime() ? " sel" : "");
+    const num = document.createElement("span"); num.textContent = d.getDate();
+    const dot = document.createElement("span"); dot.className = "dot" + (has ? "" : " none");
+    cell.append(num, dot);
+    cell.onclick = () => { calSel = new Date(d); renderCalendar(); };
+    grid.appendChild(cell);
+  }
   const list = $("calList"); list.textContent = "";
-  const start = new Date(); start.setHours(0, 0, 0, 0);
-  const end = start.getTime() + calDays * 86400000;
-  const evs = calEvents.filter((e) => e.start_ts < end && e.end_ts > start.getTime());
-  if (!evs.length) { list.innerHTML = '<p class="hint">這段時間沒有行程。</p>'; return; }
-  let lastDay = "";
+  const h = document.createElement("div"); h.className = "calDay";
+  h.textContent = calDayLabel(calSel) + " 的行程"; list.appendChild(h);
+  const dayStart = calSel.getTime(), dayEnd = dayStart + 86400000;
+  const evs = calEvents.filter((e) => e.start_ts < dayEnd && e.end_ts > dayStart);
+  if (!evs.length) {
+    const p = document.createElement("p"); p.className = "hint"; p.textContent = "這天沒有行程。";
+    list.appendChild(p);
+  }
   for (const e of evs) {
-    const d = new Date(Math.max(e.start_ts, start.getTime()));
-    const label = calDayLabel(d);
-    if (label !== lastDay) {
-      lastDay = label;
-      const h = document.createElement("div"); h.className = "calDay"; h.textContent = label;
-      list.appendChild(h);
-    }
     const row = document.createElement("div"); row.className = "calEvent";
     const time = document.createElement("span"); time.className = "calTime"; time.textContent = calTimeLabel(e);
     const title = document.createElement("span"); title.className = "calTitle";
     title.textContent = e.title + (e.location ? "（" + e.location + "）" : "");
     row.append(time, title);
-    row.onclick = () => speakText(label + calTimeLabel(e) + "，" + e.title);
+    row.onclick = () => speakText(calDayLabel(calSel) + calTimeLabel(e) + "，" + e.title);
+    if (e.source === "manual") {
+      const del = document.createElement("button"); del.className = "calDel"; del.textContent = "刪除";
+      del.onclick = async (ev) => {
+        ev.stopPropagation();
+        await fetch(api + "/calendar", { method: "POST", headers: authHeaders(),
+          body: JSON.stringify({ action: "delete", id: e.id }) }).catch(() => {});
+        loadCalendar();
+      };
+      row.appendChild(del);
+    }
     list.appendChild(row);
   }
 }
-document.querySelectorAll("[data-cal-days]").forEach((b) =>
-  b.onclick = () => { calDays = Number(b.dataset.calDays); renderCalendar(); });
+$("calPrev").onclick = () => { calView = new Date(calView.getFullYear(), calView.getMonth() - 1, 1); renderCalendar(); loadCalendar(); };
+$("calNext").onclick = () => { calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1); renderCalendar(); loadCalendar(); };
+$("calTodayBtn").onclick = () => { const t = new Date(); calView = new Date(t.getFullYear(), t.getMonth(), 1); calSel = new Date(t.getFullYear(), t.getMonth(), t.getDate()); renderCalendar(); loadCalendar(); };
+$("calAdd").onclick = async () => {
+  const title = $("calNewTitle").value.trim(); if (!title) return;
+  const timeVal = $("calNewTime").value;
+  let startTs = calSel.getTime(), allDay = 1;
+  if (timeVal) { const [hh, mm] = timeVal.split(":").map(Number); startTs += hh * 3600000 + mm * 60000; allDay = 0; }
+  await fetch(api + "/calendar", { method: "POST", headers: authHeaders(),
+    body: JSON.stringify({ action: "add", title, start_ts: startTs,
+      end_ts: startTs + (allDay ? 86400000 : 3600000), all_day: allDay,
+      location: $("calNewLoc").value.trim() }) }).catch(() => {});
+  $("calNewTitle").value = ""; $("calNewLoc").value = ""; $("calNewTime").value = "";
+  loadCalendar();
+};
 $("calBtn").onclick = () => { $("menuPanel").classList.add("hidden"); $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
 $("calClose").onclick = () => $("calSheet").classList.add("hidden");
-$("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); };
+$("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
 $("calBannerClose").onclick = (e) => {
   e.stopPropagation();
   localStorage.setItem("fc_cal_banner", new Date().toDateString());
