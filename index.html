@@ -390,7 +390,7 @@
     display: flex; align-items: flex-end; justify-content: center; }
   .sheetOverlay .sheet { width: min(100%, 640px); background: var(--card); color: var(--ink);
     border-radius: 16px 16px 0 0; padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
-    animation: slideUp .2s ease-out; max-height: 86dvh; overflow-y: auto; }
+    animation: slideUp .2s ease-out; max-height: 82dvh; overflow-y: auto; }
   .sheetOverlay h2 { margin: 2px 0 10px; font-size: 18px; letter-spacing: .06em; }
   .todoItem { display: flex; gap: 10px; align-items: center; padding: 10px 2px; border-top: 1px solid var(--line); }
   .todoItem .tTitle { flex: 1; min-width: 0; }
@@ -428,7 +428,7 @@
   #callSheet .sheet, #incomingCall .sheet {
     width: min(100%, 640px); background: var(--card); color: var(--ink);
     border-radius: 16px 16px 0 0; padding: 16px 18px calc(16px + env(safe-area-inset-bottom));
-    animation: slideUp .2s ease-out; max-height: 86dvh; overflow-y: auto;
+    animation: slideUp .2s ease-out; max-height: 82dvh; overflow-y: auto;
   }
   #callSheet h2, #incomingCall h2 { margin: 2px 0 6px; font-size: 18px; letter-spacing: .06em; }
   #callSheet .hint { margin-bottom: 10px; }
@@ -738,7 +738,7 @@
       <details>
         <summary>🎮 井字遊戲</summary>
         <div class="body">
-          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得分並再翻一次，配對多的人贏，語音播報輪到誰。<br>結束後可按「再來一局／再來一場」。<br>家庭行事曆：☰ 選單「家庭行事曆」看今天／未來三天／未來一周，點行程語音唸出來；今天有行程打開佳話會跳提示，每天早上推播提醒全家。
+          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>家庭行事曆：☰ 選單「家庭行事曆」看今天／未來三天／未來一周，點行程語音唸出來；今天有行程打開佳話會跳提示，每天早上推播提醒全家。
         </div>
       </details>
       <details>
@@ -948,7 +948,7 @@
       <button id="photoBtn" title="傳照片（保留 7 天）" aria-label="傳照片"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-5-5-9 9"/></svg></button>
       <button id="locBtn" title="分享我的位置" aria-label="分享位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button>
       <button id="micBtn" title="語音訊息（錄音送出，自動辨識文字）" aria-label="語音訊息"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
-      <button id="gameBtn" title="井字遊戲" aria-label="井字遊戲"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16"/></svg></button>
+      <button id="gameBtn" title="玩遊戲" aria-label="玩遊戲"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 8h9.6a4.8 4.8 0 0 1 4.7 5.9l-.7 2.6a2.6 2.6 0 0 1-4.4 1.4L14.6 16H9.4l-1.8 1.9a2.6 2.6 0 0 1-4.4-1.4l-.7-2.6A4.8 4.8 0 0 1 7.2 8Z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg></button>
     </div>
     <div id="inputRow">
       <textarea id="text" rows="1" placeholder="輸入訊息… @標註家人" maxlength="1000" autocomplete="off"></textarea>
@@ -1401,7 +1401,7 @@ async function fetchMemory(mid) {
 function memAnnounce(g) {
   if (!g) return "記憶翻牌載入中";
   if (g.winner) return g.winner === "平手" ? "記憶翻牌平手" : g.winner + "贏了記憶翻牌";
-  return "輪到" + g.turn + "翻牌，" + g.p1 + "配對" + g.p1score + "組，" + g.p2 + "配對" + g.p2score + "組";
+  return "輪到" + g.turn + "翻牌";
 }
 function paintMemory(body, mid) {
   const g = memStates.get(mid);
@@ -1415,9 +1415,10 @@ function paintMemory(body, mid) {
   status.className = "gameStatus"; status.style.cursor = "pointer";
   status.onclick = title.onclick;
   if (!g) { status.textContent = "載入中…"; body.appendChild(status); return; }
-  status.textContent = g.p1 + " " + g.p1score + " 組 vs " + g.p2 + " " + g.p2score + " 組・" +
-    (g.winner ? (g.winner === "平手" ? "平手！" : "🏆 " + g.winner + " 贏了！")
-              : (g.turn === name ? "輪到你，翻兩張一樣的" : "等 " + g.turn + " 翻牌"));
+  status.style.fontSize = "22px"; status.style.fontWeight = "800"; status.style.lineHeight = "1.4";
+  const stars = (n) => n ? " " + "★".repeat(n) : "";
+  status.textContent = g.winner ? (g.winner === "平手" ? "平手！" : "🏆 " + g.winner + " 贏了！")
+    : "輪到" + g.turn + "翻牌" + (g.p1score || g.p2score ? "　" + g.p1 + stars(g.p1score) + "　" + g.p2 + stars(g.p2score) : "");
   body.appendChild(status);
   const grid = document.createElement("div");
   grid.className = "memGrid";
@@ -1425,8 +1426,10 @@ function paintMemory(body, mid) {
     const c = document.createElement("button");
     const done = g.matched.includes(i), open = face !== null;
     c.className = "memCard" + (done ? " done" : open ? " open" : "");
+    const mismatchOpen = open && !done && g.flipped.length >= 2;
     c.textContent = open ? face : "？";
-    c.disabled = !!g.winner || g.turn !== name || done || (open && g.flipped.length < 2);
+    if (mismatchOpen) setTimeout(() => { if (c.isConnected) { c.textContent = "？"; c.classList.remove("open"); } }, 1500);
+    c.disabled = !!g.winner || g.turn !== name || done || open;
     c.onclick = async (e) => {
       e.stopPropagation(); ensureAudio();
       const r = await fetch(api + "/memory", { method: "POST",
@@ -1440,7 +1443,7 @@ function paintMemory(body, mid) {
         const matchedNow = prev && d.memory.matched.length > prev.matched.length;
         if (d.memory.winner) { gameSound("win"); speakText(memAnnounce(d.memory)); if (d.memory.winner === name) playFx("fireworks"); }
         else if (matchedNow) { gameSound("reveal"); speakText("配對成功，" + name + "再翻一次"); }
-        else if (d.memory.turn !== name) { gameSound("move"); speakText(memAnnounce(d.memory)); }
+        else if (d.memory.turn !== name) { gameSound("move"); speakText("換" + d.memory.turn + "翻"); }
         else gameSound("move");
       } else if (d.error) alert(d.error);
     };
@@ -1470,7 +1473,7 @@ async function refreshMemory() {
       paintMemory(el, mid);
       const prev = before === "{}" ? null : JSON.parse(before);
       if (prev && (name === g.p1 || name === g.p2) && g.turn === name && prev.turn !== name && !g.winner) {
-        gameSound("move"); speakText(memAnnounce(g));
+        gameSound("move"); speakText("換" + name + "翻");
       } else if (prev && g.winner && !prev.winner && (name === g.p1 || name === g.p2)) {
         gameSound("win"); speakText(memAnnounce(g));
         if (g.winner === name) playFx("fireworks");
@@ -2229,6 +2232,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function poll() {
   refreshGames().catch(() => {});
+  refreshRps().catch(() => {});
+  refreshMemory().catch(() => {});
   checkDayRollover(); // 跨午夜先更新日期分隔，不用等新訊息、不用重新登入
   try {
     // act = 最後操作時間，後端據此顯示活躍狀態（輪詢本身不算操作）
@@ -2907,6 +2912,33 @@ function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(
   viewer.addEventListener("dblclick", (e) => e.preventDefault());
 })();
 
+// 全域點外面收摺（capture pointerdown：訊息區 stopPropagation 也攔不住；觸發按鈕本身除外）
+document.addEventListener("pointerdown", (e) => {
+  const t = e.target;
+  const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
+    gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
+    callSheet: "callSheetClose", manual: "manualClose" };
+  for (const [sheetId, closeId] of Object.entries(sheetClose)) {
+    const sheet = $(sheetId);
+    if (sheet && !sheet.classList.contains("hidden") && t === sheet) { $(closeId).click(); return; }
+  }
+  if (t === $("msgMenu")) { closeMsgMenu(); return; }
+  if (typeof presenceExpanded !== "undefined" && presenceExpanded && !t.closest("#presenceBar")) {
+    presenceExpanded = false; renderPresence();
+  }
+  const mention = $("mentionBox");
+  if (mention && !mention.classList.contains("hidden") && !t.closest("#mentionBox") && !t.closest("#composer")) {
+    mention.classList.add("hidden");
+  }
+  const menu = $("menuPanel");
+  if (menu && !menu.classList.contains("hidden") && !t.closest("#menuPanel") && !t.closest("#menuBtn")) {
+    menu.classList.add("hidden"); $("menuBtn").setAttribute("aria-expanded", "false");
+  }
+  const panel = $("panelWrap");
+  if (panel && panel.classList.contains("open") && !t.closest("#panelWrap") && !t.closest("#stickerBtn")) {
+    panel.classList.remove("open");
+  }
+}, true);
 // 全域點外面收摺：各 sheet 點背景關閉、狀態列展開點外收起、@選單點外收起、訊息選單點背景關閉
 document.addEventListener("click", (e) => {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
