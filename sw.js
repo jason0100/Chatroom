@@ -60,7 +60,11 @@ self.addEventListener("notificationclick", (e) => {
     const url = new URL(target, self.registration.scope).href;
     const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
     for (const win of wins) {
-      if (win.url.startsWith(self.registration.scope) && "focus" in win) return win.focus();
+      if (win.url.startsWith(self.registration.scope) && "focus" in win) {
+        // 家裡警報推播：已開著佳話就直接通知頁面開警報頁（未登入會等登入後開）
+        if (url.includes("view=alerts")) win.postMessage({ type: "open-alerts" });
+        return win.focus();
+      }
     }
     return self.clients.openWindow(url);
   })());
