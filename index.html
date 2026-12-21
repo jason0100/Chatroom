@@ -687,6 +687,14 @@
   .alertThumbs img { width: 72px; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; cursor: zoom-in; background: var(--peach); }
   .alertThumbs img.sel { outline: 2.5px solid var(--accent); outline-offset: 1px; }
   @media (max-width: 380px) { .alertThumbs img { width: 60px; } }
+  .calHoliday { font-size: 10px; line-height: 1.3; text-align: center; color: var(--accent);
+    font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .calHolidayRow { color: var(--accent); font-weight: 700; }
+  #tangyuanPlusBtn { color: var(--accent); }
+  .todoSortRow { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .todoSortRow button { background: var(--card); color: var(--ink); border: 1.5px solid var(--line);
+    padding: 5px 12px; border-radius: 999px; font-size: 13px; box-shadow: none; }
+  .todoSortRow button.sel { background: var(--peach); border-color: var(--accent); color: var(--accent-dark); font-weight: 700; }
   .todoFoldBtn { width: 100%; margin-top: 10px; padding: 10px 0; background: var(--peach);
     color: var(--accent-dark); font-size: 14px; }
   .todoItem .noPerm { font-size: 12px; color: var(--muted); flex: none; }
@@ -773,7 +781,7 @@
     <button id="notifyBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span>我的通知</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v16</div>
+    <div class="versionTag">佳話 v17</div>
   </div>
   <div id="roomTabs" class="hidden" role="tablist" aria-label="房間切換">
     <button id="roomFamily" class="sel">家人</button>
@@ -904,6 +912,7 @@
         <div class="body">
           頂列待辦圖示：分購物／待辦、可指定負責人、到期預設明日上午 10 點；清單上方可用負責人篩選；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，置頂當日有效、隔天自動取消，打勾完成。<br>
           長按訊息選「置頂訊息」，上方常駐顯示（最多 3 則）；點置頂跳出小視窗看完整內容，可再跳到原訊息。原訊息被收回或刪除，置頂會自動消失。<br>
+          清單上方「排序」可切換加入順序／到期時間，會記住你的選擇。<br>
           待辦只有加入的人或負責人可以勾選完成和刪除（負責人是「全家」時全家人都可以）；完成的項目會摺疊起來，點「已完成」展開看。
         </div>
       </details>
@@ -914,7 +923,8 @@
           點日期或格子裡的事件，下方清單會顯示那天的全部行程與待辦（不跳小視窗）；格子塞不下會顯示 +N。<br>
           行事曆每天早上從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
-          警報與即時截圖歷史（僅爸爸）合併顯示、最新在最上面，連拍 3 張群組在一起，點縮圖直接看大圖；車道警報連拍只推播一次，歷史三張都留。
+          台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
+          警報與即時截圖歷史（僅爸爸）合併顯示、最新在最上面，連拍 3 張群組在一起，點縮圖直接看大圖，大圖可左右滑切換上一張／下一張（上方顯示張數）；車道警報連拍只推播一次，歷史三張都留。
         </div>
       </details>
       <div class="groupTitle">通話</div>
@@ -947,7 +957,7 @@
       <details id="manualTangyuan" class="hidden">
         <summary>🍡 湯圓房間（僅爸爸）</summary>
         <div class="body">
-          畫面最上面有「家人／湯圓」分頁，點「湯圓」進爸爸專屬房間，家人看不到這個分頁和內容。<br>
+          畫面最上面有「家人／湯圓」分頁，輸入區工具列貼圖圖示左邊也有「+」圖示，點任一個進爸爸專屬房間；回家人頁點上方「家人」分頁。家人看不到分頁、「+」和內容。<br>
           在湯圓房間打字送出，湯圓會回覆在同一個房間並推播通知你；傳出後顯示「湯圓思考中…」，回覆到了自動出現。<br>
           湯圓不是即時回覆，可能要等一下；重要的事也可以直接在 Muse 裡跟湯圓說。
         </div>
@@ -995,7 +1005,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v16</div>
+      <div class="versionTag">佳話 v17</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1050,6 +1060,7 @@
         </div>
       </div>
       <div class="todoFilter" id="todoFilter"></div>
+      <div class="todoSortRow" id="todoSortRow"></div>
       <div id="todoList"></div>
       <button id="todoClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
@@ -1165,6 +1176,7 @@
   <input id="photoInput" type="file" accept="image/*" multiple class="hidden">
   <div id="composer" class="hidden">
     <div id="toolRow">
+      <button id="tangyuanPlusBtn" class="hidden" title="湯圓房間（僅爸爸）" aria-label="湯圓房間"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-width="1.6"/><path d="M12 8v8M8 12h8"/></svg></button>
       <button id="stickerBtn" title="貼圖" aria-label="貼圖"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
       <button id="photoBtn" title="傳照片（保留 7 天）" aria-label="傳照片"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-5-5-9 9"/></svg></button>
       <button id="locBtn" title="分享我的位置" aria-label="分享位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button>
@@ -3323,14 +3335,22 @@ async function sharePhotos(pids) {
 // 照片檢視：雙指縮放/拖曳只放大照片本身，不放大介面；雙擊切換、單擊關閉（放大時單擊先還原）
 let pvScale = 1, pvX = 0, pvY = 0;
 let pvList = [], pvIndex = 0; // 同批照片清單與目前張數（左右切換）
+let pvUrlItems = null; // v17 警報大圖清單 [{label, getUrl}]，左右側滑切換
+function pvLen() { return pvUrlItems ? pvUrlItems.length : pvList.length; }
 function pvApply() { $("photoViewerImg").style.transform = "translate(" + pvX + "px," + pvY + "px) scale(" + pvScale + ")"; }
 function pvReset() { pvScale = 1; pvX = 0; pvY = 0; pvApply(); }
 async function pvShow() {
   pvReset();
   const pid = pvList[pvIndex];
-  $("pvCount").textContent = pvList.length > 1 ? (pvIndex + 1) + " / " + pvList.length : "";
+  $("pvCount").textContent = pvLen() > 1 ? (pvIndex + 1) + " / " + pvLen() : "";
   $("pvPrev").style.visibility = pvIndex > 0 ? "visible" : "hidden";
-  $("pvNext").style.visibility = pvIndex < pvList.length - 1 ? "visible" : "hidden";
+  $("pvNext").style.visibility = pvIndex < pvLen() - 1 ? "visible" : "hidden";
+  if (pvUrlItems) {
+    const it = pvUrlItems[pvIndex]; if (!it) return;
+    const u = await it.getUrl();
+    if (u && pvUrlItems && pvUrlItems[pvIndex] === it) $("photoViewerImg").src = u;
+    return;
+  }
   if (!pid) return;
   if (photoUrlCache.has(pid)) { $("photoViewerImg").src = photoUrlCache.get(pid); return; }
   try { $("photoViewerImg").src = URL.createObjectURL(await photoBlob(pid)); }
@@ -3338,11 +3358,12 @@ async function pvShow() {
 }
 function pvNav(step) {
   const next = pvIndex + step;
-  if (next < 0 || next >= pvList.length) return;
+  if (next < 0 || next >= pvLen()) return;
   pvIndex = next;
   pvShow();
 }
 function openPhotoViewer(pids, index) {
+  pvUrlItems = null;
   if (Array.isArray(pids) && pids.length) { pvList = pids; pvIndex = index || 0; }
   else { pvList = []; pvIndex = 0; $("pvCount").textContent = ""; $("pvPrev").style.visibility = "hidden"; $("pvNext").style.visibility = "hidden"; }
   pvReset();
@@ -3351,8 +3372,20 @@ function openPhotoViewer(pids, index) {
 }
 $("pvPrev").onclick = (e) => { e.stopPropagation(); pvNav(-1); };
 $("pvNext").onclick = (e) => { e.stopPropagation(); pvNav(1); };
-$("pvDownload").onclick = (e) => { e.stopPropagation(); if (pvList[pvIndex]) downloadPhotos([pvList[pvIndex]]); };
-$("pvShare").onclick = (e) => { e.stopPropagation(); if (pvList[pvIndex]) sharePhotos([pvList[pvIndex]]); };
+function openAlertViewer(items, index) { // v17 警報大圖：合併清單左右側滑
+  pvList = []; pvUrlItems = items; pvIndex = index || 0;
+  pvReset();
+  $("photoViewer").classList.remove("hidden");
+  pvShow();
+}
+$("pvDownload").onclick = async (e) => { e.stopPropagation();
+  if (pvUrlItems && pvUrlItems[pvIndex]) { const u = await pvUrlItems[pvIndex].getUrl();
+    if (u) { const a = document.createElement("a"); a.href = u; a.download = "jiahua-alert.jpg"; a.click(); } return; }
+  if (pvList[pvIndex]) downloadPhotos([pvList[pvIndex]]); };
+$("pvShare").onclick = async (e) => { e.stopPropagation();
+  if (pvUrlItems && pvUrlItems[pvIndex]) { const u = await pvUrlItems[pvIndex].getUrl();
+    if (u && navigator.share) { try { await navigator.share({ title: "佳話警報截圖", url: location.href }); } catch (err) {} } return; }
+  if (pvList[pvIndex]) sharePhotos([pvList[pvIndex]]); };
 $("pvBar").addEventListener("pointerdown", (e) => e.stopPropagation());
 function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(); }
 (function initPhotoViewerGestures() {
@@ -3394,7 +3427,7 @@ function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinchDist = 0;
     // 未放大時左右滑切換同批照片
-    if (wasSingle && moved && pvScale <= 1.05 && pvList.length > 1 &&
+    if (wasSingle && moved && pvScale <= 1.05 && pvLen() > 1 &&
         Math.abs(e.clientX - downX) > 60 && Math.abs(e.clientY - downY) < 80) {
       pvNav(e.clientX < downX ? 1 : -1);
       return;
@@ -3573,6 +3606,7 @@ $("pinPopJump").onclick = () => {
 };
 // 待辦清單（負責人篩選；新增日期預設明日上午 10 點）
 let allTodos = [], todoFilter = "全部";
+let todoSort = localStorage.getItem("fc_todo_sort") === "due" ? "due" : "created"; // v17 排序：加入順序/到期時間，記住選擇
 function setTodoDueDefault() {
   const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(10, 0, 0, 0);
   const pad = (n) => String(n).padStart(2, "0");
@@ -3625,6 +3659,23 @@ function todoRow(t) {
   }
   return div;
 }
+function renderTodoSort() {
+  const box = $("todoSortRow"); if (!box) return;
+  box.textContent = "";
+  const label = document.createElement("span"); label.textContent = "排序："; box.appendChild(label);
+  for (const [v, t] of [["created", "加入順序"], ["due", "到期時間"]]) {
+    const b = document.createElement("button");
+    b.textContent = t; b.className = todoSort === v ? "sel" : "";
+    b.onclick = () => { todoSort = v; localStorage.setItem("fc_todo_sort", v); renderTodoSort(); renderTodoList(); };
+    box.appendChild(b);
+  }
+}
+function sortTodos(arr) {
+  const a = [...arr];
+  if (todoSort === "due") a.sort((x, y) => ((x.dueAt || Infinity) - (y.dueAt || Infinity)) || ((x.ts || 0) - (y.ts || 0)));
+  else a.sort((x, y) => (x.ts || 0) - (y.ts || 0));
+  return a;
+}
 function renderTodoList() {
   const list = $("todoList");
   list.textContent = "";
@@ -3634,8 +3685,8 @@ function renderTodoList() {
     list.innerHTML = '<p class="hint">' + (todoFilter === "全部" ? "清單是空的，加入第一項吧。" : todoFilter + "目前沒有待辦。") + '</p>';
     return;
   }
-  const open = todos.filter((t) => !t.done);
-  const done = todos.filter((t) => t.done);
+  const open = sortTodos(todos.filter((t) => !t.done));
+  const done = sortTodos(todos.filter((t) => t.done));
   if (!open.length) list.innerHTML = '<p class="hint">目前沒有未完成的待辦 🎉</p>';
   for (const t of open) list.appendChild(todoRow(t));
   if (done.length) {
@@ -3653,6 +3704,7 @@ async function refreshTodos() {
     const r = await fetch(api + "/todos", { headers: authHeaders() });
     allTodos = r.ok ? ((await r.json()).todos || []) : [];
     renderTodoFilter();
+    renderTodoSort();
     renderTodoList();
   } catch (e) { $("todoList").textContent = "載入失敗"; }
 }
@@ -3994,6 +4046,23 @@ function scrollCalList() { // v16 點日期不彈窗，捲到底下詳細清單
   const el = $("calList");
   if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+// v17 台灣節日標示（農曆日期查證寫死 2026–2027；母親節=5月第二個週日）
+const TW_HOLIDAYS_FIXED = { "1-1": "元旦", "2-28": "和平紀念日", "4-4": "兒童節", "5-1": "勞動節",
+  "8-8": "父親節", "9-28": "教師節", "10-10": "國慶日", "10-25": "光復節", "12-24": "平安夜", "12-25": "聖誕節" };
+const TW_HOLIDAYS_LUNAR = {
+  "2026-2-15": "小年夜", "2026-2-16": "除夕", "2026-2-17": "春節", "2026-2-18": "初二", "2026-2-19": "初三",
+  "2026-3-3": "元宵節", "2026-4-5": "清明節", "2026-6-19": "端午節", "2026-8-19": "七夕",
+  "2026-8-27": "中元節", "2026-9-25": "中秋節", "2026-10-18": "重陽節", "2026-12-22": "冬至",
+  "2027-2-4": "小年夜", "2027-2-5": "除夕", "2027-2-6": "春節", "2027-2-7": "初二", "2027-2-8": "初三",
+  "2027-2-20": "元宵節", "2027-4-5": "清明節", "2027-6-9": "端午節", "2027-9-15": "中秋節", "2027-12-22": "冬至",
+};
+function holidayName(d) {
+  const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+  const lunar = TW_HOLIDAYS_LUNAR[y + "-" + m + "-" + day];
+  if (lunar) return lunar;
+  if (m === 5 && d.getDay() === 0 && day >= 8 && day <= 14) return "母親節";
+  return TW_HOLIDAYS_FIXED[m + "-" + day] || "";
+}
 function renderCalendar() {
   const today0 = new Date();
   if (!calView) { calView = new Date(today0.getFullYear(), today0.getMonth(), 1); }
@@ -4018,7 +4087,10 @@ function renderCalendar() {
       + (dayStart === calSel.getTime() ? " sel" : "");
     const num = document.createElement("span"); num.className = "calNum"; num.textContent = d.getDate();
     cell.appendChild(num);
-    for (const e of evs.slice(0, 3)) {
+    const hol = holidayName(d);
+    if (hol) { const hs = document.createElement("span"); hs.className = "calHoliday"; hs.textContent = hol; cell.appendChild(hs); }
+    const chipMax = hol ? 2 : 3;
+    for (const e of evs.slice(0, chipMax)) {
       const chip = document.createElement("span");
       const days = calEventDays(e);
       const [bg, fg] = calColor(e);
@@ -4035,7 +4107,7 @@ function renderCalendar() {
       chip.onclick = (ev) => { ev.stopPropagation(); calSel = new Date(d); renderCalendar(); scrollCalList(); };
       cell.appendChild(chip);
     }
-    const todoSlots = Math.max(0, 3 - Math.min(evs.length, 3));
+    const todoSlots = Math.max(0, chipMax - Math.min(evs.length, chipMax));
     for (const t of dayTodos.slice(0, todoSlots)) {
       const chip = document.createElement("span");
       chip.className = "calChip todo";
@@ -4043,7 +4115,7 @@ function renderCalendar() {
       chip.onclick = (ev) => { ev.stopPropagation(); calSel = new Date(d); renderCalendar(); scrollCalList(); };
       cell.appendChild(chip);
     }
-    const hiddenCount = (evs.length - Math.min(evs.length, 3)) + (dayTodos.length - Math.min(dayTodos.length, todoSlots));
+    const hiddenCount = (evs.length - Math.min(evs.length, chipMax)) + (dayTodos.length - Math.min(dayTodos.length, todoSlots));
     if (hiddenCount > 0) {
       const more = document.createElement("span"); more.className = "calMore";
       more.textContent = "+" + hiddenCount;
@@ -4054,7 +4126,10 @@ function renderCalendar() {
   }
   const list = $("calList"); list.textContent = "";
   const h = document.createElement("div"); h.className = "calDay";
-  h.textContent = calDayLabel(calSel) + " 的行程與待辦"; list.appendChild(h);
+  const selHol = holidayName(calSel);
+  h.textContent = calDayLabel(calSel) + (selHol ? "（" + selHol + "）" : "") + " 的行程與待辦"; list.appendChild(h);
+  if (selHol) { const hr = document.createElement("div"); hr.className = "calEvent calHolidayRow";
+    hr.textContent = "🎉 " + selHol; list.appendChild(hr); }
   const dayStart = calSel.getTime(), dayEnd = dayStart + 86400000;
   const evs = calEvents.filter((e) => e.start_ts < dayEnd && e.end_ts > dayStart);
   const selTodos = todayTodos.filter((t) => t.dueAt >= dayStart && t.dueAt < dayEnd);
@@ -4187,11 +4262,10 @@ async function loadAlertMerged() {
     meta.querySelector(".aTime").textContent = snapTimeText(first.ts);
     row.append(meta);
     list.appendChild(row);
-    { // v16 無左側預覽，點縮圖直接看大圖
-      const showMain = (it) => photoUrl(it).then((u) => {
-        if (!u) return;
-        $("photoViewerImg").src = u; openPhotoViewer();
-      });
+    { // v17 點縮圖看大圖，大圖可左右側滑切換合併清單全部照片
+      const flat = items;
+      const showMain = (it) => openAlertViewer(
+        flat.map((x) => ({ label: x.camera, getUrl: () => photoUrl(x) })), flat.indexOf(it));
       const thumbs = document.createElement("div");
       thumbs.className = "alertThumbs";
       g.forEach((it, i) => {
@@ -4244,7 +4318,7 @@ async function showSnapshotPhoto(ts, camera) {
   const img = $("snapImg");
   img.src = u;
   img.classList.remove("hidden");
-  img.onclick = () => { $("photoViewerImg").src = u; openPhotoViewer(); };
+  img.onclick = () => openAlertViewer([{ label: "即時截圖", getUrl: async () => u }], 0);
   $("snapStatus").textContent = "截圖時間 " + snapTimeText(ts) + "，點圖放大。";
 }
 async function loadLatestSnapshot() {
@@ -4380,6 +4454,7 @@ function switchRoom(room) {
 }
 $("roomFamily").onclick = () => switchRoom("family");
 $("roomTangyuan").onclick = () => switchRoom("tangyuan");
+$("tangyuanPlusBtn").onclick = () => { if (name === "爸爸") switchRoom("tangyuan"); };
 function tangyuanRender(m) {
   if (tangyuanSeen.has(m.id)) return;
   tangyuanSeen.add(m.id);
@@ -4803,6 +4878,7 @@ function enterChat(data) {
   $("alertBtn").classList.toggle("hidden", name !== "爸爸");
   $("notifyBtn").classList.toggle("hidden", name !== "爸爸");
   $("roomTabs").classList.toggle("hidden", name !== "爸爸");
+  $("tangyuanPlusBtn").classList.toggle("hidden", name !== "爸爸");
   if (name !== "爸爸") switchRoom("family");
   loadCalendar();
   $("manualAlert").classList.toggle("hidden", name !== "爸爸");
