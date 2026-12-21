@@ -1,7 +1,7 @@
 // 佳話 service worker（最小版，讓 Chrome/Edge 可安裝為應用程式）
 // 只快取聊天頁本身的外殼檔案；聊天 API（workers.dev）完全不快取，永遠走網路。
-const CACHE = "jia-hua-v14";
-const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+const CACHE = "jia-hua-v15";
+const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./xmas-top.webp", "./xmas-bottom.webp"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -63,6 +63,8 @@ self.addEventListener("notificationclick", (e) => {
       if (win.url.startsWith(self.registration.scope) && "focus" in win) {
         // 家裡警報推播：已開著佳話就直接通知頁面開警報頁（未登入會等登入後開）
         if (url.includes("view=alerts")) win.postMessage({ type: "open-alerts" });
+        if (url.includes("view=notifications")) win.postMessage({ type: "open-notifications" });
+        if (url.includes("view=tangyuan")) win.postMessage({ type: "open-tangyuan" });
         return win.focus();
       }
     }
