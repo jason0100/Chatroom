@@ -684,9 +684,21 @@
   #pinPop .pinPopBtns { display: flex; gap: 8px; margin-top: 14px; }
   #pinPop .pinPopBtns button { flex: 1; }
   .alertThumbs { display: flex; gap: 6px; flex: none; margin-top: 6px; }
-  .alertThumbs img { width: 72px; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; cursor: zoom-in; background: var(--peach); }
-  .alertThumbs img.sel { outline: 2.5px solid var(--accent); outline-offset: 1px; }
-  @media (max-width: 380px) { .alertThumbs img { width: 60px; } }
+  .alertThumb { position: relative; width: 72px; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden;
+    cursor: zoom-in; background: var(--peach); flex: none; }
+  .alertThumb.sel { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+  .alertThumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity .35s ease; }
+  .alertThumb img.loaded { opacity: 1; }
+  .thumbPh { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 2px; color: var(--muted); font-size: 11px; line-height: 1.2;
+    background: linear-gradient(100deg, var(--peach) 40%, var(--card) 50%, var(--peach) 60%);
+    background-size: 200% 100%; animation: thumbShimmer 1.4s ease-in-out infinite; }
+  .thumbPh svg { width: 20px; height: 20px; }
+  .thumbPh.fail { animation: none; background: var(--peach); }
+  @keyframes thumbShimmer { from { background-position: 120% 0; } to { background-position: -80% 0; } }
+  @media (prefers-reduced-motion: reduce) { .thumbPh { animation: none; } .alertThumb img { transition: none; } }
+  @media (max-width: 380px) { .alertThumb { width: 60px; } }
   .calHoliday { font-size: 10px; line-height: 1.3; text-align: center; color: var(--accent);
     font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .calHolidayRow { color: var(--accent); font-weight: 700; }
@@ -781,7 +793,7 @@
     <button id="notifyBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span>我的通知</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v17</div>
+    <div class="versionTag">佳話 v18</div>
   </div>
   <div id="roomTabs" class="hidden" role="tablist" aria-label="房間切換">
     <button id="roomFamily" class="sel">家人</button>
@@ -1005,7 +1017,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v17</div>
+      <div class="versionTag">佳話 v18</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -4269,12 +4281,24 @@ async function loadAlertMerged() {
       const thumbs = document.createElement("div");
       thumbs.className = "alertThumbs";
       g.forEach((it, i) => {
+        // v18 縮圖載入佔位：圖片載入前不放 src（避免瀏覽器破圖 alt），骨架+載入中，載入完成淡入
+        const wrap = document.createElement("div");
+        wrap.className = "alertThumb" + (i === 0 ? " sel" : "");
+        wrap.title = g.length > 1 ? "連拍第 " + (i + 1) + " 張" : (first.kind === "alert" ? "警報截圖" : "即時截圖");
+        const ph = document.createElement("span");
+        ph.className = "thumbPh";
+        ph.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg><span>載入中</span>';
         const th = document.createElement("img");
-        th.alt = g.length > 1 ? "連拍第 " + (i + 1) + " 張" : (first.kind === "alert" ? "警報截圖" : "即時截圖");
-        if (i === 0) th.className = "sel";
-        th.onclick = () => showMain(it);
-        thumbs.appendChild(th);
-        photoUrl(it).then((u) => { if (u) th.src = u; else th.alt = "已過期"; });
+        th.alt = "";
+        wrap.append(ph, th);
+        wrap.onclick = () => showMain(it);
+        thumbs.appendChild(wrap);
+        photoUrl(it).then((u) => {
+          if (!u) { ph.classList.add("fail"); ph.querySelector("span").textContent = "已過期"; return; }
+          th.onload = () => { th.classList.add("loaded"); ph.remove(); };
+          th.onerror = () => { th.remove(); ph.classList.add("fail"); ph.querySelector("span").textContent = "載入失敗"; };
+          th.src = u;
+        });
       });
       meta.appendChild(thumbs);
     }
