@@ -684,9 +684,9 @@
   #pinPop .pinPopBtns { display: flex; gap: 8px; margin-top: 14px; }
   #pinPop .pinPopBtns button { flex: 1; }
   .alertThumbs { display: flex; gap: 6px; flex: none; margin-top: 6px; }
-  .alertThumbs img { width: 58px; }
+  .alertThumbs img { width: 72px; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; cursor: zoom-in; background: var(--peach); }
   .alertThumbs img.sel { outline: 2.5px solid var(--accent); outline-offset: 1px; }
-  @media (max-width: 380px) { .alertThumbs img { width: 46px; } }
+  @media (max-width: 380px) { .alertThumbs img { width: 60px; } }
   .todoFoldBtn { width: 100%; margin-top: 10px; padding: 10px 0; background: var(--peach);
     color: var(--accent-dark); font-size: 14px; }
   .todoItem .noPerm { font-size: 12px; color: var(--muted); flex: none; }
@@ -914,7 +914,7 @@
           點日期或格子裡的事件，下方清單會顯示那天的全部行程與待辦（不跳小視窗）；格子塞不下會顯示 +N。<br>
           行事曆每天早上從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
-          警報與即時截圖歷史（僅爸爸）合併顯示、最新在最上面，連拍 3 張群組在一起點縮圖切換；車道警報連拍只推播一次，歷史三張都留。
+          警報與即時截圖歷史（僅爸爸）合併顯示、最新在最上面，連拍 3 張群組在一起，點縮圖直接看大圖；車道警報連拍只推播一次，歷史三張都留。
         </div>
       </details>
       <div class="groupTitle">通話</div>
@@ -1099,7 +1099,7 @@
   <div id="alertSheet" class="sheetOverlay hidden" role="dialog" aria-label="家裡警報">
     <div class="sheet">
       <h2>家裡警報</h2>
-      <p class="hint">偵測警報與即時截圖合併顯示，最新在最上面；連拍會群組在一起，點縮圖切換。只通知爸爸，家人看不到，保留 7 天。</p>
+      <p class="hint">偵測警報與即時截圖合併顯示，最新在最上面；連拍會群組在一起，點縮圖直接看大圖。只通知爸爸，家人看不到，保留 7 天。</p>
       <div class="snapBox">
         <div class="snapHead">
           <span class="snapTitle" id="snapTitle">車道即時畫面</span>
@@ -4136,7 +4136,7 @@ async function openAlerts() {
   loadLatestSnapshot();
   loadAlertMerged();
 }
-// 警報+即時截圖合併新→舊；連拍（同攝影機 15 秒內）群組，縮圖點選切換大圖
+// 警報+即時截圖合併新→舊；連拍（同攝影機 15 秒內）群組，點縮圖直接看大圖（無左側預覽）
 async function loadAlertMerged() {
   const list = $("alertList");
   list.innerHTML = '<p class="hint">載入中…</p>';
@@ -4178,8 +4178,6 @@ async function loadAlertMerged() {
     const first = g[0];
     const row = document.createElement("div");
     row.className = "alertItem";
-    const img = document.createElement("img");
-    img.alt = first.kind === "alert" ? "警報截圖" : "即時截圖";
     const meta = document.createElement("div");
     meta.className = "aMeta";
     meta.innerHTML = '<div class="aTitle"></div><div class="aTime"></div>';
@@ -4187,26 +4185,20 @@ async function loadAlertMerged() {
       first.camera + (first.kind === "alert" ? "偵測到人" : "即時截圖") +
       (g.length > 1 ? "（連拍 " + g.length + " 張）" : "");
     meta.querySelector(".aTime").textContent = snapTimeText(first.ts);
-    row.append(img, meta);
+    row.append(meta);
     list.appendChild(row);
-    const showMain = (it) => photoUrl(it).then((u) => {
-      if (!u) { img.alt = "截圖已過期"; return; }
-      img.src = u;
-      img.onclick = () => { $("photoViewerImg").src = u; openPhotoViewer(); };
-    });
-    showMain(first);
-    if (g.length > 1) {
+    { // v16 無左側預覽，點縮圖直接看大圖
+      const showMain = (it) => photoUrl(it).then((u) => {
+        if (!u) return;
+        $("photoViewerImg").src = u; openPhotoViewer();
+      });
       const thumbs = document.createElement("div");
       thumbs.className = "alertThumbs";
       g.forEach((it, i) => {
         const th = document.createElement("img");
-        th.alt = "連拍第 " + (i + 1) + " 張";
+        th.alt = g.length > 1 ? "連拍第 " + (i + 1) + " 張" : (first.kind === "alert" ? "警報截圖" : "即時截圖");
         if (i === 0) th.className = "sel";
-        th.onclick = () => {
-          thumbs.querySelectorAll("img").forEach((x) => x.classList.remove("sel"));
-          th.classList.add("sel");
-          showMain(it);
-        };
+        th.onclick = () => showMain(it);
         thumbs.appendChild(th);
         photoUrl(it).then((u) => { if (u) th.src = u; else th.alt = "已過期"; });
       });
