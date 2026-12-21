@@ -866,6 +866,147 @@
   .mapOpenBtn { display: inline-block; margin: 4px 8px 6px; padding: 9px 18px;
     border-radius: 999px; background: var(--accent); color: #fff !important;
     font-weight: 700; font-size: 15px; text-decoration: none !important; }
+
+  /* ---------- v20 ---------- */
+  /* 4 工具列：圖示固定尺寸不被擠掉，湯圓鈕不縮小，窄螢幕縮間距 */
+  #composer #toolRow { flex-wrap: nowrap; gap: 1px; overflow: hidden; }
+  #composer #toolRow > button { flex: 0 0 40px; width: 40px; min-width: 40px; height: 38px; }
+  #composer #toolRow > button .ic { width: 24px; height: 24px; flex: none; }
+  #composer #toolRow > #tangyuanPlusBtn { flex: 0 0 42px; width: 42px; min-width: 42px; flex-shrink: 0; }
+  #tangyuanPlusBtn .tangyuanLogo { width: 30px; height: 30px; flex: none; }
+  @media (max-width: 380px) {
+    #composer { padding-left: 8px; padding-right: 8px; }
+    #composer #toolRow { gap: 0; }
+    #composer #toolRow > button { flex-basis: 36px; width: 36px; min-width: 36px; }
+    #composer #toolRow > button .ic { width: 22px; height: 22px; }
+    #composer #toolRow > #tangyuanPlusBtn { flex-basis: 38px; width: 38px; min-width: 38px; }
+    #tangyuanPlusBtn .tangyuanLogo { width: 28px; height: 28px; }
+  }
+  /* 1 警報分類標籤 */
+  .alertCat { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; vertical-align: 1px;
+    font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px;
+    background: var(--peach); color: var(--accent-dark); border: 1px solid var(--line); white-space: nowrap; }
+  .alertCat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+  .alertCat[data-cat="人"] { background: #fbe3da; color: #a83c1d; border-color: #f0bda9; }
+  .alertCat[data-cat="車"] { background: #dde9f5; color: #2f5b84; border-color: #aecbe4; }
+  .alertCat[data-cat="送貨"] { background: #fdeed3; color: #96600a; border-color: #f2cf94; }
+  .alertCat[data-cat="郵差"] { background: #e0f0dc; color: #3c6b34; border-color: #aed3a4; }
+  .alertCat[data-cat="動物"] { background: #eadff5; color: #6a4396; border-color: #c9aede; }
+  .alertCat[data-cat="其他"] { background: var(--peach); color: var(--muted); }
+  /* 2 美食附近餐廳 */
+  .foodNearby { border: 1.5px dashed var(--line); border-radius: 14px; padding: 10px 12px; background: var(--bg); }
+  .foodNearbyTitle { font-size: 14px; font-weight: 700; color: var(--accent-dark); margin-bottom: 8px; }
+  #foodNearbyList { display: flex; flex-direction: column; gap: 6px; }
+  #foodNearbyList button { display: flex; align-items: center; gap: 8px; text-align: left;
+    background: var(--card); color: var(--ink); border: 1.5px solid var(--line); box-shadow: none;
+    padding: 10px 14px; font-size: 15px; border-radius: 12px; }
+  #foodNearbyList button .pName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #foodNearbyList button .pDist { flex: none; font-size: 13px; color: var(--muted); }
+  #foodNearbyList button.sel { background: var(--peach); border-color: var(--accent); font-weight: 700; }
+  #foodNearbyHint { margin-top: 6px; }
+  /* 3 尋找人物：一頁滿版不捲動，人群格依可用高度縮放 */
+  #findSheet .sheet { height: min(94dvh, 900px); max-height: 94dvh; overflow: hidden;
+    display: flex; flex-direction: column; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
+  #findSheet h2 { margin: 0 0 2px; font-size: 17px; flex: none; }
+  #findSheet .findStatus { font-size: 18px; flex: none; }
+  #findSheet .findHint { font-size: 13px; margin-bottom: 6px; flex: none; }
+  #findSheet .findTools { margin-bottom: 6px; flex: none; }
+  #findSheet .findTools button { padding: 7px 14px; font-size: 14px; }
+  #findSheet .findWrap { flex: 1 1 auto; min-height: 0; max-height: none; overflow: hidden; display: flex; }
+  #findSheet .findGrid { flex: 1; width: 100%; height: 100%;
+    grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(12, 1fr); }
+  #findSheet .findCell { min-height: 0; min-width: 0; border-radius: 4px; overflow: hidden; }
+  #findSheet .findCell svg.person { width: 100%; height: 100%; display: block; pointer-events: none; }
+  #findSheet .findCell.wrong::after { font-size: clamp(14px, 4vw, 24px); }
+  .findTargetFigure { position: absolute; width: calc(100% / 16 * 1.7); aspect-ratio: 24 / 30;
+    transform: translate(-50%, -50%); pointer-events: none; z-index: 3;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+  .findTargetFigure svg { width: 100%; height: 100%; display: block; }
+  #findSheet .findRing { width: calc(100% / 16 * 2.1); z-index: 2; }
+  #findSheet .findResults { flex: none; max-height: 22dvh; overflow-y: auto; margin-top: 8px; font-size: 15px; line-height: 1.7; }
+  .findFooter { flex: none; display: flex; gap: 8px; margin-top: 10px; }
+  .findFooter button { flex: 1; padding: 13px 10px; font-size: 16px; }
+  #findNext { background: var(--accent); color: #fff; }
+  #findClose { background: var(--peach); color: var(--accent-dark); box-shadow: none; }
+  @media (max-height: 640px) { #findSheet .findHint { display: none; } }
+  /* 5 長訊息摺疊 */
+  .foldToggle { display: inline-block; margin-left: 6px; padding: 2px 12px; font-size: 13px; font-weight: 700;
+    background: var(--peach); color: var(--accent-dark); box-shadow: none; border-radius: 999px;
+    vertical-align: baseline; white-space: nowrap; }
+  /* 6 湯圓頁引用 */
+  #tangyuanQuoteBar { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 12px;
+    background: var(--peach); border-top: 1px solid var(--line); font-size: 14px; color: var(--ink); }
+  #tangyuanQuoteBar span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tangyuanQuoteBar button { flex: none; background: var(--card); color: var(--accent-dark);
+    box-shadow: none; font-size: 14px; padding: 6px 12px; }
+  .tyQuoteBtn { background: none; box-shadow: none; color: var(--muted); font-size: 12px;
+    padding: 0 6px; line-height: 1.4; font-weight: 400; }
+  /* 7 小孩布景：美樂蒂粉／庫洛米紫／恐龍綠（原創蝴蝶結、星星、葉子圖案，不擋文字） */
+  html[data-bg="melody"] { --bg: #fff2f7; --card: #fffafd; --ink: #5b2a3a; --muted: #b07a8d;
+    --accent: #e7548c; --accent-dark: #c93a72; --peach: #ffe0ec; --line: #f6c9da; --me: #ffc7dd; }
+  html[data-bg="kuromi"] { --bg: #24123d; --card: #33204f; --ink: #f6eaff; --muted: #c9a8e8;
+    --accent: #b04fe0; --accent-dark: #f0a6ff; --peach: #3d2766; --line: #553a7d; --me: #6d28a8; }
+  html[data-bg="dino"] { --bg: #eef7e6; --card: #fbfff7; --ink: #2e4a26; --muted: #7a9a6d;
+    --accent: #4c9a3f; --accent-dark: #35702a; --peach: #dff0d2; --line: #c4dfae; --me: #bfe8a8; }
+  html[data-theme="dark"][data-bg="melody"] { --bg: #2b1620; --card: #3a1f2c; --ink: #fbe7ef; --muted: #d3a3b6;
+    --accent: #f078a8; --accent-dark: #ffa4c6; --peach: #472838; --line: #5c3549; --me: #6e2f4c; }
+  html[data-theme="dark"][data-bg="kuromi"] { --bg: #170b2a; --card: #251540; --ink: #f6eaff; --muted: #c9a8e8;
+    --accent: #c86bff; --accent-dark: #f0a6ff; --peach: #2f1c52; --line: #472c73; --me: #5b21b6; }
+  html[data-theme="dark"][data-bg="dino"] { --bg: #16240f; --card: #20331a; --ink: #eaf6df; --muted: #a8c496;
+    --accent: #6fbf57; --accent-dark: #a5dd8f; --peach: #2a4420; --line: #3a5c2c; --me: #356b28; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme])[data-bg="melody"] { --bg: #2b1620; --card: #3a1f2c; --ink: #fbe7ef; --muted: #d3a3b6;
+      --accent: #f078a8; --accent-dark: #ffa4c6; --peach: #472838; --line: #5c3549; --me: #6e2f4c; }
+    html:not([data-theme])[data-bg="kuromi"] { --bg: #170b2a; --card: #251540; --ink: #f6eaff; --muted: #c9a8e8;
+      --accent: #c86bff; --accent-dark: #f0a6ff; --peach: #2f1c52; --line: #472c73; --me: #5b21b6; }
+    html:not([data-theme])[data-bg="dino"] { --bg: #16240f; --card: #20331a; --ink: #eaf6df; --muted: #a8c496;
+      --accent: #6fbf57; --accent-dark: #a5dd8f; --peach: #2a4420; --line: #3a5c2c; --me: #356b28; }
+  }
+  html[data-bg="melody"] input, html[data-bg="dino"] input { background: var(--card); color: var(--ink); }
+  html[data-bg="kuromi"] input { background: #2a1a45; color: var(--ink); }
+  html[data-bg="melody"] .row.me .bubble, html[data-bg="kuromi"] .row.me .bubble,
+  html[data-bg="dino"] .row.me .bubble { border-color: var(--line); }
+  html[data-bg="melody"] #messages, html[data-bg="melody"] #tangyuanMsgs {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M18 24c-4-6-14-3-14 4 0 6 8 10 14 15 6-5 14-9 14-15 0-7-10-10-14-4Z' fill='%23f49ac1' fill-opacity='.16'/%3E%3Ccircle cx='56' cy='54' r='3' fill='%23f49ac1' fill-opacity='.2'/%3E%3C/svg%3E"); }
+  html[data-bg="kuromi"] #messages, html[data-bg="kuromi"] #tangyuanMsgs {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M20 6l3.5 9.5L34 19l-10.5 3.5L20 32l-3.5-9.5L6 19l10.5-3.5Z' fill='%23c86bff' fill-opacity='.2'/%3E%3Ccircle cx='56' cy='54' r='2.6' fill='%23ff7ad9' fill-opacity='.28'/%3E%3C/svg%3E"); }
+  html[data-bg="dino"] #messages, html[data-bg="dino"] #tangyuanMsgs {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Cpath d='M14 44C14 28 26 16 44 14c-2 18-14 30-30 30Z' fill='%237ac74f' fill-opacity='.15'/%3E%3Cpath d='M16 42C24 32 34 22 42 16' stroke='%237ac74f' stroke-opacity='.22' stroke-width='2' fill='none'/%3E%3Cellipse cx='60' cy='60' rx='5' ry='7' fill='%237ac74f' fill-opacity='.14'/%3E%3C/svg%3E"); }
+  /* 8 集點卡 */
+  #pointsSheet .sheet { max-height: 92dvh; }
+  .pointsCard { border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px 16px; margin: 12px 0;
+    background: var(--card); }
+  .pointsCard.theme-melody { border-color: #f6c9da; background: linear-gradient(180deg, #fff2f7, var(--card) 55%); }
+  .pointsCard.theme-kuromi { border-color: #553a7d; background: linear-gradient(180deg, #2c1850, #1d1038 60%); color: #f6eaff; }
+  .pointsCard.theme-dino { border-color: #c4dfae; background: linear-gradient(180deg, #eef7e6, var(--card) 55%); }
+  html[data-theme="dark"] .pointsCard.theme-melody { background: linear-gradient(180deg, #3a1f2c, #2b1620 60%); color: #fbe7ef; }
+  html[data-theme="dark"] .pointsCard.theme-dino { background: linear-gradient(180deg, #20331a, #16240f 60%); color: #eaf6df; }
+  .pointsHead { display: flex; align-items: center; gap: 12px; }
+  .pointsIcon { flex: none; width: 56px; height: 56px; border-radius: 50%; padding: 6px;
+    display: inline-flex; align-items: center; justify-content: center; box-shadow: none; }
+  .theme-melody .pointsIcon { background: #ffe0ec; } .theme-kuromi .pointsIcon { background: #3d2766; }
+  .theme-dino .pointsIcon { background: #dff0d2; }
+  .pointsIcon svg { width: 100%; height: 100%; }
+  .pointsName { font-size: 22px; font-weight: 800; letter-spacing: .06em; }
+  .pointsMeta { font-size: 14px; opacity: .85; line-height: 1.7; }
+  .pointsStars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 4px; }
+  .pointsStars button { background: none; box-shadow: none; padding: 2px; border-radius: 12px; }
+  .pointsStars svg { width: 100%; max-width: 52px; height: auto; display: block; margin: 0 auto; }
+  .pointsBar { height: 14px; border-radius: 999px; background: var(--peach); overflow: hidden; margin: 10px 0 6px;
+    border: 1px solid var(--line); }
+  .theme-kuromi .pointsBar { background: #170b2a; border-color: #553a7d; }
+  .pointsBarFill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+  .theme-melody .pointsBarFill { background: linear-gradient(90deg, #f49ac1, #e7548c); }
+  .theme-kuromi .pointsBarFill { background: linear-gradient(90deg, #c86bff, #ff7ad9); }
+  .theme-dino .pointsBarFill { background: linear-gradient(90deg, #9ed67e, #4c9a3f); }
+  .pointsBtns { display: flex; gap: 8px; margin-top: 12px; }
+  .pointsBtns button { flex: 1; padding: 13px 8px; font-size: 17px; }
+  .pointsGive { background: var(--accent); color: #fff; }
+  .theme-melody .pointsGive { background: #e7548c; } .theme-kuromi .pointsGive { background: #b04fe0; }
+  .theme-dino .pointsGive { background: #4c9a3f; }
+  .pointsRedeem { background: #e0a100; color: #fff; }
+  #pointsSheet ruby rt { font-size: .52em; color: var(--muted); font-weight: 400; }
+  .theme-kuromi ruby rt { color: #c9a8e8; }
   @media (max-width: 380px) {
     .alertFilter button { padding: 7px 11px; }
     #tangyuanHead { padding: 8px 10px; gap: 8px; }
@@ -947,9 +1088,10 @@
     <button id="alertBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>家裡警報</span></button>
     <button id="notifyBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span>我的通知</span></button>
     <button id="foodBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M7 3v4M11 3v4a2 2 0 0 1-2 2M17 3c-1.5 1.8-2 4.5-2 7 0 2 .8 3 2 3v8"/></svg><span>美食打卡</span></button>
+    <button id="pointsBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m12 8.2 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4Z" fill="currentColor" stroke="none"/><path d="M6.5 16.5h4M13.5 16.5h4"/></svg><span>集點卡</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v19</div>
+    <div class="versionTag">佳話 v20</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
@@ -970,6 +1112,7 @@
     </div>
     <div id="tangyuanMsgs"></div>
     <div id="tangyuanWaiting" class="hidden">湯圓思考中…</div>
+    <div id="tangyuanQuoteBar" class="hidden"><span id="tangyuanQuoteText"></span><button id="tangyuanQuoteCancel" type="button">✕ 取消引用</button></div>
     <div id="tangyuanComposer">
       <textarea id="tangyuanText" rows="1" placeholder="傳給湯圓…" maxlength="1000" autocomplete="off"></textarea>
       <button id="tangyuanSend">送出</button>
@@ -1013,6 +1156,7 @@
           😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在工具列（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
+          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來、長按開選單都不受影響。<br>
           打開會自動到第一則未讀（「以下未讀」分隔線）；看舊訊息時新訊息進來不會捲走畫面，點右下角提示跳下去。<br>
           🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。<br>
           手機返回鍵：先收摺選單／彈窗，全部收完再按才離開 App；底部選單往下滑、☰ 選單往上滑也能收摺。
@@ -1074,18 +1218,25 @@
         <summary>🔍 尋找人物</summary>
         <div class="body">
           工具列遊戲圖示 →「尋找人物」→ 開始，全家同時找，不用選對手。<br>
-          人群裡藏著一個戴紅白條紋帽的人，點他就贏！有好幾個長得很像，點錯會打叉，繼續找就好。<br>
-          點遊戲訊息開大圖找，太小可以按「放大」再滑動看。找到後會圈出位置、顯示贏家和用了幾秒，並語音唸出來；名次也會列出來。<br>
+          滿滿的人群一頁看完、不用捲動，裡面藏著一個戴紅白條紋帽的人，點他就贏！有很多長得很像，點錯只會打叉、不會顯示名次，繼續找就好。<br>
+          找到後才會圈出位置、顯示排名和用了幾秒，並語音唸出來；按「下一局」馬上再開一局，全家一起找。<br>
           放著 30 分鐘沒人找到會自動取消。
         </div>
       </details>
       <details>
         <summary>🍜 美食打卡</summary>
         <div class="body">
-          ☰ 選單「美食打卡」：打開會自動抓 GPS 位置和時間，填餐廳名字、點星星評分、寫心得、選跟誰一起吃，還可以附一張照片，按「打卡」就好。<br>
+          ☰ 選單「美食打卡」：打開會自動抓 GPS 位置和時間，定位成功後會列出附近餐廳，點一下就填入餐廳名字（也可以自己打字）；再點星星評分、寫心得，還可以附一張照片，按「打卡」就好。附近查不到餐廳時會提示，自己打字填就好。<br>
           打卡後會自動查這家餐廳的分析卡（查不到會明說查不到，不會亂編）。<br>
           下方有全家打卡清單、常吃排名和地圖；點清單裡的「開啟地圖」可以導航過去。<br>
           定位要允許瀏覽器位置權限；抓不到位置也可以先打卡，之後再補。
+        </div>
+      </details>
+      <details>
+        <summary>⭐ 集點卡</summary>
+        <div class="body">
+          ☰ 選單「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，文字有注音，點星星或圖示會唸鼓勵的話。<br>
+          爸爸媽媽可以按「給一顆星」；集滿時會出現「兌換」按鈕，按下去星星歸零、開始新的一輪。小孩只能看全家的卡，不能自己給星。
         </div>
       </details>
       <details>
@@ -1129,6 +1280,7 @@
         <summary>🎨 外觀設定</summary>
         <div class="body">
           ☰ 選單裡可以切換：顏色模式（米白／深色／跟隨系統）、背景色、字體大小。<br>
+          小孩登入會自動套用自己的布景：子彤美樂蒂粉、筠棋庫洛米紫、銘晨恐龍綠；不喜歡可以在 ☰「背景」一直按切換到喜歡的（也能切回自己的布景），選擇會記住、每個人分開存，下次登入優先用你選的。<br>
           設定存在這台裝置，每個人可以不一樣。<br>
           平安夜與聖誕節（12/24–12/25）佳話會自動換上聖誕佈景＋飄雪，平常是正常版面，☰ 選單「聖誕飄雪」可以開關雪花。
         </div>
@@ -1138,6 +1290,7 @@
         <div class="body">
           車道攝影機偵測到人時推播通知並附截圖，不會出現在聊天室；爸爸媽媽可看，小孩看不到。<br>
           ☰ 選單「家裡警報」看紀錄，點截圖放大（大圖左右滑切換、向下滑關閉）；上方可用全部／今天／昨天／近 7 天或選日期篩選。截圖和紀錄保留 7 天自動刪除。<br>
+          每筆警報會標分類標籤（人／車／送貨／郵差／動物／其他），一眼看出是什麼經過。<br>
           警報推播每人自己開關（預設爸爸開、媽媽關）：在警報頁上方「警報推播通知」切換，關掉仍可進來查看紀錄。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
           警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（約 30 秒內，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
@@ -1148,6 +1301,7 @@
         <div class="body">
           輸入區工具列最左邊的湯圓圖示（只有爸爸看得到）點下去進爸爸專屬房間；湯圓頁上方有湯圓頭像和標題，點左上角「‹ 家人」或按返回鍵回家人頁。家人看不到湯圓圖示和內容。<br>
           在湯圓房間打字送出，湯圓會回覆在同一個房間並推播通知你；傳出後顯示「湯圓思考中…」，回覆到了自動出現。<br>
+          引用回覆：點湯圓頁的訊息（或長按、或點訊息旁的「引用」），輸入區上方會出現引用條，可以按 ✕ 取消；送出後訊息會顯示引用的內容，湯圓也看得到你引用哪一句。<br>
           湯圓不是即時回覆，可能要等一下；重要的事也可以直接在 Muse 裡跟湯圓說。
         </div>
       </details>
@@ -1194,7 +1348,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v19</div>
+      <div class="versionTag">佳話 v20</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1309,14 +1463,16 @@
     <div class="sheet">
       <h2>🔍 尋找人物</h2>
       <div class="findStatus" id="findStatus">載入中…</div>
-      <p class="findHint">人群裡藏著一個戴<b>紅白條紋帽</b>的人，點他就贏！有好幾個長得很像，點錯會打叉，繼續找。</p>
+      <p class="findHint">滿滿的人群裡藏著一個戴<b>紅白條紋帽</b>的人，點他就贏！有很多長得很像，點錯會打叉，繼續找。</p>
       <div class="findTools">
-        <button id="findZoom">🔎 放大</button>
         <button id="findSpeak">🔊 唸給我聽</button>
       </div>
       <div class="findWrap" id="findWrap"><div class="findGrid" id="findGrid"></div></div>
       <div class="findResults" id="findResults"></div>
-      <button id="findClose" style="width:100%;margin-top:12px">關閉</button>
+      <div class="findFooter">
+        <button id="findNext" class="hidden">▶ 下一局</button>
+        <button id="findClose">關閉</button>
+      </div>
     </div>
   </div>
   <div id="foodSheet" class="sheetOverlay hidden" role="dialog" aria-label="美食打卡">
@@ -1324,13 +1480,16 @@
       <h2>🍜 美食打卡</h2>
       <div class="foodForm">
         <div class="foodGps"><span id="foodGpsText">📍 定位中…</span><button id="foodGpsBtn" type="button">重新定位</button></div>
-        <label>餐廳名字<input type="text" id="foodRestaurant" placeholder="例如：石二鍋 台南店" maxlength="60"></label>
+        <label>餐廳名字<input type="text" id="foodRestaurant" placeholder="例如：石二鍋 台南店（也可以自己打字）" maxlength="60"></label>
+        <div id="foodNearby" class="foodNearby hidden">
+          <div class="foodNearbyTitle">📍 附近餐廳（點一下填入）</div>
+          <div id="foodNearbyList"></div>
+          <div id="foodNearbyHint" class="hint"></div>
+        </div>
         <label>吃了什麼（可不填）<input type="text" id="foodName" placeholder="例如：昆布鍋＋烏龍麵" maxlength="60"></label>
         <div><div style="font-size:14px;color:var(--muted);margin-bottom:2px">好吃嗎？點星星</div>
           <div class="foodStars" id="foodStars"></div></div>
         <label>心得<textarea id="foodNote" rows="2" placeholder="好吃在哪裡？下次還要點什麼？" maxlength="300"></textarea></label>
-        <div><div style="font-size:14px;color:var(--muted);margin-bottom:6px">跟誰一起吃？（可複選）</div>
-          <div class="foodChips" id="foodCompanions"></div></div>
         <div class="foodPhotoRow">
           <button id="foodPhotoBtn" type="button">📷 附一張照片</button>
           <img id="foodPhotoPreview" class="hidden" alt="打卡照片預覽">
@@ -1347,6 +1506,14 @@
       <div class="foodSectionTitle">📋 全家打卡清單</div>
       <div id="foodList"><p class="hint">載入中…</p></div>
       <button id="foodClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="pointsSheet" class="sheetOverlay hidden" role="dialog" aria-label="集點卡">
+    <div class="sheet">
+      <h2 id="pointsTitle">集點卡</h2>
+      <p class="hint" id="pointsHint">集滿 10 顆星星就可以兌換獎勵，點星星會唸鼓勵的話喔！</p>
+      <div id="pointsList"><p class="hint">載入中…</p></div>
+      <button id="pointsClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
   <div id="alertSheet" class="sheetOverlay hidden" role="dialog" aria-label="家裡警報">
@@ -1518,7 +1685,7 @@ function closeTopOverlay() {
   if (vis("incomingCall")) return true; // 來電中返回不掛斷也不離開，先擋下
   if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
   const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
-    ["spectateSheet","spectateClose"],["findSheet","findClose"],["foodSheet","foodClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],
+    ["spectateSheet","spectateClose"],["findSheet","findClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],
     ["callSheet","callSheetClose"],["manual","manualClose"]];
   for (const [sheetId, closeId] of sheets) {
     if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
@@ -1535,7 +1702,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","foodSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox"]
+    "spectateSheet","findSheet","foodSheet","pointsSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -1552,7 +1719,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","foodSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox","panelWrap"];
+    "spectateSheet","findSheet","foodSheet","pointsSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox","panelWrap"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -1594,7 +1761,7 @@ function addSwipeClose(el, dir, closeFn, scrollEl) {
 }
 (function initSwipeClose() {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
     callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = document.querySelector("#" + sheetId + " .sheet");
@@ -2300,8 +2467,8 @@ function openGameFromBubble(m) {
   });
   return true;
 }
-// ----- 尋找人物：12x9 格人群，目標只有後端知道，點格送中心座標判定 -----
-const FIND_COLS = 12, FIND_ROWS = 9;
+// ----- 尋找人物 v20：16x12 滿版密集人群一頁看完，目標只有後端知道，點人送實際點擊座標判定 -----
+const FIND_COLS = 16, FIND_ROWS = 12;
 async function fetchFind(fid) {
   const r = await fetch(api + "/find?id=" + encodeURIComponent(fid), { headers: authHeaders() }).catch(() => null);
   if (!r || !r.ok) return null;
@@ -2323,8 +2490,9 @@ function findWinnerName(g) {
 function findResultsList(g) {
   const raw = (g && g.results) || [];
   let list = [];
-  if (Array.isArray(raw)) list = raw.map((r) => typeof r === "string"
-    ? { name: r, elapsed: null } : { name: r.name || r.winner || "", elapsed: r.elapsed ?? r.time ?? r.seconds ?? null });
+  if (Array.isArray(raw)) list = raw.filter((r) => typeof r === "string" || r.hit !== false).map((r) => typeof r === "string"
+    ? { name: r, elapsed: null } : { name: r.name || r.winner || "",
+        elapsed: r.elapsed ?? (r.elapsed_ms != null ? Number(r.elapsed_ms) / 1000 : (r.time ?? r.seconds ?? null)) });
   else if (raw && typeof raw === "object")
     list = Object.entries(raw).map(([n, v]) => ({ name: n, elapsed: typeof v === "object" ? (v.elapsed ?? v.time ?? null) : v }));
   list = list.filter((r) => r.name);
@@ -2370,6 +2538,14 @@ function paintFindBubble(body, fid) {
     b.textContent = w ? "👀 看結果" : "🔍 開始找";
     b.onclick = (e) => { e.stopPropagation(); openFind(fid); };
     body.appendChild(b);
+    if (w) {
+      const nb = document.createElement("button");
+      nb.className = "findBubbleBtn";
+      nb.style.marginLeft = "8px";
+      nb.textContent = "▶ 下一局";
+      nb.onclick = (e) => { e.stopPropagation(); nextFind(fid); };
+      body.appendChild(nb);
+    }
   }
   gameFooter(body, "find", fid, g);
 }
@@ -2399,61 +2575,114 @@ function findSeedRand(seed) {
   return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-const FIND_FACES = ["🧑","👩","👨","🧒","👵","👴","👧","👦","👱‍♀️","👱‍♂️","🧕","👲","🧔","👩‍🦰","👨‍🦱","👩‍🦳"];
-const FIND_HATS = ["🎩","🧢","👒","🎓","⛑️","👑","🪖","🎀","🧣","🕶️"];
-const FIND_SHIRTS = ["👕","👚","🧥","👔","🥼","🦺","👗","🧶"];
-let findOpenId = "", findTimer = null, findGuessing = false;
+const FIND_SKINS = ["#f6cfa8", "#eebd93", "#d99e6a", "#b97a4e", "#8a5a3b", "#f9ddc0"];
+const FIND_HAIRS = ["#3a2c22", "#171310", "#6b4a2f", "#9a9a9a", "#c9a24d", "#7a3b2e"];
+const FIND_SHIRT_COLORS = ["#4a7fb5", "#5b9a68", "#e0a13e", "#c65b7c", "#7a6fc0", "#4aa3a2", "#d96f4e", "#5a6b7a", "#a3b86b", "#e5e0d5"];
+const FIND_HAT_COLORS = ["#c0392b", "#31556f", "#e0a100", "#5b8c5a", "#7a4a8c", "#e5e0d5", "#37332c", "#d98cb3"];
+// 原創小人物 SVG：forceTarget 時畫成紅白條紋帽＋紅白條紋衣＋眼鏡（找到後在後端座標上揭曉）
+function findPersonSvg(rand, uid, forceTarget) {
+  const rHat = rand(), rSkin = rand(), rHair = rand(), rShirt = rand(),
+        rExtra = rand(), rStripe = rand(), rHatColor = rand();
+  const candidate = !!forceTarget || rHat < 0.38; // 紅白條紋帽候選，目標混在其中
+  const skin = FIND_SKINS[Math.floor(rSkin * FIND_SKINS.length) % FIND_SKINS.length];
+  const hair = FIND_HAIRS[Math.floor(rHair * FIND_HAIRS.length) % FIND_HAIRS.length];
+  const shirtColor = FIND_SHIRT_COLORS[Math.floor(rShirt * FIND_SHIRT_COLORS.length) % FIND_SHIRT_COLORS.length];
+  const hatColor = FIND_HAT_COLORS[Math.floor(rHatColor * FIND_HAT_COLORS.length) % FIND_HAT_COLORS.length];
+  const stripedShirt = !!forceTarget || (candidate ? rStripe < 0.55 : rStripe < 0.22);
+  const stripeColor = candidate ? "#c0392b" : shirtColor;
+  const glasses = !!forceTarget || rExtra < 0.18;
+  const beard = !glasses && rExtra > 0.87;
+  const longHair = !candidate && rExtra >= 0.18 && rExtra < 0.34;
+  let hat = "";
+  if (candidate) {
+    hat = '<clipPath id="h' + uid + '"><path d="M6.4 10.2a5.6 5.6 0 0 1 11.2 0Z"/></clipPath>'
+      + '<path d="M6.4 10.2a5.6 5.6 0 0 1 11.2 0Z" fill="#fff"/>'
+      + '<g clip-path="url(#h' + uid + ')"><rect x="8" y="3.5" width="2.1" height="7" fill="#c0392b"/>'
+      + '<rect x="12" y="3.5" width="2.1" height="7" fill="#c0392b"/>'
+      + '<rect x="16" y="3.5" width="2.1" height="7" fill="#c0392b"/></g>'
+      + '<rect x="5" y="9.7" width="14" height="2.1" rx="1.05" fill="#c0392b"/>';
+  } else {
+    const t = (rHat - 0.38) / 0.62;
+    if (t < 0.3) hat = '<path d="M6.4 10.2a5.6 5.6 0 0 1 11.2 0Z" fill="' + hatColor + '"/>'
+      + '<rect x="5" y="9.7" width="14" height="2.1" rx="1.05" fill="' + hatColor + '"/>';
+    else if (t < 0.5) hat = '<ellipse cx="12" cy="10" rx="7.6" ry="1.9" fill="' + hatColor + '"/>'
+      + '<path d="M7.6 9.8a4.6 4.6 0 0 1 8.8 0Z" fill="' + hatColor + '"/>';
+    else if (t < 0.7) hat = '<path d="M6.4 10.4a5.6 5.6 0 0 1 11.2 0Z" fill="' + hatColor + '"/>'
+      + '<rect x="6" y="9.6" width="12" height="2.2" rx="1.1" fill="' + hair + '"/>'
+      + '<circle cx="12" cy="4.2" r="1.7" fill="#fff"/>';
+    else if (t < 0.9) hat = '<path d="M6.6 10.6a5.4 5.4 0 0 1 10.8 0l-1.7.5a4.7 4.7 0 0 0-7.4 0Z" fill="' + hair + '"/>';
+    else hat = '<path d="M7 10.4 7.8 5.4 10.4 8.2 12 4.6 13.6 8.2 16.2 5.4 17 10.4Z" fill="#e0a100"/>';
+  }
+  const shirtPath = "M4.6 30 5.8 20.4Q12 17.4 18.2 20.4L19.4 30Z";
+  const shirt = '<clipPath id="s' + uid + '"><path d="' + shirtPath + '"/></clipPath>'
+    + '<path d="' + shirtPath + '" fill="' + (stripedShirt ? "#fff" : shirtColor) + '"/>'
+    + (stripedShirt ? '<g clip-path="url(#s' + uid + ')">'
+        + '<rect x="4" y="21.2" width="16" height="1.9" fill="' + stripeColor + '"/>'
+        + '<rect x="4" y="24.6" width="16" height="1.9" fill="' + stripeColor + '"/>'
+        + '<rect x="4" y="28" width="16" height="1.9" fill="' + stripeColor + '"/></g>' : "");
+  return '<svg class="person" viewBox="0 0 24 30" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'
+    + (longHair ? '<rect x="5.4" y="9" width="2.4" height="9" rx="1.2" fill="' + hair + '"/>'
+        + '<rect x="16.2" y="9" width="2.4" height="9" rx="1.2" fill="' + hair + '"/>' : "")
+    + shirt
+    + '<rect x="10.4" y="15" width="3.2" height="4" fill="' + skin + '"/>'
+    + '<circle cx="12" cy="11" r="5.4" fill="' + skin + '"/>'
+    + (beard ? '<path d="M7.2 12.4a5.2 5.2 0 0 0 9.6 0l-.7 3a4.6 4.6 0 0 1-8.2 0Z" fill="' + hair + '" opacity=".88"/>' : "")
+    + '<circle cx="8.6" cy="13.2" r="1.05" fill="#f2b8a0" opacity=".8"/>'
+    + '<circle cx="15.4" cy="13.2" r="1.05" fill="#f2b8a0" opacity=".8"/>'
+    + '<circle cx="10" cy="11.4" r=".58" fill="#33302a"/><circle cx="14" cy="11.4" r=".58" fill="#33302a"/>'
+    + '<path d="M10.5 13.9Q12 15.1 13.5 13.9" fill="none" stroke="#33302a" stroke-width=".65" stroke-linecap="round"/>'
+    + (glasses ? '<g fill="none" stroke="#33302a" stroke-width=".55">'
+        + '<circle cx="10" cy="11.4" r="1.75"/><circle cx="14" cy="11.4" r="1.75"/>'
+        + '<path d="M11.75 11.4h.5"/></g>' : "")
+    + hat + "</svg>";
+}
+let findOpenId = "", findTimer = null, findGuessing = false, findNextBusy = false;
 function paintFindSheet() {
   const g = findStates.get(findOpenId);
   const status = $("findStatus"), grid = $("findGrid"), results = $("findResults");
   if (!g) { status.textContent = "載入中…"; return; }
   const w = findWinnerName(g);
+  const firstT = w ? findElapsedText((findResultsList(g)[0] || {}).elapsed ?? g.elapsed) : "";
   status.textContent = g.cancelled ? "🚫 這局已取消"
-    : w ? "🏆 " + w + " 找到了！"
+    : w ? "🏆 " + w + " 找到了！" + (firstT ? "用了 " + firstT : "")
     : "快找戴紅白條紋帽的人，點他！";
+  $("findNext").classList.toggle("hidden", !w); // 找到後才有下一局
   const wrong = findWrong.get(findOpenId) || new Set();
   const done = !!(g.cancelled || g.finished || w);
   const rand = findSeedRand(g.seed ?? findOpenId);
-  grid.textContent = "";
+  let html = "";
   for (let i = 0; i < FIND_COLS * FIND_ROWS; i++) {
-    const r1 = rand(), r2 = rand(), r3 = rand();
-    const cell = document.createElement("button");
-    cell.className = "findCell" + (wrong.has(i) ? " wrong" : "");
-    cell.setAttribute("aria-label", "第 " + (i + 1) + " 個人");
-    const hat = document.createElement("span");
-    hat.className = "hat";
-    // 紅白條紋帽用 SVG 畫（emoji 沒有），其他人戴各式帽子混淆
-    if (r1 < 0.17) {
-      hat.innerHTML = '<svg width="1.15em" height=".72em" viewBox="0 0 24 15" aria-hidden="true">'
-        + '<path d="M3 13a9 9 0 0 1 18 0Z" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>'
-        + '<path d="M7.5 5.2a9 9 0 0 1 2.6-1.5L11 13H8.4Z" fill="#c0392b"/>'
-        + '<path d="M14.5 3.9a9 9 0 0 1 2.4 1.6L15.6 13H13Z" fill="#c0392b"/>'
-        + '<rect x="1" y="12.4" width="22" height="2.4" rx="1.2" fill="#c0392b"/></svg>';
-    } else hat.textContent = FIND_HATS[Math.floor(r1 * FIND_HATS.length) % FIND_HATS.length];
-    const face = document.createElement("span");
-    face.className = "face";
-    face.textContent = FIND_FACES[Math.floor(r2 * FIND_FACES.length)];
-    const shirt = document.createElement("span");
-    shirt.className = "shirt";
-    shirt.textContent = FIND_SHIRTS[Math.floor(r3 * FIND_SHIRTS.length)];
-    cell.append(hat, face, shirt);
-    cell.disabled = done || wrong.has(i);
-    cell.onclick = () => guessFind(i, cell);
-    grid.appendChild(cell);
+    html += '<button type="button" class="findCell' + (wrong.has(i) ? " wrong" : "")
+      + '" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 個人"'
+      + ((done || wrong.has(i)) ? " disabled" : "") + ">"
+      + findPersonSvg(rand, "f" + i, false) + "</button>";
   }
-  const target = findTarget.get(findOpenId);
-  if (target && w) {
+  grid.innerHTML = html;
+  grid.querySelectorAll(".findCell").forEach((cell) => {
+    const i = Number(cell.dataset.i);
+    cell.onclick = (e) => guessFind(i, cell, e);
+  });
+  // 找到後揭曉：目標人物直接畫在後端回傳的座標上（target_x/target_y），外觀與座標一致
+  const saved = findTarget.get(findOpenId);
+  const tx = g.target_x ?? (saved && saved.x), ty = g.target_y ?? (saved && saved.y);
+  if (w && Number.isFinite(Number(tx)) && Number.isFinite(Number(ty))) {
     const ring = document.createElement("div");
     ring.className = "findRing";
-    ring.style.left = (target.x * 100) + "%";
-    ring.style.top = (target.y * 100) + "%";
+    ring.style.left = (Number(tx) * 100) + "%";
+    ring.style.top = (Number(ty) * 100) + "%";
     grid.appendChild(ring);
+    const fig = document.createElement("div");
+    fig.className = "findTargetFigure";
+    fig.style.left = (Number(tx) * 100) + "%";
+    fig.style.top = (Number(ty) * 100) + "%";
+    fig.innerHTML = findPersonSvg(findSeedRand(String(g.seed ?? findOpenId) + ":target"), "ftarget", true);
+    grid.appendChild(fig);
   }
-  const list = findResultsList(g);
   results.textContent = "";
-  if (list.length) {
+  if (w) { // 找到才顯示排名與計時，點錯不顯示名次
+    const list = findResultsList(g);
     const medals = ["🥇", "🥈", "🥉"];
-    list.forEach((r, idx) => {
+    (list.length ? list : [{ name: w, elapsed: g.elapsed ?? null }]).forEach((r, idx) => {
       const line = document.createElement("div");
       if (idx === 0) line.className = "rank1";
       const t = findElapsedText(r.elapsed);
@@ -2462,14 +2691,20 @@ function paintFindSheet() {
     });
   } else if (!done) results.textContent = "還沒有人找到，加油！";
 }
-async function guessFind(i, cell) {
+
+async function guessFind(i, cell, ev) {
   if (findGuessing) return;
   const g = findStates.get(findOpenId);
   if (!g || g.cancelled || g.finished || findWinnerName(g)) return;
   findGuessing = true;
   cell.disabled = true;
-  const x = ((i % FIND_COLS) + 0.5) / FIND_COLS;
-  const y = (Math.floor(i / FIND_COLS) + 0.5) / FIND_ROWS;
+  // 送實際點擊位置（不是格子中心），點到候選人物身上就判定那個位置
+  const rect = $("findGrid").getBoundingClientRect();
+  const clamp01 = (v) => Math.min(0.99, Math.max(0.01, v));
+  const x = ev && ev.clientX && rect.width ? clamp01((ev.clientX - rect.left) / rect.width)
+    : ((i % FIND_COLS) + 0.5) / FIND_COLS;
+  const y = ev && ev.clientY && rect.height ? clamp01((ev.clientY - rect.top) / rect.height)
+    : (Math.floor(i / FIND_COLS) + 0.5) / FIND_ROWS;
   const r = await fetch(api + "/find", { method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...bodyAuth(), action: "guess", findId: findOpenId, x, y }) }).catch(() => null);
@@ -2477,14 +2712,15 @@ async function guessFind(i, cell) {
   findGuessing = false;
   if (!r || !r.ok) { cell.disabled = false; if (d.error) alert(d.error); return; }
   if (d.hit) {
-    const tx = d.x ?? (d.target && d.target.x) ?? (d.find && d.find.x);
-    const ty = d.y ?? (d.target && d.target.y) ?? (d.find && d.find.y);
+    const tx = d.x ?? (d.target && d.target.x) ?? (d.find && (d.find.target_x ?? d.find.x));
+    const ty = d.y ?? (d.target && d.target.y) ?? (d.find && (d.find.target_y ?? d.find.y));
     findTarget.set(findOpenId, { x: Number.isFinite(Number(tx)) ? Number(tx) : x,
                                  y: Number.isFinite(Number(ty)) ? Number(ty) : y });
     if (d.find) findStates.set(findOpenId, d.find);
     else {
       const cur = { ...(findStates.get(findOpenId) || {}), winner: d.winner || name, finished: true };
       if (d.elapsed != null) cur.elapsed = d.elapsed;
+      else if (d.elapsed_ms != null) cur.elapsed = Number(d.elapsed_ms) / 1000;
       findStates.set(findOpenId, cur);
     }
     paintFindSheet();
@@ -2492,7 +2728,7 @@ async function guessFind(i, cell) {
       if (el.dataset.find === findOpenId) paintFindBubble(el, findOpenId);
     });
     gameSound("win"); playFx("fireworks");
-    const t = findElapsedText(d.elapsed);
+    const t = findElapsedText(d.elapsed ?? (d.elapsed_ms != null ? Number(d.elapsed_ms) / 1000 : null));
     speakText("找到了！你贏了" + (t ? "，用了" + t : ""));
     fetchFind(findOpenId).then(() => { paintFindSheet(); });
   } else {
@@ -2529,28 +2765,105 @@ function closeFind() {
   findOpenId = "";
 }
 $("findClose").onclick = closeFind;
-$("findZoom").onclick = () => {
-  const grid = $("findGrid");
-  grid.classList.toggle("zoom");
-  $("findZoom").textContent = grid.classList.contains("zoom") ? "🔎 縮小" : "🔎 放大";
-};
+// 下一局：POST /find {action:"next", id:舊局id} 回 {ok,id}，開新局並發訊息通知全家
+async function nextFind(oldId) {
+  if (!oldId || findNextBusy) return;
+  findNextBusy = true;
+  const btn = $("findNext");
+  btn.disabled = true; btn.textContent = "開新局中…";
+  try {
+    const r = await fetch(api + "/find", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), action: "next", id: oldId }) });
+    const d = await r.json().catch(() => ({}));
+    const nid = d.id || (d.find && d.find.id);
+    if (!r.ok || !nid) throw new Error(d.error || "開新局失敗");
+    if (d.find) findStates.set(nid, d.find);
+    if (d.message) ingest(d.message);
+    else await post(FIND_PREFIX + nid);
+    openFind(nid);
+  } catch (e) { alert("下一局開不起來：" + (e.message || "檢查網路再試")); }
+  finally { findNextBusy = false; btn.disabled = false; btn.textContent = "▶ 下一局"; }
+}
+$("findNext").onclick = () => nextFind(findOpenId);
 $("findSpeak").onclick = () => speakText(findAnnounce(findStates.get(findOpenId)));
 // ----- 美食打卡 -----
-let foodLat = null, foodLng = null, foodRating = 5, foodCompanionSet = new Set(), foodPhotoFile = null;
+let foodLat = null, foodLng = null, foodRating = 5, foodPhotoFile = null, foodNearbyToken = 0;
 function foodLocate() {
   const el = $("foodGpsText");
   const now = new Date().toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
-  if (!navigator.geolocation) { el.textContent = "📍 這台裝置不支援定位（" + now + "），可先打卡"; return; }
+  if (!navigator.geolocation) { el.textContent = "📍 這台裝置不支援定位（" + now + "），可先打卡";
+    showFoodNearbyHint("定位不到，沒關係，自己打字填餐廳名字就好。"); return; }
   el.textContent = "📍 定位中…（" + now + "）";
   navigator.geolocation.getCurrentPosition((pos) => {
     foodLat = Number(pos.coords.latitude.toFixed(6));
     foodLng = Number(pos.coords.longitude.toFixed(6));
     el.textContent = "📍 已定位 " + foodLat + ", " + foodLng + "（" + now + "）";
+    loadFoodNearby(); // 定位成功後查附近餐廳，點選填入
   }, (err) => {
     el.textContent = "📍 定位失敗：" + (err.code === 1 ? "請允許瀏覽器位置權限" : err.message) + "，可先打卡";
+    showFoodNearbyHint("定位不到，沒關係，自己打字填餐廳名字就好。");
   }, { enableHighAccuracy: true, timeout: 10000 });
 }
 $("foodGpsBtn").onclick = foodLocate;
+// 附近餐廳：GET /food/nearby?lat=&lng= 回 {ok, places:[{name,lat,lng,dist}]}
+function showFoodNearbyHint(text) {
+  $("foodNearby").classList.remove("hidden");
+  $("foodNearbyList").textContent = "";
+  $("foodNearbyHint").textContent = text;
+}
+function foodDistText(d) {
+  const v = Number(d);
+  if (!Number.isFinite(v) || v < 0) return "";
+  if (v < 1) return Math.max(10, Math.round(v * 1000 / 10) * 10) + " 公尺"; // 小數視為公里
+  if (v < 20) return v.toFixed(1) + " 公里";
+  if (v < 1000) return Math.round(v) + " 公尺"; // 大數視為公尺
+  return (v / 1000).toFixed(1) + " 公里";
+}
+async function loadFoodNearby() {
+  if (foodLat == null || foodLng == null) return;
+  const token = ++foodNearbyToken;
+  $("foodNearby").classList.remove("hidden");
+  $("foodNearbyList").textContent = "";
+  $("foodNearbyHint").textContent = "查詢附近餐廳中…";
+  try {
+    const r = await fetch(api + "/food/nearby?lat=" + encodeURIComponent(foodLat)
+      + "&lng=" + encodeURIComponent(foodLng), { headers: authHeaders() });
+    const d = r.ok ? await r.json().catch(() => null) : null;
+    if (token !== foodNearbyToken) return; // 已重新定位，舊結果作廢
+    const places = (d && Array.isArray(d.places) ? d.places : [])
+      .filter((pl) => pl && pl.name)
+      .sort((a, b) => (Number(a.dist) || 1e18) - (Number(b.dist) || 1e18))
+      .slice(0, 8);
+    if (!places.length) {
+      showFoodNearbyHint("附近查不到餐廳，沒關係，自己打字填餐廳名字就好。");
+      return;
+    }
+    const list = $("foodNearbyList");
+    list.textContent = "";
+    places.forEach((pl) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      const nm = document.createElement("span"); nm.className = "pName"; nm.textContent = "🍜 " + pl.name;
+      const ds = document.createElement("span"); ds.className = "pDist"; ds.textContent = foodDistText(pl.dist);
+      b.append(nm, ds);
+      b.onclick = () => {
+        $("foodRestaurant").value = pl.name;
+        list.querySelectorAll("button").forEach((x) => x.classList.toggle("sel", x === b));
+        if (Number.isFinite(Number(pl.lat)) && Number.isFinite(Number(pl.lng))) {
+          foodLat = Number(pl.lat); foodLng = Number(pl.lng);
+          $("foodGpsText").textContent = "📍 已選「" + pl.name + "」的位置";
+        }
+      };
+      list.appendChild(b);
+    });
+    $("foodNearbyHint").textContent = "點一家填入，也可以自己打字改名字。";
+  } catch (e) {
+    if (token === foodNearbyToken)
+      showFoodNearbyHint("附近餐廳查詢失敗，沒關係，自己打字填餐廳名字就好。");
+  }
+}
+
 function paintFoodStars() {
   const box = $("foodStars");
   box.textContent = "";
@@ -2563,21 +2876,6 @@ function paintFoodStars() {
     b.onclick = () => { foodRating = i; paintFoodStars(); };
     box.appendChild(b);
   }
-}
-function paintFoodCompanions() {
-  const box = $("foodCompanions");
-  box.textContent = "";
-  (members.length ? members : [name]).forEach((n) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = n;
-    b.className = foodCompanionSet.has(n) ? "sel" : "";
-    b.onclick = () => {
-      if (foodCompanionSet.has(n)) foodCompanionSet.delete(n); else foodCompanionSet.add(n);
-      paintFoodCompanions();
-    };
-    box.appendChild(b);
-  });
 }
 $("foodPhotoBtn").onclick = () => $("foodPhotoInput").click();
 $("foodPhotoInput").addEventListener("change", (e) => {
@@ -2677,10 +2975,9 @@ async function loadFood() {
     if (it.note) { const n = document.createElement("div"); n.textContent = it.note; body.appendChild(n); }
     const meta = document.createElement("div");
     meta.className = "fMeta";
-    const comp = Array.isArray(it.companions) ? it.companions.join("、") : (it.companions || "");
     const when = it.ts ? new Date(it.ts).toLocaleString("zh-TW",
       { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-    meta.textContent = [when, comp ? "和 " + comp + " 一起吃" : ""].filter(Boolean).join("・");
+    meta.textContent = when;
     body.appendChild(meta);
     const aText = foodAnalysisText(it.analysis);
     if (aText) {
@@ -2718,7 +3015,7 @@ $("foodSubmit").onclick = async () => {
     }
     const payload = { ...bodyAuth(), name: $("foodName").value.trim(), restaurant,
       lat: foodLat, lng: foodLng, rating: foodRating, note: $("foodNote").value.trim(),
-      companions: [...foodCompanionSet], photo_id: photoId };
+      photo_id: photoId };
     const r = await fetch(api + "/food", { method: "POST",
       headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     const d = await r.json().catch(() => ({}));
@@ -2755,7 +3052,7 @@ $("foodBtn").onclick = () => {
   $("menuPanel").classList.add("hidden");
   $("foodSheet").classList.remove("hidden");
   paintFoodStars();
-  paintFoodCompanions();
+  $("foodNearby").classList.add("hidden"); // 等定位成功再列附近餐廳
   foodLocate();
   loadFood();
 };
@@ -2870,6 +3167,33 @@ function appendRichText(parent, text) {
   }
 }
 
+// v20 長訊息摺疊：超過約 120 字只顯示一小段＋「展開全文」，可收起。
+// 展開鈕是 button，泡泡的點按唸讀/長按選單本來就忽略 button，不受影響。
+const LONG_MSG_LIMIT = 120, LONG_MSG_PREVIEW = 72;
+function appendFoldableText(parent, text, rich) {
+  const str = String(text || "");
+  const fill = (el, t) => { if (rich) appendRichText(el, t); else el.appendChild(document.createTextNode(t)); };
+  if (str.length <= LONG_MSG_LIMIT) { fill(parent, str); return; }
+  const short = document.createElement("span");
+  fill(short, str.slice(0, LONG_MSG_PREVIEW) + "…");
+  const full = document.createElement("span");
+  full.className = "hidden";
+  fill(full, str);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "foldToggle";
+  btn.textContent = "展開全文 ▾";
+  btn.setAttribute("aria-expanded", "false");
+  btn.onclick = (e) => {
+    e.stopPropagation(); e.preventDefault();
+    const open = full.classList.toggle("hidden") === false;
+    short.classList.toggle("hidden", open);
+    btn.textContent = open ? "收起 ▴" : "展開全文 ▾";
+    btn.setAttribute("aria-expanded", String(open));
+  };
+  parent.append(short, full, btn);
+}
+
 function buildRow(m, grouped) {
   const row = document.createElement("div");
   row.className = "row" + (m.name === name ? " me" : "") + (grouped ? " grouped" : "");
@@ -2956,7 +3280,7 @@ function buildRow(m, grouped) {
     if (m.transcript) {
       const tr = document.createElement("div");
       tr.className = "transcript";
-      tr.textContent = m.transcript;
+      appendFoldableText(tr, m.transcript, false); // 長辨識文字摺疊
       body.appendChild(tr);
     } else {
       const tr = document.createElement("div");
@@ -3103,7 +3427,7 @@ function buildRow(m, grouped) {
     body.appendChild(attr);
   } else {
     body.className = "bubble";
-    appendRichText(body, m.text); // 網址超連結 + @標註高亮
+    appendFoldableText(body, m.text, true); // 網址超連結 + @標註高亮，長訊息摺疊
     if ((m.mentions || []).includes(name)) body.classList.add("meMention");
   }
   // 點文字唸出來給小孩聽（再點一次停止；點連結/地圖不唸）；長按開訊息選單
@@ -3957,17 +4281,32 @@ $("themeBtn").onclick = () => {
   applyTheme();
 };
 applyTheme();
-const BGS = ["", "sakura", "matcha", "sky", "yuzu"];
-const BG_LABELS = { "": "米白", sakura: "櫻花粉", matcha: "抹茶綠", sky: "天空藍", yuzu: "柚子黃" };
+const BGS = ["", "sakura", "matcha", "sky", "yuzu", "melody", "kuromi", "dino"];
+const BG_LABELS = { "": "米白", sakura: "櫻花粉", matcha: "抹茶綠", sky: "天空藍", yuzu: "柚子黃",
+  melody: "美樂蒂粉", kuromi: "庫洛米紫", dino: "恐龍綠" };
+// v20 小孩預設布景：登入自動套用；☰ 背景可手動切換，記住個人選擇（每人分開存）優先於預設
+const KID_DEFAULT_BG = { "子彤": "melody", "筠棋": "kuromi", "銘晨": "dino" };
+function resolveBg() {
+  const who = name || localStorage.getItem("fc_name") || "";
+  if (who) {
+    const saved = localStorage.getItem("fc_bg_" + who);
+    if (saved !== null && BGS.includes(saved)) return saved; // 個人選擇優先
+    if (KID_DEFAULT_BG[who]) return KID_DEFAULT_BG[who]; // 小孩預設布景
+  }
+  const legacy = localStorage.getItem("fc_bg") || "";
+  return BGS.includes(legacy) ? legacy : "";
+}
 function applyBg() {
-  const v = localStorage.getItem("fc_bg") || "";
+  const v = resolveBg();
   if (v) document.documentElement.dataset.bg = v;
   else delete document.documentElement.dataset.bg;
   setMenuLabel("bgBtn", "背景：" + BG_LABELS[v]);
 }
 $("bgBtn").onclick = () => {
-  const cur = BGS.indexOf(localStorage.getItem("fc_bg") || "");
-  localStorage.setItem("fc_bg", BGS[(cur + 1) % BGS.length]);
+  const cur = BGS.indexOf(resolveBg());
+  const next = BGS[(cur + 1) % BGS.length];
+  if (name) localStorage.setItem("fc_bg_" + name, next); // 每人分開存
+  else localStorage.setItem("fc_bg", next);
   applyBg();
 };
 applyBg();
@@ -4542,7 +4881,7 @@ function closePhotoViewer() { $("photoViewer").classList.add("hidden"); $("photo
 document.addEventListener("pointerdown", (e) => {
   const t = e.target;
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
     callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
@@ -4568,7 +4907,7 @@ document.addEventListener("pointerdown", (e) => {
 // 全域點外面收摺：各 sheet 點背景關閉、狀態列展開點外收起、@選單點外收起、訊息選單點背景關閉
 document.addEventListener("click", (e) => {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose", callSheet: "callSheetClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose", callSheet: "callSheetClose",
     photoChoiceSheet: "photoChoiceCancel" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
@@ -5409,7 +5748,8 @@ async function loadAlertMerged() {
     if (rh.ok) hist = (await rh.json()).history || [];
   } catch (e) { list.innerHTML = '<p class="hint">載入失敗，請再試一次。</p>'; return; }
   alertItemsCache = [
-    ...alerts.map((a) => ({ kind: "alert", ts: a.ts, camera: a.camera || "攝影機", id: a.id })),
+    ...alerts.map((a) => ({ kind: "alert", ts: a.ts, camera: a.camera || "攝影機", id: a.id,
+      category: a.category || "" })),
     ...hist.map((h) => ({ kind: "snap", ts: h.ts, camera: h.cameraName || "攝影機", cameraId: snapCamera })),
   ].sort((a, b) => b.ts - a.ts);
   renderAlertMerged();
@@ -5448,9 +5788,18 @@ function renderAlertMerged() { // v19 依日期篩選重繪（不重抓後端）
     const meta = document.createElement("div");
     meta.className = "aMeta";
     meta.innerHTML = '<div class="aTitle"></div><div class="aTime"></div>';
-    meta.querySelector(".aTitle").textContent =
-      first.camera + (first.kind === "alert" ? "偵測到人" : "即時截圖") +
+    const titleEl = meta.querySelector(".aTitle");
+    titleEl.textContent =
+      first.camera + (first.kind === "alert" ? "偵測警報" : "即時截圖") +
       (g.length > 1 ? "（連拍 " + g.length + " 張）" : "");
+    // v20 分類標籤（人/車/送貨/郵差/動物/其他，有才顯示；連拍多種分類就都標）
+    [...new Set(g.map((it) => it.category).filter(Boolean))].forEach((cat) => {
+      const tag = document.createElement("span");
+      tag.className = "alertCat";
+      tag.dataset.cat = cat;
+      tag.textContent = cat;
+      titleEl.appendChild(tag);
+    });
     meta.querySelector(".aTime").textContent = snapTimeText(first.ts);
     row.append(meta);
     list.appendChild(row);
@@ -5642,6 +5991,190 @@ $("notifyClear").onclick = async () => {
   loadNotifications();
 };
 
+
+// ---------- v20 集點卡（GET /points、POST /points/give、POST /points/redeem）----------
+const POINTS_RUBY = { 集:"ㄐㄧˊ", 點:"ㄉㄧㄢˇ", 卡:"ㄎㄚˇ", 星:"ㄒㄧㄥ", 達:"ㄉㄚˊ", 成:"ㄔㄥˊ",
+  次:"ㄘˋ", 數:"ㄕㄨˋ", 本:"ㄅㄣˇ", 輪:"ㄌㄨㄣˊ", 開:"ㄎㄞ", 始:"ㄕˇ", 進:"ㄐㄧㄣˋ", 行:"ㄒㄧㄥˊ",
+  天:"ㄊㄧㄢ", 兌:"ㄉㄨㄟˋ", 換:"ㄏㄨㄢˋ", 給:"ㄍㄟˇ", 顆:"ㄎㄜ", 滿:"ㄇㄢˇ", 獎:"ㄐㄧㄤˇ", 勵:"ㄌㄧˋ",
+  加:"ㄐㄧㄚ", 油:"ㄧㄡˊ", 努:"ㄋㄨˇ", 力:"ㄌㄧˋ", 很:"ㄏㄣˇ", 棒:"ㄅㄤˋ", 目:"ㄇㄨˋ", 標:"ㄅㄧㄠ",
+  還:"ㄏㄞˊ", 差:"ㄔㄚ", 就:"ㄐㄧㄡˋ", 可:"ㄎㄜˇ", 以:"ㄧˇ", 了:"ㄌㄜ˙", 會:"ㄏㄨㄟˋ", 唸:"ㄋㄧㄢˋ",
+  鼓:"ㄍㄨˇ", 話:"ㄏㄨㄚˋ", 喔:"ㄛ˙", 度:"ㄉㄨˋ", 日:"ㄖˋ", 新:"ㄒㄧㄣ", 的:"ㄉㄜ˙" };
+function rubyText(parent, text) { // 主要詞彙加注音（ruby），沒注音的字照常顯示
+  for (const ch of String(text)) {
+    if (POINTS_RUBY[ch]) {
+      const r = document.createElement("ruby");
+      r.appendChild(document.createTextNode(ch));
+      const rt = document.createElement("rt");
+      rt.textContent = POINTS_RUBY[ch];
+      r.appendChild(rt);
+      parent.appendChild(r);
+    } else parent.appendChild(document.createTextNode(ch));
+  }
+  return parent;
+}
+const POINTS_KIDS = [
+  { kid: "子彤", theme: "melody", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
+    + '<path d="M22 22 10 12c-4-3-9 1-7 6l4 10c1.6 4 7 4 10 1Z" fill="#f49ac1"/>'
+    + '<path d="M26 22l12-10c4-3 9 1 7 6l-4 10c-1.6 4-7 4-10 1Z" fill="#f49ac1"/>'
+    + '<path d="M20 30l-3 10 7-4 7 4-3-10Z" fill="#e7548c"/>'
+    + '<circle cx="24" cy="24" r="6.5" fill="#e7548c"/>'
+    + '<path d="M24 27.5c-2.6-2.2-4.4-3.6-4.4-5.4 0-1.5 2-2.3 4.4-.6 2.4-1.7 4.4-.9 4.4.6 0 1.8-1.8 3.2-4.4 5.4Z" fill="#fff"/></svg>' },
+  { kid: "筠棋", theme: "kuromi", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
+    + '<path d="M34 6a15 15 0 1 0 8 24A17 17 0 0 1 34 6Z" fill="#c86bff"/>'
+    + '<path d="M18 12l2.2 5.8L26 20l-5.8 2.2L18 28l-2.2-5.8L10 20l5.8-2.2Z" fill="#ff7ad9"/>'
+    + '<circle cx="36" cy="36" r="3" fill="#ff7ad9"/><circle cx="12" cy="38" r="2.2" fill="#e9d5ff"/></svg>' },
+  { kid: "銘晨", theme: "dino", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
+    + '<path d="M8 40c-2-8 2-14 8-16l-1-6 6 4 2-7 5 6 6-4-1 7c6 2 9 7 9 13 0 4-4 6-9 6H16c-5 0-7-1-8-3Z" fill="#6fbf57"/>'
+    + '<ellipse cx="26" cy="36" rx="8" ry="6" fill="#dff0d2"/>'
+    + '<circle cx="20" cy="24" r="2.2" fill="#24401c"/><circle cx="16" cy="29" r="2.6" fill="#f2b8a0"/>'
+    + '<path d="M24 28q3 2.4 6 0" fill="none" stroke="#24401c" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+];
+const POINTS_CHEERS = [
+  "好棒好棒，繼續加油！", "你好努力，星星越來越多了！", "哇，太厲害了，爸爸媽媽都看到你的努力了！",
+  "一步一步來，你一定可以集滿的！", "今天的你也超棒的，加油加油！", "星星在跟你說謝謝，你做得真好！",
+];
+function pointsStarSvg(filled) {
+  return '<svg viewBox="0 0 48 48" aria-hidden="true">'
+    + '<path d="m24 4 5.9 12.4 13.6 1.8-10 9.4 2.6 13.4L24 34.6 11.9 41l2.6-13.4-10-9.4 13.6-1.8Z" '
+    + (filled ? 'fill="#f5b301" stroke="#d98e00" stroke-width="2"' : 'fill="none" stroke="#b9a893" stroke-width="2"')
+    + ' stroke-linejoin="round"/>'
+    + (filled ? '<circle cx="19.5" cy="22" r="1.8" fill="#7a4d00"/><circle cx="28.5" cy="22" r="1.8" fill="#7a4d00"/>'
+        + '<path d="M20 27q4 3.4 8 0" fill="none" stroke="#7a4d00" stroke-width="2" stroke-linecap="round"/>' : "")
+    + "</svg>";
+}
+function pointsRoundStart(v) {
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  if (Number.isFinite(n) && n > 0) return n < 1e11 ? n * 1000 : n; // 秒或毫秒都接受
+  const t = Date.parse(v);
+  return Number.isFinite(t) ? t : null;
+}
+function pointsCheer(kid, stars) {
+  const phrase = POINTS_CHEERS[Math.floor(Math.random() * POINTS_CHEERS.length)];
+  speakText(kid + "，" + phrase + (stars >= 10 ? "已經集滿十顆星星了，可以兌換獎勵囉！"
+    : "現在有" + stars + "顆星星，還差" + (10 - stars) + "顆就集滿了！"));
+}
+function renderPoints(cards) {
+  const byKid = new Map((Array.isArray(cards) ? cards : []).map((c) => [c.kid, c]));
+  const ordered = POINTS_KIDS.map((k) => ({ ...k, ...(byKid.get(k.kid) || {}) }));
+  for (const c of byKid.values())
+    if (!POINTS_KIDS.some((k) => k.kid === c.kid)) ordered.push({ theme: "melody", icon: POINTS_KIDS[0].icon, ...c });
+  const list = $("pointsList");
+  list.textContent = "";
+  for (const c of ordered) {
+    const stars = Math.max(0, Math.min(10, Number(c.stars) || 0));
+    const achieved = Number(c.achieved) || 0;
+    const startTs = pointsRoundStart(c.round_start);
+    const card = document.createElement("div");
+    card.className = "pointsCard theme-" + c.theme;
+    const head = document.createElement("div"); head.className = "pointsHead";
+    const iconBtn = document.createElement("button");
+    iconBtn.type = "button"; iconBtn.className = "pointsIcon";
+    iconBtn.innerHTML = c.icon;
+    iconBtn.setAttribute("aria-label", c.kid + "的集點卡圖示，點我聽鼓勵的話");
+    iconBtn.onclick = () => pointsCheer(c.kid, stars);
+    const headText = document.createElement("div");
+    const nameEl = document.createElement("div"); nameEl.className = "pointsName"; nameEl.textContent = c.kid;
+    const meta = document.createElement("div"); meta.className = "pointsMeta";
+    rubyText(meta, "達成次數 " + achieved + " 次");
+    meta.appendChild(document.createElement("br"));
+    if (startTs) {
+      const d = new Date(startTs);
+      const day0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      const today0 = new Date(); today0.setHours(0, 0, 0, 0);
+      const days = Math.max(1, Math.floor((today0.getTime() - day0) / 86400000) + 1);
+      rubyText(meta, "本輪開始 " + (d.getMonth() + 1) + "/" + d.getDate() + "・進行 " + days + " 天");
+    } else rubyText(meta, "本輪開始日還沒記錄");
+    headText.append(nameEl, meta);
+    head.append(iconBtn, headText);
+    card.appendChild(head);
+    const starsBox = document.createElement("div"); starsBox.className = "pointsStars";
+    for (let i = 0; i < 10; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.innerHTML = pointsStarSvg(i < stars);
+      b.setAttribute("aria-label", c.kid + "第 " + (i + 1) + " 顆星星" + (i < stars ? "（已集到）" : "") + "，點我聽鼓勵的話");
+      b.onclick = () => pointsCheer(c.kid, stars);
+      starsBox.appendChild(b);
+    }
+    card.appendChild(starsBox);
+    const bar = document.createElement("div"); bar.className = "pointsBar";
+    const fill = document.createElement("div"); fill.className = "pointsBarFill";
+    fill.style.width = (stars * 10) + "%";
+    bar.appendChild(fill);
+    card.appendChild(bar);
+    const prog = document.createElement("div"); prog.className = "pointsMeta";
+    rubyText(prog, "進度 " + stars + " / 10 顆星星" + (stars >= 10 ? "，集滿了！" : "，還差 " + (10 - stars) + " 顆"));
+    card.appendChild(prog);
+    if (isParent()) { // 爸媽給星/兌換，小孩只能看全家卡
+      const btns = document.createElement("div"); btns.className = "pointsBtns";
+      if (stars >= 10) {
+        const redeem = document.createElement("button");
+        redeem.type = "button"; redeem.className = "pointsRedeem";
+        rubyText(redeem, "兌換獎勵");
+        redeem.setAttribute("aria-label", "幫" + c.kid + "兌換獎勵");
+        redeem.onclick = () => {
+          if (confirm("確定幫" + c.kid + "兌換獎勵嗎？星星會歸零，開始新的一輪。"))
+            postPoints("redeem", c.kid, redeem);
+        };
+        btns.appendChild(redeem);
+      } else {
+        const give = document.createElement("button");
+        give.type = "button"; give.className = "pointsGive";
+        rubyText(give, "給一顆星星");
+        give.setAttribute("aria-label", "給" + c.kid + "一顆星星");
+        give.onclick = () => postPoints("give", c.kid, give);
+        btns.appendChild(give);
+      }
+      card.appendChild(btns);
+    }
+    list.appendChild(card);
+  }
+}
+async function loadPoints() {
+  const list = $("pointsList");
+  list.innerHTML = '<p class="hint">載入中…</p>';
+  try {
+    const r = await fetch(api + "/points", { headers: authHeaders() });
+    const d = r.ok ? await r.json().catch(() => null) : null;
+    if (!d || !Array.isArray(d.cards)) throw new Error("bad");
+    renderPoints(d.cards);
+  } catch (e) {
+    list.textContent = "";
+    const p = document.createElement("p"); p.className = "hint";
+    p.textContent = "集點卡載入失敗，檢查網路後再試。";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "重新載入";
+    retry.style.cssText = "width:100%;margin-top:8px";
+    retry.onclick = loadPoints;
+    list.append(p, retry);
+  }
+}
+async function postPoints(action, kid, btn) {
+  btn.disabled = true;
+  try {
+    const r = await fetch(api + "/points/" + action, { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), kid }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "失敗");
+    if (Array.isArray(d.cards)) renderPoints(d.cards); else await loadPoints();
+    speakText(action === "give" ? kid + "得到一顆星星，好棒！" : kid + "兌換獎勵成功，新的開始，加油！");
+    if (action === "redeem") playFx("fireworks");
+  } catch (e) {
+    alert("集點卡操作失敗：" + (e.message || "檢查網路再試"));
+    btn.disabled = false;
+  }
+}
+{ const t = $("pointsTitle"); t.textContent = ""; rubyText(t, "集點卡");
+  const h = $("pointsHint"); h.textContent = ""; rubyText(h, "集滿 10 顆星星就可以兌換獎勵，點星星會唸鼓勵的話喔！"); }
+$("pointsBtn").onclick = () => {
+  $("menuPanel").classList.add("hidden");
+  $("pointsSheet").classList.remove("hidden");
+  loadPoints();
+};
+$("pointsClose").onclick = () => $("pointsSheet").classList.add("hidden");
+
 // ---------- v15 湯圓房間（僅爸爸）----------
 let currentRoom = "family";
 let tangyuanLastTs = 0;
@@ -5656,20 +6189,69 @@ function switchRoom(room) {
 }
 $("tangyuanPlusBtn").onclick = () => { if (name === "爸爸") switchRoom("tangyuan"); };
 $("tangyuanBackBtn").onclick = () => switchRoom("family");
+let tangyuanQuote = null; // 目前引用的湯圓頁訊息 {sender,text}
+function setTangyuanQuote(m) {
+  tangyuanQuote = m ? { sender: m.sender, text: m.text } : null;
+  $("tangyuanQuoteBar").classList.toggle("hidden", !tangyuanQuote);
+  if (tangyuanQuote) {
+    $("tangyuanQuoteText").textContent = "↩ 引用 " + tangyuanQuote.sender + "：" + tangyuanQuote.text;
+    $("tangyuanText").focus();
+  }
+}
+$("tangyuanQuoteCancel").onclick = () => setTangyuanQuote(null);
 function tangyuanRender(m) {
-  if (tangyuanSeen.has(m.id)) return;
+  if (!m || tangyuanSeen.has(m.id)) return;
   tangyuanSeen.add(m.id);
   tangyuanLastTs = Math.max(tangyuanLastTs, m.ts);
   const box = $("tangyuanMsgs");
   const row = document.createElement("div");
   row.className = "row" + (m.sender === "爸爸" ? " me" : "");
+  const metaRow = document.createElement("div");
+  metaRow.className = "metaRow";
   const meta = document.createElement("div");
   meta.className = "meta";
   meta.textContent = m.sender + " · " + fmtTime(m.ts);
+  const quoteBtn = document.createElement("button");
+  quoteBtn.type = "button";
+  quoteBtn.className = "tyQuoteBtn";
+  quoteBtn.textContent = "↩ 引用";
+  quoteBtn.title = "引用這則回覆湯圓";
+  quoteBtn.onclick = () => setTangyuanQuote(m);
+  metaRow.append(meta, quoteBtn);
+  row.appendChild(metaRow);
+  const qText = m.quote_text || (m.quote && m.quote.text) || "";
+  const qSender = m.quote_sender || (m.quote && m.quote.sender) || "";
+  if (qText) {
+    const q = document.createElement("div");
+    q.className = "quote";
+    const who = document.createElement("b");
+    who.textContent = (qSender || "引用") + "：";
+    q.append(who, document.createTextNode(qText));
+    row.appendChild(q);
+  }
   const bubble = document.createElement("div");
   bubble.className = "bubble";
-  bubble.textContent = m.text;
-  row.append(meta, bubble);
+  bubble.title = "點我引用這則回覆，長按也可以";
+  appendFoldableText(bubble, m.text, true); // 長訊息摺疊
+  let pressTimer = null, longPressedAt = 0;
+  bubble.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("a, button")) return;
+    clearTimeout(pressTimer);
+    pressTimer = setTimeout(() => {
+      longPressedAt = Date.now();
+      if (navigator.vibrate) navigator.vibrate(15);
+      setTangyuanQuote(m);
+    }, 500);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) =>
+    bubble.addEventListener(ev, () => clearTimeout(pressTimer)));
+  bubble.addEventListener("contextmenu", (e) => e.preventDefault());
+  bubble.onclick = (e) => {
+    if (e.target.closest("a, button")) return;
+    if (Date.now() - longPressedAt < 600) return; // 長按已引用，不要重複
+    setTangyuanQuote(m);
+  };
+  row.appendChild(bubble);
   box.appendChild(row);
   box.scrollTop = box.scrollHeight;
   $("tangyuanWaiting").classList.toggle("hidden", m.sender !== "爸爸");
@@ -5688,13 +6270,19 @@ async function tangyuanSend() {
   const input = $("tangyuanText");
   const text = input.value.trim();
   if (!text) return;
+  const quote = tangyuanQuote;
   input.value = "";
   try {
     const r = await fetch(api + "/tangyuan", { method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth(), text }) });
+      body: JSON.stringify({ ...bodyAuth(), text,
+        quote: quote ? { sender: quote.sender, text: quote.text } : undefined }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) { alert(d.error || "送出失敗"); input.value = text; return; }
+    setTangyuanQuote(null);
+    if (d.message && quote && !d.message.quote_text && !(d.message.quote && d.message.quote.text)) {
+      d.message.quote_sender = quote.sender; d.message.quote_text = quote.text;
+    }
     tangyuanRender(d.message);
   } catch (e) { alert("送出失敗，請再試一次"); input.value = text; }
 }
@@ -6063,6 +6651,7 @@ function showSkeleton() {
 }
 function enterChat(data) {
   name = data.name || "家人"; localStorage.setItem("fc_name", name);
+  applyBg(); // 登入自動套用個人布景（小孩預設／自己選過的優先）
   $("who").textContent = name;
   if (typeof FAMILY_AVATARS !== "undefined" && FAMILY_AVATARS[name]) $("headImg").src = FAMILY_AVATARS[name];
   $("login").classList.add("hidden");
