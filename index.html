@@ -193,6 +193,82 @@
   .memCard.open { background: var(--card); }
   .memCard.done { background: #e6efe2; border-color: #b9d2ae; }
   .memCard:disabled { opacity: 1; }
+
+  /* ===== v19C：觀戰/取消/尋找人物/美食 ===== */
+  .gamePick { grid-template-columns: repeat(2, 1fr); }
+  .watchBadge { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px;
+    background: var(--peach); color: var(--accent-dark); font-size: 13px; font-weight: 700; }
+  .cancelledBadge { margin-top: 6px; padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    background: var(--peach); color: var(--muted); }
+  .gameCancelBtn { margin-top: 8px; margin-left: 8px; padding: 7px 16px; border-radius: 999px; font-size: 14px;
+    background: var(--peach); color: var(--accent-dark); box-shadow: none; }
+  .watchBtn { margin-top: 8px; margin-left: 8px; padding: 8px 16px; border-radius: 999px; font-size: 15px; }
+  #spectateBody { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+  #spectateBody .gameBoard { grid-template-columns: repeat(3, min(22vw, 84px)); }
+  #spectateBody .gameCell { height: min(22vw, 84px); font-size: 38px; }
+  #spectateBody .memGrid { grid-template-columns: repeat(4, min(19vw, 76px)); }
+  #spectateBody .memCard { height: min(23vw, 92px); font-size: 40px; }
+  #spectateBody .rpsChoices button { width: 72px; height: 72px; font-size: 38px; }
+  .findBubbleBtn { margin-top: 8px; padding: 12px 22px; font-size: 17px; border-radius: 999px; }
+  .findCrowdStrip { font-size: 24px; letter-spacing: 2px; line-height: 1.5; word-break: break-all; }
+  #findSheet .sheet, #foodSheet .sheet { max-height: 92dvh; }
+  .findStatus { font-size: 20px; font-weight: 800; line-height: 1.5; margin: 4px 0; }
+  .findHint { font-size: 15px; color: var(--muted); line-height: 1.6; margin: 0 0 8px; }
+  .findTools { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .findTools button { padding: 9px 16px; font-size: 15px; background: var(--peach); color: var(--accent-dark); box-shadow: none; }
+  .findWrap { position: relative; overflow: auto; border-radius: 14px; border: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--peach), var(--bg)); max-height: 62dvh; }
+  .findGrid { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); width: 100%; }
+  .findGrid.zoom { width: 175%; }
+  .findCell { position: relative; aspect-ratio: .78; padding: 0; border: none; border-radius: 6px;
+    background: transparent; box-shadow: none; color: var(--ink); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05; }
+  .findCell:active { background: var(--peach); }
+  .findCell .hat { font-size: clamp(11px, 3.4vw, 19px); }
+  .findCell .face { font-size: clamp(15px, 4.6vw, 26px); }
+  .findCell .shirt { font-size: clamp(10px, 3vw, 17px); }
+  .findCell.wrong { opacity: .32; filter: grayscale(1); }
+  .findCell.wrong::after { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; font-size: 26px; font-weight: 800; color: var(--accent); }
+  .findCell:disabled { opacity: 1; cursor: default; }
+  .findCell.wrong:disabled { opacity: .32; }
+  .findRing { position: absolute; width: 11%; aspect-ratio: 1; border: 4px solid var(--accent); border-radius: 50%;
+    transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 0 0 3px var(--card);
+    animation: micPulse 1s ease-in-out infinite; z-index: 2; }
+  .findResults { margin-top: 10px; font-size: 16px; line-height: 1.9; }
+  .findResults .rank1 { font-size: 19px; font-weight: 800; }
+  .foodForm { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .foodForm label { font-size: 14px; color: var(--muted); }
+  .foodForm input[type="text"], .foodForm textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px;
+    padding: 11px 13px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); }
+  .foodGps { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--muted);
+    background: var(--peach); border-radius: 12px; padding: 10px 12px; }
+  .foodGps button { padding: 7px 14px; font-size: 14px; background: var(--card); color: var(--accent-dark); box-shadow: none; }
+  .foodStars { display: flex; gap: 2px; }
+  .foodStars button { background: none; box-shadow: none; padding: 2px 4px; font-size: 34px; line-height: 1; color: var(--line); }
+  .foodStars button.on { color: #e0a100; }
+  .foodChips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .foodChips button { padding: 9px 16px; font-size: 15px; border-radius: 999px; background: var(--card);
+    color: var(--ink); border: 1.5px solid var(--line); box-shadow: none; }
+  .foodChips button.sel { background: var(--peach); border-color: var(--accent); font-weight: 700; }
+  .foodPhotoRow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .foodPhotoRow button { padding: 10px 16px; font-size: 15px; background: var(--peach); color: var(--accent-dark); box-shadow: none; }
+  .foodPhotoRow img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+  .foodAnalysis { border: 1.5px solid var(--accent); border-radius: 14px; padding: 12px 14px; margin: 10px 0;
+    background: var(--card); font-size: 15px; line-height: 1.75; white-space: pre-wrap; word-break: break-word; }
+  .foodAnalysis h3 { margin: 0 0 6px; font-size: 16px; }
+  .foodRank { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .foodRank span { background: var(--peach); color: var(--accent-dark); font-weight: 700; font-size: 14px;
+    padding: 5px 12px; border-radius: 999px; }
+  .foodMap { width: 100%; height: 190px; border: 1px solid var(--line); border-radius: 14px; margin-top: 8px; }
+  .foodItem { display: flex; gap: 12px; padding: 12px 2px; border-top: 1px solid var(--line); align-items: flex-start; }
+  .foodItem img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; flex: none; background: var(--peach); }
+  .foodItem .fBody { flex: 1; min-width: 0; font-size: 15px; line-height: 1.65; }
+  .foodItem .fTitle { font-weight: 800; font-size: 16px; }
+  .foodItem .fMeta { font-size: 13px; color: var(--muted); }
+  .foodItem .fStars { color: #e0a100; letter-spacing: 2px; }
+  .foodItem a { color: var(--accent-dark); font-weight: 700; }
+  .foodSectionTitle { margin: 16px 0 2px; font-size: 16px; font-weight: 800; }
   .gamePick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
   .gamePick button { padding: 16px 4px; border-radius: 14px; background: var(--card);
     border: 1.5px solid var(--line); box-shadow: none; font-size: 15px; color: var(--ink); }
@@ -263,7 +339,7 @@
   .skeleton { height: 18px; border-radius: 9px; background: var(--peach); margin: 10px 14px; animation: skPulse 1.2s ease-in-out infinite; }
   @keyframes skPulse { 0%,100% { opacity: .45; } 50% { opacity: .9; } }
   #toBottom {
-    position: absolute; right: 14px; bottom: 88px; z-index: 5;
+    position: absolute; right: 14px; bottom: calc(118px + env(safe-area-inset-bottom)); z-index: 5; /* v19 上移避開工具列+輸入框，JS 再依實際高度微調 */
     background: var(--card); color: var(--ink); border: 1px solid var(--line);
     box-shadow: 0 4px 14px rgba(55,51,44,.14); font-size: 13px; padding: 8px 14px;
   }
@@ -407,7 +483,7 @@
   .todoForm #todoTitle { width: 100%; box-sizing: border-box; }
   #albumGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   #albumGrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; cursor: zoom-in; }
-  /* 家裡警報（僅爸爸） */
+  /* 家裡警報（爸爸媽媽可看，小孩隱藏） */
   .alertItem { display: flex; gap: 12px; align-items: center; padding: 10px 2px; border-top: 1px solid var(--line); }
   .alertItem img { width: 96px; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; flex: none; cursor: zoom-in; background: var(--peach); }
   .alertItem .aMeta { flex: 1; min-width: 0; }
@@ -577,11 +653,7 @@
   /* 位置訊息內嵌地圖預覽：點地圖開 Google 地圖 */
   .bubble.locBubble { padding: 6px; }
   .mapWrap { position: relative; width: min(280px, 68vw); }
-  .mapWrap iframe {
-    display: block; width: 100%; height: 180px; border: 0;
-    border-radius: 12px; background: #e8e2d5;
-  }
-  .mapWrap a.mapCover { position: absolute; inset: 0; border-radius: 12px; }
+  /* v19 位置改靜態 tile 地圖（樣式見 v19A 區塊），不用 iframe embed */
   .locCaption { padding: 6px 8px 2px; }
   .locAttr { font-size: 10px; color: var(--muted); padding: 0 8px 4px; }
   .locAttr a { color: var(--muted); }
@@ -644,14 +716,10 @@
   #snowCanvas.on { display: block; }
   #app { z-index: 3; }
   #composer, #panelWrap, #tangyuanComposer { position: relative; z-index: 5; }
-  header, #presenceBar, #pinBar, #calBanner, #searchBar, #roomTabs { position: relative; z-index: 4; }
+  header, #presenceBar, #pinBar, #calBanner, #searchBar { position: relative; z-index: 4; }
   #messages, #tangyuanView { position: relative; z-index: 3; }
   .bubble { background: color-mix(in srgb, var(--card) 92%, transparent); }
-  /* ---------- v15 房間分頁（家人/湯圓，僅爸爸） ---------- */
-  #roomTabs { flex: none; display: flex; gap: 8px; padding: 8px 14px 2px; }
-  #roomTabs button { flex: 1; padding: 8px 0; border-radius: 999px; background: var(--card);
-    border: 1.5px solid var(--line); color: var(--ink); box-shadow: none; font-size: 15px; }
-  #roomTabs button.sel { border-color: var(--accent); background: var(--peach); font-weight: 700; }
+  /* ---------- v19 湯圓房間（僅爸爸，無頂部分頁，工具列湯圓 logo 進入） ---------- */
   #tangyuanView { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   #tangyuanMsgs { flex: 1; overflow-y: auto; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 10px; }
   #tangyuanWaiting { flex: none; padding: 4px 16px; font-size: 13px; color: var(--muted); }
@@ -686,7 +754,7 @@
   .alertThumbs { display: flex; gap: 6px; flex: none; margin-top: 6px; }
   .alertThumb { position: relative; width: 72px; aspect-ratio: 16/10; border-radius: 8px; overflow: hidden;
     cursor: zoom-in; background: var(--peach); flex: none; }
-  .alertThumb.sel { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+  .alertThumb.sel { outline: none; } /* v19 警報圖片不加框 */
   .alertThumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
     opacity: 0; transition: opacity .35s ease; }
   .alertThumb img.loaded { opacity: 1; }
@@ -716,6 +784,93 @@
   html[data-room="tangyuan"] #messages, html[data-room="tangyuan"] #toBottom,
   html[data-room="tangyuan"] #panelWrap, html[data-room="tangyuan"] #composer { display: none !important; }
   html[data-room="tangyuan"] #tangyuanView { display: flex !important; }
+
+  /* ---------- v19A 前端 UI ---------- */
+  /* 6 訊息不可選取（輸入框除外），長按選單複製 */
+  #messages .row, #tangyuanMsgs .row, .bubble, .sticker, .meta, .readBy, .day {
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  }
+  input, textarea, select, [contenteditable] {
+    -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+  }
+  .copyToast { position: fixed; left: 50%; bottom: calc(128px + env(safe-area-inset-bottom));
+    transform: translateX(-50%); z-index: 70; background: var(--ink); color: var(--bg);
+    padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 700;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25); pointer-events: none; }
+  /* 2 警報圖片不加框 */
+  .alertItem img, .alertThumb, .alertThumb img, #snapImg, #photoViewerImg {
+    border: 0 !important; outline: none !important; box-shadow: none !important;
+  }
+  .alertThumb.sel { outline: none !important; }
+  /* 3+8 警報日期篩選與推播開關 */
+  .alertFilter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0 2px; }
+  .alertFilter button { background: var(--card); color: var(--ink); border: 1.5px solid var(--line);
+    box-shadow: none; padding: 7px 14px; font-size: 14px; border-radius: 999px; }
+  .alertFilter button.sel { background: var(--peach); border-color: var(--accent);
+    color: var(--accent-dark); font-weight: 700; }
+  .alertFilter input[type="date"] { flex: 1 1 138px; min-width: 0; width: auto;
+    padding: 7px 10px; font-size: 14px; border-radius: 999px; }
+  .alertPrefRow { display: flex; align-items: center; gap: 10px; margin: 12px 0 2px;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .alertPrefRow .apText { flex: 1; min-width: 0; }
+  .alertPrefRow .apTitle { font-weight: 700; font-size: 15px; }
+  .alertPrefRow .apStatus { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  #alertPrefBtn { flex: none; min-width: 64px; padding: 9px 16px; font-size: 15px;
+    background: var(--peach); color: var(--accent-dark); box-shadow: none; }
+  #alertPrefBtn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  #alertPrefBtn:disabled { opacity: .55; }
+  /* 7 湯圓頁：標題列＋淡色底，與家人頁明顯區別 */
+  #tangyuanView { background: linear-gradient(180deg, var(--peach), var(--bg) 240px); }
+  #tangyuanHead { flex: none; display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; background: var(--card); border-bottom: 1.5px solid var(--accent); }
+  #tangyuanBackBtn { flex: none; background: var(--peach); color: var(--accent-dark);
+    box-shadow: none; padding: 9px 16px; font-size: 15px; }
+  #tangyuanHead .tyAvatar { flex: none; display: inline-flex; }
+  #tangyuanHead .tyTitle { flex: 1; min-width: 0; }
+  #tangyuanHead .tyName { font-size: 18px; font-weight: 800; letter-spacing: .08em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tangyuanHead .tySub { font-size: 12px; color: var(--muted); }
+  html[data-room="tangyuan"] #chatHead, html[data-room="tangyuan"] #menuPanel { display: none !important; }
+  #tangyuanPlusBtn .tangyuanLogo { display: block; }
+  /* 9 視訊選人：點頭像面對面，小箭頭展開其他模式 */
+  .callMember { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .callMain { flex: 1 1 200px; min-width: 0; display: flex; align-items: center; gap: 12px;
+    background: none; box-shadow: none; color: var(--ink); text-align: left;
+    padding: 8px 6px; border-radius: 14px; }
+  .callMain:active { background: var(--peach); }
+  .callAvatar { flex: none; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--peach); color: var(--accent-dark); font-size: 22px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; }
+  .callMain .callWho { flex: 1; min-width: 0; }
+  .callMain .callName { font-size: 17px; font-weight: 700; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  .callMain .callHint { font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  .callArrowBtn { flex: none; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+    background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 18px; }
+  .callMember .btns { flex: 1 1 100%; }
+  #presenceBar .callArrow { flex: none; background: var(--peach); color: var(--accent-dark);
+    box-shadow: none; width: 24px; height: 24px; padding: 0; border-radius: 50%;
+    font-size: 13px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+  /* 10 傳照片選項 */
+  #photoChoiceSheet .sheet button { width: 100%; margin-top: 8px; padding: 15px; font-size: 17px; }
+  #photoChoiceSheet .sheet button.secondary2 { background: var(--peach); color: var(--accent-dark); }
+  /* 11 位置靜態地圖（OSM tile 拼圖，無 iframe） */
+  .mapTiles { position: relative; width: min(280px, 68vw); height: 180px; overflow: hidden;
+    border-radius: 12px; background: var(--peach); display: block; }
+  .mapTiles .tileLayer { position: absolute; top: 0; bottom: 0; left: 50%; width: 280px; margin-left: -140px; } /* 窄螢幕容器<280 時 tile 中心仍對齊 pin */
+  .mapTiles img { position: absolute; width: 256px; height: 256px; max-width: none; }
+  .mapPin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -92%);
+    pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0,0,0,.35)); }
+  .mapFallback { width: min(280px, 68vw); padding: 18px 14px; border-radius: 12px;
+    background: var(--peach); color: var(--ink); font-size: 15px; line-height: 1.7; }
+  .mapOpenBtn { display: inline-block; margin: 4px 8px 6px; padding: 9px 18px;
+    border-radius: 999px; background: var(--accent); color: #fff !important;
+    font-weight: 700; font-size: 15px; text-decoration: none !important; }
+  @media (max-width: 380px) {
+    .alertFilter button { padding: 7px 11px; }
+    #tangyuanHead { padding: 8px 10px; gap: 8px; }
+    .callAvatar { width: 46px; height: 46px; }
+  }
 </style>
 </head>
 <body>
@@ -791,13 +946,10 @@
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
     <button id="alertBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>家裡警報</span></button>
     <button id="notifyBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span>我的通知</span></button>
+    <button id="foodBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M7 3v4M11 3v4a2 2 0 0 1-2 2M17 3c-1.5 1.8-2 4.5-2 7 0 2 .8 3 2 3v8"/></svg><span>美食打卡</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v18</div>
-  </div>
-  <div id="roomTabs" class="hidden" role="tablist" aria-label="房間切換">
-    <button id="roomFamily" class="sel">家人</button>
-    <button id="roomTangyuan">湯圓</button>
+    <div class="versionTag">佳話 v19</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
@@ -811,10 +963,15 @@
   </div>
   <div id="messages" class="hidden"></div>
   <div id="tangyuanView" class="hidden">
+    <div id="tangyuanHead">
+      <button id="tangyuanBackBtn" aria-label="回家人聊天室">‹ 家人</button>
+      <span class="tyAvatar"><svg class="ic tangyuanLogo" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="17" fill="#fff7e8" stroke="#b5502f" stroke-width="2.4"/><path d="M24 10c0-3 2-5 5-5 0 3-2 5-5 5Z" fill="#7a9a6d" stroke="#5b7a52" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 10v3" stroke="#5b7a52" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="26" r="1.9" fill="#37332c"/><circle cx="30.5" cy="26" r="1.9" fill="#37332c"/><path d="M20 31c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4" fill="none" stroke="#37332c" stroke-width="2" stroke-linecap="round"/><ellipse cx="13.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/><ellipse cx="34.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/></svg></span>
+      <span class="tyTitle"><span class="tyName">湯圓</span><span class="tySub" style="display:block">爸爸專屬房間</span></span>
+    </div>
     <div id="tangyuanMsgs"></div>
     <div id="tangyuanWaiting" class="hidden">湯圓思考中…</div>
     <div id="tangyuanComposer">
-      <textarea id="tangyuanText" rows="1" placeholder="跟湯圓說話…" maxlength="1000" autocomplete="off"></textarea>
+      <textarea id="tangyuanText" rows="1" placeholder="傳給湯圓…" maxlength="1000" autocomplete="off"></textarea>
       <button id="tangyuanSend">送出</button>
     </div>
   </div>
@@ -833,6 +990,7 @@
     <div class="sheet">
       <div class="preview" id="msgMenuPreview"></div>
       <button id="msgMenuSpeak"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><span>唸出來</span></button>
+      <button id="msgMenuCopy"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>複製文字</span></button>
       <button id="msgMenuReply"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 4 11l5 5"/><path d="M4 11h9a6 6 0 0 1 6 6v2"/></svg><span>回覆</span></button>
       <button id="msgMenuRecall" class="danger">收回訊息</button>
       <button id="msgMenuPin"><span>置頂訊息</span></button>
@@ -852,9 +1010,9 @@
         <summary>💬 基本操作</summary>
         <div class="body">
           打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
-          😊 貼圖面板裡也有 📍 分享我的位置（按了才定位，不背景追蹤）。<br>
+          😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在工具列（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
-          往上翻看舊訊息，右下角「↓ 回到最新」跳回底部。<br>
+          往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
           打開會自動到第一則未讀（「以下未讀」分隔線）；看舊訊息時新訊息進來不會捲走畫面，點右下角提示跳下去。<br>
           🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。<br>
           手機返回鍵：先收摺選單／彈窗，全部收完再按才離開 App；底部選單往下滑、☰ 選單往上滑也能收摺。
@@ -865,13 +1023,13 @@
         <div class="body">
           按 🎤 錄音、按送出，家人點 ▶ 就能聽，下方會自動辨識成文字（第一次要允許麥克風）。<br>
           語音檔只保留 7 天自動刪除，辨識文字會留著。<br>
-          點任何一則文字訊息就會唸出來，再點一次停止。
+          點任何一則文字訊息就會唸出來（自然中文女聲），再點一次停止；點貼圖會唸「○○傳了××貼圖」。
         </div>
       </details>
       <details>
         <summary>👆 訊息選單</summary>
         <div class="body">
-          點訊息旁的 ⋯ 或長按訊息：唸出來／回覆／收回（自己的訊息）。<br>
+          點訊息旁的 ⋯ 或長按訊息：唸出來／複製文字／回覆／收回（自己的訊息）。訊息文字不能直接反白選取，要複製就用「複製文字」。<br>
           訊息往左滑也可以快速回覆。點引用區塊跳到原訊息。
         </div>
       </details>
@@ -907,15 +1065,33 @@
         </div>
       </details>
       <details>
-        <summary>🎮 井字遊戲</summary>
+        <summary>🎮 遊戲（井字／猜拳／記憶／尋找人物）</summary>
         <div class="body">
-          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
+          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
+        </div>
+      </details>
+      <details>
+        <summary>🔍 尋找人物</summary>
+        <div class="body">
+          工具列遊戲圖示 →「尋找人物」→ 開始，全家同時找，不用選對手。<br>
+          人群裡藏著一個戴紅白條紋帽的人，點他就贏！有好幾個長得很像，點錯會打叉，繼續找就好。<br>
+          點遊戲訊息開大圖找，太小可以按「放大」再滑動看。找到後會圈出位置、顯示贏家和用了幾秒，並語音唸出來；名次也會列出來。<br>
+          放著 30 分鐘沒人找到會自動取消。
+        </div>
+      </details>
+      <details>
+        <summary>🍜 美食打卡</summary>
+        <div class="body">
+          ☰ 選單「美食打卡」：打開會自動抓 GPS 位置和時間，填餐廳名字、點星星評分、寫心得、選跟誰一起吃，還可以附一張照片，按「打卡」就好。<br>
+          打卡後會自動查這家餐廳的分析卡（查不到會明說查不到，不會亂編）。<br>
+          下方有全家打卡清單、常吃排名和地圖；點清單裡的「開啟地圖」可以導航過去。<br>
+          定位要允許瀏覽器位置權限；抓不到位置也可以先打卡，之後再補。
         </div>
       </details>
       <details>
         <summary>🖼 照片與精選相簿</summary>
         <div class="body">
-          輸入區工具列按照片圖示傳照片，可一次選多張；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換，泡泡下方可下載全部。<br>
+          輸入區工具列按照片圖示，選「選擇照片」（可一次選多張）或「開啟相機」現拍；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換、向下滑關閉，泡泡下方可下載全部。<br>
           照片自動壓縮並清除拍攝位置，保留 7 天過期。長按照片選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張），在 ☰ 選單「精選相簿」瀏覽。
         </div>
       </details>
@@ -936,15 +1112,15 @@
           行事曆每天早上從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
           台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
-          警報與即時截圖歷史（僅爸爸）合併顯示、最新在最上面，連拍 3 張群組在一起，點縮圖直接看大圖，大圖可左右滑切換上一張／下一張（上方顯示張數）；車道警報連拍只推播一次，歷史三張都留。
+          警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或選日期篩選，連拍 3 張群組在一起，點縮圖直接看大圖，大圖可左右滑切換、向下滑關閉；車道警報連拍只推播一次，歷史三張都留。
         </div>
       </details>
       <div class="groupTitle">通話</div>
       <details>
         <summary>📹 視訊</summary>
         <div class="body">
-          點狀態列的家人，或頂欄視訊圖示選家人：<b>面對面</b>雙方開鏡頭；<b>探望</b>只看對方（公司電腦沒鏡頭用這個）；<b>現場分享</b>你開鏡頭給對方看。<br>
-          程式會偵測這台裝置鏡頭權限，沒鏡頭時自動把「探望」放第一個。<br>
+          點狀態列家人的頭像直接<b>面對面</b>視訊；長按頭像或點旁邊的 ▾，可選<b>探望</b>（只看對方，公司電腦沒鏡頭用這個）或<b>現場分享</b>（你開鏡頭給對方看）。頂欄視訊圖示選家人也一樣：點頭像面對面，▾ 選其他方式。<br>
+          程式會偵測這台裝置鏡頭權限，沒鏡頭時點頭像改為直接探望。<br>
           畫面聲音點對點直連加密，不經過伺服器儲存。現場分享必須由分享的人主動開啟。<br>來電會響鈴（跟新訊息音效開關連動）；App 在背景時靠推播通知聲，點進來電畫面後鈴聲接著響。
         </div>
       </details>
@@ -958,10 +1134,11 @@
         </div>
       </details>
       <details id="manualAlert" class="hidden">
-        <summary>🛡 家裡警報（僅爸爸）</summary>
+        <summary>🛡 家裡警報（爸爸媽媽）</summary>
         <div class="body">
-          車道攝影機偵測到人時，只推播通知爸爸並附截圖，不會出現在聊天室，家人看不到。<br>
-          ☰ 選單「家裡警報」看紀錄，點截圖放大；截圖和紀錄保留 7 天自動刪除。<br>
+          車道攝影機偵測到人時推播通知並附截圖，不會出現在聊天室；爸爸媽媽可看，小孩看不到。<br>
+          ☰ 選單「家裡警報」看紀錄，點截圖放大（大圖左右滑切換、向下滑關閉）；上方可用全部／今天／昨天／近 7 天或選日期篩選。截圖和紀錄保留 7 天自動刪除。<br>
+          警報推播每人自己開關（預設爸爸開、媽媽關）：在警報頁上方「警報推播通知」切換，關掉仍可進來查看紀錄。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
           警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（約 30 秒內，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
         </div>
@@ -969,7 +1146,7 @@
       <details id="manualTangyuan" class="hidden">
         <summary>🍡 湯圓房間（僅爸爸）</summary>
         <div class="body">
-          畫面最上面有「家人／湯圓」分頁，輸入區工具列貼圖圖示左邊也有「+」圖示，點任一個進爸爸專屬房間；回家人頁點上方「家人」分頁。家人看不到分頁、「+」和內容。<br>
+          輸入區工具列最左邊的湯圓圖示（只有爸爸看得到）點下去進爸爸專屬房間；湯圓頁上方有湯圓頭像和標題，點左上角「‹ 家人」或按返回鍵回家人頁。家人看不到湯圓圖示和內容。<br>
           在湯圓房間打字送出，湯圓會回覆在同一個房間並推播通知你；傳出後顯示「湯圓思考中…」，回覆到了自動出現。<br>
           湯圓不是即時回覆，可能要等一下；重要的事也可以直接在 Muse 裡跟湯圓說。
         </div>
@@ -1017,7 +1194,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v18</div>
+      <div class="versionTag">佳話 v19</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1112,17 +1289,81 @@
         <button data-game-kind="game"><span class="gEmoji">⭕❌</span>井字遊戲</button>
         <button data-game-kind="rps"><span class="gEmoji">✊✌️</span>猜拳對戰</button>
         <button data-game-kind="memory"><span class="gEmoji">🃏</span>記憶翻牌</button>
+        <button data-game-kind="find"><span class="gEmoji">🔍</span>尋找人物</button>
       </div>
-      <p class="hint">跟誰玩？</p>
+      <p class="hint" id="oppHint">跟誰玩？</p>
       <div class="oppPick" id="oppPick"></div>
       <button id="gameStart" style="width:100%">開始</button>
       <button id="gameCancel" style="width:100%;margin-top:8px">取消</button>
     </div>
   </div>
+  <div id="spectateSheet" class="sheetOverlay hidden" role="dialog" aria-label="觀戰">
+    <div class="sheet">
+      <h2>👀 觀戰中</h2>
+      <p class="hint">你不是對戰的人，只能看，不能操作。畫面會自己更新。</p>
+      <div id="spectateBody"></div>
+      <button id="spectateClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="findSheet" class="sheetOverlay hidden" role="dialog" aria-label="尋找人物">
+    <div class="sheet">
+      <h2>🔍 尋找人物</h2>
+      <div class="findStatus" id="findStatus">載入中…</div>
+      <p class="findHint">人群裡藏著一個戴<b>紅白條紋帽</b>的人，點他就贏！有好幾個長得很像，點錯會打叉，繼續找。</p>
+      <div class="findTools">
+        <button id="findZoom">🔎 放大</button>
+        <button id="findSpeak">🔊 唸給我聽</button>
+      </div>
+      <div class="findWrap" id="findWrap"><div class="findGrid" id="findGrid"></div></div>
+      <div class="findResults" id="findResults"></div>
+      <button id="findClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="foodSheet" class="sheetOverlay hidden" role="dialog" aria-label="美食打卡">
+    <div class="sheet">
+      <h2>🍜 美食打卡</h2>
+      <div class="foodForm">
+        <div class="foodGps"><span id="foodGpsText">📍 定位中…</span><button id="foodGpsBtn" type="button">重新定位</button></div>
+        <label>餐廳名字<input type="text" id="foodRestaurant" placeholder="例如：石二鍋 台南店" maxlength="60"></label>
+        <label>吃了什麼（可不填）<input type="text" id="foodName" placeholder="例如：昆布鍋＋烏龍麵" maxlength="60"></label>
+        <div><div style="font-size:14px;color:var(--muted);margin-bottom:2px">好吃嗎？點星星</div>
+          <div class="foodStars" id="foodStars"></div></div>
+        <label>心得<textarea id="foodNote" rows="2" placeholder="好吃在哪裡？下次還要點什麼？" maxlength="300"></textarea></label>
+        <div><div style="font-size:14px;color:var(--muted);margin-bottom:6px">跟誰一起吃？（可複選）</div>
+          <div class="foodChips" id="foodCompanions"></div></div>
+        <div class="foodPhotoRow">
+          <button id="foodPhotoBtn" type="button">📷 附一張照片</button>
+          <img id="foodPhotoPreview" class="hidden" alt="打卡照片預覽">
+          <span class="hint" id="foodPhotoHint">可不附</span>
+        </div>
+        <input id="foodPhotoInput" type="file" accept="image/*" class="hidden">
+        <button id="foodSubmit" style="width:100%">🍜 打卡</button>
+      </div>
+      <div id="foodAnalysisBox"></div>
+      <div class="foodSectionTitle">🏆 常吃排名</div>
+      <div class="foodRank" id="foodRanking"><span>載入中…</span></div>
+      <div class="foodSectionTitle">🗺️ 打卡地圖</div>
+      <div id="foodMapBox"><p class="hint">還沒有座標，打卡後會出現在這裡。</p></div>
+      <div class="foodSectionTitle">📋 全家打卡清單</div>
+      <div id="foodList"><p class="hint">載入中…</p></div>
+      <button id="foodClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
   <div id="alertSheet" class="sheetOverlay hidden" role="dialog" aria-label="家裡警報">
     <div class="sheet">
       <h2>家裡警報</h2>
-      <p class="hint">偵測警報與即時截圖合併顯示，最新在最上面；連拍會群組在一起，點縮圖直接看大圖。只通知爸爸，家人看不到，保留 7 天。</p>
+      <p class="hint">偵測警報與即時截圖合併顯示，最新在最上面；連拍會群組在一起，點縮圖直接看大圖。爸爸媽媽可看，小孩看不到，保留 7 天。</p>
+      <div class="alertPrefRow">
+        <span class="apText"><span class="apTitle">警報推播通知</span><span class="apStatus" id="alertPrefStatus" style="display:block">讀取中…</span></span>
+        <button id="alertPrefBtn" aria-pressed="false">關</button>
+      </div>
+      <div class="alertFilter" role="group" aria-label="警報日期篩選">
+        <button data-alert-range="all" class="sel">全部</button>
+        <button data-alert-range="today">今天</button>
+        <button data-alert-range="yesterday">昨天</button>
+        <button data-alert-range="7d">近 7 天</button>
+        <input type="date" id="alertDateFilter" aria-label="選日期看警報">
+      </div>
       <div class="snapBox">
         <div class="snapHead">
           <span class="snapTitle" id="snapTitle">車道即時畫面</span>
@@ -1185,10 +1426,19 @@
       <button id="pvShare">分享</button>
     </div>
   </div>
+  <div id="photoChoiceSheet" class="sheetOverlay hidden" role="dialog" aria-label="傳照片">
+    <div class="sheet">
+      <h2>傳照片</h2>
+      <button id="photoPickBtn">選擇照片</button>
+      <button id="photoCameraBtn" class="secondary2">開啟相機</button>
+      <button id="photoChoiceCancel" class="secondary2">取消</button>
+    </div>
+  </div>
   <input id="photoInput" type="file" accept="image/*" multiple class="hidden">
+  <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden">
   <div id="composer" class="hidden">
     <div id="toolRow">
-      <button id="tangyuanPlusBtn" class="hidden" title="湯圓房間（僅爸爸）" aria-label="湯圓房間"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-width="1.6"/><path d="M12 8v8M8 12h8"/></svg></button>
+      <button id="tangyuanPlusBtn" class="hidden" title="湯圓房間（僅爸爸）" aria-label="湯圓房間"><svg class="ic tangyuanLogo" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="17" fill="#fff7e8" stroke="#b5502f" stroke-width="2.4"/><path d="M24 10c0-3 2-5 5-5 0 3-2 5-5 5Z" fill="#7a9a6d" stroke="#5b7a52" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 10v3" stroke="#5b7a52" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="26" r="1.9" fill="#37332c"/><circle cx="30.5" cy="26" r="1.9" fill="#37332c"/><path d="M20 31c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4" fill="none" stroke="#37332c" stroke-width="2" stroke-linecap="round"/><ellipse cx="13.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/><ellipse cx="34.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/></svg></button>
       <button id="stickerBtn" title="貼圖" aria-label="貼圖"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
       <button id="photoBtn" title="傳照片（保留 7 天）" aria-label="傳照片"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-5-5-9 9"/></svg></button>
       <button id="locBtn" title="分享我的位置" aria-label="分享位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button>
@@ -1206,13 +1456,39 @@
 /* ===== 可自訂設定 ===== */
 // 後端網址預設值：家人打開只要填專屬密碼，名字由後端依密碼決定；換後端改這一行即可
 const DEFAULT_API = "https://snowy-darkness-7964.jasonwaidog.workers.dev";
-// 貼圖清單：自己加減 emoji 就好，點選以大圖送出
-const STICKERS = [
-  "😀","😂","🥰","😍","😘","😎","🤗","😴",
-  "👍","👏","🙏","💪","❤️","🎂","🎉","🌸",
-  "🍰","🍜","☕","🍎","🚗","🏠","🌙","⭐",
-  "🐶","🐱","🐰","🦖","⚽","🎈","💤","🤔",
+// 貼圖清單（v19 分類：常用／上班苦水／心情；點選以大圖送出，點貼圖會唸出誰傳什麼）
+const STICKER_GROUPS = [
+  { title: "常用", items: [
+    "😀","😂","🥰","😍","😘","😎","🤗","😴",
+    "👍","👏","🙏","💪","❤️","🎂","🎉","🌸",
+    "🍰","🍜","☕","🍎","🚗","🏠","🌙","⭐",
+    "🐶","🐱","🐰","🦖","⚽","🎈","💤","🤔",
+  ] },
+  { title: "上班苦水", items: [
+    "😩","🥱","😵‍💫","🤯","🧑‍💻","💼","📊","📉",
+    "⏰","🔥","💸","🚇",
+  ] },
+  { title: "心情", items: [
+    "😊","🥺","😢","😭","😡","😳","🫠","🥳",
+    "😌","😔","😤","🥹",
+  ] },
 ];
+const STICKERS = STICKER_GROUPS.flatMap((g) => g.items);
+// emoji 名稱對照（唸貼圖用；新貼圖與常用全收）
+const STICKER_NAMES = {
+  "😀":"開心笑臉","😂":"笑到哭","🥰":"幸福","😍":"愛心眼","😘":"飛吻","😎":"帥氣墨鏡",
+  "🤗":"抱抱","😴":"睡覺","👍":"讚","👏":"拍手","🙏":"拜託謝謝","💪":"加油",
+  "❤️":"愛心","🎂":"生日蛋糕","🎉":"慶祝","🌸":"櫻花","🍰":"蛋糕","🍜":"麵",
+  "☕":"咖啡","🍎":"蘋果","🚗":"車子","🏠":"家","🌙":"月亮","⭐":"星星",
+  "🐶":"狗狗","🐱":"貓咪","🐰":"兔子","🦖":"恐龍","⚽":"足球","🎈":"氣球",
+  "💤":"想睡","🤔":"思考",
+  "😩":"上班累攤","🥱":"打哈欠","😵‍💫":"頭昏眼花","🤯":"腦袋爆炸","🧑‍💻":"上班打電腦",
+  "💼":"公事包","📊":"報表","📉":"業績下滑","⏰":"鬧鐘趕時間","🔥":"趕工火燒屁股",
+  "💸":"薪水飛了","🚇":"通勤",
+  "😊":"微笑","🥺":"拜託裝可憐","😢":"難過","😭":"大哭","😡":"生氣","😳":"臉紅害羞",
+  "🫠":"融化","🥳":"派對開心","😌":"放鬆","😔":"失落","😤":"不服氣","🥹":"感動快哭",
+};
+function stickerName(emoji) { return STICKER_NAMES[String(emoji || "").trim()] || ""; }
 /* ===================== */
 
 const $ = (id) => document.getElementById(id);
@@ -1242,7 +1518,7 @@ function closeTopOverlay() {
   if (vis("incomingCall")) return true; // 來電中返回不掛斷也不離開，先擋下
   if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
   const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
-    ["gameSheet","gameCancel"],["alertSheet","alertClose"],["memberSheet","memberClose"],["notifySheet","notifyClose"],
+    ["spectateSheet","spectateClose"],["findSheet","findClose"],["foodSheet","foodClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],
     ["callSheet","callSheetClose"],["manual","manualClose"]];
   for (const [sheetId, closeId] of sheets) {
     if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
@@ -1253,12 +1529,13 @@ function closeTopOverlay() {
   if ($("panelWrap").classList.contains("open")) { $("panelWrap").classList.remove("open"); return true; }
   if (vis("mentionBox")) { $("mentionBox").classList.add("hidden"); return true; }
   if (typeof presenceExpanded !== "undefined" && presenceExpanded) { presenceExpanded = false; renderPresence(); return true; }
+  if (document.documentElement.dataset.room === "tangyuan") { switchRoom("family"); return true; }
   return false;
 }
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
-  return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox"]
+  return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
+    "spectateSheet","findSheet","foodSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -1275,7 +1552,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox","panelWrap"];
+    "spectateSheet","findSheet","foodSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox","panelWrap"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -1317,7 +1594,7 @@ function addSwipeClose(el, dir, closeFn, scrollEl) {
 }
 (function initSwipeClose() {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
     callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = document.querySelector("#" + sheetId + " .sheet");
@@ -1416,6 +1693,10 @@ function expireToLogin(msg) {
   $("searchBar").classList.add("hidden");
   $("replyBar").classList.add("hidden");
   $("mentionBox").classList.add("hidden");
+  delete document.documentElement.dataset.room;
+  $("tangyuanView").classList.add("hidden");
+  $("menuPanel").classList.add("hidden");
+  try { currentRoom = "family"; } catch (e) { /* 尚未初始化 */ }
   $("login").classList.remove("hidden");
   if (msg) $("err").textContent = msg;
 }
@@ -1509,14 +1790,57 @@ async function fetchGame(gid) {
 function stripEmoji(t) {
   return String(t || "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, "").replace(/\s+/g, " ").trim();
 }
+// v19 自然中文女聲：優先 zh-TW 女聲（HsiaoChen／Mei-Jia／Google 國語等），rate .95 pitch 1.05
+let pickedVoice = null;
+function pickNaturalVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = speechSynthesis.getVoices() || [];
+  if (!voices.length) return pickedVoice;
+  const femaleNames = ["hsiaochen", "hsiaoyu", "mei-jia", "meijia", "yating", "hanhan",
+    "ting-ting", "tingting", "sin-ji", "female", "woman", "女"];
+  const maleNames = ["yunjhe", "yunxi", "yunyang", "zhiwei", "kangkang", "男"]; // 不用 male/man 子字串，會誤傷 female/woman
+  let best = null, bestScore = -Infinity;
+  for (const v of voices) {
+    const lang = String(v.lang || "").toLowerCase().replace("_", "-");
+    if (!lang.startsWith("zh")) continue;
+    const n = String(v.name || "").toLowerCase();
+    let score = 0;
+    if (lang === "zh-tw") score += 60;
+    else if (lang.startsWith("zh-hk") || lang.startsWith("zh-mo")) score += 15;
+    else if (lang.startsWith("zh-cn") || lang.startsWith("zh-sg")) score += 10;
+    else score += 20;
+    if (n.includes("hsiaochen")) score += 120;
+    else if (n.includes("mei-jia") || n.includes("meijia")) score += 115;
+    else if (n.includes("google") && (n.includes("國語") || n.includes("普通話") || n.includes("臺灣") || n.includes("台灣"))) score += 110;
+    else if (femaleNames.some((k) => n.includes(k))) score += 80;
+    if (maleNames.some((k) => n.includes(k))) score -= 120;
+    if (/natural|neural|online|premium|enhanced/.test(n)) score += 25;
+    if (n.includes("google")) score += 15;
+    if (n.includes("microsoft")) score += 8;
+    if (v.default) score += 3;
+    if (score > bestScore) { bestScore = score; best = v; }
+  }
+  if (best) pickedVoice = best;
+  return pickedVoice;
+}
+function makeUtterance(text) {
+  const u = new SpeechSynthesisUtterance(text);
+  const voice = pickNaturalVoice();
+  if (voice) { u.voice = voice; u.lang = voice.lang || "zh-TW"; }
+  else u.lang = "zh-TW";
+  u.rate = 0.95;
+  u.pitch = 1.05;
+  return u;
+}
+if ("speechSynthesis" in window) { // 預載聲音清單，第一次唸就選得到女聲
+  pickNaturalVoice();
+  if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickNaturalVoice);
+  else speechSynthesis.onvoiceschanged = pickNaturalVoice;
+}
 function speakText(text) {
   if (!("speechSynthesis" in window) || !text) return;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(stripEmoji(text));
-  u.lang = "zh-TW"; u.rate = 0.95;
-  const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("zh"));
-  if (voice) u.voice = voice;
-  speechSynthesis.speak(u);
+  speechSynthesis.speak(makeUtterance(stripEmoji(text)));
 }
 function playTone(freq, delay, dur, vol) {
   if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
@@ -1539,6 +1863,7 @@ function gameSound(kind) {
 const GAME_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function gameAnnounce(g) {
   if (!g) return "棋盤載入中";
+  if (g.cancelled) return "井字遊戲已取消";
   if (g.winner) return g.winner === "平手" ? "井字遊戲平手" : g.winner + "贏了";
   return "輪到" + g.turn + "下棋";
 }
@@ -1553,7 +1878,7 @@ function paintGame(body, gid) {
   status.className = "gameStatus";
   if (!g) { status.textContent = "載入棋盤中…"; body.appendChild(status); return; }
   status.textContent = g.p1 + "（O）vs " + g.p2 + "（X）・" +
-    (g.winner ? (g.winner === "平手" ? "平手！" : "🏆 " + g.winner + " 贏了！")
+    (g.cancelled ? "🚫 已取消" : g.winner ? (g.winner === "平手" ? "平手！" : "🏆 " + g.winner + " 贏了！")
               : (g.turn === name ? "輪到你，點空格下棋" : "等 " + g.turn + " 下棋"));
   body.appendChild(status);
   title.style.cursor = "pointer"; status.style.cursor = "pointer";
@@ -1566,7 +1891,7 @@ function paintGame(body, gid) {
     const c = document.createElement("button");
     c.className = "gameCell" + (g.board[i] === "X" ? " x" : "");
     c.textContent = g.board[i] === "-" ? "" : g.board[i];
-    c.disabled = !!g.winner || g.turn !== name || g.board[i] !== "-";
+    c.disabled = !!g.cancelled || !!g.winner || g.turn !== name || g.board[i] !== "-";
     c.onclick = async (e) => {
       e.stopPropagation();
       const r = await fetch(api + "/game", { method: "POST",
@@ -1603,7 +1928,8 @@ function paintGame(body, gid) {
     }
   }
   body.appendChild(wrap);
-  if (g.winner && (name === g.p1 || name === g.p2)) {
+  gameFooter(body, "game", gid, g);
+  if (!g.cancelled && g.winner && (name === g.p1 || name === g.p2)) {
     const again = document.createElement("button");
     again.className = "gameRematch";
     again.textContent = "再來一局";
@@ -1627,7 +1953,8 @@ async function refreshGames() {
       paintGame(el, gid);
       const had = before !== "{}";
       if (had && (name === g.p1 || name === g.p2)) {
-        if (g.winner) { gameSound(g.winner === "平手" ? "draw" : "win"); speakText(gameAnnounce(g)); }
+        if (g.cancelled) speakText(gameAnnounce(g));
+        else if (g.winner) { gameSound(g.winner === "平手" ? "draw" : "win"); speakText(gameAnnounce(g)); }
         else if (g.turn === name) { gameSound("move"); speakText(gameAnnounce(g)); }
       }
     }
@@ -1648,6 +1975,7 @@ async function fetchRps(rid) {
 }
 function rpsAnnounce(g) {
   if (!g) return "猜拳載入中";
+  if (g.cancelled) return "猜拳對戰已取消";
   if (g.winner) return g.winner + "贏了猜拳對戰，比分" + g.p1score + "比" + g.p2score;
   if (g.last_result) {
     const [a, b] = g.last_result.split(":");
@@ -1676,10 +2004,10 @@ function paintRps(body, rid) {
     last = "上一拳：" + g.p1 + " " + RPS_EMOJI[a] + " vs " + g.p2 + " " + RPS_EMOJI[b] + "　";
   }
   status.textContent = g.p1 + " " + g.p1score + " : " + g.p2score + " " + g.p2 + "（三戰兩勝）・" +
-    (g.winner ? "🏆 " + g.winner + " 贏了！" : last +
+    (g.cancelled ? "🚫 已取消" : g.winner ? "🏆 " + g.winner + " 贏了！" : last +
       (name !== g.p1 && name !== g.p2 ? "觀戰中" : iPicked ? "已出拳，等對方…" : "選一個出拳"));
   body.appendChild(status);
-  if (!g.winner && (name === g.p1 || name === g.p2)) {
+  if (!g.cancelled && !g.winner && (name === g.p1 || name === g.p2)) {
     const row = document.createElement("div");
     row.className = "rpsChoices";
     for (const c of ["rock", "scissors", "paper"]) {
@@ -1710,7 +2038,8 @@ function paintRps(body, rid) {
     }
     body.appendChild(row);
   }
-  if (g.winner && (name === g.p1 || name === g.p2)) {
+  gameFooter(body, "rps", rid, g);
+  if (!g.cancelled && g.winner && (name === g.p1 || name === g.p2)) {
     const again = document.createElement("button");
     again.className = "gameRematch";
     again.textContent = "再來一場";
@@ -1755,6 +2084,7 @@ async function fetchMemory(mid) {
 }
 function memAnnounce(g) {
   if (!g) return "記憶翻牌載入中";
+  if (g.cancelled) return "記憶翻牌已取消";
   if (g.winner) return g.winner === "平手" ? "記憶翻牌平手" : g.winner + "贏了記憶翻牌";
   return "輪到" + g.turn + "翻牌";
 }
@@ -1772,7 +2102,7 @@ function paintMemory(body, mid) {
   if (!g) { status.textContent = "載入中…"; body.appendChild(status); return; }
   status.style.fontSize = "22px"; status.style.fontWeight = "800"; status.style.lineHeight = "1.4";
   const stars = (n) => n ? " " + "★".repeat(n) : "";
-  status.textContent = g.winner ? (g.winner === "平手" ? "平手！" : "🏆 " + g.winner + " 贏了！")
+  status.textContent = g.cancelled ? "🚫 已取消" : g.winner ? (g.winner === "平手" ? "平手！" : "🏆 " + g.winner + " 贏了！")
     : "輪到" + g.turn + "翻牌" + (g.p1score || g.p2score ? "　" + g.p1 + stars(g.p1score) + "　" + g.p2 + stars(g.p2score) : "");
   body.appendChild(status);
   const grid = document.createElement("div");
@@ -1784,7 +2114,7 @@ function paintMemory(body, mid) {
     const mismatchOpen = open && !done && g.flipped.length >= 2;
     c.textContent = open ? face : "？";
     if (mismatchOpen) setTimeout(() => { if (c.isConnected) { c.textContent = "？"; c.classList.remove("open"); } }, 1500);
-    c.disabled = !!g.winner || g.turn !== name || done || open;
+    c.disabled = !!g.cancelled || !!g.winner || g.turn !== name || done || open;
     c.onclick = async (e) => {
       e.stopPropagation(); ensureAudio();
       const r = await fetch(api + "/memory", { method: "POST",
@@ -1805,7 +2135,8 @@ function paintMemory(body, mid) {
     grid.appendChild(c);
   });
   body.appendChild(grid);
-  if (g.winner && (name === g.p1 || name === g.p2)) {
+  gameFooter(body, "memory", mid, g);
+  if (!g.cancelled && g.winner && (name === g.p1 || name === g.p2)) {
     const again = document.createElement("button");
     again.className = "gameRematch"; again.textContent = "再來一局";
     again.onclick = async (e) => {
@@ -1836,6 +2167,600 @@ async function refreshMemory() {
     }
   }
 }
+
+// ===== v19C：遊戲觀戰＋取消、尋找人物、美食打卡 =====
+const FIND_PREFIX = "::find::";
+function isFind(text) { return String(text || "").startsWith(FIND_PREFIX); }
+const findStates = new Map();   // findId -> find（不含目標座標）
+const findWrong = new Map();    // findId -> Set(格子index) 自己點錯的
+const findTarget = new Map();   // findId -> {x,y} 命中後後端回的座標（圈出用）
+const GAME_PATH = { game: "/game", rps: "/rps", memory: "/memory", find: "/find" };
+const GAME_ID_KEY = { game: "gameId", rps: "rpsId", memory: "memoryId", find: "findId" };
+function isGamePlayer(g) { return !!g && (name === g.p1 || name === g.p2); }
+function gameStateOf(kind, id) {
+  return kind === "game" ? gameStates.get(id) : kind === "rps" ? rpsStates.get(id)
+    : kind === "memory" ? memStates.get(id) : findStates.get(id);
+}
+function paintGameKind(kind, body, id) {
+  if (kind === "game") paintGame(body, id);
+  else if (kind === "rps") paintRps(body, id);
+  else if (kind === "memory") paintMemory(body, id);
+}
+async function fetchGameKind(kind, id) {
+  if (kind === "game") return fetchGame(id);
+  if (kind === "rps") return fetchRps(id);
+  if (kind === "memory") return fetchMemory(id);
+  return fetchFind(id);
+}
+// 取消這局（對戰者；尋找人物為開局者）。閒置 30 分自動取消由後端標記 cancelled。
+async function cancelGame(kind, id) {
+  if (!confirm("確定要取消這局嗎？")) return;
+  const payload = { ...bodyAuth(), action: "cancel" };
+  payload[GAME_ID_KEY[kind]] = id;
+  const r = await fetch(api + GAME_PATH[kind], { method: "POST",
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => null);
+  const d = r ? await r.json().catch(() => ({})) : {};
+  if (r && r.ok) {
+    const st = d.game || d.rps || d.memory || d.find;
+    if (st) {
+      if (kind === "game") gameStates.set(id, st);
+      else if (kind === "rps") rpsStates.set(id, st);
+      else if (kind === "memory") memStates.set(id, st);
+      else findStates.set(id, st);
+    } else await fetchGameKind(kind, id);
+    document.querySelectorAll("[data-game],[data-rps],[data-memory],[data-find]").forEach((el) => {
+      const k = el.dataset.game ? "game" : el.dataset.rps ? "rps" : el.dataset.memory ? "memory" : "find";
+      const i = el.dataset.game || el.dataset.rps || el.dataset.memory || el.dataset.find;
+      if (k === kind && i === id) { if (k === "find") paintFindBubble(el, i); else paintGameKind(k, el, i); }
+    });
+    if (spectateKind === kind && spectateId === id) paintSpectate();
+    if (kind === "find" && findOpenId === id) paintFindSheet();
+    speakText("這局已取消");
+  } else alert((d && d.error) || "取消失敗，檢查網路");
+}
+// 每張遊戲卡片底部：已取消顯示／對戰者取消鈕／非對戰者觀戰徽章＋大畫面鈕
+function gameFooter(body, kind, id, g) {
+  if (!g) return;
+  if (g.cancelled) {
+    const d = document.createElement("div");
+    d.className = "cancelledBadge";
+    d.textContent = "🚫 這局已取消（閒置 30 分鐘也會自動取消）";
+    body.appendChild(d);
+    return;
+  }
+  if (g.winner || g.finished) return;
+  const mine = kind === "find" ? name === g.created_by : isGamePlayer(g);
+  if (mine) {
+    const b = document.createElement("button");
+    b.className = "gameCancelBtn";
+    b.textContent = "🚫 取消這局";
+    b.onclick = (e) => { e.stopPropagation(); cancelGame(kind, id); };
+    body.appendChild(b);
+  } else if (kind !== "find") {
+    const badge = document.createElement("span");
+    badge.className = "watchBadge";
+    badge.textContent = "👀 觀戰中";
+    body.appendChild(badge);
+    if (!body.dataset.spectate) {
+      const b = document.createElement("button");
+      b.className = "watchBtn";
+      b.textContent = "👀 觀戰大畫面";
+      b.onclick = (e) => { e.stopPropagation(); openSpectate(kind, id); };
+      body.appendChild(b);
+    }
+  }
+}
+// ----- 觀戰大畫面：唯讀重繪同一張卡，2 秒輪詢，背景暫停 -----
+let spectateKind = "", spectateId = "", spectateTimer = null;
+function paintSpectate() {
+  const box = $("spectateBody");
+  box.dataset.spectate = "1";
+  paintGameKind(spectateKind, box, spectateId);
+  // 保險：觀戰畫面所有按鈕一律不能操作（取消/再來一局/棋格）
+  box.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+}
+async function refreshSpectate() {
+  if (!spectateId || $("spectateSheet").classList.contains("hidden")) return;
+  if (document.hidden) return; // 背景暫停，回前景由 visibilitychange 補抓
+  const before = JSON.stringify(gameStateOf(spectateKind, spectateId) || {});
+  const g = await fetchGameKind(spectateKind, spectateId);
+  if (g && JSON.stringify(g) !== before) paintSpectate();
+}
+function openSpectate(kind, id) {
+  spectateKind = kind; spectateId = id;
+  $("spectateSheet").classList.remove("hidden");
+  paintSpectate();
+  refreshSpectate();
+  clearInterval(spectateTimer);
+  spectateTimer = setInterval(refreshSpectate, 2000);
+}
+function closeSpectate() {
+  $("spectateSheet").classList.add("hidden");
+  clearInterval(spectateTimer); spectateTimer = null;
+  spectateKind = ""; spectateId = "";
+}
+$("spectateClose").onclick = closeSpectate;
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) { refreshSpectate(); refreshFindSheet(); }
+});
+// 點遊戲訊息：非對戰者開觀戰、尋找人物開大圖；對戰者維持原本唸出來
+function openGameFromBubble(m) {
+  const t = String(m.text || "");
+  if (isFind(t)) { openFind(t.slice(FIND_PREFIX.length)); return true; }
+  const kind = isGame(t) ? "game" : isRps(t) ? "rps" : isMemory(t) ? "memory" : "";
+  if (!kind) return false;
+  const id = t.slice((kind === "game" ? GAME_PREFIX : kind === "rps" ? RPS_PREFIX : MEM_PREFIX).length);
+  const g = gameStateOf(kind, id);
+  if (g) {
+    if (!isGamePlayer(g)) { openSpectate(kind, id); return true; }
+    return false;
+  }
+  fetchGameKind(kind, id).then((st) => {
+    if (st && !isGamePlayer(st)) openSpectate(kind, id);
+  });
+  return true;
+}
+// ----- 尋找人物：12x9 格人群，目標只有後端知道，點格送中心座標判定 -----
+const FIND_COLS = 12, FIND_ROWS = 9;
+async function fetchFind(fid) {
+  const r = await fetch(api + "/find?id=" + encodeURIComponent(fid), { headers: authHeaders() }).catch(() => null);
+  if (!r || !r.ok) return null;
+  const d = await r.json().catch(() => null);
+  if (d && d.find) { findStates.set(fid, d.find); return d.find; }
+  return null;
+}
+function findElapsedText(v) {
+  let sec = Number(v);
+  if (!Number.isFinite(sec) || sec < 0) return "";
+  if (sec > 1800) sec = sec / 1000; // 超過 30 分鐘不合理，視為毫秒
+  sec = Math.round(sec * 10) / 10;
+  return sec >= 60 ? Math.floor(sec / 60) + " 分 " + Math.round(sec % 60) + " 秒" : sec + " 秒";
+}
+function findWinnerName(g) {
+  if (!g || !g.winner) return "";
+  return typeof g.winner === "string" ? g.winner : (g.winner.name || "");
+}
+function findResultsList(g) {
+  const raw = (g && g.results) || [];
+  let list = [];
+  if (Array.isArray(raw)) list = raw.map((r) => typeof r === "string"
+    ? { name: r, elapsed: null } : { name: r.name || r.winner || "", elapsed: r.elapsed ?? r.time ?? r.seconds ?? null });
+  else if (raw && typeof raw === "object")
+    list = Object.entries(raw).map(([n, v]) => ({ name: n, elapsed: typeof v === "object" ? (v.elapsed ?? v.time ?? null) : v }));
+  list = list.filter((r) => r.name);
+  list.sort((a, b) => (a.elapsed == null ? 1e18 : Number(a.elapsed)) - (b.elapsed == null ? 1e18 : Number(b.elapsed)));
+  if (!list.length && findWinnerName(g)) list = [{ name: findWinnerName(g), elapsed: g.elapsed ?? null }];
+  return list;
+}
+function findAnnounce(g) {
+  if (!g) return "尋找人物載入中";
+  if (g.cancelled) return "尋找人物已取消";
+  const w = findWinnerName(g);
+  if (w) {
+    const first = findResultsList(g)[0];
+    const t = first ? findElapsedText(first.elapsed) : findElapsedText(g.elapsed);
+    return w + "找到戴紅白條紋帽的人了" + (t ? "，用了" + t : "");
+  }
+  return "快找戴紅白條紋帽的人，點他就贏";
+}
+function paintFindBubble(body, fid) {
+  const g = findStates.get(fid);
+  body.textContent = "";
+  const title = document.createElement("div");
+  title.textContent = "🔍 尋找人物";
+  title.style.fontWeight = "700"; title.style.cursor = "pointer";
+  title.onclick = (e) => { e.stopPropagation(); speakText(findAnnounce(g)); };
+  body.appendChild(title);
+  const status = document.createElement("div");
+  status.className = "gameStatus";
+  if (!g) { status.textContent = "載入中…"; body.appendChild(status); return; }
+  const w = findWinnerName(g);
+  status.textContent = g.cancelled ? "🚫 已取消"
+    : w ? "🏆 " + w + " 找到了！" + (findElapsedText((findResultsList(g)[0] || {}).elapsed ?? g.elapsed)
+        ? "用了 " + findElapsedText((findResultsList(g)[0] || {}).elapsed ?? g.elapsed) : "")
+    : "全家一起找戴紅白條紋帽的人，點他就贏！";
+  body.appendChild(status);
+  const strip = document.createElement("div");
+  strip.className = "findCrowdStrip";
+  strip.textContent = "🧑👩👨🧒👵👴👧👦🧕👱‍♀️👲🧔";
+  body.appendChild(strip);
+  if (!g.cancelled) {
+    const b = document.createElement("button");
+    b.className = "findBubbleBtn";
+    b.textContent = w ? "👀 看結果" : "🔍 開始找";
+    b.onclick = (e) => { e.stopPropagation(); openFind(fid); };
+    body.appendChild(b);
+  }
+  gameFooter(body, "find", fid, g);
+}
+async function refreshFind() {
+  for (const el of document.querySelectorAll("[data-find]")) {
+    const fid = el.dataset.find;
+    const cur = findStates.get(fid);
+    if (cur && (cur.cancelled || cur.finished || findWinnerName(cur))) continue; // 結束的不再輪詢
+    const before = JSON.stringify(cur || {});
+    const g = await fetchFind(fid);
+    if (g && JSON.stringify(g) !== before) {
+      paintFindBubble(el, fid);
+      if (before !== "{}" && findWinnerName(g)) {
+        gameSound("win"); speakText(findAnnounce(g));
+        if (findWinnerName(g) === name) playFx("fireworks");
+      }
+    }
+  }
+}
+// 依 seed 產生人群：每格一個人，帽子/臉/衣服隨機組合。
+// 約 1/6 的人戴紅白條紋帽當「很像的候選」，真正目標只有後端座標知道，前端不預畫、不洩漏。
+function findSeedRand(seed) {
+  let h = 2166136261;
+  const str = String(seed ?? "");
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  let a = h >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const FIND_FACES = ["🧑","👩","👨","🧒","👵","👴","👧","👦","👱‍♀️","👱‍♂️","🧕","👲","🧔","👩‍🦰","👨‍🦱","👩‍🦳"];
+const FIND_HATS = ["🎩","🧢","👒","🎓","⛑️","👑","🪖","🎀","🧣","🕶️"];
+const FIND_SHIRTS = ["👕","👚","🧥","👔","🥼","🦺","👗","🧶"];
+let findOpenId = "", findTimer = null, findGuessing = false;
+function paintFindSheet() {
+  const g = findStates.get(findOpenId);
+  const status = $("findStatus"), grid = $("findGrid"), results = $("findResults");
+  if (!g) { status.textContent = "載入中…"; return; }
+  const w = findWinnerName(g);
+  status.textContent = g.cancelled ? "🚫 這局已取消"
+    : w ? "🏆 " + w + " 找到了！"
+    : "快找戴紅白條紋帽的人，點他！";
+  const wrong = findWrong.get(findOpenId) || new Set();
+  const done = !!(g.cancelled || g.finished || w);
+  const rand = findSeedRand(g.seed ?? findOpenId);
+  grid.textContent = "";
+  for (let i = 0; i < FIND_COLS * FIND_ROWS; i++) {
+    const r1 = rand(), r2 = rand(), r3 = rand();
+    const cell = document.createElement("button");
+    cell.className = "findCell" + (wrong.has(i) ? " wrong" : "");
+    cell.setAttribute("aria-label", "第 " + (i + 1) + " 個人");
+    const hat = document.createElement("span");
+    hat.className = "hat";
+    // 紅白條紋帽用 SVG 畫（emoji 沒有），其他人戴各式帽子混淆
+    if (r1 < 0.17) {
+      hat.innerHTML = '<svg width="1.15em" height=".72em" viewBox="0 0 24 15" aria-hidden="true">'
+        + '<path d="M3 13a9 9 0 0 1 18 0Z" fill="#fff" stroke="#c0392b" stroke-width="1.6"/>'
+        + '<path d="M7.5 5.2a9 9 0 0 1 2.6-1.5L11 13H8.4Z" fill="#c0392b"/>'
+        + '<path d="M14.5 3.9a9 9 0 0 1 2.4 1.6L15.6 13H13Z" fill="#c0392b"/>'
+        + '<rect x="1" y="12.4" width="22" height="2.4" rx="1.2" fill="#c0392b"/></svg>';
+    } else hat.textContent = FIND_HATS[Math.floor(r1 * FIND_HATS.length) % FIND_HATS.length];
+    const face = document.createElement("span");
+    face.className = "face";
+    face.textContent = FIND_FACES[Math.floor(r2 * FIND_FACES.length)];
+    const shirt = document.createElement("span");
+    shirt.className = "shirt";
+    shirt.textContent = FIND_SHIRTS[Math.floor(r3 * FIND_SHIRTS.length)];
+    cell.append(hat, face, shirt);
+    cell.disabled = done || wrong.has(i);
+    cell.onclick = () => guessFind(i, cell);
+    grid.appendChild(cell);
+  }
+  const target = findTarget.get(findOpenId);
+  if (target && w) {
+    const ring = document.createElement("div");
+    ring.className = "findRing";
+    ring.style.left = (target.x * 100) + "%";
+    ring.style.top = (target.y * 100) + "%";
+    grid.appendChild(ring);
+  }
+  const list = findResultsList(g);
+  results.textContent = "";
+  if (list.length) {
+    const medals = ["🥇", "🥈", "🥉"];
+    list.forEach((r, idx) => {
+      const line = document.createElement("div");
+      if (idx === 0) line.className = "rank1";
+      const t = findElapsedText(r.elapsed);
+      line.textContent = (medals[idx] || "第 " + (idx + 1) + " 名") + " " + r.name + (t ? "・" + t : "");
+      results.appendChild(line);
+    });
+  } else if (!done) results.textContent = "還沒有人找到，加油！";
+}
+async function guessFind(i, cell) {
+  if (findGuessing) return;
+  const g = findStates.get(findOpenId);
+  if (!g || g.cancelled || g.finished || findWinnerName(g)) return;
+  findGuessing = true;
+  cell.disabled = true;
+  const x = ((i % FIND_COLS) + 0.5) / FIND_COLS;
+  const y = (Math.floor(i / FIND_COLS) + 0.5) / FIND_ROWS;
+  const r = await fetch(api + "/find", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), action: "guess", findId: findOpenId, x, y }) }).catch(() => null);
+  const d = r ? await r.json().catch(() => ({})) : {};
+  findGuessing = false;
+  if (!r || !r.ok) { cell.disabled = false; if (d.error) alert(d.error); return; }
+  if (d.hit) {
+    const tx = d.x ?? (d.target && d.target.x) ?? (d.find && d.find.x);
+    const ty = d.y ?? (d.target && d.target.y) ?? (d.find && d.find.y);
+    findTarget.set(findOpenId, { x: Number.isFinite(Number(tx)) ? Number(tx) : x,
+                                 y: Number.isFinite(Number(ty)) ? Number(ty) : y });
+    if (d.find) findStates.set(findOpenId, d.find);
+    else {
+      const cur = { ...(findStates.get(findOpenId) || {}), winner: d.winner || name, finished: true };
+      if (d.elapsed != null) cur.elapsed = d.elapsed;
+      findStates.set(findOpenId, cur);
+    }
+    paintFindSheet();
+    document.querySelectorAll("[data-find]").forEach((el) => {
+      if (el.dataset.find === findOpenId) paintFindBubble(el, findOpenId);
+    });
+    gameSound("win"); playFx("fireworks");
+    const t = findElapsedText(d.elapsed);
+    speakText("找到了！你贏了" + (t ? "，用了" + t : ""));
+    fetchFind(findOpenId).then(() => { paintFindSheet(); });
+  } else {
+    if (!findWrong.has(findOpenId)) findWrong.set(findOpenId, new Set());
+    findWrong.get(findOpenId).add(i);
+    cell.classList.add("wrong");
+    gameSound("draw");
+    speakText("不是他，再找找");
+    refreshFindSheet(); // 順便看別人是不是已找到
+  }
+}
+async function refreshFindSheet() {
+  if (!findOpenId || $("findSheet").classList.contains("hidden") || document.hidden) return;
+  const before = JSON.stringify(findStates.get(findOpenId) || {});
+  const g = await fetchFind(findOpenId);
+  if (g && JSON.stringify(g) !== before) {
+    paintFindSheet();
+    if (before !== "{}" && findWinnerName(g) && findWinnerName(g) !== name) {
+      gameSound("win"); speakText(findAnnounce(g));
+    }
+  }
+}
+function openFind(fid) {
+  findOpenId = fid;
+  $("findSheet").classList.remove("hidden");
+  paintFindSheet();
+  refreshFindSheet().then(() => paintFindSheet());
+  clearInterval(findTimer);
+  findTimer = setInterval(refreshFindSheet, 2000); // 背景在 refreshFindSheet 內暫停
+}
+function closeFind() {
+  $("findSheet").classList.add("hidden");
+  clearInterval(findTimer); findTimer = null;
+  findOpenId = "";
+}
+$("findClose").onclick = closeFind;
+$("findZoom").onclick = () => {
+  const grid = $("findGrid");
+  grid.classList.toggle("zoom");
+  $("findZoom").textContent = grid.classList.contains("zoom") ? "🔎 縮小" : "🔎 放大";
+};
+$("findSpeak").onclick = () => speakText(findAnnounce(findStates.get(findOpenId)));
+// ----- 美食打卡 -----
+let foodLat = null, foodLng = null, foodRating = 5, foodCompanionSet = new Set(), foodPhotoFile = null;
+function foodLocate() {
+  const el = $("foodGpsText");
+  const now = new Date().toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  if (!navigator.geolocation) { el.textContent = "📍 這台裝置不支援定位（" + now + "），可先打卡"; return; }
+  el.textContent = "📍 定位中…（" + now + "）";
+  navigator.geolocation.getCurrentPosition((pos) => {
+    foodLat = Number(pos.coords.latitude.toFixed(6));
+    foodLng = Number(pos.coords.longitude.toFixed(6));
+    el.textContent = "📍 已定位 " + foodLat + ", " + foodLng + "（" + now + "）";
+  }, (err) => {
+    el.textContent = "📍 定位失敗：" + (err.code === 1 ? "請允許瀏覽器位置權限" : err.message) + "，可先打卡";
+  }, { enableHighAccuracy: true, timeout: 10000 });
+}
+$("foodGpsBtn").onclick = foodLocate;
+function paintFoodStars() {
+  const box = $("foodStars");
+  box.textContent = "";
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "★";
+    b.className = i <= foodRating ? "on" : "";
+    b.setAttribute("aria-label", i + " 顆星");
+    b.onclick = () => { foodRating = i; paintFoodStars(); };
+    box.appendChild(b);
+  }
+}
+function paintFoodCompanions() {
+  const box = $("foodCompanions");
+  box.textContent = "";
+  (members.length ? members : [name]).forEach((n) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = n;
+    b.className = foodCompanionSet.has(n) ? "sel" : "";
+    b.onclick = () => {
+      if (foodCompanionSet.has(n)) foodCompanionSet.delete(n); else foodCompanionSet.add(n);
+      paintFoodCompanions();
+    };
+    box.appendChild(b);
+  });
+}
+$("foodPhotoBtn").onclick = () => $("foodPhotoInput").click();
+$("foodPhotoInput").addEventListener("change", (e) => {
+  foodPhotoFile = (e.target.files && e.target.files[0]) || null;
+  e.target.value = "";
+  const img = $("foodPhotoPreview");
+  if (foodPhotoFile) {
+    img.src = URL.createObjectURL(foodPhotoFile);
+    img.classList.remove("hidden");
+    $("foodPhotoHint").textContent = "已選照片，打卡時上傳";
+  } else { img.classList.add("hidden"); $("foodPhotoHint").textContent = "可不附"; }
+});
+function foodAnalysisText(a) {
+  if (!a) return "";
+  if (typeof a === "string") return a;
+  const parts = [];
+  for (const k of ["summary", "text", "description", "rating", "price", "hours", "address", "recommend", "source"]) {
+    if (a[k]) parts.push((k === "summary" || k === "text" ? "" : k + "：") + a[k]);
+  }
+  return parts.length ? parts.join("\n") : JSON.stringify(a, null, 1);
+}
+function showFoodAnalysis(htmlTitle, text) {
+  const box = $("foodAnalysisBox");
+  box.textContent = "";
+  const card = document.createElement("div");
+  card.className = "foodAnalysis";
+  const h = document.createElement("h3");
+  h.textContent = htmlTitle;
+  card.appendChild(h);
+  card.appendChild(document.createTextNode(text));
+  box.appendChild(card);
+  card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+async function loadFood() {
+  const r = await fetch(api + "/food", { headers: authHeaders() }).catch(() => null);
+  const d = r && r.ok ? await r.json().catch(() => null) : null;
+  const rankBox = $("foodRanking"), listBox = $("foodList"), mapBox = $("foodMapBox");
+  if (!d) {
+    rankBox.textContent = "載入失敗，檢查網路後重開。";
+    listBox.textContent = "";
+    return;
+  }
+  const items = Array.isArray(d.items) ? d.items : (Array.isArray(d.checkins) ? d.checkins : []);
+  const ranking = Array.isArray(d.ranking) ? d.ranking : [];
+  rankBox.textContent = "";
+  if (ranking.length) ranking.slice(0, 10).forEach((x, i) => {
+    const sp = document.createElement("span");
+    sp.textContent = (i === 0 ? "🥇 " : "") + x.restaurant + " ×" + x.count;
+    rankBox.appendChild(sp);
+  }); else rankBox.textContent = "還沒有打卡紀錄";
+  // 地圖：OpenStreetMap 內嵌（免金鑰），框住全部打卡點；點清單連結開 Google 地圖
+  const pts = items.filter((it) => Number.isFinite(Number(it.lat)) && Number.isFinite(Number(it.lng)));
+  mapBox.textContent = "";
+  if (pts.length) {
+    const lats = pts.map((p) => Number(p.lat)), lngs = pts.map((p) => Number(p.lng));
+    const pad = 0.01;
+    const bbox = [Math.min(...lngs) - pad, Math.min(...lats) - pad,
+                  Math.max(...lngs) + pad, Math.max(...lats) + pad].map((v) => v.toFixed(6)).join(",");
+    const frame = document.createElement("iframe");
+    frame.className = "foodMap";
+    frame.loading = "lazy";
+    frame.title = "美食打卡地圖";
+    frame.src = "https://www.openstreetmap.org/export/embed.html?bbox=" + encodeURIComponent(bbox)
+      + "&layer=mapnik&marker=" + encodeURIComponent(pts[0].lat + "," + pts[0].lng);
+    mapBox.appendChild(frame);
+    const attr = document.createElement("div");
+    attr.className = "hint";
+    attr.textContent = "地圖 © OpenStreetMap 貢獻者；共 " + pts.length + " 個打卡點，點下方清單的「開啟地圖」看單家位置。";
+    mapBox.appendChild(attr);
+  } else mapBox.innerHTML = '<p class="hint">還沒有座標，打卡後會出現在這裡。</p>';
+  listBox.textContent = "";
+  if (!items.length) { listBox.innerHTML = '<p class="hint">還沒有人打卡，來當第一個！</p>'; return; }
+  items.forEach((it) => {
+    const row = document.createElement("div");
+    row.className = "foodItem";
+    if (it.photo_id) {
+      const img = document.createElement("img");
+      img.alt = (it.restaurant || "美食") + "照片";
+      img.loading = "lazy";
+      row.appendChild(img);
+      loadPhoto(it.photo_id, img, row, false);
+      img.onclick = () => openPhotoViewer([it.photo_id], 0);
+    }
+    const body = document.createElement("div");
+    body.className = "fBody";
+    const title = document.createElement("div");
+    title.className = "fTitle";
+    title.textContent = "🍜 " + (it.restaurant || "未命名餐廳") + (it.name ? "・" + it.name : "");
+    body.appendChild(title);
+    if (it.rating) {
+      const st = document.createElement("div");
+      st.className = "fStars";
+      st.textContent = "★".repeat(Math.max(0, Math.min(5, Number(it.rating) || 0)))
+        + "☆".repeat(Math.max(0, 5 - (Number(it.rating) || 0)));
+      body.appendChild(st);
+    }
+    if (it.note) { const n = document.createElement("div"); n.textContent = it.note; body.appendChild(n); }
+    const meta = document.createElement("div");
+    meta.className = "fMeta";
+    const comp = Array.isArray(it.companions) ? it.companions.join("、") : (it.companions || "");
+    const when = it.ts ? new Date(it.ts).toLocaleString("zh-TW",
+      { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+    meta.textContent = [when, comp ? "和 " + comp + " 一起吃" : ""].filter(Boolean).join("・");
+    body.appendChild(meta);
+    const aText = foodAnalysisText(it.analysis);
+    if (aText) {
+      const a = document.createElement("div");
+      a.className = "fMeta";
+      a.textContent = "🔎 " + aText;
+      body.appendChild(a);
+    }
+    if (Number.isFinite(Number(it.lat)) && Number.isFinite(Number(it.lng))) {
+      const link = document.createElement("a");
+      link.href = "https://www.google.com/maps?q=" + encodeURIComponent(it.lat + "," + it.lng);
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = "📍 開啟地圖（" + Number(it.lat).toFixed(5) + ", " + Number(it.lng).toFixed(5) + "）";
+      body.appendChild(link);
+    }
+    row.appendChild(body);
+    listBox.appendChild(row);
+  });
+}
+$("foodSubmit").onclick = async () => {
+  const restaurant = $("foodRestaurant").value.trim();
+  if (!restaurant) { alert("先填餐廳名字喔"); $("foodRestaurant").focus(); return; }
+  const btn = $("foodSubmit");
+  btn.disabled = true;
+  btn.textContent = "打卡中…";
+  try {
+    let photoId = null;
+    if (foodPhotoFile) {
+      // 沿用現有照片上傳：壓縮後 POST /photo?batch=1 取得 photo id（不另外發聊天訊息）
+      const blob = await compressPhoto(foodPhotoFile);
+      const pr = await fetch(api + "/photo?batch=1", { method: "POST", headers: authHeaders(), body: blob });
+      const pd = await pr.json().catch(() => ({}));
+      if (!pr.ok || !pd.pid) throw new Error(pd.error || "照片上傳失敗");
+      photoId = pd.pid;
+    }
+    const payload = { ...bodyAuth(), name: $("foodName").value.trim(), restaurant,
+      lat: foodLat, lng: foodLng, rating: foodRating, note: $("foodNote").value.trim(),
+      companions: [...foodCompanionSet], photo_id: photoId };
+    const r = await fetch(api + "/food", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "打卡失敗");
+    const checkinId = (d.item && d.item.id) ?? d.id ?? d.checkinId ?? null;
+    $("foodName").value = ""; $("foodNote").value = "";
+    foodPhotoFile = null;
+    $("foodPhotoPreview").classList.add("hidden");
+    $("foodPhotoHint").textContent = "可不附";
+    speakText("打卡成功，" + restaurant);
+    showFoodAnalysis("🔎 " + restaurant + " 分析中…", "正在查這家餐廳，請稍等。");
+    await loadFood();
+    // 打卡後查餐廳分析；查不到就明說，不亂編
+    try {
+      const ar = await fetch(api + "/food/analyze", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...bodyAuth(), restaurant, lat: foodLat, lng: foodLng, checkinId }) });
+      const ad = await ar.json().catch(() => ({}));
+      const text = ar.ok ? foodAnalysisText(ad.analysis) : "";
+      if (text) { showFoodAnalysis("🔎 " + restaurant + " 分析", text); loadFood(); }
+      else showFoodAnalysis("🔎 " + restaurant + " 分析",
+        "查不到這家餐廳的公開資料（可能是新店或名字不同），先把你們的心得留著，下次再補。");
+    } catch (e) {
+      showFoodAnalysis("🔎 " + restaurant + " 分析", "分析查詢失敗（網路問題），打卡已成功，之後重開美食頁再看。");
+    }
+  } catch (e) {
+    alert("打卡失敗：" + (e && e.message ? e.message : e));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🍜 打卡";
+  }
+};
+$("foodBtn").onclick = () => {
+  $("menuPanel").classList.add("hidden");
+  $("foodSheet").classList.remove("hidden");
+  paintFoodStars();
+  paintFoodCompanions();
+  foodLocate();
+  loadFood();
+};
+$("foodClose").onclick = () => $("foodSheet").classList.add("hidden");
+
 function voiceParts(text) {
   const rest = String(text || "").slice(VOICE_PREFIX.length);
   const i = rest.lastIndexOf(":");
@@ -1843,13 +2768,14 @@ function voiceParts(text) {
 }
 function msgPreview(m) {
   if (!m || m.deleted) return "訊息已收回";
-  if (isSticker(m.text)) return "貼圖 " + m.text.slice(STICKER_PREFIX.length);
+  if (isSticker(m.text)) { const e = m.text.slice(STICKER_PREFIX.length); return "貼圖 " + e + (stickerName(e) ? " " + stickerName(e) : ""); }
   if (isLocation(m.text)) return "📍 位置";
   if (isVoice(m.text)) return "🎙 語音訊息" + (m.transcript ? "：" + m.transcript : "");
   if (isPhoto(m.text)) { const n = photoIdsOf(m.text).length; return n > 1 ? "🖼 " + n + " 張照片" : "🖼 照片"; }
   if (isGame(m.text)) return "🎮 井字遊戲";
   if (isRps(m.text)) return "✊ 猜拳對戰";
   if (isMemory(m.text)) return "🃏 記憶翻牌";
+  if (isFind(m.text)) return "🔍 尋找人物";
   return m.text;
 }
 
@@ -2056,6 +2982,12 @@ function buildRow(m, grouped) {
     body.dataset.memory = mid;
     paintMemory(body, mid);
     if (!memStates.has(mid)) fetchMemory(mid).then(() => paintMemory(body, mid));
+  } else if (isFind(m.text)) {
+    body.className = "bubble gameBubble";
+    const fid = m.text.slice(FIND_PREFIX.length);
+    body.dataset.find = fid;
+    paintFindBubble(body, fid);
+    if (!findStates.has(fid)) fetchFind(fid).then(() => paintFindBubble(body, fid));
   } else if (isPhoto(m.text)) {
     body.className = "bubble photoBubble";
     const pids = photoIdsOf(m.text);
@@ -2101,43 +3033,64 @@ function buildRow(m, grouped) {
     const coords = m.text.slice(LOCATION_PREFIX.length);
     const [lat, lng] = coords.split(",").map(Number);
     const gmaps = "https://www.google.com/maps?q=" + encodeURIComponent(coords);
-    if (Number.isFinite(lat) && Number.isFinite(lng) &&
-        lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
-      // 內嵌 OpenStreetMap 地圖預覽（免金鑰）；透明覆蓋連結讓點地圖開 Google 地圖
-      const dLat = 0.004;
-      const dLng = dLat / Math.max(0.2, Math.cos(lat * Math.PI / 180));
-      const bbox = [lng - dLng, lat - dLat, lng + dLng, lat + dLat]
-        .map((v) => v.toFixed(6)).join(",");
+    const valid = Number.isFinite(lat) && Number.isFinite(lng) &&
+      lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+    if (valid) {
+      // v19 靜態地圖：OSM tile 拼圖（免金鑰、無 iframe embed），點圖開 Google 地圖
       const wrap = document.createElement("div");
       wrap.className = "mapWrap";
-      const frame = document.createElement("iframe");
-      frame.src = "https://www.openstreetmap.org/export/embed.html?bbox=" +
-        encodeURIComponent(bbox) + "&layer=mapnik&marker=" +
-        encodeURIComponent(lat + "," + lng);
-      frame.loading = "lazy";
-      frame.title = m.name + " 的位置地圖";
-      wrap.appendChild(frame);
-      const cover = document.createElement("a");
-      cover.className = "mapCover";
-      cover.href = gmaps;
-      cover.target = "_blank"; cover.rel = "noopener noreferrer";
-      cover.setAttribute("aria-label", "點開 Google 地圖看 " + m.name + " 的位置");
-      wrap.appendChild(cover);
+      const mapA = document.createElement("a");
+      mapA.className = "mapTiles";
+      mapA.href = gmaps; mapA.target = "_blank"; mapA.rel = "noopener noreferrer";
+      mapA.setAttribute("aria-label", "開啟地圖看 " + m.name + " 的位置");
+      const layer = document.createElement("span");
+      layer.className = "tileLayer";
+      const z = 16, n = Math.pow(2, z), tile = 256;
+      const worldX = (lng + 180) / 360 * n * tile;
+      const latRad = lat * Math.PI / 180;
+      const worldY = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n * tile;
+      const cx = Math.floor(worldX / tile), cy = Math.floor(worldY / tile);
+      const offX = worldX - cx * tile, offY = worldY - cy * tile; // 中心 tile 內偏移
+      let tileOk = 0, tileFail = 0, tileTotal = 0;
+      const fallback = document.createElement("div");
+      fallback.className = "mapFallback hidden";
+      fallback.textContent = "📍 " + m.name + " 的位置\n座標：" + coords;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const tx = ((cx + dx) % n + n) % n, ty = cy + dy;
+        if (ty < 0 || ty >= n) continue;
+        tileTotal++;
+        const im = document.createElement("img");
+        im.alt = ""; im.loading = "lazy"; im.draggable = false;
+        im.style.left = (140 - offX + dx * tile) + "px"; // 容器寬約 280，中心對齊座標
+        im.style.top = (90 - offY + dy * tile) + "px";   // 容器高 180
+        im.onload = () => { tileOk++; };
+        im.onerror = () => {
+          im.remove(); tileFail++;
+          if (!tileOk && tileFail >= tileTotal) { mapA.classList.add("hidden"); fallback.classList.remove("hidden"); }
+        };
+        im.src = "https://tile.openstreetmap.org/" + z + "/" + tx + "/" + ty + ".png";
+        layer.appendChild(im);
+      }
+      const pin = document.createElement("span");
+      pin.className = "mapPin";
+      pin.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z" fill="#b5502f" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg>';
+      mapA.append(layer, pin);
+      wrap.append(mapA, fallback);
       body.appendChild(wrap);
     }
     const cap = document.createElement("div");
     cap.className = "locCaption";
-    const a = document.createElement("a");
-    a.className = "loc";
-    a.href = gmaps;
-    a.target = "_blank"; a.rel = "noopener noreferrer";
-    a.textContent = "📍 " + m.name + " 的位置（點開 Google 地圖）";
-    cap.appendChild(a);
+    cap.textContent = "📍 " + m.name + " 的位置";
     const sub = document.createElement("div");
     sub.style.cssText = "font-size:12px;color:var(--muted)";
     sub.textContent = coords;
     cap.appendChild(sub);
     body.appendChild(cap);
+    const openBtn = document.createElement("a");
+    openBtn.className = "mapOpenBtn";
+    openBtn.href = gmaps; openBtn.target = "_blank"; openBtn.rel = "noopener noreferrer";
+    openBtn.textContent = "開啟地圖";
+    body.appendChild(openBtn);
     const attr = document.createElement("div");
     attr.className = "locAttr";
     attr.appendChild(document.createTextNode("地圖 © "));
@@ -2159,6 +3112,7 @@ function buildRow(m, grouped) {
     body.onclick = (e) => {
       if (Date.now() < suppressBubbleClickUntil) return;
       if (e.target.closest("a, button")) return;
+      if (openGameFromBubble(m)) return; // 非對戰者觀戰、尋找人物開大圖
       const fx = fxCodeOf(m.text);
       if (fx) { playFx(fx); return; } // 特效代號點了重播特效，不唸出來
       speakMessage(m, body);
@@ -2201,7 +3155,7 @@ function buildRow(m, grouped) {
   }
   row.appendChild(body);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
-  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text)) {
+  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text)) {
     const url = firstUrl(m.text);
     if (url) row.appendChild(linkPreviewCard(url));
   }
@@ -2260,6 +3214,7 @@ let suppressBubbleClickUntil = 0;
 function openMsgMenu(m) {
   menuMsg = m;
   $("msgMenuPreview").textContent = m.name + "：" + msgPreview(m);
+  $("msgMenuCopy").classList.toggle("hidden", !copyTextOf(m));
   $("msgMenuRecall").classList.toggle("hidden", m.name !== name);
   $("msgMenuPin").querySelector("span").textContent =
     pinnedIds.includes(m.id) ? "取消置頂" : "置頂訊息";
@@ -2283,6 +3238,47 @@ $("msgMenuSpeak").onclick = () => {
   if (m) speakMessage(m, document.querySelector('#messages .row[data-id="' + m.id + '"] .bubble, #messages .row[data-id="' + m.id + '"] .sticker'));
 };
 $("msgMenuReply").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) startReply(m); };
+// v19 複製整則文字：clipboard 優先，退回 textarea 法
+function copyTextOf(m) {
+  if (!m || m.deleted) return "";
+  if (isSticker(m.text)) return m.text.slice(STICKER_PREFIX.length);
+  if (isLocation(m.text)) {
+    const c = m.text.slice(LOCATION_PREFIX.length);
+    return "📍 " + m.name + " 的位置 " + c + " https://www.google.com/maps?q=" + encodeURIComponent(c);
+  }
+  if (isVoice(m.text)) return m.transcript || "";
+  if (isPhoto(m.text) || isGame(m.text) || isRps(m.text) || isMemory(m.text)) return "";
+  return m.text || "";
+}
+function showCopyToast(text) {
+  document.querySelectorAll(".copyToast").forEach((x) => x.remove());
+  const t = document.createElement("div");
+  t.className = "copyToast"; t.textContent = text;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1400);
+}
+async function copyMessageText(m) {
+  const text = copyTextOf(m);
+  if (!text) return;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else throw new Error("no-clipboard");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    if (!ok) { alert("複製失敗，請長按訊息再試一次。"); return; }
+  }
+  if (navigator.vibrate) navigator.vibrate(10);
+  showCopyToast("已複製");
+}
+$("msgMenuCopy").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) copyMessageText(m); };
+
 $("msgMenuRecall").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) recallMessage(m); };
 
 // 點訊息唸出來（小孩聽）：瀏覽器內建語音合成，不存錄音；再點同一則停止
@@ -2294,19 +3290,16 @@ function speakMessage(m, el) {
   const clean = stripEmoji(String(m.text || "")
     .replace(/https?:\/\/\S+|www\.\S+/g, "網址連結")
     .replace(/@/g, ""));
-  const text = isSticker(m.text) ? m.name + "傳了一個貼圖"
+  const text = isSticker(m.text) ? m.name + "傳了" + (stickerName(m.text.slice(STICKER_PREFIX.length)) ? stickerName(m.text.slice(STICKER_PREFIX.length)) + "貼圖" : "一個貼圖")
     : isLocation(m.text) ? m.name + "分享了位置"
     : isVoice(m.text) ? (m.transcript ? (m.name === name ? "" : m.name + "說：") + m.transcript : m.name + "傳了一則語音訊息")
     : isPhoto(m.text) ? m.name + "傳了" + (photoIdsOf(m.text).length > 1 ? photoIdsOf(m.text).length + "張照片" : "一張照片")
     : isGame(m.text) ? gameAnnounce(gameStates.get(m.text.slice(GAME_PREFIX.length)))
     : isRps(m.text) ? rpsAnnounce(rpsStates.get(m.text.slice(RPS_PREFIX.length)))
     : isMemory(m.text) ? memAnnounce(memStates.get(m.text.slice(MEM_PREFIX.length)))
+    : isFind(m.text) ? findAnnounce(findStates.get(m.text.slice(FIND_PREFIX.length)))
     : (m.name === name ? "" : m.name + "說：") + clean;
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "zh-TW";
-  u.rate = 0.92;
-  const voice = speechSynthesis.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith("zh"));
-  if (voice) u.voice = voice;
+  const u = makeUtterance(text); // v19 與 speakText 共用選聲（zh-TW 女聲優先）
   speakingId = m.id;
   document.querySelectorAll(".speaking").forEach((x) => x.classList.remove("speaking"));
   if (el) el.classList.add("speaking");
@@ -2425,11 +3418,16 @@ function isNearBottom() {
 }
 function updateToBottom() {
   const btn = $("toBottom");
+  // v19 上移：bottom = 工具列+輸入框（composer）＋貼圖面板（開著時）＋間距，不被遮住
+  const composerH = $("composer").classList.contains("hidden") ? 0 : $("composer").offsetHeight;
+  const panelH = $("panelWrap").classList.contains("open") ? $("panelWrap").offsetHeight : 0;
+  btn.style.bottom = (composerH + panelH + 12) + "px";
   if (!$("messages").classList.contains("hidden") && !isNearBottom()) {
     btn.textContent = newMsgCount ? "↓ 新訊息 " + newMsgCount + " 則" : "↓ 回到最新";
     btn.classList.remove("hidden");
   } else btn.classList.add("hidden");
 }
+window.addEventListener("resize", updateToBottom);
 $("toBottom").onclick = () => {
   const box = $("messages");
   box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
@@ -2501,9 +3499,32 @@ function renderPresence() {
       chip.className = "chip" + (p.name === name ? " me" : "");
       chip.appendChild(document.createTextNode(p.name + " " + label));
       if (p.name !== name) {
-        chip.title = "點我視訊 " + p.name;
+        chip.title = "點頭像與 " + p.name + " 面對面視訊，長按或點 ▾ 選探望／現場分享";
         chip.style.cursor = "pointer";
-        chip.onclick = (e) => { e.stopPropagation(); openCallSheet(p.name); };
+        let chipPress = null, chipLong = false;
+        chip.onclick = (e) => {
+          e.stopPropagation();
+          if (chipLong) { chipLong = false; return; }
+          startCall(p.name, "two"); // 點頭像直接面對面
+        };
+        chip.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          chipLong = false;
+          chipPress = setTimeout(() => {
+            chipLong = true;
+            if (navigator.vibrate) navigator.vibrate(15);
+            openCallSheet(p.name); // 長按選探望／現場分享
+          }, 500);
+        });
+        ["pointerup", "pointerleave", "pointercancel"].forEach((ev) =>
+          chip.addEventListener(ev, () => { if (chipPress) { clearTimeout(chipPress); chipPress = null; } }));
+        const arrow = document.createElement("button");
+        arrow.className = "callArrow";
+        arrow.textContent = "▾";
+        arrow.title = "選探望／現場分享";
+        arrow.setAttribute("aria-label", "選與 " + p.name + " 的視訊方式");
+        arrow.onclick = (e) => { e.stopPropagation(); openCallSheet(p.name); };
+        chip.appendChild(arrow);
       }
     } else {
       chip.className = "chip mini" + (p.name === name ? " me" : "");
@@ -2659,6 +3680,7 @@ async function poll() {
   refreshGames().catch(() => {});
   refreshRps().catch(() => {});
   refreshMemory().catch(() => {});
+  refreshFind().catch(() => {});
   checkDayRollover(); // 跨午夜先更新日期分隔，不用等新訊息、不用重新登入
   try {
     // act = 最後操作時間，後端據此顯示活躍狀態（輪詢本身不算操作）
@@ -3180,10 +4202,10 @@ $("callBtn").onclick = () => openCallSheet(null);
 async function openCallSheet(onlyName) {
   $("callSheet").classList.remove("hidden");
   const state = await cameraState();
-  const hint = state === "granted" ? "這台裝置鏡頭已授權，可以雙向視訊。"
-    : state === "denied" || state === "none" ? "這台裝置沒有鏡頭或未授權（例如公司電腦），建議用「探望」。"
-    : "這台裝置鏡頭尚未授權，雙向視訊時會跳出詢問。";
-  $("cameraHint").textContent = hint;
+  const noCam = state === "denied" || state === "none";
+  $("cameraHint").textContent = noCam
+    ? "這台裝置沒有鏡頭或未授權（例如公司電腦）：點頭像直接探望，點 ▾ 可選其他方式。"
+    : "點頭像直接面對面視訊；長按頭像或點 ▾ 選探望／現場分享。";
   const box = $("callMembers");
   box.textContent = "";
   const others = members.filter((n) => n !== name && (!onlyName || n === onlyName));
@@ -3191,31 +4213,58 @@ async function openCallSheet(onlyName) {
   for (const n of others) {
     const div = document.createElement("div");
     div.className = "callMember";
-    const who = document.createElement("div");
-    who.className = "who2";
-    who.textContent = n;
-    div.appendChild(who);
+    const main = document.createElement("button");
+    main.className = "callMain";
+    main.setAttribute("aria-label", "與 " + n + (noCam ? " 探望視訊" : " 面對面視訊"));
+    const av = document.createElement("span");
+    av.className = "callAvatar";
+    av.textContent = (n || "家").slice(0, 1);
+    const who = document.createElement("span");
+    who.className = "callWho";
+    const nm = document.createElement("span");
+    nm.className = "callName"; nm.style.display = "block"; nm.textContent = n;
+    const hint = document.createElement("span");
+    hint.className = "callHint"; hint.style.display = "block";
+    hint.textContent = noCam ? "點我探望（只看對方）" : "點我面對面視訊";
+    who.append(nm, hint);
+    main.append(av, who);
     const btns = document.createElement("div");
-    btns.className = "btns";
-    const ICONS = {
-      two: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.8 20.5 7.5v9L15 13.2"/></svg>', view: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>', share: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 7.5a4.5 4.5 0 0 1 4.5 4.5M12 4a8 8 0 0 1 8 8M12 16.5A4.5 4.5 0 0 1 7.5 12M12 20a8 8 0 0 1-8-8"/></svg>',
-    };
-    const mk = (label, sub, mode, primary) => {
+    btns.className = "btns hidden";
+    const mk = (label, sub, mode) => {
       const b = document.createElement("button");
-      b.innerHTML = '<span class="row1">' + ICONS[mode] + label + '</span><small>' + sub + '</small>';
-      if (!primary) b.className = "secondary2";
+      b.className = "secondary2";
+      b.innerHTML = '<span class="row1"></span><small></small>';
+      b.querySelector(".row1").textContent = label;
+      b.querySelector("small").textContent = sub;
       b.onclick = () => startCall(n, mode);
       btns.appendChild(b);
     };
-    if (state === "denied" || state === "none") {
-      mk("探望", "只看對方，你不開鏡頭", "view", true);
-      mk("面對面", "雙方都開鏡頭", "two", false);
-    } else {
-      mk("面對面", "雙方都開鏡頭", "two", true);
-      mk("探望", "只看對方，你不開鏡頭", "view", false);
-      mk("現場分享", "你開鏡頭，給對方看", "share", false);
-    }
-    div.appendChild(btns);
+    if (!noCam) mk("探望", "只看對方，你不開鏡頭", "view");
+    mk("現場分享", "你開鏡頭，給對方看", "share");
+    if (noCam) mk("面對面", "雙方都開鏡頭", "two");
+    const toggleModes = () => btns.classList.toggle("hidden");
+    let pressTimer = null, longPressed = false;
+    main.onclick = () => {
+      if (longPressed) { longPressed = false; return; }
+      startCall(n, noCam ? "view" : "two");
+    };
+    main.addEventListener("pointerdown", () => {
+      longPressed = false;
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        if (navigator.vibrate) navigator.vibrate(15);
+        btns.classList.remove("hidden"); // 長按展開探望／現場分享
+      }, 500);
+    });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) =>
+      main.addEventListener(ev, () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } }));
+    const arrow = document.createElement("button");
+    arrow.className = "callArrowBtn";
+    arrow.textContent = "▾";
+    arrow.title = "選探望／現場分享";
+    arrow.setAttribute("aria-label", "選與 " + n + " 的視訊方式");
+    arrow.onclick = toggleModes;
+    div.append(main, arrow, btns);
     box.appendChild(div);
   }
 };
@@ -3293,11 +4342,11 @@ async function sendPhotos(files) {
     if (failed) alert(failed + " 張上傳失敗，其餘 " + pids.length + " 張已送出。");
   } catch (e) { alert("照片傳送失敗：" + (e && e.message ? e.message : e)); }
 }
-$("photoInput").addEventListener("change", (e) => {
+["photoInput", "cameraInput"].forEach((id) => $(id).addEventListener("change", (e) => {
   const files = e.target.files ? [...e.target.files] : [];
   e.target.value = "";
   if (files.length) sendPhotos(files);
-});
+}));
 // 下載/分享圖片（長按選單與大圖工具列共用；分享走 Web Share，可選 LINE）
 async function photoBlob(pid) {
   if (photoUrlCache.has(pid)) {
@@ -3399,11 +4448,12 @@ $("pvShare").onclick = async (e) => { e.stopPropagation();
     if (u && navigator.share) { try { await navigator.share({ title: "佳話警報截圖", url: location.href }); } catch (err) {} } return; }
   if (pvList[pvIndex]) sharePhotos([pvList[pvIndex]]); };
 $("pvBar").addEventListener("pointerdown", (e) => e.stopPropagation());
-function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(); }
+function closePhotoViewer() { $("photoViewer").classList.add("hidden"); $("photoViewer").style.background = ""; pvReset(); }
 (function initPhotoViewerGestures() {
   const viewer = $("photoViewer"), img = $("photoViewerImg");
   const pointers = new Map();
   let pinchDist = 0, pinchScale = 1, downAt = 0, downX = 0, downY = 0, moved = false, lastTapAt = 0, tapTimer = null;
+  let dismissing = false; // v19 未放大時向下滑關閉（跟著手指＋背景變淡）
   const clampPan = () => {
     const r = img.getBoundingClientRect();
     const maxX = Math.max(0, (r.width - innerWidth) / 2 + 40), maxY = Math.max(0, (r.height - innerHeight) / 2 + 40);
@@ -3431,13 +4481,31 @@ function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(
     } else if (pointers.size === 1) {
       const dx = e.clientX - prev.x, dy = e.clientY - prev.y;
       if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 8) moved = true;
-      if (pvScale > 1 && moved) { pvX += dx; pvY += dy; clampPan(); pvApply(); }
+      if (pvScale > 1.05 && moved) { pvX += dx; pvY += dy; clampPan(); pvApply(); } // 放大中：拖曳平移，不觸發下滑關閉
+      else if (pvScale <= 1.05) {
+        const totalX = e.clientX - downX, totalY = e.clientY - downY;
+        if (totalY > 12 && totalY > Math.abs(totalX) * 1.2) { // 明顯向下滑才跟手，左右滑切換不受影響
+          dismissing = true;
+          pvX = 0; pvY = totalY; pvApply();
+          viewer.style.background = "rgba(0,0,0," + Math.max(0.3, 0.92 - totalY / 420) + ")";
+        } else if (dismissing && totalY <= 12) {
+          dismissing = false; pvReset(); viewer.style.background = "";
+        }
+      }
     }
   });
   const endPointer = (e) => {
     const wasSingle = pointers.size === 1;
     pointers.delete(e.pointerId);
     if (pointers.size < 2) pinchDist = 0;
+    // v19 未放大向下滑超過門檻關閉（照片/警報大圖共用）；未達門檻彈回原位
+    if (wasSingle && dismissing && pvScale <= 1.05) {
+      const totalX = e.clientX - downX, totalY = e.clientY - downY;
+      dismissing = false;
+      if (totalY > 90 && totalY > Math.abs(totalX) * 1.2) { closePhotoViewer(); return; }
+      pvReset(); viewer.style.background = "";
+      return;
+    }
     // 未放大時左右滑切換同批照片
     if (wasSingle && moved && pvScale <= 1.05 && pvLen() > 1 &&
         Math.abs(e.clientX - downX) > 60 && Math.abs(e.clientY - downY) < 80) {
@@ -3460,7 +4528,7 @@ function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(
     }, 300);
   };
   viewer.addEventListener("pointerup", endPointer);
-  viewer.addEventListener("pointercancel", (e) => { pointers.delete(e.pointerId); pinchDist = 0; });
+  viewer.addEventListener("pointercancel", (e) => { pointers.delete(e.pointerId); pinchDist = 0; if (dismissing) { dismissing = false; pvReset(); viewer.style.background = ""; } });
   viewer.addEventListener("wheel", (e) => {
     e.preventDefault();
     pvScale = Math.min(5, Math.max(1, pvScale * (e.deltaY < 0 ? 1.15 : 0.87)));
@@ -3474,8 +4542,8 @@ function closePhotoViewer() { $("photoViewer").classList.add("hidden"); pvReset(
 document.addEventListener("pointerdown", (e) => {
   const t = e.target;
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
-    callSheet: "callSheetClose", manual: "manualClose" };
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
+    callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
     if (sheet && !sheet.classList.contains("hidden") && t === sheet) { $(closeId).click(); return; }
@@ -3500,7 +4568,8 @@ document.addEventListener("pointerdown", (e) => {
 // 全域點外面收摺：各 sheet 點背景關閉、狀態列展開點外收起、@選單點外收起、訊息選單點背景關閉
 document.addEventListener("click", (e) => {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose", callSheet: "callSheetClose" };
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose", callSheet: "callSheetClose",
+    photoChoiceSheet: "photoChoiceCancel" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
     if (sheet && !sheet.classList.contains("hidden") && e.target === sheet) { $(closeId).click(); return; }
@@ -3931,7 +5000,7 @@ $("trustBtn").onclick = async () => {
 let gameKindPick = "game", gameOppPick = "";
 $("gameBtn").onclick = () => {
   const others = members.filter((n) => n !== name);
-  if (!others.length) { alert("還沒有其他家人"); return; }
+  if (!others.length && gameKindPick !== "find") { alert("還沒有其他家人"); return; }
   if (!others.includes(gameOppPick)) gameOppPick = others[0];
   const box = $("oppPick"); box.textContent = "";
   for (const n of others) {
@@ -3945,11 +5014,29 @@ $("gameBtn").onclick = () => {
     b.className = b.dataset.gameKind === gameKindPick ? "sel" : "";
     b.onclick = () => { gameKindPick = b.dataset.gameKind; $("gameBtn").onclick(); };
   });
+  const isFindPick = gameKindPick === "find";
+  $("oppHint").textContent = isFindPick ? "全家同時找，不用選對手。" : "跟誰玩？";
+  $("oppPick").classList.toggle("hidden", isFindPick);
   $("gameSheet").classList.remove("hidden");
 };
 $("gameCancel").onclick = () => $("gameSheet").classList.add("hidden");
 $("gameStart").onclick = async () => {
   $("gameSheet").classList.add("hidden");
+  if (gameKindPick === "find") {
+    const r = await fetch(api + "/find", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), action: "create",
+        pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }) });
+    const d = await r.json().catch(() => ({}));
+    const fid = d.find && d.find.id;
+    if (r.ok && fid) {
+      findStates.set(fid, d.find);
+      if (d.message) ingest(d.message);
+      else await post(FIND_PREFIX + fid);
+      openFind(fid);
+    } else alert(d.error || "開局失敗");
+    return;
+  }
   const path = gameKindPick === "rps" ? "/rps" : gameKindPick === "memory" ? "/memory" : "/game";
   const r = await fetch(api + path, { method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -4197,7 +5284,7 @@ $("calBannerClose").onclick = (e) => {
   $("calBanner").classList.add("hidden");
 };
 
-// ---------- 家裡警報（僅爸爸）----------
+// ---------- 家裡警報（爸爸媽媽可看，小孩隱藏）----------
 // 推播點開帶 ?view=alerts：未登入先登入，enterChat 後自動開警報頁；
 // 已開著佳話時 service worker 用 postMessage 通知直接開。
 let pendingAlertView = new URLSearchParams(location.search).get("view") === "alerts";
@@ -4206,7 +5293,7 @@ let pendingTangyuanView = new URLSearchParams(location.search).get("view") === "
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("message", (e) => {
     if (e.data && e.data.type === "open-alerts") {
-      if (name === "爸爸") openAlerts(); else pendingAlertView = true;
+      if (name === "爸爸" || name === "媽媽") openAlerts(); else pendingAlertView = true;
     }
     if (e.data && e.data.type === "open-notifications") {
       if (name === "爸爸") openNotifications(); else pendingNotifyView = true;
@@ -4217,12 +5304,96 @@ if ("serviceWorker" in navigator) {
   });
 }
 async function openAlerts() {
-  if (name !== "爸爸") return;
+  if (!canSeeAlerts()) return;
   $("menuPanel").classList.add("hidden");
   $("alertSheet").classList.remove("hidden");
+  loadAlertPref();
   loadLatestSnapshot();
   loadAlertMerged();
 }
+// v19 警報：爸爸媽媽可看、小孩隱藏；日期篩選；推播開關每人一組（後端 /alert-pref，約定回 {ok,enabled}）
+function canSeeAlerts() { return name === "爸爸" || name === "媽媽"; }
+let alertRange = "all"; // all/today/yesterday/7d/date
+let alertDate = "";     // yyyy-mm-dd（date 篩選）
+let alertItemsCache = [];
+let alertPrefEnabled = false;
+function renderAlertPref(statusText) {
+  const btn = $("alertPrefBtn");
+  btn.textContent = alertPrefEnabled ? "開" : "關";
+  btn.setAttribute("aria-pressed", alertPrefEnabled ? "true" : "false");
+  if (statusText) $("alertPrefStatus").textContent = statusText;
+}
+async function loadAlertPref() {
+  if (!canSeeAlerts()) return;
+  alertPrefEnabled = name === "爸爸"; // 預設：爸爸開、媽媽關（後端有設定以回傳為準）
+  renderAlertPref("讀取中…");
+  try {
+    const r = await fetch(api + "/alert-pref", { headers: authHeaders() });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.ok && typeof d.enabled === "boolean") {
+      alertPrefEnabled = d.enabled;
+      renderAlertPref(alertPrefEnabled ? "有警報時推播通知你" : "不會推播通知你（仍可進來查看）");
+      return;
+    }
+    throw new Error("not-ready");
+  } catch (e) {
+    renderAlertPref("預設" + (alertPrefEnabled ? "開" : "關") + "（爸爸開、媽媽關），點按鈕可改");
+  }
+}
+$("alertPrefBtn").onclick = async () => {
+  if (!canSeeAlerts()) return;
+  const btn = $("alertPrefBtn"), next = !alertPrefEnabled;
+  btn.disabled = true;
+  try {
+    const r = await fetch(api + "/alert-pref", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify({ ...bodyAuth(), enabled: next }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || "設定失敗");
+    alertPrefEnabled = typeof d.enabled === "boolean" ? d.enabled : next;
+    renderAlertPref(alertPrefEnabled ? "有警報時推播通知你" : "不會推播通知你（仍可進來查看）");
+  } catch (e) {
+    renderAlertPref("設定失敗，請再試一次");
+    alert("警報推播設定失敗，檢查網路後再試。");
+  } finally { btn.disabled = false; }
+};
+function filterAlertItems(items) {
+  const now = new Date();
+  const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const today0 = startOf(now), dayMs = 24 * 3600 * 1000;
+  return items.filter((it) => {
+    if (alertRange === "today") return it.ts >= today0 && it.ts < today0 + dayMs;
+    if (alertRange === "yesterday") return it.ts >= today0 - dayMs && it.ts < today0;
+    if (alertRange === "7d") return it.ts >= today0 - 6 * dayMs;
+    if (alertRange === "date" && alertDate) {
+      const [y, mo, da] = alertDate.split("-").map(Number);
+      const d0 = new Date(y, mo - 1, da).getTime();
+      return it.ts >= d0 && it.ts < d0 + dayMs;
+    }
+    return true;
+  });
+}
+document.querySelectorAll("[data-alert-range]").forEach((b) => {
+  b.onclick = () => {
+    alertRange = b.dataset.alertRange;
+    alertDate = ""; $("alertDateFilter").value = "";
+    document.querySelectorAll("[data-alert-range]").forEach((x) =>
+      x.classList.toggle("sel", x === b));
+    if (alertItemsCache.length) renderAlertMerged(); else loadAlertMerged();
+  };
+});
+$("alertDateFilter").addEventListener("change", (e) => {
+  alertDate = e.target.value;
+  alertRange = alertDate ? "date" : "all";
+  document.querySelectorAll("[data-alert-range]").forEach((x) =>
+    x.classList.toggle("sel", !alertDate && x.dataset.alertRange === "all"));
+  if (alertItemsCache.length) renderAlertMerged(); else loadAlertMerged();
+});
+{ const d = new Date(); // 日期上限=今天
+  $("alertDateFilter").max = d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 // 警報+即時截圖合併新→舊；連拍（同攝影機 15 秒內）群組，點縮圖直接看大圖（無左側預覽）
 async function loadAlertMerged() {
   const list = $("alertList");
@@ -4237,11 +5408,20 @@ async function loadAlertMerged() {
     if (ra.ok) alerts = (await ra.json()).alerts || [];
     if (rh.ok) hist = (await rh.json()).history || [];
   } catch (e) { list.innerHTML = '<p class="hint">載入失敗，請再試一次。</p>'; return; }
-  const items = [
+  alertItemsCache = [
     ...alerts.map((a) => ({ kind: "alert", ts: a.ts, camera: a.camera || "攝影機", id: a.id })),
     ...hist.map((h) => ({ kind: "snap", ts: h.ts, camera: h.cameraName || "攝影機", cameraId: snapCamera })),
   ].sort((a, b) => b.ts - a.ts);
-  if (!items.length) { list.innerHTML = '<p class="hint">還沒有警報或截圖紀錄。</p>'; return; }
+  renderAlertMerged();
+}
+function renderAlertMerged() { // v19 依日期篩選重繪（不重抓後端）
+  const list = $("alertList");
+  const items = filterAlertItems(alertItemsCache);
+  if (!items.length) {
+    list.innerHTML = '<p class="hint">' + (alertItemsCache.length
+      ? "這個日期範圍還沒有警報或截圖，換個日期看看。" : "還沒有警報或截圖紀錄。") + "</p>";
+    return;
+  }
   const groups = [];
   for (const it of items) {
     const g = groups[groups.length - 1];
@@ -4283,7 +5463,7 @@ async function loadAlertMerged() {
       g.forEach((it, i) => {
         // v18 縮圖載入佔位：圖片載入前不放 src（避免瀏覽器破圖 alt），骨架+載入中，載入完成淡入
         const wrap = document.createElement("div");
-        wrap.className = "alertThumb" + (i === 0 ? " sel" : "");
+        wrap.className = "alertThumb"; // v19 不加框
         wrap.title = g.length > 1 ? "連拍第 " + (i + 1) + " 張" : (first.kind === "alert" ? "警報截圖" : "即時截圖");
         const ph = document.createElement("span");
         ph.className = "thumbPh";
@@ -4305,7 +5485,7 @@ async function loadAlertMerged() {
   }
 }
 
-// 即時截圖（僅爸爸）：下指令 → HA 輪詢取指令拍圖上傳 → 前端每 3 秒查，60 秒逾時可重試
+// 即時截圖（爸爸媽媽）：下指令 → HA 輪詢取指令拍圖上傳 → 前端每 3 秒查，60 秒逾時可重試
 // 攝影機清單（可擴充）：加第二台時這裡加一筆，Worker SNAP_CAMERAS 與 HA 對照表同步加同一個 id。
 // 只有一台時不顯示下拉選單，介面不顯空；兩台以上自動出現選擇。
 const SNAP_CAMERAS = [{ id: "driveway", name: "車道" }];
@@ -4471,14 +5651,11 @@ function switchRoom(room) {
   currentRoom = room;
   if (room === "tangyuan") document.documentElement.dataset.room = "tangyuan";
   else delete document.documentElement.dataset.room;
-  $("roomFamily").classList.toggle("sel", room === "family");
-  $("roomTangyuan").classList.toggle("sel", room === "tangyuan");
-  if (room === "tangyuan") { tangyuanPoll(); /* v16 切換不自動焦點、不彈鍵盤 */ }
-  else if (name) { poll(); refreshPins(); }
+  if (room === "tangyuan") { armBackGuard(); tangyuanPoll(); /* 切換不自動焦點、不彈鍵盤；返回鍵先回家人頁 */ }
+  else if (name) { poll(); refreshPins(); updateToBottom(); }
 }
-$("roomFamily").onclick = () => switchRoom("family");
-$("roomTangyuan").onclick = () => switchRoom("tangyuan");
 $("tangyuanPlusBtn").onclick = () => { if (name === "爸爸") switchRoom("tangyuan"); };
+$("tangyuanBackBtn").onclick = () => switchRoom("family");
 function tangyuanRender(m) {
   if (tangyuanSeen.has(m.id)) return;
   tangyuanSeen.add(m.id);
@@ -4842,17 +6019,29 @@ function buildFxPanel() {
 }
 
 buildFxPanel();
-STICKERS.forEach((e) => {
-  const b = document.createElement("button");
-  b.textContent = e; b.title = "送出貼圖 " + e;
-  b.onclick = () => sendSticker(e);
-  $("panel").appendChild(b);
-});
-$("photoBtn").onclick = () => { $("photoInput").click(); };
+for (const group of STICKER_GROUPS) { // v19 分隔線分類標題
+  const head = document.createElement("div");
+  head.className = "fxCat";
+  head.textContent = group.title;
+  $("panel").appendChild(head);
+  for (const e of group.items) {
+    const b = document.createElement("button");
+    b.textContent = e;
+    b.title = "送出貼圖 " + e + (stickerName(e) ? "（" + stickerName(e) + "）" : "");
+    b.setAttribute("aria-label", b.title);
+    b.onclick = () => sendSticker(e);
+    $("panel").appendChild(b);
+  }
+}
+$("photoBtn").onclick = () => { $("photoChoiceSheet").classList.remove("hidden"); armBackGuard(); };
+$("photoPickBtn").onclick = () => { $("photoChoiceSheet").classList.add("hidden"); $("photoInput").click(); };
+$("photoCameraBtn").onclick = () => { $("photoChoiceSheet").classList.add("hidden"); $("cameraInput").click(); };
+$("photoChoiceCancel").onclick = () => { $("photoChoiceSheet").classList.add("hidden"); };
 $("stickerBtn").onclick = () => {
   const panel = $("panelWrap");
   const willOpen = !panel.classList.contains("open");
   panel.classList.toggle("open", willOpen);
+  updateToBottom();
   if (willOpen) $("text").blur(); // 開貼圖面板收鍵盤，畫面不跳
 };
 function autoGrowText() {
@@ -4860,6 +6049,7 @@ function autoGrowText() {
   t.style.height = "auto";
   t.style.height = Math.min(t.scrollHeight, 118) + "px";
   $("send").classList.toggle("dim", !t.value.trim());
+  updateToBottom(); // 輸入框長高時按鈕跟著上移
 }
 $("text").addEventListener("input", autoGrowText);
 $("text").addEventListener("focus", () => $("panel").classList.remove("open"));
@@ -4897,18 +6087,17 @@ function enterChat(data) {
   if (pollTimer) clearInterval(pollTimer);
   pollTimer = setInterval(poll, 3000); // 每 3 秒輪詢新訊息
   refreshPins(); refreshFeaturedIds();
-  refreshGames().catch(() => {}); refreshRps().catch(() => {}); refreshMemory().catch(() => {}); // 遊戲卡片提早定高，定位錨定才準
+  refreshGames().catch(() => {}); refreshRps().catch(() => {}); refreshMemory().catch(() => {}); refreshFind().catch(() => {}); // 遊戲卡片提早定高，定位錨定才準
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
-  $("alertBtn").classList.toggle("hidden", name !== "爸爸");
+  $("alertBtn").classList.toggle("hidden", !canSeeAlerts());
   $("notifyBtn").classList.toggle("hidden", name !== "爸爸");
-  $("roomTabs").classList.toggle("hidden", name !== "爸爸");
   $("tangyuanPlusBtn").classList.toggle("hidden", name !== "爸爸");
   if (name !== "爸爸") switchRoom("family");
   loadCalendar();
-  $("manualAlert").classList.toggle("hidden", name !== "爸爸");
+  $("manualAlert").classList.toggle("hidden", !canSeeAlerts());
   $("manualNotify").classList.toggle("hidden", name !== "爸爸");
   $("manualTangyuan").classList.toggle("hidden", name !== "爸爸");
-  if (pendingAlertView && name === "爸爸") { pendingAlertView = false; openAlerts(); }
+  if (pendingAlertView && canSeeAlerts()) { pendingAlertView = false; openAlerts(); }
   if (pendingNotifyView && name === "爸爸") { pendingNotifyView = false; openNotifications(); }
   if (pendingTangyuanView && name === "爸爸") { pendingTangyuanView = false; switchRoom("tangyuan"); }
   setupPush(false); // 登入後訂閱背景推播（手機切背景/鎖屏也收得到）
