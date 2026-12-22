@@ -313,7 +313,7 @@
   }
   #menuPanel button + button { border-top: 1px solid var(--line); }
   #menuPanel button:active { background: var(--peach); }
-  /* 訊息選單：點 ⋯ 或長按訊息，從底部彈出 */
+  /* 訊息選單：點 ⋯ 從底部彈出（長按不觸發） */
   #msgMenu {
     position: fixed; inset: 0; z-index: 50; background: rgba(55, 51, 44, .35);
     display: flex; align-items: flex-end; justify-content: center;
@@ -786,7 +786,7 @@
   html[data-room="tangyuan"] #tangyuanView { display: flex !important; }
 
   /* ---------- v19A 前端 UI ---------- */
-  /* 6 訊息不可選取（輸入框除外），長按選單複製 */
+  /* 6 訊息不可選取（輸入框除外），⋯ 選單複製 */
   #messages .row, #tangyuanMsgs .row, .bubble, .sticker, .meta, .readBy, .day {
     -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
   }
@@ -1013,15 +1013,12 @@
     .callAvatar { width: 46px; height: 46px; }
   }
 
-  /* ---------- v21 ---------- */
-  /* 1 待辦：表單/篩選/排序/關閉固定，清單自己捲；滑到頂才下滑收摺 */
-  #todoSheet .sheet { display: flex; flex-direction: column; height: min(88dvh, 860px);
-    max-height: 92dvh; overflow: hidden; }
-  #todoSheet .sheet > h2, #todoSheet .todoForm, #todoSheet .todoFilter,
-  #todoSheet .todoSortRow, #todoSheet #todoClose { flex: none; }
-  #todoList { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden;
-    -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y;
-    padding-right: 2px; }
+  /* ---------- v22 ---------- */
+  /* 待辦：整個選單一起滑（整頁捲動），不做局部小捲動區，畫面才夠大 */
+  #todoSheet .sheet { display: block; height: min(92dvh, 900px);
+    max-height: 92dvh; overflow-y: auto; overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain; touch-action: pan-y; }
+  #todoList { overflow: visible; padding-right: 2px; }
   .sheetOverlay .sheet { touch-action: pan-y; overscroll-behavior: contain; }
   /* 2 待辦排序方向箭頭 */
   .todoSortRow button .sortArrow { font-weight: 800; margin-left: 2px; }
@@ -1145,7 +1142,7 @@
     <button id="notifyBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span>我的通知</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v21</div>
+    <div class="versionTag">佳話 v22</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
@@ -1209,7 +1206,7 @@
           😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在工具列（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
-          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來、長按開選單、點回覆按鈕都不受影響。<br>
+          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來、點回覆按鈕都不受影響。長按訊息不會跳選單，選單點訊息旁的 ⋯。<br>
           打開會自動到第一則未讀（「以下未讀」分隔線）；看舊訊息時新訊息進來不會捲走畫面，點右下角提示跳下去。<br>
           🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。<br>
           手機返回鍵：先收摺選單／彈窗，全部收完再按才離開 App；底部選單往下滑、☰ 選單往上滑也能收摺。
@@ -1226,8 +1223,8 @@
       <details>
         <summary>👆 訊息選單</summary>
         <div class="body">
-          回覆：點每則訊息旁的彎箭頭回覆按鈕（自己的訊息也可以），輸入區上方會出現引用條，按 ✕ 可取消。長按與左滑不再觸發回覆。<br>
-          點訊息旁的 ⋯ 或長按訊息：唸出來／複製文字／收回（自己的訊息）／置頂。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。
+          回覆：點每則訊息旁的彎箭頭回覆按鈕（自己的訊息也可以），輸入區上方會出現引用條，按 ✕ 可取消。長按與左滑都不觸發。<br>
+          點訊息旁的 ⋯：唸出來／複製文字／收回（自己的訊息）／置頂。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。
         </div>
       </details>
       <details>
@@ -1296,15 +1293,15 @@
         <summary>🖼 照片與精選相簿</summary>
         <div class="body">
           輸入區工具列按照片圖示，選「選擇照片」（可一次選多張）或「開啟相機」現拍；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換、向下滑關閉，泡泡下方可下載全部。<br>
-          照片自動壓縮並清除拍攝位置，保留 7 天過期。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。長按照片選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張），在 ☰ 選單「精選相簿」瀏覽。
+          照片自動壓縮並清除拍攝位置，保留 7 天過期。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。點照片訊息旁的 ⋯ 選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張），在 ☰ 選單「精選相簿」瀏覽。
         </div>
       </details>
       <details>
         <summary>✅ 待辦清單與置頂</summary>
         <div class="body">
           頂列待辦圖示：分購物／待辦、可指定負責人、到期預設明日上午 10 點；清單上方可用負責人篩選；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，置頂當日有效、隔天自動取消，打勾完成。<br>
-          長按訊息選「置頂訊息」，上方常駐顯示（最多 3 則）；點置頂跳出小視窗看完整內容，可再跳到原訊息。原訊息被收回或刪除，置頂會自動消失。<br>
-          清單可以上下滑動查看（滑到最頂再往下滑才會收摺面板）；清單上方「排序」可切換加入順序／到期時間，已選的那個再點一次切換正序↑／倒序↓，會記住你的選擇。<br>
+          點訊息旁的 ⋯ 選「置頂訊息」，上方常駐顯示（最多 3 則，系統每日提醒只占一則、不顯示「系統提醒」字樣）；點置頂跳出小視窗看完整內容，可再跳到原訊息。原訊息被收回或刪除，置頂會自動消失。<br>
+          整個待辦選單可以上下滑動查看（滑到最頂再往下滑才會收摺面板）；選單開著時點選單外只會關閉選單，不會誤開其他選單；清單上方「排序」可切換加入順序／到期時間，已選的那個再點一次切換正序↑／倒序↓，會記住你的選擇。<br>
           待辦只有加入的人或負責人可以勾選完成和刪除（負責人是「全家」時全家人都可以）；完成的項目會摺疊起來，點「已完成」展開看。
         </div>
       </details>
@@ -1401,7 +1398,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v21</div>
+      <div class="versionTag">佳話 v22</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1823,9 +1820,8 @@ function addSwipeClose(el, dir, closeFn, scrollEl) {
     callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = document.querySelector("#" + sheetId + " .sheet");
-    // v21 待辦以清單本身為捲動區：清單滑到頂才觸發下滑收摺
-    if (sheet) addSwipeClose(sheet, "down", () => $(sheetId).classList.add("hidden"),
-      sheetId === "todoSheet" ? $("todoList") : sheet);
+    // v22 待辦整個選單捲動：選單滑到頂才觸發下滑收摺
+    if (sheet) addSwipeClose(sheet, "down", () => $(sheetId).classList.add("hidden"), sheet);
   }
   const msgSheet = document.querySelector("#msgMenu .sheet");
   if (msgSheet) addSwipeClose(msgSheet, "down", closeMsgMenu, msgSheet);
@@ -3228,7 +3224,7 @@ function appendRichText(parent, text) {
 }
 
 // v20 長訊息摺疊：超過約 120 字只顯示一小段＋「展開全文」，可收起。
-// 展開鈕是 button，泡泡的點按唸讀/長按選單本來就忽略 button，不受影響。
+// 展開鈕是 button，泡泡的點按唸讀本來就忽略 button，不受影響。
 const LONG_MSG_LIMIT = 120, LONG_MSG_PREVIEW = 72;
 function appendFoldableText(parent, text, rich) {
   const str = String(text || "");
@@ -3276,7 +3272,7 @@ function buildRow(m, grouped) {
     const moreBtn = document.createElement("button");
     moreBtn.className = "moreBtn";
     moreBtn.textContent = "⋯";
-    moreBtn.title = "訊息選單（唸出來/複製/收回），也可以長按訊息";
+    moreBtn.title = "訊息選單（唸出來/複製/收回）";
     moreBtn.setAttribute("aria-label", "更多操作");
     moreBtn.onclick = () => openMsgMenu(m);
     metaRow.appendChild(moreBtn);
@@ -3498,9 +3494,9 @@ function buildRow(m, grouped) {
     appendFoldableText(body, m.text, true); // 網址超連結 + @標註高亮，長訊息摺疊
     if ((m.mentions || []).includes(name)) body.classList.add("meMention");
   }
-  // 點文字唸出來給小孩聽（再點一次停止；點連結/地圖不唸）；長按開訊息選單
+  // 點文字唸出來給小孩聽（再點一次停止；點連結/地圖不唸）；v22 長按取消，選單只用 ⋯ 按鈕
   if (!m.deleted) {
-    body.title = "點我唸出來，長按開選單";
+    body.title = "點我唸出來";
     body.onclick = (e) => {
       if (Date.now() < suppressBubbleClickUntil) return;
       if (e.target.closest("a, button")) return;
@@ -3509,26 +3505,6 @@ function buildRow(m, grouped) {
       if (fx) { playFx(fx); return; } // 特效代號點了重播特效，不唸出來
       speakMessage(m, body);
     };
-    // v21：長按只開選單（其他項保留），左滑回覆取消；回覆改訊息旁按鈕
-    let pressTimer = null, pressX = null, pressY = null;
-    const cancelPress = () => { if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; } };
-    body.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("a, button")) return;
-      pressX = e.clientX; pressY = e.clientY;
-      cancelPress();
-      pressTimer = setTimeout(() => {
-        pressTimer = null;
-        suppressBubbleClickUntil = Date.now() + 600;
-        if (navigator.vibrate) navigator.vibrate(15);
-        openMsgMenu(m);
-      }, 500);
-    });
-    body.addEventListener("pointermove", (e) => {
-      if (pressX === null) return;
-      if (Math.abs(e.clientX - pressX) > 12 || Math.abs(e.clientY - pressY) > 12) cancelPress();
-    });
-    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) =>
-      body.addEventListener(ev, () => { cancelPress(); pressX = null; pressY = null; }));
     body.addEventListener("contextmenu", (e) => e.preventDefault());
   }
   row.appendChild(body);
@@ -3586,7 +3562,7 @@ function linkPreviewCard(url) {
   return card;
 }
 
-// 訊息選單：點 ⋯ 或長按訊息彈出（唸出來/複製/收回/置頂；回覆改用訊息旁回覆按鈕）
+// 訊息選單：點 ⋯ 彈出（唸出來/複製/收回/置頂；回覆用訊息旁回覆按鈕，長按不觸發）
 let menuMsg = null;
 let suppressBubbleClickUntil = 0;
 function openMsgMenu(m) {
@@ -3649,7 +3625,7 @@ async function copyMessageText(m) {
     let ok = false;
     try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
     ta.remove();
-    if (!ok) { alert("複製失敗，請長按訊息再試一次。"); return; }
+    if (!ok) { alert("複製失敗，請再試一次。"); return; }
   }
   if (navigator.vibrate) navigator.vibrate(10);
   showCopyToast("已複製");
@@ -5004,31 +4980,44 @@ function closePhotoViewer() { $("photoViewer").classList.add("hidden"); $("photo
   viewer.addEventListener("dblclick", (e) => e.preventDefault());
 })();
 
-// 全域點外面收摺（capture pointerdown：訊息區 stopPropagation 也攔不住；觸發按鈕本身除外）
+// 全域點外面收摺（capture pointerdown）：v22 點選單外只關閉當下選單，
+// 這一次點擊不穿透到底下按鈕（不開啟新選單/不觸發底下功能），要操作再點一次。
+let suppressOutsideClickUntil = 0;
+document.addEventListener("click", (e) => {
+  if (Date.now() < suppressOutsideClickUntil) {
+    suppressOutsideClickUntil = 0;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  }
+}, true);
 document.addEventListener("pointerdown", (e) => {
   const t = e.target;
+  let closed = false;
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
     spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
-    callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel" };
+    callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel", notifySheet: "notifyClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
-    if (sheet && !sheet.classList.contains("hidden") && t === sheet) { $(closeId).click(); return; }
+    if (sheet && !sheet.classList.contains("hidden") && t === sheet) { $(closeId).click(); closed = true; break; }
   }
-  if (t === $("msgMenu")) { closeMsgMenu(); return; }
-  if (typeof presenceExpanded !== "undefined" && presenceExpanded && !t.closest("#presenceBar")) {
-    presenceExpanded = false; renderPresence();
+  if (!closed && t === $("msgMenu")) { closeMsgMenu(); closed = true; }
+  if (!closed && typeof presenceExpanded !== "undefined" && presenceExpanded && !t.closest("#presenceBar")) {
+    presenceExpanded = false; renderPresence(); closed = true;
   }
   const mention = $("mentionBox");
-  if (mention && !mention.classList.contains("hidden") && !t.closest("#mentionBox") && !t.closest("#composer")) {
-    mention.classList.add("hidden");
+  if (!closed && mention && !mention.classList.contains("hidden") && !t.closest("#mentionBox") && !t.closest("#composer")) {
+    mention.classList.add("hidden"); closed = true;
   }
   const menu = $("menuPanel");
-  if (menu && !menu.classList.contains("hidden") && !t.closest("#menuPanel") && !t.closest("#menuBtn")) {
-    menu.classList.add("hidden"); $("menuBtn").setAttribute("aria-expanded", "false");
+  if (!closed && menu && !menu.classList.contains("hidden") && !t.closest("#menuPanel") && !t.closest("#menuBtn")) {
+    menu.classList.add("hidden"); $("menuBtn").setAttribute("aria-expanded", "false"); closed = true;
   }
   const panel = $("panelWrap");
-  if (panel && panel.classList.contains("open") && !t.closest("#panelWrap") && !t.closest("#stickerBtn")) {
-    panel.classList.remove("open");
+  if (!closed && panel && panel.classList.contains("open") && !t.closest("#panelWrap") && !t.closest("#stickerBtn")) {
+    panel.classList.remove("open"); closed = true;
+  }
+  if (closed) {
+    suppressOutsideClickUntil = Date.now() + 700;
+    e.preventDefault(); e.stopPropagation();
   }
 }, true);
 // 全域點外面收摺：各 sheet 點背景關閉、狀態列展開點外收起、@選單點外收起、訊息選單點背景關閉
@@ -5061,7 +5050,7 @@ $("albumBtn").onclick = async () => {
     const list = r.ok ? ((await r.json()).featured || []) : [];
     featuredIds = list.map((f) => f.photoId);
     grid.textContent = "";
-    if (!list.length) { grid.innerHTML = '<p class="hint">還沒有精選照片。長按照片訊息選「精選照片」。</p>'; return; }
+    if (!list.length) { grid.innerHTML = '<p class="hint">還沒有精選照片。點照片訊息旁的 ⋯ 選「精選照片」。</p>'; return; }
     for (const f of list) {
       const img = document.createElement("img");
       img.alt = "精選照片";
@@ -5103,6 +5092,7 @@ $("msgMenuFeature").onclick = async () => {
   refreshFeaturedIds();
 };
 // 置頂列
+let hasSystemPinToday = false; // v22 有系統今日提醒置頂時，今日橫幅不重複顯示
 async function refreshPins() {
   if (!name || document.hidden) return;
   try {
@@ -5110,6 +5100,10 @@ async function refreshPins() {
     if (!r.ok) return;
     const pins = (await r.json()).pins || [];
     pinnedIds = pins.map((x) => x.msgId);
+    // v22 系統今日提醒置頂已含今日行程+待辦，綠色橫幅不再重複顯示同一批
+    const todayLabel = "📌 今日提醒（" + (new Date().getMonth() + 1) + "/" + new Date().getDate() + "）";
+    hasSystemPinToday = pins.some((x) => String(x.text || "").startsWith(todayLabel));
+    if (typeof renderCalBanner === "function") renderCalBanner();
     const bar = $("pinBar");
     bar.textContent = "";
     bar.classList.toggle("hidden", !pins.length || $("chatHead").classList.contains("hidden"));
@@ -5118,7 +5112,10 @@ async function refreshPins() {
       div.className = "pinItem";
       const txt = document.createElement("span");
       txt.className = "pinText";
-      txt.textContent = "📌 " + pin.name + "：" + msgPreview({ text: pin.text, deleted: pin.deleted });
+      // v22 系統置頂不顯示「系統提醒/佳話提醒」字樣，內文已有 📌 不重複加
+      const isSysPin = !pin.name || ["系統提醒", "佳話提醒"].includes(pin.name);
+      const pinBody = msgPreview({ text: pin.text, deleted: pin.deleted });
+      txt.textContent = isSysPin ? pinBody : "📌 " + pin.name + "：" + pinBody;
       const btn = document.createElement("button");
       btn.textContent = "取消";
       btn.onclick = async (e) => {
@@ -5140,8 +5137,9 @@ let pinPopMsgId = null;
 function openPinPop(pin) {
   pinPopMsgId = pin.msgId;
   $("pinPopText").textContent = msgPreview({ text: pin.text, deleted: pin.deleted });
+  const pinIsSys = !pin.name || ["系統提醒", "佳話提醒"].includes(pin.name);
   $("pinPopMeta").textContent =
-    "送出：" + (pin.name || "") + " · " + fmtDay(pin.ts) + " " + fmtTime(pin.ts) +
+    (pinIsSys ? "" : "送出：" + (pin.name || "") + " · ") + fmtDay(pin.ts) + " " + fmtTime(pin.ts) +
     (pin.pinnedBy ? "\n置頂：" + pin.pinnedBy + (pin.pinnedAt ? " · " + fmtDay(pin.pinnedAt) + " " + fmtTime(pin.pinnedAt) : "") : "");
   $("pinPop").classList.remove("hidden");
 }
@@ -5586,6 +5584,8 @@ function renderCalBanner() {
   const todays = calEvents.filter((e) => e.start_ts < tomorrow && e.end_ts > today.getTime());
   const dues = todayTodos.filter((t) => t.dueAt >= today.getTime() && t.dueAt < tomorrow);
   const dismissed = localStorage.getItem("fc_cal_banner") === today.toDateString();
+  // v22 系統今日提醒置頂已顯示今日行程+待辦，橫幅不重複（置頂被取消後橫幅自動回來）
+  if (typeof hasSystemPinToday !== "undefined" && hasSystemPinToday) { $("calBanner").classList.add("hidden"); return; }
   if ((!todays.length && !dues.length) || dismissed) { $("calBanner").classList.add("hidden"); return; }
   const parts = [];
   if (todays.length) parts.push("今天：" + todays.map((e) => calTimeLabel(e) + " " + e.title).join("、"));
