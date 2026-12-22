@@ -3395,6 +3395,16 @@ function buildRow(m, grouped) {
   const metaRow = document.createElement("div");
   metaRow.className = "metaRow";
   metaRow.appendChild(meta);
+  if (!m.deleted) { // v24 修回 ⋯（先前移除回覆箭頭時誤刪）
+    const moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "moreBtn";
+    moreBtn.textContent = "⋯";
+    moreBtn.title = "訊息選單";
+    moreBtn.setAttribute("aria-label", "訊息選單");
+    moreBtn.onclick = (e) => { e.stopPropagation(); openMsgMenu(m); };
+    metaRow.appendChild(moreBtn);
+  }
   row.appendChild(metaRow);
   // 引用回覆區塊：點了跳轉到原訊息
   if (m.reply_to) {
