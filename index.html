@@ -1130,6 +1130,12 @@
     padding: 13px 12px; background: none; box-shadow: none; font-size: 16px; border-radius: 10px; color: var(--ink); }
   #personMenu button:active { background: var(--peach); }
   #personMenu button + button { border-top: 1px solid var(--line); }
+  /* v24 跨日色條連續不斷線：格子可溢出，色條延伸蓋滿邊框+間距 */
+  .calCell { overflow: visible; }
+  .calChip.span { margin: 0 -5px; position: relative; z-index: 1; }
+  .calChip.spanStart { margin: 0 -5px 0 0; }
+  .calChip.spanEnd { margin: 0 0 0 -5px; }
+  .calChip.spanStart.spanEnd { margin: 0; }
 </style>
 </head>
 <body>
