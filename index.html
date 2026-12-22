@@ -1220,7 +1220,7 @@
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v25</div>
+    <div class="versionTag">佳話 v26</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -3791,9 +3791,7 @@ $("msgMenuRecall").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) r
 // 點訊息唸出來（小孩聽）：瀏覽器內建語音合成，不存錄音；再點同一則停止
 let speakingId = null;
 function speakMessage(m, el) {
-  if (!("speechSynthesis" in window)) { alert("這台裝置不支援唸出來功能。"); return; }
-  if (speakingId === m.id) { speechSynthesis.cancel(); return; }
-  speechSynthesis.cancel();
+  if (speakingId === m.id) { piperSeq++; if (piperAudio) { piperAudio.pause(); piperAudio = null; } if ("speechSynthesis" in window) speechSynthesis.cancel(); speakingId = null; if (el) el.classList.remove("speaking"); return; }
   const clean = stripEmoji(String(m.text || "")
     .replace(/https?:\/\/\S+|www\.\S+/g, "網址連結")
     .replace(/@/g, ""));
@@ -3806,7 +3804,6 @@ function speakMessage(m, el) {
     : isMemory(m.text) ? memAnnounce(memStates.get(m.text.slice(MEM_PREFIX.length)))
     : isFind(m.text) ? findAnnounce(findStates.get(m.text.slice(FIND_PREFIX.length)))
     : (m.name === name ? "" : m.name + "說：") + clean;
-  const u = makeUtterance(text); // v19 與 speakText 共用選聲（zh-TW 女聲優先）
   speakingId = m.id;
   document.querySelectorAll(".speaking").forEach((x) => x.classList.remove("speaking"));
   if (el) el.classList.add("speaking");
@@ -3814,9 +3811,7 @@ function speakMessage(m, el) {
     if (speakingId === m.id) speakingId = null;
     if (el) el.classList.remove("speaking");
   };
-  u.onend = done;
-  u.onerror = done;
-  speechSynthesis.speak(u);
+  speakText(text).finally(done);
 }
 function updateReadMarks() {
   document.querySelectorAll("#messages .row").forEach((row) => {
