@@ -1109,6 +1109,16 @@
     #pinBar.pinWiggle { animation: none; }
     #avatarMenuBtn:active { transform: none; }
   }
+  /* v24 合併選單（視訊/美食/集點） */
+  #hubMenu { position: fixed; z-index: 57; top: calc(env(safe-area-inset-top) + 58px);
+    right: max(8px, calc((100vw - 640px) / 2 + 8px)); width: min(240px, calc(100vw - 16px));
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px;
+    box-shadow: 0 14px 38px rgba(55,51,44,.22); }
+  #hubMenu button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 13px 12px; background: none; box-shadow: none; font-size: 16px; border-radius: 10px; }
+  #hubMenu button:active { background: var(--peach); }
+  #hubMenu button + button { border-top: 1px solid var(--line); }
+  .pointsUndo { background: var(--peach); color: var(--accent-dark); }
 </style>
 </head>
 <body>
@@ -1168,16 +1178,19 @@
     <span class="title">佳話</span>
     <span class="who" id="who"></span>
     <nav id="topActions" aria-label="頂欄功能">
-      <button class="iconBtn" id="todoBtn" title="待辦清單" aria-label="待辦清單"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 3.5 3.5L13 10.5"/><path d="m4 19 3.5 3.5L13 17"/><path d="M16 6h5M16 12.5h5M16 19h5"/></svg><span class="greenDot hidden" id="todoDot" aria-hidden="true"></span></button>
-      <button class="iconBtn" id="calBtn" title="家庭行事曆" aria-label="家庭行事曆"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.8" cy="14" r="1" fill="currentColor"/></svg></button>
-      <button class="iconBtn" id="callBtn" title="視訊" aria-label="視訊"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.8 20.5 7.5v9L15 13.2"/></svg></button>
-      <button class="iconBtn" id="searchBtn" title="搜尋記錄" aria-label="搜尋記錄"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></svg></button>
-      <button class="iconBtn" id="foodBtn" title="美食打卡" aria-label="美食打卡"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5c-.8 1.2.8 2 0 3.2M13 3.5c-.8 1.2.8 2 0 3.2"/><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M7 20.5h10"/></svg></button>
-      <button class="iconBtn" id="pointsBtn" title="集點卡" aria-label="集點卡"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m12 8.2 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4Z" fill="currentColor" stroke="none"/><path d="M6.5 16.5h4M13.5 16.5h4"/></svg></button>
-      <button class="iconBtn hidden" title="家裡警報" aria-label="家裡警報" id="alertBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="greenDot hidden" id="alertDot" aria-hidden="true"></span></button>
+      <button class="iconBtn" id="todoBtn" title="待辦" aria-label="待辦"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 3.5 3.5L13 10.5"/><path d="m4 19 3.5 3.5L13 17"/><path d="M16 6h5M16 12.5h5M16 19h5"/></svg><span class="greenDot hidden" id="todoDot" aria-hidden="true"></span></button>
+      <button class="iconBtn" id="calBtn" title="行事曆" aria-label="行事曆"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.8" cy="14" r="1" fill="currentColor"/></svg></button>
+      <button class="iconBtn" id="hubBtn" title="更多" aria-label="更多" aria-expanded="false" aria-haspopup="true"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
+      <button class="iconBtn" id="searchBtn" title="搜尋" aria-label="搜尋"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></svg></button>
+      <button class="iconBtn hidden" title="警報" aria-label="警報" id="alertBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="greenDot hidden" id="alertDot" aria-hidden="true"></span></button>
       <button class="iconBtn hidden" title="我的通知" aria-label="我的通知" id="notifyBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span class="greenDot hidden" id="notifyDot" aria-hidden="true"></span></button>
     </nav>
   </header>
+  <div id="hubMenu" class="hidden" role="menu" aria-label="更多功能">
+    <button id="callBtn" title="視訊" aria-label="視訊"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.8 20.5 7.5v9L15 13.2"/></svg><span>視訊</span></button>
+    <button id="foodBtn" title="美食" aria-label="美食"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5c-.8 1.2.8 2 0 3.2M13 3.5c-.8 1.2.8 2 0 3.2"/><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M7 20.5h10"/></svg><span>美食</span></button>
+    <button id="pointsBtn" title="集點" aria-label="集點"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m12 8.2 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4Z" fill="currentColor" stroke="none"/><path d="M6.5 16.5h4M13.5 16.5h4"/></svg><span>集點</span></button>
+  </div>
   <div id="menuPanel" class="hidden">
     <button id="pushBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span>背景推播</span></button>
     <button id="soundBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><span>新訊息音效</span></button>
@@ -1189,13 +1202,13 @@
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v23</div>
+    <div class="versionTag">佳話 v24</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
   <div id="pinBar" class="hidden" aria-label="置頂訊息"></div>
   <div id="searchBar" class="hidden">
-    <input id="searchInput" placeholder="搜尋聊天記錄（關鍵字或名字）" maxlength="100" autocomplete="off">
+    <input id="searchInput" placeholder="搜尋" maxlength="100" autocomplete="off">
     <span id="searchCount"></span>
     <button id="searchPrev" title="上一筆" aria-label="上一筆">↑</button>
     <button id="searchNext" title="下一筆" aria-label="下一筆">↓</button>
@@ -1230,14 +1243,15 @@
   <div id="msgMenu" class="hidden" role="menu" aria-label="訊息選單">
     <div class="sheet">
       <div class="preview" id="msgMenuPreview"></div>
+      <button id="msgMenuReply"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 4.5 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 5.5 5.5v2.5"/></svg><span>回覆</span></button>
       <button id="msgMenuSpeak"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><span>唸出來</span></button>
-      <button id="msgMenuCopy"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>複製文字</span></button>
-      <button id="msgMenuRecall" class="danger">收回訊息</button>
-      <button id="msgMenuPin"><span>置頂訊息</span></button>
-      <button id="msgMenuFeature" class="hidden"><span>精選照片（永久保留）</span></button>
+      <button id="msgMenuCopy"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>複製</span></button>
+      <button id="msgMenuRecall" class="danger">收回</button>
+      <button id="msgMenuPin"><span>置頂</span></button>
+      <button id="msgMenuFeature" class="hidden"><span>精選</span></button>
       <button id="msgMenuDownload" class="hidden"><span>下載圖片</span></button>
-      <button id="msgMenuShare" class="hidden"><span>分享圖片（可傳 LINE）</span></button>
-      <button id="msgMenuDownloadAll" class="hidden"><span>下載全部圖片</span></button>
+      <button id="msgMenuShare" class="hidden"><span>分享</span></button>
+      <button id="msgMenuDownloadAll" class="hidden"><span>下載全部</span></button>
       <button id="msgMenuCancel">取消</button>
     </div>
   </div>
@@ -1253,7 +1267,7 @@
           😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在工具列（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
-          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來、點回覆按鈕都不受影響。長按訊息不會跳選單，選單點訊息旁的 ⋯。<br>
+          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。長按訊息不會跳選單，選單點訊息旁的 ⋯。<br>
           打開會自動到第一則未讀（「以下未讀」分隔線）；看舊訊息時新訊息進來不會捲走畫面，點右下角提示跳下去。<br>
           🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。<br>
           手機返回鍵：先收摺選單／彈窗，全部收完再按才離開 App；底部選單往下滑、頭像選單往上滑也能收摺。點左上大頭像開選單（浮層覆蓋，不會壓縮聊天畫面），再點頭像或點選單外關閉。頂欄圖示有綠點代表有新東西（通知／警報／湯圓新回覆／今日未完成待辦），打開看過綠點就消失；待辦綠點要等今日待辦完成才消失。
@@ -1270,7 +1284,7 @@
       <details>
         <summary>👆 訊息選單</summary>
         <div class="body">
-          回覆：點每則訊息框右下角的彎箭頭回覆按鈕（自己的訊息也可以），輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。長按與左滑都不觸發。<br>
+          回覆：點訊息旁的 ⋯，選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。長按與左滑都不觸發。<br>
           點訊息旁的 ⋯：唸出來／複製文字／收回（自己的訊息）／置頂。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。
         </div>
       </details>
@@ -1333,7 +1347,7 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，文字有注音，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽可以按「給一顆星」；集滿時會出現「兌換」按鈕，按下去星星歸零、開始新的一輪。小孩只能看全家的卡，不能自己給星。
+          爸爸媽媽按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證）；集滿按「兌換」歸零開始新的一輪。小孩只能看，不能給星。頂欄右上四格圖示裡有視訊、美食、集點。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1360,7 +1374,7 @@
           行事曆每天早上從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
           台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
-          警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或選日期篩選，連拍 3 張群組在一起，點縮圖直接看大圖，大圖可左右滑切換、向下滑關閉；車道警報連拍只推播一次，歷史三張都留。
+          警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或選日期篩選，點縮圖看大圖，可左右滑切換、向下滑關閉；只推播一次。
         </div>
       </details>
       <div class="groupTitle">通話</div>
@@ -1615,7 +1629,7 @@
   <div id="alertSheet" class="sheetOverlay hidden" role="dialog" aria-label="家裡警報">
     <div class="sheet">
       <h2>家裡警報</h2>
-      <p class="hint">偵測警報與即時截圖合併顯示，最新在最上面；連拍會群組在一起，點縮圖直接看大圖。爸爸媽媽可看，小孩看不到，保留 7 天。</p>
+      <p class="hint">最新在最上面，點縮圖看大圖。爸媽可看，保留 7 天。</p>
       <div class="alertPrefRow">
         <span class="apText"><span class="apTitle">警報推播通知</span><span class="apStatus" id="alertPrefStatus" style="display:block">讀取中…</span></span>
         <button id="alertPrefBtn" aria-pressed="false">關</button>
@@ -1801,7 +1815,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox"]
+    "spectateSheet","findSheet","foodSheet","pointsSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -1818,7 +1832,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","mentionBox","panelWrap"];
+    "spectateSheet","findSheet","foodSheet","pointsSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -2195,7 +2209,7 @@ function gameAnnounce(g) {
 }
 function paintGame(body, gid) {
   const g = gameStates.get(gid);
-  const _rb = body.querySelector(".replyBtn"); body.textContent = ""; if (_rb) body.appendChild(_rb); // v23 重繪保留右下回覆箭頭
+  body.textContent = "";
   const title = document.createElement("div");
   title.textContent = "🎮 井字遊戲";
   title.style.fontWeight = "700";
@@ -2312,7 +2326,7 @@ function rpsAnnounce(g) {
 }
 function paintRps(body, rid) {
   const g = rpsStates.get(rid);
-  const _rb = body.querySelector(".replyBtn"); body.textContent = ""; if (_rb) body.appendChild(_rb); // v23 重繪保留右下回覆箭頭
+  body.textContent = "";
   const title = document.createElement("div");
   title.textContent = "✊✌️🖐️ 猜拳對戰";
   title.style.fontWeight = "700"; title.style.cursor = "pointer";
@@ -2416,7 +2430,7 @@ function memAnnounce(g) {
 }
 function paintMemory(body, mid) {
   const g = memStates.get(mid);
-  const _rb = body.querySelector(".replyBtn"); body.textContent = ""; if (_rb) body.appendChild(_rb); // v23 重繪保留右下回覆箭頭
+  body.textContent = "";
   const title = document.createElement("div");
   title.textContent = "🃏 記憶翻牌";
   title.style.fontWeight = "700"; title.style.cursor = "pointer";
@@ -2672,7 +2686,7 @@ function findAnnounce(g) {
 }
 function paintFindBubble(body, fid) {
   const g = findStates.get(fid);
-  const _rb = body.querySelector(".replyBtn"); body.textContent = ""; if (_rb) body.appendChild(_rb); // v23 重繪保留右下回覆箭頭
+  body.textContent = "";
   const title = document.createElement("div");
   title.textContent = "🔍 尋找人物";
   title.style.fontWeight = "700"; title.style.cursor = "pointer";
@@ -3207,7 +3221,12 @@ $("foodSubmit").onclick = async () => {
     btn.textContent = "🍜 打卡";
   }
 };
+$("hubBtn").onclick = () => {
+  const m = $("hubMenu"); const open = m.classList.toggle("hidden") === false;
+  $("hubBtn").setAttribute("aria-expanded", String(open));
+};
 $("foodBtn").onclick = () => {
+  $("hubMenu").classList.add("hidden");
   $("menuPanel").classList.add("hidden");
   $("foodSheet").classList.remove("hidden");
   paintFoodStars();
@@ -3363,24 +3382,6 @@ function buildRow(m, grouped) {
   const metaRow = document.createElement("div");
   metaRow.className = "metaRow";
   metaRow.appendChild(meta);
-  let replyBtn = null;
-  if (!m.deleted) {
-    replyBtn = document.createElement("button");
-    replyBtn.type = "button";
-    replyBtn.className = "replyBtn";
-    replyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 4.5 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 5.5 5.5v2.5"/></svg>';
-    replyBtn.title = "回覆這則訊息";
-    replyBtn.setAttribute("aria-label", "回覆 " + m.name + " 的訊息");
-    replyBtn.onclick = (e) => { e.stopPropagation(); startReply(m); };
-    // v23 回覆箭頭改放訊息框右下角（body 建好後 append），meta 列只留 ⋯
-    const moreBtn = document.createElement("button");
-    moreBtn.className = "moreBtn";
-    moreBtn.textContent = "⋯";
-    moreBtn.title = "訊息選單（唸出來/複製/收回）";
-    moreBtn.setAttribute("aria-label", "更多操作");
-    moreBtn.onclick = () => openMsgMenu(m);
-    metaRow.appendChild(moreBtn);
-  }
   row.appendChild(metaRow);
   // 引用回覆區塊：點了跳轉到原訊息
   if (m.reply_to) {
@@ -3516,7 +3517,7 @@ function buildRow(m, grouped) {
       body.appendChild(grid);
       const dl = document.createElement("button");
       dl.className = "photoDlAll";
-      dl.textContent = "⬇ 下載全部 " + pids.length + " 張";
+      dl.textContent = "⬇ 下載全部";
       dl.onclick = (e) => { e.stopPropagation(); downloadPhotos(pids); };
       body.appendChild(dl);
     }
@@ -3611,7 +3612,6 @@ function buildRow(m, grouped) {
     };
     body.addEventListener("contextmenu", (e) => e.preventDefault());
   }
-  if (replyBtn) { body.classList.add("hasReply"); body.appendChild(replyBtn); }
   row.appendChild(body);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
   if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text)) {
@@ -3676,22 +3676,23 @@ function openMsgMenu(m) {
   $("msgMenuCopy").classList.toggle("hidden", !copyTextOf(m));
   $("msgMenuRecall").classList.toggle("hidden", m.name !== name);
   $("msgMenuPin").querySelector("span").textContent =
-    pinnedIds.includes(m.id) ? "取消置頂" : "置頂訊息";
+    pinnedIds.includes(m.id) ? "取消置頂" : "置頂";
   const pids = photoIdsOf(m.text);
   $("msgMenuFeature").classList.toggle("hidden", !(pids.length === 1 && m.text.startsWith(PHOTO_PREFIX)));
   if (pids.length === 1) {
     $("msgMenuFeature").querySelector("span").textContent =
-      featuredIds.includes(pids[0]) ? "取消精選" : "精選照片（永久保留）";
+      featuredIds.includes(pids[0]) ? "取消精選" : "精選";
   }
   $("msgMenuDownload").classList.toggle("hidden", !pids.length);
   $("msgMenuShare").classList.toggle("hidden", !pids.length);
   $("msgMenuDownloadAll").classList.toggle("hidden", pids.length <= 1);
-  if (pids.length > 1) $("msgMenuDownloadAll").querySelector("span").textContent = "下載全部 " + pids.length + " 張圖片";
+  if (pids.length > 1) $("msgMenuDownloadAll").querySelector("span").textContent = "下載全部";
   $("msgMenu").classList.remove("hidden");
 }
 function closeMsgMenu() { menuMsg = null; $("msgMenu").classList.add("hidden"); }
 $("msgMenu").addEventListener("click", (e) => { if (e.target === $("msgMenu")) closeMsgMenu(); });
 $("msgMenuCancel").onclick = closeMsgMenu;
+$("msgMenuReply").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) startReply(m); };
 $("msgMenuSpeak").onclick = () => {
   const m = menuMsg; closeMsgMenu();
   if (m) speakMessage(m, document.querySelector('#messages .row[data-id="' + m.id + '"] .bubble, #messages .row[data-id="' + m.id + '"] .sticker'));
@@ -3811,7 +3812,17 @@ function rebuildMessages(keepScroll, forceBottom) {
     box.appendChild(empty);
   }
   let prev = null;
+  // v24 一分鐘內同人連續照片併成一組縮圖顯示
+  const displayMsgs = [];
   for (const m of allMessages) {
+    const last = displayMsgs[displayMsgs.length - 1];
+    if (last && !m.deleted && !last.deleted && isPhoto(m.text) && isPhoto(last.text) &&
+        last.name === m.name && !m.reply_to && m.ts - last._firstTs <= 60000) {
+      last._ids.push(m.id);
+      last.text = PHOTOS_PREFIX + photoIdsOf(last.text).concat(photoIdsOf(m.text)).join(",");
+    } else displayMsgs.push({ ...m, _firstTs: m.ts, _ids: [m.id] });
+  }
+  for (const m of displayMsgs) {
     const key = dayKey(m.ts);
     if (key !== lastDay) {
       lastDay = key; prev = null;
@@ -3823,7 +3834,7 @@ function rebuildMessages(keepScroll, forceBottom) {
     // 連續訊息分組：同人、5 分鐘內、非引用回覆，只顯示一次名字時間
     const grouped = !!(prev && prev.name === m.name && !m.reply_to && !prev.deleted && !m.deleted &&
       m.ts - prev.ts < 5 * 60 * 1000);
-    if (unreadAnchorId && m.id === unreadAnchorId) {
+    if (unreadAnchorId && (m._ids || [m.id]).includes(unreadAnchorId)) {
       const sep = document.createElement("div");
       sep.className = "unreadSep"; sep.id = "unreadSep";
       sep.textContent = "以下未讀";
@@ -4687,7 +4698,7 @@ $("camBtn").onclick = () => {
   if (track) { track.enabled = !track.enabled; $("camBtn").classList.toggle("off", !track.enabled); }
 };
 $("callSheetClose").onclick = () => $("callSheet").classList.add("hidden");
-$("callBtn").onclick = () => openCallSheet(null);
+$("callBtn").onclick = () => { $("hubMenu").classList.add("hidden"); openCallSheet(null); };
 async function openCallSheet(onlyName) {
   $("callSheet").classList.remove("hidden");
   const state = await cameraState();
@@ -5697,12 +5708,13 @@ async function loadCalendar() {
   renderCalBanner();
   if (!$("calSheet").classList.contains("hidden")) renderCalendar();
 }
+var calBannerDismissed = false; // v24 橫幅只藏這次
 function renderCalBanner() {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const tomorrow = today.getTime() + 86400000;
   const todays = calEvents.filter((e) => e.start_ts < tomorrow && e.end_ts > today.getTime());
   const dues = todayTodos.filter((t) => t.dueAt >= today.getTime() && t.dueAt < tomorrow);
-  const dismissed = localStorage.getItem("fc_cal_banner") === today.toDateString();
+  const dismissed = calBannerDismissed; // v24 只藏這次，重開恢復
   // v22 系統今日提醒置頂已顯示今日行程+待辦，橫幅不重複（置頂被取消後橫幅自動回來）
   if (typeof hasSystemPinToday !== "undefined" && hasSystemPinToday) { $("calBanner").classList.add("hidden"); return; }
   if ((!todays.length && !dues.length) || dismissed) { $("calBanner").classList.add("hidden"); return; }
@@ -5886,9 +5898,10 @@ $("calTodayBtn").onclick = () => { const t = new Date(); calView = new Date(t.ge
 $("calBtn").onclick = () => { $("menuPanel").classList.add("hidden"); $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
 $("calClose").onclick = () => $("calSheet").classList.add("hidden");
 $("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
+localStorage.removeItem("fc_cal_banner");
 $("calBannerClose").onclick = (e) => {
   e.stopPropagation();
-  localStorage.setItem("fc_cal_banner", new Date().toDateString());
+  calBannerDismissed = true;
   $("calBanner").classList.add("hidden");
 };
 
@@ -6062,7 +6075,7 @@ function renderAlertMerged() { // v19 依日期篩選重繪（不重抓後端）
     const titleEl = meta.querySelector(".aTitle");
     titleEl.textContent =
       first.camera + (first.kind === "alert" ? "偵測警報" : "即時截圖") +
-      (g.length > 1 ? "（連拍 " + g.length + " 張）" : "");
+      "";
     meta.querySelector(".aTime").textContent = snapTimeText(first.ts);
     row.append(meta);
     list.appendChild(row);
@@ -6076,7 +6089,7 @@ function renderAlertMerged() { // v19 依日期篩選重繪（不重抓後端）
         // v18 縮圖載入佔位：圖片載入前不放 src（避免瀏覽器破圖 alt），骨架+載入中，載入完成淡入
         const wrap = document.createElement("div");
         wrap.className = "alertThumb"; // v19 不加框
-        wrap.title = g.length > 1 ? "連拍第 " + (i + 1) + " 張" : (first.kind === "alert" ? "警報截圖" : "即時截圖");
+        wrap.title = first.kind === "alert" ? "警報" : "截圖";
         const ph = document.createElement("span");
         ph.className = "thumbPh";
         ph.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></svg><span>載入中</span>';
@@ -6390,6 +6403,13 @@ function renderPoints(cards) {
         give.setAttribute("aria-label", "給" + c.kid + "一顆星星");
         give.onclick = () => postPoints("give", c.kid, give);
         btns.appendChild(give);
+        if (stars > 0) { // v24 取消誤給
+          const undo = document.createElement("button");
+          undo.type = "button"; undo.className = "pointsUndo";
+          rubyText(undo, "取消一顆");
+          undo.onclick = () => postPoints("ungive", c.kid, undo);
+          btns.appendChild(undo);
+        }
       }
       card.appendChild(btns);
     }
@@ -6415,16 +6435,39 @@ async function loadPoints() {
     list.append(p, retry);
   }
 }
+async function pointsVerify() { // v24 先指紋，不行才密碼
+  if (webauthnSupported) {
+    try {
+      const opts = await webauthnPost("/webauthn/login/options", {
+        credentialId: localStorage.getItem("fc_credential_id") || undefined });
+      const cred = await navigator.credentials.get({ publicKey: {
+        challenge: b64uToBytes(opts.challenge), rpId: opts.rpId, timeout: opts.timeout,
+        userVerification: "required",
+        allowCredentials: (opts.allowCredentials || []).map((c) => ({
+          type: "public-key", id: b64uToBytes(c.id), transports: c.transports })) } });
+      if (cred) return { type: "webauthn", credential: { id: cred.id, type: cred.type, response: {
+        clientDataJSON: bytesToB64u(cred.response.clientDataJSON),
+        authenticatorData: bytesToB64u(cred.response.authenticatorData),
+        signature: bytesToB64u(cred.response.signature),
+        userHandle: cred.response.userHandle ? bytesToB64u(cred.response.userHandle) : null } } };
+    } catch (e) { /* 指紋不行改密碼 */ }
+  }
+  const pw = prompt("請輸入爸爸或媽媽的密碼確認");
+  if (!pw) return null;
+  return { type: "password", password: pw };
+}
 async function postPoints(action, kid, btn) {
+  const verify = await pointsVerify();
+  if (!verify) return;
   btn.disabled = true;
   try {
     const r = await fetch(api + "/points/" + action, { method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth(), kid }) });
+      body: JSON.stringify({ ...bodyAuth(), kid, verify }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "失敗");
     if (Array.isArray(d.cards)) renderPoints(d.cards); else await loadPoints();
-    speakText(action === "give" ? kid + "得到一顆星星，好棒！" : kid + "兌換獎勵成功，新的開始，加油！");
+    speakText(action === "give" ? kid + "得到一顆星星，好棒！" : action === "ungive" ? "取消一顆星星" : kid + "兌換獎勵成功，新的開始，加油！");
     if (action === "redeem") playFx("fireworks");
   } catch (e) {
     alert("集點卡操作失敗：" + (e.message || "檢查網路再試"));
@@ -6434,6 +6477,7 @@ async function postPoints(action, kid, btn) {
 { const t = $("pointsTitle"); t.textContent = ""; rubyText(t, "集點卡");
   const h = $("pointsHint"); h.textContent = ""; rubyText(h, "集滿 10 顆星星就可以兌換獎勵，點星星會唸鼓勵的話喔！"); }
 $("pointsBtn").onclick = () => {
+  $("hubMenu").classList.add("hidden");
   $("menuPanel").classList.add("hidden");
   $("pointsSheet").classList.remove("hidden");
   loadPoints();
