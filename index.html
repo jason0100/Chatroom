@@ -539,13 +539,13 @@
   .calNav { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; }
   .calNav .calMonthTitle { flex: 1; text-align: center; font-size: 18px; font-weight: 700; }
   .calNav button { padding: 6px 12px; background: var(--peach); color: var(--accent-dark); box-shadow: none; }
-  .calWeek, .calGrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .calWeek, .calGrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; width: 100%; box-sizing: border-box; }
   .calWeek div { text-align: center; font-size: 13px; color: var(--muted); padding: 4px 0; }
-  .calCell { position: relative; min-height: 64px; border: 1px solid var(--line); border-radius: 10px;
+  .calCell { position: relative; min-width: 0; min-height: 64px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px;
     background: var(--card); color: var(--ink); box-shadow: none; font-size: 14px; padding: 3px 2px;
     display: flex; flex-direction: column; align-items: stretch; gap: 2px; overflow: hidden; text-align: left; }
   .calCell .calNum { text-align: center; line-height: 1.2; }
-  .calChip { font-size: 10px; line-height: 1.35; padding: 1px 4px; border-radius: 4px;
+   .calChip { max-width: 100%; box-sizing: border-box; font-size: 10px; line-height: 1.35; padding: 1px 4px; border-radius: 4px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .calChip.span { margin: 0 -3px; border-radius: 0; min-height: 15px; }
   .calChip.spanStart { border-radius: 4px 0 0 4px; margin-left: 0; }
@@ -810,12 +810,12 @@
     color: var(--accent-dark); font-weight: 700; }
   .alertFilter input[type="date"] { flex: 1 1 138px; min-width: 0; width: auto;
     padding: 7px 10px; font-size: 14px; border-radius: 999px; }
-  .alertPrefRow { display: flex; align-items: center; gap: 10px; margin: 12px 0 2px;
-    padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .alertPrefRow { display: flex; align-items: center; gap: 8px; margin: 8px 0 2px;
+    padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
   .alertPrefRow .apText { flex: 1; min-width: 0; }
   .alertPrefRow .apTitle { font-weight: 700; font-size: 15px; }
   .alertPrefRow .apStatus { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  #alertPrefBtn { flex: none; min-width: 64px; padding: 9px 16px; font-size: 15px;
+  #alertPrefBtn { flex: none; min-width: 44px; padding: 4px 10px; font-size: 13px; border-radius: 999px;
     background: var(--peach); color: var(--accent-dark); box-shadow: none; }
   #alertPrefBtn[aria-pressed="true"] { background: var(--accent); color: #fff; }
   #alertPrefBtn:disabled { opacity: .55; }
@@ -965,9 +965,9 @@
   #pointsSheet .sheet { max-height: 92dvh; }
   .pointsCard { border: 2px solid var(--line); border-radius: 20px; padding: 14px 16px 16px; margin: 12px 0;
     background: var(--card); }
-  .pointsCard.theme-melody { border-color: #f6c9da; background: linear-gradient(180deg, #fff2f7, var(--card) 55%); }
-  .pointsCard.theme-kuromi { border-color: #553a7d; background: linear-gradient(180deg, #2c1850, #1d1038 60%); color: #f6eaff; }
-  .pointsCard.theme-dino { border-color: #c4dfae; background: linear-gradient(180deg, #eef7e6, var(--card) 55%); }
+  .pointsCard.theme-melody { border-color: #f28bb4; background: radial-gradient(circle at 88% 12%, #ffd6e7 0 34px, transparent 35px), radial-gradient(circle at 8% 88%, #ffe4ef 0 26px, transparent 27px), linear-gradient(180deg, #fff0f6, #fffafc 60%); }
+  .pointsCard.theme-kuromi { border-color: #8b5cf6; background: radial-gradient(circle at 88% 10%, rgba(255,122,217,.35) 0 30px, transparent 31px), radial-gradient(circle at 10% 90%, rgba(200,107,255,.3) 0 24px, transparent 25px), linear-gradient(180deg, #341a5e, #1d1038 65%); color: #f6eaff; }
+  .pointsCard.theme-dino { border-color: #7ac74f; background: radial-gradient(circle at 88% 12%, #cdeedd 0 32px, transparent 33px), radial-gradient(circle at 8% 88%, #dff0d2 0 24px, transparent 25px), linear-gradient(180deg, #eef7e6, #fbfff7 60%); }
   html[data-theme="dark"] .pointsCard.theme-melody { background: linear-gradient(180deg, #3a1f2c, #2b1620 60%); color: #fbe7ef; }
   html[data-theme="dark"] .pointsCard.theme-dino { background: linear-gradient(180deg, #20331a, #16240f 60%); color: #eaf6df; }
   .pointsHead { display: flex; align-items: center; gap: 12px; }
@@ -977,6 +977,11 @@
   .theme-dino .pointsIcon { background: #dff0d2; }
   .pointsIcon svg { width: 100%; height: 100%; }
   .pointsName { font-size: 22px; font-weight: 800; letter-spacing: .06em; }
+  .pointsThemeTag { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; vertical-align: 3px; }
+  .theme-melody .pointsThemeTag { background: #ffd6e7; color: #b83a6e; }
+  .theme-kuromi .pointsThemeTag { background: #4c2a85; color: #ffd6f2; }
+  .theme-dino .pointsThemeTag { background: #dff0d2; color: #3f7a2e; }
   .pointsMeta { font-size: 14px; opacity: .85; line-height: 1.7; }
   .pointsStars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 12px 0 4px; }
   .pointsStars button { background: none; box-shadow: none; padding: 2px; border-radius: 12px; }
@@ -1234,7 +1239,7 @@
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v29</div>
+    <div class="versionTag">佳話 v30</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1355,7 +1360,7 @@
       <details>
         <summary>🎮 遊戲（井字／猜拳／記憶／尋找人物）</summary>
         <div class="body">
-          頂欄四格選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
+          頂欄四格選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局（不在線的家人反白不能選），不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
         </div>
       </details>
       <details>
@@ -1407,7 +1412,7 @@
           行事曆每天早上從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
           台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
-          警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或選日期篩選，點縮圖看大圖，可左右滑切換、向下滑關閉；只推播一次。
+          警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點），點縮圖看大圖，可左右滑切換、向下滑關閉；只推播一次。
         </div>
       </details>
       <div class="groupTitle">通話</div>
@@ -1433,7 +1438,7 @@
         <summary>🛡 家裡警報（爸爸媽媽）</summary>
         <div class="body">
           車道攝影機偵測到人時推播通知並附截圖，不會出現在聊天室；爸爸媽媽可看，小孩看不到。<br>
-          頂欄盾牌圖示「家裡警報」看紀錄（爸爸媽媽可看，小孩看不到這個圖示）；有新警報圖示會出現綠點，打開看過就消失，點截圖放大（大圖左右滑切換、向下滑關閉）；上方可用全部／今天／昨天／近 7 天或選日期篩選。截圖和紀錄保留 7 天自動刪除。<br>
+          頂欄盾牌圖示「家裡警報」看紀錄（爸爸媽媽可看，小孩看不到這個圖示）；有新警報圖示會出現綠點，打開看過就消失，點截圖放大（大圖左右滑切換、向下滑關閉）；上方可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點）。截圖和紀錄保留 7 天自動刪除。<br>
           警報推播每人自己開關（預設爸爸開、媽媽關）：在警報頁上方「警報推播通知」切換，關掉仍可進來查看紀錄。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
           警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（約 30 秒內，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
@@ -1491,7 +1496,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v29</div>
+      <div class="versionTag">佳話 v30</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1672,7 +1677,7 @@
         <button data-alert-range="today">今天</button>
         <button data-alert-range="yesterday">昨天</button>
         <button data-alert-range="7d">近 7 天</button>
-        <input type="date" id="alertDateFilter" aria-label="選日期看警報">
+        <span id="alertDays" style="display:flex;gap:6px;flex-wrap:wrap"></span>
       </div>
       <div class="snapBox">
         <div class="snapHead">
@@ -5689,12 +5694,18 @@ let gameKindPick = "game", gameOppPick = "";
 function openGameMenu() {
   const others = members.filter((n) => n !== name);
   if (!others.length && gameKindPick !== "find") { alert("還沒有其他家人"); return; }
-  if (!others.includes(gameOppPick)) gameOppPick = others[0];
+  const isOnline = (n) => { const pr = presence.find((x) => x.name === n);
+    return !!(pr && pr.state === "online" && pr.sessionValid); };
+  if (!others.includes(gameOppPick) || !isOnline(gameOppPick))
+    gameOppPick = others.find(isOnline) || "";
   const box = $("oppPick"); box.textContent = "";
   for (const n of others) {
     const b = document.createElement("button");
-    b.textContent = n;
+    const on = isOnline(n);
+    b.textContent = n + (on ? "" : "（不在線）");
     b.className = n === gameOppPick ? "sel" : "";
+    b.disabled = !on;
+    if (!on) { b.style.opacity = ".38"; b.style.filter = "grayscale(1)"; }
     b.onclick = () => { gameOppPick = n; openGameMenu(); };
     box.appendChild(b);
   }
@@ -6072,22 +6083,33 @@ function filterAlertItems(items) {
 document.querySelectorAll("[data-alert-range]").forEach((b) => {
   b.onclick = () => {
     alertRange = b.dataset.alertRange;
-    alertDate = ""; $("alertDateFilter").value = "";
+    alertDate = ""; renderAlertDays();
     document.querySelectorAll("[data-alert-range]").forEach((x) =>
       x.classList.toggle("sel", x === b));
     if (alertItemsCache.length) renderAlertMerged(); else loadAlertMerged();
   };
 });
-$("alertDateFilter").addEventListener("change", (e) => {
-  alertDate = e.target.value;
-  alertRange = alertDate ? "date" : "all";
-  document.querySelectorAll("[data-alert-range]").forEach((x) =>
-    x.classList.toggle("sel", !alertDate && x.dataset.alertRange === "all"));
-  if (alertItemsCache.length) renderAlertMerged(); else loadAlertMerged();
-});
-{ const d = new Date(); // 日期上限=今天
-  $("alertDateFilter").max = d.getFullYear() + "-" +
-    String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function renderAlertDays() { // 只選七日內，有圖日期綠點
+  const box = $("alertDays"); if (!box) return;
+  box.textContent = "";
+  const dayMs = 86400000, today = new Date(); today.setHours(0,0,0,0);
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(today.getTime() - i * dayMs);
+    const key = d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+    const has = alertItemsCache.some((it) => it.ts >= d.getTime() && it.ts < d.getTime() + dayMs);
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = (d.getMonth()+1) + "/" + d.getDate();
+    if (alertDate === key) b.className = "sel";
+    if (has) { const dot = document.createElement("span"); dot.className = "greenDot";
+      dot.style.position = "static"; dot.style.display = "inline-block"; dot.style.marginLeft = "4px";
+      dot.style.width = "8px"; dot.style.height = "8px"; b.appendChild(dot); }
+    b.onclick = () => { alertDate = key; alertRange = "date";
+      document.querySelectorAll("[data-alert-range]").forEach((x) => x.classList.remove("sel"));
+      renderAlertDays(); renderAlertMerged(); };
+    box.appendChild(b);
+  }
+}
+renderAlertDays();
 // 警報+即時截圖合併新→舊；連拍（同攝影機 15 秒內）群組，點縮圖直接看大圖（無左側預覽）
 async function loadAlertMerged() {
   const list = $("alertList");
@@ -6107,6 +6129,7 @@ async function loadAlertMerged() {
     ...alerts.map((a) => ({ kind: "alert", ts: a.ts, camera: a.camera || "攝影機", id: a.id })),
     ...hist.map((h) => ({ kind: "snap", ts: h.ts, camera: h.cameraName || "攝影機", cameraId: snapCamera })),
   ].sort((a, b) => b.ts - a.ts);
+  renderAlertDays();
   renderAlertMerged();
 }
 function renderAlertMerged() { // v19 依日期篩選重繪（不重抓後端）
@@ -6344,17 +6367,17 @@ $("notifyClear").onclick = async () => {
 // ---------- v20 集點卡（GET /points、POST /points/give、POST /points/redeem）----------
 function rubyText(parent, text) { parent.appendChild(document.createTextNode(String(text))); return parent; }
 const POINTS_KIDS = [
-  { kid: "子彤", theme: "melody", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
+  { kid: "子彤", theme: "melody", themeLabel: "美樂蒂", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
     + '<path d="M22 22 10 12c-4-3-9 1-7 6l4 10c1.6 4 7 4 10 1Z" fill="#f49ac1"/>'
     + '<path d="M26 22l12-10c4-3 9 1 7 6l-4 10c-1.6 4-7 4-10 1Z" fill="#f49ac1"/>'
     + '<path d="M20 30l-3 10 7-4 7 4-3-10Z" fill="#e7548c"/>'
     + '<circle cx="24" cy="24" r="6.5" fill="#e7548c"/>'
     + '<path d="M24 27.5c-2.6-2.2-4.4-3.6-4.4-5.4 0-1.5 2-2.3 4.4-.6 2.4-1.7 4.4-.9 4.4.6 0 1.8-1.8 3.2-4.4 5.4Z" fill="#fff"/></svg>' },
-  { kid: "筠棋", theme: "kuromi", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
+  { kid: "筠棋", theme: "kuromi", themeLabel: "庫洛米", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
     + '<path d="M34 6a15 15 0 1 0 8 24A17 17 0 0 1 34 6Z" fill="#c86bff"/>'
     + '<path d="M18 12l2.2 5.8L26 20l-5.8 2.2L18 28l-2.2-5.8L10 20l5.8-2.2Z" fill="#ff7ad9"/>'
     + '<circle cx="36" cy="36" r="3" fill="#ff7ad9"/><circle cx="12" cy="38" r="2.2" fill="#e9d5ff"/></svg>' },
-  { kid: "銘晨", theme: "dino", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
+  { kid: "銘晨", theme: "dino", themeLabel: "恐龍", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
     + '<path d="M8 40c-2-8 2-14 8-16l-1-6 6 4 2-7 5 6 6-4-1 7c6 2 9 7 9 13 0 4-4 6-9 6H16c-5 0-7-1-8-3Z" fill="#6fbf57"/>'
     + '<ellipse cx="26" cy="36" rx="8" ry="6" fill="#dff0d2"/>'
     + '<circle cx="20" cy="24" r="2.2" fill="#24401c"/><circle cx="16" cy="29" r="2.6" fill="#f2b8a0"/>'
@@ -6410,7 +6433,7 @@ function renderPoints(cards, animateKid) {
     iconBtn.setAttribute("aria-label", c.kid + "的集點卡圖示，點我聽鼓勵的話");
     iconBtn.onclick = () => pointsCheer(c.kid, stars);
     const headText = document.createElement("div");
-    const nameEl = document.createElement("div"); nameEl.className = "pointsName"; nameEl.textContent = c.kid;
+    const nameEl = document.createElement("div"); nameEl.className = "pointsName"; nameEl.textContent = c.kid; if (c.themeLabel) { const tg = document.createElement("span"); tg.className = "pointsThemeTag"; tg.textContent = c.themeLabel; nameEl.appendChild(tg); }
     const meta = document.createElement("div"); meta.className = "pointsMeta";
     rubyText(meta, "達成次數 " + achieved + " 次");
     meta.appendChild(document.createElement("br"));
