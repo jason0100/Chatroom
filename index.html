@@ -1297,7 +1297,7 @@
       <details>
         <summary>👆 訊息選單</summary>
         <div class="body">
-          回覆：點訊息旁的 ⋯，選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。長按與左滑都不觸發。<br>
+          回覆：點訊息旁的 ⋯（電腦也可右鍵點訊息），選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。長按與左滑都不觸發。<br>
           點訊息旁的 ⋯：唸出來／複製文字／收回（自己的訊息）／置頂。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。
         </div>
       </details>
@@ -3633,7 +3633,7 @@ function buildRow(m, grouped) {
       if (fx) { playFx(fx); return; } // 特效代號點了重播特效，不唸出來
       speakMessage(m, body);
     };
-    body.addEventListener("contextmenu", (e) => e.preventDefault());
+    body.addEventListener("contextmenu", (e) => { e.preventDefault(); openMsgMenu(m); }); // v24 電腦右鍵開選單
   }
   row.appendChild(body);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
