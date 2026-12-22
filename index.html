@@ -1198,9 +1198,10 @@
     </nav>
   </header>
   <div id="hubMenu" class="hidden" role="menu" aria-label="更多功能">
-    <button id="callBtn" title="視訊" aria-label="視訊"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="12" height="10" rx="2.5"/><path d="M15 10.8 20.5 7.5v9L15 13.2"/></svg><span>視訊</span></button>
     <button id="foodBtn" title="美食" aria-label="美食"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5c-.8 1.2.8 2 0 3.2M13 3.5c-.8 1.2.8 2 0 3.2"/><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M7 20.5h10"/></svg><span>美食</span></button>
     <button id="pointsBtn" title="集點" aria-label="集點"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m12 8.2 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4Z" fill="currentColor" stroke="none"/><path d="M6.5 16.5h4M13.5 16.5h4"/></svg><span>集點</span></button>
+    <button id="hubGameBtn" title="遊戲" aria-label="遊戲"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 8h9.6a4.8 4.8 0 0 1 4.7 5.9l-.7 2.6a2.6 2.6 0 0 1-4.4 1.4L14.6 16H9.4l-1.8 1.9a2.6 2.6 0 0 1-4.4-1.4l-.7-2.6A4.8 4.8 0 0 1 7.2 8Z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg><span>遊戲</span></button>
+    <button id="hubLocBtn" title="位置" aria-label="位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>位置</span></button>
   </div>
   <div id="menuPanel" class="hidden">
     <button id="pushBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span>背景推播</span></button>
@@ -1359,7 +1360,7 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，文字有注音，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證）；集滿按「兌換」歸零開始新的一輪。小孩只能看，不能給星。頂欄右上四格圖示裡有視訊、美食、集點。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          爸爸媽媽按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證）；集滿按「兌換」歸零開始新的一輪。小孩只能看，不能給星。頂欄右上四格圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1393,7 +1394,7 @@
       <details>
         <summary>📹 視訊</summary>
         <div class="body">
-          狀態列收摺時點家人，彈出選單選<b>視訊／探望／現場分享</b>；展開時點頭像直接面對面，長按或 ▾ 選其他方式。探望只看對方（公司電腦沒鏡頭用這個），現場分享你開鏡頭給對方看。頂欄視訊圖示選家人也一樣：點頭像面對面，▾ 選其他方式。<br>
+          狀態列收摺時點家人，彈出選單選<b>視訊／探望／現場分享</b>；展開時點頭像直接面對面，長按或 ▾ 選其他方式。探望只看對方（公司電腦沒鏡頭用這個），現場分享你開鏡頭給對方看。<br>
           程式會偵測這台裝置鏡頭權限，沒鏡頭時點頭像改為直接探望。<br>
           畫面聲音點對點直連加密，不經過伺服器儲存。現場分享必須由分享的人主動開啟。<br>來電會響鈴（跟新訊息音效開關連動）；App 在背景時靠推播通知聲，點進來電畫面後鈴聲接著響。
         </div>
@@ -4728,7 +4729,8 @@ $("camBtn").onclick = () => {
   if (track) { track.enabled = !track.enabled; $("camBtn").classList.toggle("off", !track.enabled); }
 };
 $("callSheetClose").onclick = () => $("callSheet").classList.add("hidden");
-$("callBtn").onclick = () => { $("hubMenu").classList.add("hidden"); openCallSheet(null); };
+$("hubGameBtn").onclick = () => { $("hubMenu").classList.add("hidden"); $("gameBtn").click(); };
+$("hubLocBtn").onclick = () => { $("hubMenu").classList.add("hidden"); $("locBtn").click(); };
 async function openCallSheet(onlyName) {
   $("callSheet").classList.remove("hidden");
   const state = await cameraState();
