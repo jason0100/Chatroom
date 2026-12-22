@@ -5133,6 +5133,10 @@ document.addEventListener("pointerdown", (e) => {
   if (!closed && menu && !menu.classList.contains("hidden") && !t.closest("#menuPanel") && !t.closest("#avatarMenuBtn")) {
     menu.classList.add("hidden"); $("avatarMenuBtn").setAttribute("aria-expanded", "false"); closed = true;
   }
+  const hub = $("hubMenu");
+  if (!closed && hub && !hub.classList.contains("hidden") && !t.closest("#hubMenu") && !t.closest("#hubBtn")) {
+    hub.classList.add("hidden"); $("hubBtn").setAttribute("aria-expanded", "false"); closed = true;
+  }
   const panel = $("panelWrap");
   if (!closed && panel && panel.classList.contains("open") && !t.closest("#panelWrap") && !t.closest("#stickerBtn")) {
     panel.classList.remove("open"); closed = true;
