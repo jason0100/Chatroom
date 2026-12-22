@@ -994,8 +994,22 @@
   .theme-melody .pointsGive { background: #e7548c; } .theme-kuromi .pointsGive { background: #b04fe0; }
   .theme-dino .pointsGive { background: #4c9a3f; }
   .pointsRedeem { background: #e0a100; color: #fff; }
-  #pointsSheet ruby rt { font-size: .52em; color: var(--muted); font-weight: 400; }
-  .theme-kuromi ruby rt { color: #c9a8e8; }
+  .pointsStars button { position: relative; }
+  .pointsStars button.starPop svg { animation: starFlyIn .9s cubic-bezier(.2,1.6,.4,1) both;
+    filter: drop-shadow(0 0 10px rgba(245,179,1,.95)); }
+  @keyframes starFlyIn {
+    0% { transform: translateY(46px) scale(.2) rotate(-160deg); opacity: 0; }
+    55% { transform: translateY(-8px) scale(1.45) rotate(18deg); opacity: 1; }
+    75% { transform: scale(.92) rotate(-6deg); }
+    100% { transform: scale(1) rotate(0); } }
+  .starSparkle { position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3px;
+    background: #ffd23e; clip-path: polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    pointer-events: none; animation: starSpark .9s ease-out both; }
+  @keyframes starSpark {
+    0% { transform: translate(0,0) scale(.4); opacity: 1; }
+    100% { transform: translate(var(--dx),var(--dy)) scale(1.3) rotate(140deg); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pointsStars button.starPop svg, .starSparkle { animation: none; } }
   @media (max-width: 380px) {
     .alertFilter button { padding: 7px 11px; }
     #tangyuanHead { padding: 8px 10px; gap: 8px; }
@@ -1220,7 +1234,7 @@
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v28</div>
+    <div class="versionTag">佳話 v29</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1283,7 +1297,7 @@
         <summary>💬 基本操作</summary>
         <div class="body">
           打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
-          😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在工具列（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
+          😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在頂欄四格選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
           很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。長按訊息不會跳選單，選單點訊息旁的 ⋯。<br>
@@ -1341,13 +1355,13 @@
       <details>
         <summary>🎮 遊戲（井字／猜拳／記憶／尋找人物）</summary>
         <div class="body">
-          輸入區工具列按遊戲圖示，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
+          頂欄四格選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局，不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
         </div>
       </details>
       <details>
         <summary>🔍 尋找人物</summary>
         <div class="body">
-          工具列遊戲圖示 →「尋找人物」→ 開始，全家同時找，不用選對手。<br>
+          頂欄四格選單遊戲 →「尋找人物」→ 開始，全家同時找，不用選對手。<br>
           滿滿的人群一頁看完、不用捲動，裡面藏著一個戴紅白條紋帽的人，點他就贏！有很多長得很像，點錯只會打叉、不會顯示名次，繼續找就好。<br>
           找到後才會圈出位置、顯示排名和用了幾秒，並語音唸出來；按「下一局」馬上再開一局，全家一起找。<br>
           放著 30 分鐘沒人找到會自動取消。
@@ -1365,8 +1379,8 @@
       <details>
         <summary>⭐ 集點卡</summary>
         <div class="body">
-          頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，文字有注音，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證）；集滿按「兌換」歸零開始新的一輪。小孩只能看，不能給星。頂欄右上四格圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，點星星或圖示會唸鼓勵的話。<br>
+          爸爸媽媽按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換」歸零開始新的一輪。小孩只能看，不能給星。頂欄右上四格圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1477,7 +1491,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v28</div>
+      <div class="versionTag">佳話 v29</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1740,9 +1754,7 @@
       <button id="tangyuanPlusBtn" class="hidden" title="湯圓房間（僅爸爸、僅電腦）" aria-label="湯圓房間"><svg class="ic tangyuanLogo" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="17" fill="#fff7e8" stroke="#b5502f" stroke-width="2.4"/><path d="M24 10c0-3 2-5 5-5 0 3-2 5-5 5Z" fill="#7a9a6d" stroke="#5b7a52" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 10v3" stroke="#5b7a52" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="26" r="1.9" fill="#37332c"/><circle cx="30.5" cy="26" r="1.9" fill="#37332c"/><path d="M20 31c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4" fill="none" stroke="#37332c" stroke-width="2" stroke-linecap="round"/><ellipse cx="13.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/><ellipse cx="34.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/></svg><span class="greenDot hidden" id="tangyuanDot" aria-hidden="true"></span></button>
       <button id="stickerBtn" title="貼圖" aria-label="貼圖"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
       <button id="photoBtn" title="傳照片（保留 7 天）" aria-label="傳照片"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-5-5-9 9"/></svg></button>
-      <button id="locBtn" title="分享我的位置" aria-label="分享位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button>
       <button id="micBtn" title="語音訊息（錄音送出，自動辨識文字）" aria-label="語音訊息"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
-      <button id="gameBtn" title="玩遊戲" aria-label="玩遊戲"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 8h9.6a4.8 4.8 0 0 1 4.7 5.9l-.7 2.6a2.6 2.6 0 0 1-4.4 1.4L14.6 16H9.4l-1.8 1.9a2.6 2.6 0 0 1-4.4-1.4l-.7-2.6A4.8 4.8 0 0 1 7.2 8Z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg></button>
     </div>
     <div id="inputRow">
       <textarea id="text" rows="1" placeholder="輸入訊息… @標註家人" maxlength="1000" autocomplete="off"></textarea>
@@ -4746,8 +4758,8 @@ $("camBtn").onclick = () => {
   if (track) { track.enabled = !track.enabled; $("camBtn").classList.toggle("off", !track.enabled); }
 };
 $("callSheetClose").onclick = () => $("callSheet").classList.add("hidden");
-$("hubGameBtn").onclick = () => { $("hubMenu").classList.add("hidden"); $("gameBtn").click(); };
-$("hubLocBtn").onclick = () => { $("hubMenu").classList.add("hidden"); $("locBtn").click(); };
+$("hubGameBtn").onclick = () => { $("hubMenu").classList.add("hidden"); openGameMenu(); };
+$("hubLocBtn").onclick = () => { $("hubMenu").classList.add("hidden"); shareLocation(); };
 async function openCallSheet(onlyName) {
   $("callSheet").classList.remove("hidden");
   const state = await cameraState();
@@ -5674,7 +5686,7 @@ $("trustBtn").onclick = async () => {
 
 // 井字遊戲開局 + 貼圖選單點外收起
 let gameKindPick = "game", gameOppPick = "";
-$("gameBtn").onclick = () => {
+function openGameMenu() {
   const others = members.filter((n) => n !== name);
   if (!others.length && gameKindPick !== "find") { alert("還沒有其他家人"); return; }
   if (!others.includes(gameOppPick)) gameOppPick = others[0];
@@ -5683,12 +5695,12 @@ $("gameBtn").onclick = () => {
     const b = document.createElement("button");
     b.textContent = n;
     b.className = n === gameOppPick ? "sel" : "";
-    b.onclick = () => { gameOppPick = n; $("gameBtn").onclick(); };
+    b.onclick = () => { gameOppPick = n; openGameMenu(); };
     box.appendChild(b);
   }
   document.querySelectorAll("[data-game-kind]").forEach((b) => {
     b.className = b.dataset.gameKind === gameKindPick ? "sel" : "";
-    b.onclick = () => { gameKindPick = b.dataset.gameKind; $("gameBtn").onclick(); };
+    b.onclick = () => { gameKindPick = b.dataset.gameKind; openGameMenu(); };
   });
   const isFindPick = gameKindPick === "find";
   $("oppHint").textContent = isFindPick ? "全家同時找，不用選對手。" : "跟誰玩？";
@@ -6330,25 +6342,7 @@ $("notifyClear").onclick = async () => {
 
 
 // ---------- v20 集點卡（GET /points、POST /points/give、POST /points/redeem）----------
-const POINTS_RUBY = { 集:"ㄐㄧˊ", 點:"ㄉㄧㄢˇ", 卡:"ㄎㄚˇ", 星:"ㄒㄧㄥ", 達:"ㄉㄚˊ", 成:"ㄔㄥˊ",
-  次:"ㄘˋ", 數:"ㄕㄨˋ", 本:"ㄅㄣˇ", 輪:"ㄌㄨㄣˊ", 開:"ㄎㄞ", 始:"ㄕˇ", 進:"ㄐㄧㄣˋ", 行:"ㄒㄧㄥˊ",
-  天:"ㄊㄧㄢ", 兌:"ㄉㄨㄟˋ", 換:"ㄏㄨㄢˋ", 給:"ㄍㄟˇ", 顆:"ㄎㄜ", 滿:"ㄇㄢˇ", 獎:"ㄐㄧㄤˇ", 勵:"ㄌㄧˋ",
-  加:"ㄐㄧㄚ", 油:"ㄧㄡˊ", 努:"ㄋㄨˇ", 力:"ㄌㄧˋ", 很:"ㄏㄣˇ", 棒:"ㄅㄤˋ", 目:"ㄇㄨˋ", 標:"ㄅㄧㄠ",
-  還:"ㄏㄞˊ", 差:"ㄔㄚ", 就:"ㄐㄧㄡˋ", 可:"ㄎㄜˇ", 以:"ㄧˇ", 了:"ㄌㄜ˙", 會:"ㄏㄨㄟˋ", 唸:"ㄋㄧㄢˋ",
-  鼓:"ㄍㄨˇ", 話:"ㄏㄨㄚˋ", 喔:"ㄛ˙", 度:"ㄉㄨˋ", 日:"ㄖˋ", 新:"ㄒㄧㄣ", 的:"ㄉㄜ˙" };
-function rubyText(parent, text) { // 主要詞彙加注音（ruby），沒注音的字照常顯示
-  for (const ch of String(text)) {
-    if (POINTS_RUBY[ch]) {
-      const r = document.createElement("ruby");
-      r.appendChild(document.createTextNode(ch));
-      const rt = document.createElement("rt");
-      rt.textContent = POINTS_RUBY[ch];
-      r.appendChild(rt);
-      parent.appendChild(r);
-    } else parent.appendChild(document.createTextNode(ch));
-  }
-  return parent;
-}
+function rubyText(parent, text) { parent.appendChild(document.createTextNode(String(text))); return parent; }
 const POINTS_KIDS = [
   { kid: "子彤", theme: "melody", icon: '<svg viewBox="0 0 48 48" aria-hidden="true">'
     + '<path d="M22 22 10 12c-4-3-9 1-7 6l4 10c1.6 4 7 4 10 1Z" fill="#f49ac1"/>'
@@ -6386,12 +6380,17 @@ function pointsRoundStart(v) {
   const t = Date.parse(v);
   return Number.isFinite(t) ? t : null;
 }
+function starSound() { // 清脆星星聲，尊重靜音設定
+  ensureAudio();
+  [1568, 2093, 2637].forEach((f, i) => playTone(f, i * 0.09, 0.32, 0.12));
+}
 function pointsCheer(kid, stars) {
+  starSound();
   const phrase = POINTS_CHEERS[Math.floor(Math.random() * POINTS_CHEERS.length)];
   speakText(kid + "，" + phrase + (stars >= 10 ? "已經集滿十顆星星了，可以兌換獎勵囉！"
     : "現在有" + stars + "顆星星，還差" + (10 - stars) + "顆就集滿了！"));
 }
-function renderPoints(cards) {
+function renderPoints(cards, animateKid) {
   const byKid = new Map((Array.isArray(cards) ? cards : []).map((c) => [c.kid, c]));
   const ordered = POINTS_KIDS.map((k) => ({ ...k, ...(byKid.get(k.kid) || {}) }));
   for (const c of byKid.values())
@@ -6432,6 +6431,17 @@ function renderPoints(cards) {
       b.innerHTML = pointsStarSvg(i < stars);
       b.setAttribute("aria-label", c.kid + "第 " + (i + 1) + " 顆星星" + (i < stars ? "（已集到）" : "") + "，點我聽鼓勵的話");
       b.onclick = () => pointsCheer(c.kid, stars);
+      if (animateKid === c.kid && i === stars - 1) {
+        b.classList.add("starPop");
+        for (let k = 0; k < 8; k++) {
+          const sp = document.createElement("span"); sp.className = "starSparkle";
+          const ang = k * Math.PI / 4;
+          sp.style.setProperty("--dx", Math.round(Math.cos(ang) * 34) + "px");
+          sp.style.setProperty("--dy", Math.round(Math.sin(ang) * 34) + "px");
+          sp.style.animationDelay = (k * 35) + "ms";
+          b.appendChild(sp);
+        }
+      }
       starsBox.appendChild(b);
     }
     card.appendChild(starsBox);
@@ -6525,7 +6535,8 @@ async function postPoints(action, kid, btn) {
       body: JSON.stringify({ ...bodyAuth(), kid, verify }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "失敗");
-    if (Array.isArray(d.cards)) renderPoints(d.cards); else await loadPoints();
+    if (Array.isArray(d.cards)) renderPoints(d.cards, action === "give" ? kid : null); else await loadPoints();
+    if (action === "give") starSound();
     speakText(action === "give" ? kid + "得到一顆星星，好棒！" : action === "ungive" ? "取消一顆星星" : kid + "兌換獎勵成功，新的開始，加油！");
     if (action === "redeem") playFx("fireworks");
   } catch (e) {
@@ -7254,20 +7265,17 @@ $("text").addEventListener("input", () => {
 });
 
 // 手動分享位置：按了才取得定位送出，不背景追蹤
-$("locBtn").onclick = () => {
+function shareLocation() {
   $("panelWrap").classList.remove("open");
   if (!navigator.geolocation) { alert("此瀏覽器不支援定位"); return; }
-  $("locBtn").disabled = true;
   navigator.geolocation.getCurrentPosition(async (pos) => {
-    $("locBtn").disabled = false;
     const lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
     if (!confirm("分享你目前的位置給家人？\n座標：" + lat + ", " + lng)) return;
     if (!(await post(LOCATION_PREFIX + lat + "," + lng))) alert("位置送出失敗，檢查網路");
   }, (err) => {
-    $("locBtn").disabled = false;
     alert("取得位置失敗：" + (err.code === 1 ? "定位權限未允許，請到瀏覽器網站設定開啟" : err.message));
   }, { enableHighAccuracy: true, timeout: 10000 });
-};
+}
 
 // 語音訊息：按 🎤 開始錄音，送出後音檔存 KV（7 天自動刪除），後端 Whisper 辨識文字回填
 let mediaRecorder = null, recordChunks = [], recordStream = null, recordStartAt = 0, recordTimer = null;
