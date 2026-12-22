@@ -5435,7 +5435,9 @@ function renderTodoList() {
   const todos = todoFilter === "全部" ? allTodos
     : allTodos.filter((t) => (t.assignee || "全家") === todoFilter);
   if (!todos.length) {
-    list.innerHTML = '<p class="hint">' + (todoFilter === "全部" ? "清單是空的，加入第一項吧。" : todoFilter + "目前沒有待辦。") + '</p>';
+    const emptyP = document.createElement("p"); emptyP.className = "hint";
+    emptyP.textContent = todoFilter === "全部" ? "清單是空的，加入第一項吧。" : todoFilter + "目前沒有待辦。";
+    list.appendChild(emptyP); // v24 安全：不用 innerHTML 拼名字，防 XSS
     return;
   }
   const open = sortTodos(todos.filter((t) => !t.done));
