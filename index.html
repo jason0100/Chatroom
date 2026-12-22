@@ -1120,6 +1120,16 @@
   #hubMenu button:active { background: var(--peach); }
   #hubMenu button + button { border-top: 1px solid var(--line); }
   .pointsUndo { background: var(--peach); color: var(--accent-dark); }
+  /* v24 狀態列點人選單 */
+  #personMenu { position: fixed; z-index: 57; top: calc(env(safe-area-inset-top) + 108px);
+    left: max(8px, calc((100vw - 640px) / 2 + 8px)); width: min(240px, calc(100vw - 16px));
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px;
+    box-shadow: 0 14px 38px rgba(55,51,44,.22); }
+  #personMenu .pmName { padding: 8px 12px 4px; font-weight: 700; color: var(--ink); }
+  #personMenu button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    padding: 13px 12px; background: none; box-shadow: none; font-size: 16px; border-radius: 10px; color: var(--ink); }
+  #personMenu button:active { background: var(--peach); }
+  #personMenu button + button { border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -1206,6 +1216,7 @@
     <div class="versionTag">佳話 v24</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
+  <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
   <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
   <div id="pinBar" class="hidden" aria-label="置頂訊息"></div>
   <div id="searchBar" class="hidden">
@@ -1382,7 +1393,7 @@
       <details>
         <summary>📹 視訊</summary>
         <div class="body">
-          點狀態列家人的頭像直接<b>面對面</b>視訊；長按頭像或點旁邊的 ▾，可選<b>探望</b>（只看對方，公司電腦沒鏡頭用這個）或<b>現場分享</b>（你開鏡頭給對方看）。頂欄視訊圖示選家人也一樣：點頭像面對面，▾ 選其他方式。<br>
+          狀態列收摺時點家人，彈出選單選<b>視訊／探望／現場分享</b>；展開時點頭像直接面對面，長按或 ▾ 選其他方式。探望只看對方（公司電腦沒鏡頭用這個），現場分享你開鏡頭給對方看。頂欄視訊圖示選家人也一樣：點頭像面對面，▾ 選其他方式。<br>
           程式會偵測這台裝置鏡頭權限，沒鏡頭時點頭像改為直接探望。<br>
           畫面聲音點對點直連加密，不經過伺服器儲存。現場分享必須由分享的人主動開啟。<br>來電會響鈴（跟新訊息音效開關連動）；App 在背景時靠推播通知聲，點進來電畫面後鈴聲接著響。
         </div>
@@ -4002,6 +4013,10 @@ function renderPresence() {
     } else {
       chip.className = "chip mini" + (p.name === name ? " me" : "");
       chip.title = p.name + " " + label;
+      if (p.name !== name) { // v24 收摺時點人彈出視訊選單
+        chip.style.cursor = "pointer";
+        chip.onclick = (e) => { e.stopPropagation(); openPersonMenu(p.name); };
+      }
     }
     bar.appendChild(chip);
   }
@@ -4010,6 +4025,20 @@ function renderPresence() {
   hint.textContent = presenceExpanded ? "收起 ▴" : "狀態 ▾";
   bar.appendChild(hint);
   bar.classList.remove("hidden");
+}
+function openPersonMenu(personName) {
+  const menu = $("personMenu");
+  menu.textContent = "";
+  const title = document.createElement("div");
+  title.className = "pmName"; title.textContent = personName;
+  menu.appendChild(title);
+  for (const [label, mode] of [["視訊", "two"], ["探望", "view"], ["現場分享", "share"]]) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label;
+    b.onclick = () => { menu.classList.add("hidden"); startCall(personName, mode); };
+    menu.appendChild(b);
+  }
+  menu.classList.remove("hidden");
 }
 function applyMeta(data) {
   if (data.members) members = data.members;
@@ -5132,6 +5161,10 @@ document.addEventListener("pointerdown", (e) => {
   const menu = $("menuPanel");
   if (!closed && menu && !menu.classList.contains("hidden") && !t.closest("#menuPanel") && !t.closest("#avatarMenuBtn")) {
     menu.classList.add("hidden"); $("avatarMenuBtn").setAttribute("aria-expanded", "false"); closed = true;
+  }
+  const personMenu = $("personMenu");
+  if (!closed && personMenu && !personMenu.classList.contains("hidden") && !t.closest("#personMenu") && !t.closest("#presenceBar")) {
+    personMenu.classList.add("hidden"); closed = true;
   }
   const hub = $("hubMenu");
   if (!closed && hub && !hub.classList.contains("hidden") && !t.closest("#hubMenu") && !t.closest("#hubBtn")) {
