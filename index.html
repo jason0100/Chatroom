@@ -313,7 +313,7 @@
   }
   #menuPanel button + button { border-top: 1px solid var(--line); }
   #menuPanel button:active { background: var(--peach); }
-  /* 訊息選單：點 ⋯ 從底部彈出（長按不觸發） */
+  /* 訊息選單：手機長按／點 ⋯／電腦右鍵，從底部彈出（v34） */
   #msgMenu {
     position: fixed; inset: 0; z-index: 50; background: rgba(55, 51, 44, .35);
     display: flex; align-items: flex-end; justify-content: center;
@@ -1167,6 +1167,45 @@
   #hubMenu button:active { background: var(--line); transform: scale(.97); }
   #hubMenu button .ic { width: 27px; height: 27px; color: var(--accent-dark); }
   #hubMenu button span { letter-spacing: .14em; text-indent: .14em; }
+  /* ---------- v34 車庫＋長按選單 ---------- */
+  /* 爸媽 5 項（美食/集點/遊戲/位置/車庫）：3 欄寬一點不擠；小孩維持 2x2 */
+  #hubMenu.hasGarage { grid-template-columns: repeat(3, 1fr);
+    width: min(288px, calc(100vw - 16px)); }
+  #hubMenu.hasGarage button { padding: 10px 2px 8px; }
+  #garageSheet .sheet, #garageConfirmSheet .sheet { max-height: 92dvh; overflow-y: auto; }
+  #garageConfirmSheet { z-index: 63; }
+  .garageBtns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 4px; }
+  .garageBtns button { display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 16px 4px 13px; border-radius: 16px; background: var(--peach); color: var(--ink);
+    border: 1px solid var(--line); box-shadow: none; font-size: 16px; font-weight: 800; line-height: 1.25; }
+  .garageBtns button .ic { width: 30px; height: 30px; color: var(--accent-dark); }
+  .garageBtns button small { font-size: 11.5px; font-weight: 400; color: var(--muted); line-height: 1.35; }
+  .garageBtns button:active { background: var(--line); transform: scale(.97); }
+  .garageBtns button:disabled { opacity: .45; }
+  #garageStatus { font-size: 14px; line-height: 1.6; color: var(--ink);
+    background: var(--peach); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px 12px; margin-top: 10px; }
+  .garageSnapBox { margin-top: 12px; }
+  .garageSnapHead { display: flex; align-items: center; gap: 8px; }
+  .garageSnapHead .snapTitle { font-weight: 700; margin-right: auto; }
+  #garageSnapStatus { font-size: 13px; color: var(--muted); line-height: 1.6; margin-top: 6px; }
+  #garageSnapImg { display: block; width: 100%; max-height: 46dvh; object-fit: contain;
+    border-radius: 12px; margin-top: 8px; background: var(--peach); cursor: zoom-in; }
+  #garageSnapImg.hidden { display: none; }
+  .garageConfirmText { font-size: 17px; line-height: 1.7; margin: 6px 0 4px; }
+  .garageConfirmBtns { display: flex; gap: 8px; margin-top: 16px; }
+  .garageConfirmBtns button { flex: 1; padding: 14px 8px; font-size: 16px; }
+  #garageConfirmCancel { background: var(--peach); color: var(--accent-dark); }
+  /* 長按選單上方表情列 */
+  #msgMenu .msgReactions { display: flex; justify-content: space-between; gap: 4px;
+    padding: 2px 2px 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  #msgMenu .msgReactions button { flex: 1; justify-content: center; font-size: 26px;
+    padding: 6px 0; border-radius: 12px; background: var(--peach); line-height: 1.2; }
+  #msgMenu .msgReactions button + button { border-top: none; }
+  #msgMenu .msgReactions button:active { background: var(--line); transform: scale(.94); }
+  /* 長按不選字、不跳系統選單；圖片不拖曳 */
+  #messages .bubble, #messages .sticker { -webkit-touch-callout: none; }
+  #messages .bubble img { -webkit-user-drag: none; -webkit-touch-callout: none; }
   /* 2 用量（僅爸爸）：圖示卡片格 */
   #usageSheet .sheet { max-height: 92dvh; }
   .usageGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
@@ -1346,6 +1385,7 @@
     <button id="foodBtn" title="美食" aria-label="美食"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5c-.8 1.2.8 2 0 3.2M13 3.5c-.8 1.2.8 2 0 3.2"/><path d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M7 20.5h10"/></svg><span>美食</span></button>
     <button id="pointsBtn" title="集點" aria-label="集點"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m12 8.2 1.1 2.3 2.5.4-1.8 1.8.4 2.5-2.2-1.2-2.2 1.2.4-2.5-1.8-1.8 2.5-.4Z" fill="currentColor" stroke="none"/><path d="M6.5 16.5h4M13.5 16.5h4"/></svg><span>集點</span></button>
     <button id="hubGameBtn" title="遊戲" aria-label="遊戲"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 8h9.6a4.8 4.8 0 0 1 4.7 5.9l-.7 2.6a2.6 2.6 0 0 1-4.4 1.4L14.6 16H9.4l-1.8 1.9a2.6 2.6 0 0 1-4.4-1.4l-.7-2.6A4.8 4.8 0 0 1 7.2 8Z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg><span>遊戲</span></button>
+    <button id="garageBtn" class="hidden" title="車庫" aria-label="車庫"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M7 21v-8.5h10V21"/><path d="M7 15.8h10M7 18.4h10"/></svg><span>車庫</span></button>
     <button id="hubLocBtn" title="位置" aria-label="位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>位置</span></button>
   </div>
   <div id="menuPanel" class="hidden">
@@ -1360,7 +1400,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v33</div>
+    <div class="versionTag">佳話 v34</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1402,6 +1442,14 @@
   <div id="msgMenu" class="hidden" role="menu" aria-label="訊息選單">
     <div class="sheet">
       <div class="preview" id="msgMenuPreview"></div>
+      <div class="msgReactions" role="group" aria-label="用表情回覆">
+        <button type="button" data-react="❤️" aria-label="用愛心回覆">❤️</button>
+        <button type="button" data-react="👍" aria-label="用讚回覆">👍</button>
+        <button type="button" data-react="😂" aria-label="用笑到哭回覆">😂</button>
+        <button type="button" data-react="😮" aria-label="用驚訝回覆">😮</button>
+        <button type="button" data-react="😢" aria-label="用難過回覆">😢</button>
+        <button type="button" data-react="🙏" aria-label="用拜託謝謝回覆">🙏</button>
+      </div>
       <button id="msgMenuReply"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 4.5 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 5.5 5.5v2.5"/></svg><span>回覆</span></button>
       <button id="msgMenuSpeak"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><span>唸出來</span></button>
       <button id="msgMenuCopy"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>複製</span></button>
@@ -1423,10 +1471,10 @@
         <summary>💬 基本操作</summary>
         <div class="body">
           打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
-          😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在頂欄四格選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
+          😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
-          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。長按訊息不會跳選單，選單點訊息旁的 ⋯。<br>
+          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。手機長按訊息會跳出選單（表情／回覆／更多），也可以點訊息旁的 ⋯，電腦版用右鍵點訊息。<br>
           打開會自動到第一則未讀（「以下未讀」分隔線）；看舊訊息時新訊息進來不會捲走畫面，點右下角提示跳下去。<br>
           🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。<br>
           手機返回鍵：先收摺選單／彈窗，全部收完再按才離開 App；底部選單往下滑、頭像選單往上滑也能收摺。點左上大頭像開選單（浮層覆蓋，不會壓縮聊天畫面），再點頭像或點選單外關閉。頂欄圖示有綠點代表有新東西（通知／警報／湯圓新回覆／今日未完成待辦），打開看過綠點就消失；待辦綠點要等今日待辦完成才消失。
@@ -1443,8 +1491,9 @@
       <details>
         <summary>👆 訊息選單</summary>
         <div class="body">
-          回覆：點訊息旁的 ⋯（電腦也可右鍵點訊息），選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。長按與左滑都不觸發。<br>
-          點訊息旁的 ⋯：唸出來／複製文字／收回（自己的訊息）／置頂。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。
+          手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情點了會引用原訊息送出該表情；也可以點訊息旁的 ⋯，電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
+          回覆：選單選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。<br>
+          選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂，照片訊息另有下載／分享／精選。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。
         </div>
       </details>
       <details>
@@ -1481,13 +1530,13 @@
       <details>
         <summary>🎮 遊戲（井字／猜拳／記憶／尋找人物）</summary>
         <div class="body">
-          頂欄四格選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局（反白的家人不能選），不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
+          頂欄選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局（反白的家人不能選），不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
         </div>
       </details>
       <details>
         <summary>🔍 尋找人物</summary>
         <div class="body">
-          頂欄四格選單遊戲 →「尋找人物」→ 開始，全家同時找，不用選對手。<br>
+          頂欄選單遊戲 →「尋找人物」→ 開始，全家同時找，不用選對手。<br>
           滿滿的人群一頁看完、不用捲動，裡面藏著一個戴紅白條紋帽的人，點他就贏！有很多長得很像，點錯只會打叉、不會顯示名次，繼續找就好。<br>
           找到後才會圈出位置、顯示排名和用了幾秒，並語音唸出來；按「下一局」馬上再開一局，全家一起找。<br>
           放著 30 分鐘沒人找到會自動取消。
@@ -1506,7 +1555,7 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。三張卡各有佈景：子彤美樂蒂粉🎀、筠棋庫洛米紫🌙、銘晨恐龍綠🦕。頂欄右上四格小圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。三張卡各有佈景：子彤美樂蒂粉🎀、筠棋庫洛米紫🌙、銘晨恐龍綠🦕。頂欄右上選單裡有美食、集點、遊戲、位置，爸爸媽媽還多一個車庫。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1563,6 +1612,15 @@
           警報推播每人自己開關（預設爸爸開、媽媽關）：在警報頁上方「警報推播通知」切換，關掉仍可進來查看紀錄。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
           警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（約 30 秒內，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
+        </div>
+      </details>
+      <details id="manualGarage" class="hidden">
+        <summary>🚗 車庫（爸爸媽媽）</summary>
+        <div class="body">
+          頂欄選單「車庫」（爸爸媽媽才看得到，小孩看不到）：<b>全開</b>／<b>開一半</b>（開 6 秒停，方便人或機車進出）／<b>關閉</b>三個按鈕。<br>
+          按下去會先跳確認窗寫明動作，確認才會送出，避免誤觸。指令 90 秒內有效，家裡 HA 離線太久就不執行、要重按。<br>
+          操作後會自動等車庫門動作，再拍一張車庫攝影機截圖顯示在下方確認；等不到截圖會提示逾時，按「重拍」再拍一次。也可以隨時按「拍一張確認」只看畫面不動門。<br>
+          車庫截圖也可在警報頁即時截圖選「車庫」看。
         </div>
       </details>
       <details id="manualTangyuan" class="hidden">
@@ -1623,7 +1681,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v33</div>
+      <div class="versionTag">佳話 v34</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1853,6 +1911,38 @@
       <button id="alertClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
+  <div id="garageSheet" class="sheetOverlay hidden" role="dialog" aria-label="車庫">
+    <div class="sheet">
+      <h2>🚗 車庫</h2>
+      <p class="hint">爸爸媽媽限定。按下去會先確認，操作後自動拍截圖確認。</p>
+      <div class="garageBtns">
+        <button id="garageOpenBtn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M7 21v-8.5h10V21"/><path d="m9.5 16 2.5-2.5L14.5 16"/></svg><span>全開</span><small>車庫門全開</small></button>
+        <button id="garageHalfBtn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M7 21v-8.5h10V21"/><path d="M7 16.8h10"/></svg><span>開一半</span><small>開 6 秒停</small></button>
+        <button id="garageCloseDoorBtn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M7 21v-8.5h10V21"/><path d="M7 15.5h10M7 18.2h10"/></svg><span>關閉</span><small>車庫門關上</small></button>
+      </div>
+      <div id="garageStatus">還沒有操作紀錄。</div>
+      <div class="garageSnapBox">
+        <div class="garageSnapHead">
+          <span class="snapTitle">車庫截圖確認</span>
+          <button id="garageSnapBtn" type="button">拍一張確認</button>
+        </div>
+        <div id="garageSnapStatus">操作後會自動拍一張；也可以按「拍一張確認」只看畫面。</div>
+        <img id="garageSnapImg" class="hidden" alt="車庫截圖">
+      </div>
+      <button id="garageClose" style="width:100%;margin-top:14px">關閉</button>
+    </div>
+  </div>
+  <div id="garageConfirmSheet" class="sheetOverlay hidden" role="dialog" aria-modal="true" aria-label="確認車庫操作">
+    <div class="sheet">
+      <h2>確認車庫操作</h2>
+      <p class="garageConfirmText" id="garageConfirmText"></p>
+      <p class="hint">確認後指令會送到家裡執行，操作後自動拍截圖確認。</p>
+      <div class="garageConfirmBtns">
+        <button id="garageConfirmCancel" type="button">取消</button>
+        <button id="garageConfirmOk" type="button">確定</button>
+      </div>
+    </div>
+  </div>
   <div id="memberSheet" class="sheetOverlay hidden" role="dialog" aria-label="成員管理">
     <div class="sheet">
       <h2>成員管理</h2>
@@ -1992,10 +2082,11 @@ function closeTopOverlay() {
   if (vis("calPop")) { $("calPop").classList.add("hidden"); return true; }
   if (vis("photoViewer")) { closePhotoViewer(); return true; }
   if (vis("pointsGiftSheet")) { $("pointsGiftSheet").classList.add("hidden"); return true; }
+  if (vis("garageConfirmSheet")) { $("garageConfirmSheet").classList.add("hidden"); return true; }
   if (vis("incomingCall")) return true; // 來電中返回不掛斷也不離開，先擋下
   if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
   const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
-    ["spectateSheet","spectateClose"],["findSheet","findClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],
+    ["spectateSheet","spectateClose"],["findSheet","findClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["garageSheet","garageClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],
     ["callSheet","callSheetClose"],["manual","manualClose"]];
   for (const [sheetId, closeId] of sheets) {
     if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
@@ -2012,7 +2103,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox"]
+    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -2029,7 +2120,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap"];
+    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -2073,7 +2164,7 @@ function addSwipeClose(el, dir, closeFn, scrollEl) {
 }
 (function initSwipeClose() {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", memberSheet: "memberClose",
     callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = document.querySelector("#" + sheetId + " .sheet");
@@ -3812,18 +3903,50 @@ function buildRow(m, grouped) {
     appendFoldableText(body, m.text, true); // 網址超連結 + @標註高亮，長訊息摺疊
     if ((m.mentions || []).includes(name)) body.classList.add("meMention");
   }
-  // 點文字唸出來給小孩聽（再點一次停止；點連結/地圖不唸）；v22 長按取消，選單只用 ⋯ 按鈕
+  // 點文字唸出來給小孩聽（再點一次停止；點連結/地圖不唸）
+  // v34 手機長按開選單（表情/回覆/更多）；電腦右鍵開同選單；⋯ 按鈕保留
   if (!m.deleted) {
-    body.title = "點我唸出來";
+    body.title = "點我唸出來，長按開選單";
     body.onclick = (e) => {
-      if (Date.now() < suppressBubbleClickUntil) return;
+      if (Date.now() < suppressBubbleClickUntil) return; // 長按放開的 click 不唸出來
       if (e.target.closest("a, button")) return;
       if (openGameFromBubble(m)) return; // 非對戰者觀戰、尋找人物開大圖
       const fx = fxCodeOf(m.text);
       if (fx) { playFx(fx); return; } // 特效代號點了重播特效，不唸出來
       speakMessage(m, body);
     };
-    body.addEventListener("contextmenu", (e) => { e.preventDefault(); openMsgMenu(m); }); // v24 電腦右鍵開選單
+    // 長按放開後攔下後續 click（照片大圖/連結/按鈕都不觸發），只留選單
+    body.addEventListener("click", (e) => {
+      if (Date.now() < suppressBubbleClickUntil) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    let lpTimer = null, lpX = 0, lpY = 0;
+    const lpCancel = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
+    const lpFire = () => {
+      lpTimer = null;
+      suppressBubbleClickUntil = Date.now() + 900;
+      if (window.getSelection) { try { window.getSelection().removeAllRanges(); } catch (e) { /* ignore */ } }
+      if (navigator.vibrate) navigator.vibrate(15);
+      openMsgMenu(m);
+    };
+    body.addEventListener("pointerdown", (e) => {
+      if (e.pointerType && e.pointerType !== "touch" && e.pointerType !== "pen") return; // 滑鼠用右鍵
+      if (e.target.closest("a, button, input, select, textarea")) return; // 遊戲/語音/地圖等按鈕不搶
+      lpCancel();
+      lpX = e.clientX; lpY = e.clientY;
+      lpTimer = setTimeout(lpFire, 450);
+    });
+    body.addEventListener("pointermove", (e) => {
+      if (lpTimer && Math.hypot(e.clientX - lpX, e.clientY - lpY) > 10) lpCancel(); // 移動/捲動取消
+    });
+    body.addEventListener("pointerup", lpCancel);
+    body.addEventListener("pointercancel", lpCancel);
+    body.addEventListener("pointerleave", lpCancel);
+    body.addEventListener("contextmenu", (e) => {
+      e.preventDefault(); // 不跳系統選字/搜尋選單
+      lpCancel();
+      suppressBubbleClickUntil = Date.now() + 900;
+      openMsgMenu(m); // 電腦右鍵；手機長按若先觸發 contextmenu 也開同選單
+    });
   }
   row.appendChild(body);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
@@ -3880,7 +4003,7 @@ function linkPreviewCard(url) {
   return card;
 }
 
-// 訊息選單：點 ⋯ 彈出（唸出來/複製/收回/置頂；回覆用訊息旁回覆按鈕，長按不觸發）
+// 訊息選單：手機長按／點 ⋯／電腦右鍵彈出（表情/回覆/唸出來/複製/收回/置頂）
 let menuMsg = null;
 let suppressBubbleClickUntil = 0;
 function openMsgMenu(m) {
@@ -3906,6 +4029,18 @@ function closeMsgMenu() { menuMsg = null; $("msgMenu").classList.add("hidden"); 
 $("msgMenu").addEventListener("click", (e) => { if (e.target === $("msgMenu")) closeMsgMenu(); });
 $("msgMenuCancel").onclick = closeMsgMenu;
 $("msgMenuReply").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) startReply(m); };
+// v34 表情列：引用原訊息送出該表情（像 LINE 長按表情回覆）
+document.querySelectorAll("#msgMenu [data-react]").forEach((b) => {
+  b.onclick = async () => {
+    const m = menuMsg; closeMsgMenu();
+    if (!m) return;
+    replyToMsg = m;
+    if (!(await post(STICKER_PREFIX + b.dataset.react))) {
+      if (replyToMsg === m) cancelReply();
+      alert("表情送出失敗，檢查網路再試。");
+    }
+  };
+});
 $("msgMenuSpeak").onclick = () => {
   const m = menuMsg; closeMsgMenu();
   if (m) speakMessage(m, document.querySelector('#messages .row[data-id="' + m.id + '"] .bubble, #messages .row[data-id="' + m.id + '"] .sticker'));
@@ -5341,7 +5476,7 @@ document.addEventListener("pointerdown", (e) => {
   const t = e.target;
   let closed = false;
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", garageConfirmSheet: "garageConfirmCancel", memberSheet: "memberClose",
     callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel", notifySheet: "notifyClose", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
@@ -5379,7 +5514,7 @@ document.addEventListener("pointerdown", (e) => {
 // 全域點外面收摺：各 sheet 點背景關閉、狀態列展開點外收起、@選單點外收起、訊息選單點背景關閉
 document.addEventListener("click", (e) => {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose", callSheet: "callSheetClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", garageConfirmSheet: "garageConfirmCancel", memberSheet: "memberClose", callSheet: "callSheetClose",
     photoChoiceSheet: "photoChoiceCancel", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
@@ -6368,7 +6503,7 @@ function renderAlertMerged() { // v19 依日期篩選重繪（不重抓後端）
 // 即時截圖（爸爸媽媽）：下指令 → HA 輪詢取指令拍圖上傳 → 前端每 3 秒查，60 秒逾時可重試
 // 攝影機清單（可擴充）：加第二台時這裡加一筆，Worker SNAP_CAMERAS 與 HA 對照表同步加同一個 id。
 // 只有一台時不顯示下拉選單，介面不顯空；兩台以上自動出現選擇。
-const SNAP_CAMERAS = [{ id: "driveway", name: "車道" }];
+const SNAP_CAMERAS = [{ id: "driveway", name: "車道" }, { id: "garage", name: "車庫" }]; // v34 加車庫
 let snapCamera = SNAP_CAMERAS[0].id;
 let snapPollToken = 0;
 (function initSnapCameras() {
@@ -6443,6 +6578,165 @@ async function requestSnapshot() {
 $("snapBtn").onclick = requestSnapshot;
 $("alertBtn").onclick = openAlerts;
 $("alertClose").onclick = () => { snapPollToken++; $("snapBtn").disabled = false; $("alertSheet").classList.add("hidden"); };
+// ---------- v34 車庫（爸媽限定）：三鈕＋確認窗＋操作後自動截圖 ----------
+const GARAGE_ACTIONS = {
+  open: { label: "全開", confirm: "確定要「全開」車庫門嗎？", wait: 10 },
+  half: { label: "開一半", confirm: "確定要「開一半」嗎？車庫門會開 6 秒後停下。", wait: 8 },
+  close: { label: "關閉", confirm: "確定要「關閉」車庫門嗎？請先確認門下沒有人或車。", wait: 10 },
+};
+let garagePendingAction = null;
+let garageOpToken = 0;   // 狀態輪詢作廢用
+let garageSnapToken = 0; // 截圖等待作廢用
+function garageSetBtnsDisabled(disabled) {
+  ["garageOpenBtn", "garageHalfBtn", "garageCloseDoorBtn"].forEach((id) => { $(id).disabled = disabled; });
+}
+function garageStatusLine(st) {
+  if (!st || !st.status || st.status === "idle") return "還沒有操作紀錄。";
+  const label = (GARAGE_ACTIONS[st.action] || {}).label || st.action || "";
+  const who = st.requestedBy ? st.requestedBy + " " : "";
+  const when = st.ts ? "（" + snapTimeText(st.ts) + "）" : "";
+  if (st.status === "pending") return "⏳ " + who + "「" + label + "」指令已送出，等家裡執行…" + when;
+  if (st.status === "running") return "🔄 家裡正在執行「" + label + "」…" + when;
+  if (st.status === "done") return "✅ 「" + label + "」已完成" + (st.doneAt ? "（" + snapTimeText(st.doneAt) + "）" : when) + "，看下方截圖確認。";
+  if (st.status === "failed") return "⚠️ 「" + label + "」執行失敗" + (st.error ? "：" + st.error : "") + "，請再試一次。";
+  if (st.status === "expired") return "⚠️ 「" + label + "」指令已過期（家裡 HA 可能離線），沒有執行，請再按一次。";
+  return "狀態：" + st.status;
+}
+async function loadGarageStatus() {
+  try {
+    const r = await fetch(api + "/garage/status", { headers: authHeaders() });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) $("garageStatus").textContent = garageStatusLine(d);
+  } catch (e) { /* 讀不到維持原文字 */ }
+}
+function openGarage() {
+  if (!canSeeAlerts()) return; // 爸媽限定，小孩看不到入口也開不了
+  $("hubMenu").classList.add("hidden");
+  $("menuPanel").classList.add("hidden");
+  $("garageSheet").classList.remove("hidden");
+  loadGarageStatus();
+}
+function closeGarage() {
+  garageOpToken++; garageSnapToken++;
+  garagePendingAction = null;
+  $("garageConfirmSheet").classList.add("hidden");
+  $("garageSheet").classList.add("hidden");
+  garageSetBtnsDisabled(false);
+  $("garageSnapBtn").disabled = false;
+  $("garageSnapBtn").textContent = "拍一張確認";
+}
+function askGarage(action) {
+  if (!canSeeAlerts() || !GARAGE_ACTIONS[action]) return;
+  garagePendingAction = action;
+  $("garageConfirmText").textContent = GARAGE_ACTIONS[action].confirm;
+  $("garageConfirmOk").textContent = "確定" + GARAGE_ACTIONS[action].label;
+  $("garageConfirmSheet").classList.remove("hidden");
+}
+async function pollGarageStatus(token) {
+  for (let i = 0; i < 30; i++) {
+    await new Promise((res) => setTimeout(res, 3000));
+    if (token !== garageOpToken || $("garageSheet").classList.contains("hidden")) return;
+    try {
+      const r = await fetch(api + "/garage/status", { headers: authHeaders() });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) continue;
+      $("garageStatus").textContent = garageStatusLine(d);
+      if (["done", "failed", "expired"].includes(d.status)) return;
+    } catch (e) { /* 下次再查 */ }
+  }
+}
+async function requestGarageSnapshot(token) {
+  const btn = $("garageSnapBtn"), status = $("garageSnapStatus");
+  btn.disabled = true; btn.textContent = "拍攝中…";
+  status.textContent = "已送出截圖指令，等車庫攝影機拍圖…";
+  try {
+    const r = await fetch(api + "/alerts/snapshot-request?camera=garage",
+      { method: "POST", headers: authHeaders() });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "截圖指令送出失敗");
+    const after = d.requestedAt, deadline = Date.now() + 60000;
+    while (Date.now() < deadline) {
+      await new Promise((res) => setTimeout(res, 3000));
+      if (token !== garageSnapToken) return; // 已關閉或重拍，舊輪詢作廢
+      const sr = await fetch(api + "/alerts/snapshot-status?camera=garage&after=" + after,
+        { headers: authHeaders() }).catch(() => null);
+      if (!sr || !sr.ok) continue;
+      const sd = await sr.json().catch(() => ({}));
+      if (sd.ready) {
+        const pr = await fetch(api + "/alerts/snapshot-photo?camera=garage", { headers: authHeaders() });
+        if (!pr.ok) throw new Error("截圖載入失敗");
+        const u = URL.createObjectURL(await pr.blob());
+        if (token !== garageSnapToken) return;
+        const img = $("garageSnapImg");
+        img.src = u; img.classList.remove("hidden");
+        img.onclick = () => openAlertViewer([{ label: "車庫", getUrl: async () => u }], 0);
+        status.textContent = "截圖時間 " + snapTimeText(sd.ts) + "，點圖放大確認車庫門。";
+        return;
+      }
+    }
+    if (token === garageSnapToken)
+      status.textContent = "等不到截圖（逾時，家裡 HA 可能離線），按「重拍」再試一次。";
+  } catch (e) {
+    if (token === garageSnapToken)
+      status.textContent = (e.message || "截圖失敗") + "，按「重拍」再試一次。";
+  } finally {
+    if (token === garageSnapToken) { btn.disabled = false; btn.textContent = "重拍"; }
+  }
+}
+async function garageAutoSnapshot(action, token) {
+  const wait = GARAGE_ACTIONS[action].wait;
+  for (let left = wait; left > 0; left--) {
+    if (token !== garageSnapToken) return;
+    $("garageSnapStatus").textContent =
+      "等車庫門動作，約 " + left + " 秒後自動拍截圖確認…";
+    await new Promise((res) => setTimeout(res, 1000));
+  }
+  if (token !== garageSnapToken) return;
+  requestGarageSnapshot(token);
+}
+async function doGarage() {
+  const action = garagePendingAction;
+  garagePendingAction = null;
+  $("garageConfirmSheet").classList.add("hidden");
+  if (!action || !canSeeAlerts()) return;
+  const opToken = ++garageOpToken;
+  const snapToken = ++garageSnapToken;
+  garageSetBtnsDisabled(true);
+  $("garageStatus").textContent = "⏳ 「" + GARAGE_ACTIONS[action].label + "」指令送出中…";
+  try {
+    const r = await fetch(api + "/garage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify({ ...bodyAuth(), action }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || "指令送出失敗");
+    $("garageStatus").textContent =
+      "⏳ 「" + GARAGE_ACTIONS[action].label + "」指令已送出，等家裡執行…";
+    garageSetBtnsDisabled(false); // 可立刻再操作（例如馬上關），新操作會作廢舊等待
+    pollGarageStatus(opToken);
+    garageAutoSnapshot(action, snapToken);
+  } catch (e) {
+    if (opToken === garageOpToken) {
+      $("garageStatus").textContent = "⚠️ " + (e.message || "指令送出失敗") + "，請再試一次。";
+      garageSetBtnsDisabled(false);
+    }
+  }
+}
+$("garageBtn").onclick = openGarage;
+$("garageClose").onclick = closeGarage;
+$("garageOpenBtn").onclick = () => askGarage("open");
+$("garageHalfBtn").onclick = () => askGarage("half");
+$("garageCloseDoorBtn").onclick = () => askGarage("close");
+$("garageConfirmCancel").onclick = () => {
+  garagePendingAction = null;
+  $("garageConfirmSheet").classList.add("hidden");
+};
+$("garageConfirmOk").onclick = doGarage;
+$("garageSnapBtn").onclick = () => {
+  if (!canSeeAlerts()) return;
+  requestGarageSnapshot(++garageSnapToken);
+};
 $("manualBtn").onclick = () => { $("manual").classList.remove("hidden"); $("menuPanel").classList.add("hidden"); };
 $("manualClose").onclick = () => $("manual").classList.add("hidden");
 $("manual").addEventListener("click", (e) => { if (e.target === $("manual")) $("manual").classList.add("hidden"); });
@@ -7554,11 +7848,14 @@ function enterChat(data) {
   $("usageBtn").classList.toggle("hidden", name !== "爸爸"); // v31 用量僅爸爸
   $("manualUsage").classList.toggle("hidden", name !== "爸爸");
   $("alertBtn").classList.toggle("hidden", !canSeeAlerts());
+  $("garageBtn").classList.toggle("hidden", !canSeeAlerts()); // v34 車庫爸媽限定
+  $("hubMenu").classList.toggle("hasGarage", canSeeAlerts());
   $("notifyBtn").classList.toggle("hidden", name !== "爸爸");
   updateTangyuanEntry(); // v23 湯圓入口僅爸爸+電腦寬>640
   if (name !== "爸爸" || !isTangyuanDesktop()) switchRoom("family");
   loadCalendar();
   $("manualAlert").classList.toggle("hidden", !canSeeAlerts());
+  $("manualGarage").classList.toggle("hidden", !canSeeAlerts());
   $("manualNotify").classList.toggle("hidden", name !== "爸爸");
   $("manualTangyuan").classList.toggle("hidden", name !== "爸爸" || !isTangyuanDesktop());
   if (pendingAlertView && canSeeAlerts()) { pendingAlertView = false; openAlerts(); }
