@@ -1155,6 +1155,111 @@
   .calChip.spanStart { margin: 0 -5px 0 0; }
   .calChip.spanEnd { margin: 0 0 0 -5px; }
   .calChip.spanStart.spanEnd { margin: 0; }
+
+  /* ---------- v31 ---------- */
+  /* 1 頂欄四格選單：2x2 小格、圖示為主、少空白，手機不擠 */
+  #hubMenu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    width: min(216px, calc(100vw - 16px)); padding: 8px; border-radius: 18px; }
+  #hubMenu button { flex-direction: column; justify-content: center; gap: 3px;
+    padding: 10px 4px 8px; font-size: 13px; font-weight: 700; line-height: 1.2;
+    background: var(--peach); border-radius: 14px; text-align: center; }
+  #hubMenu button + button { border-top: none; }
+  #hubMenu button:active { background: var(--line); transform: scale(.97); }
+  #hubMenu button .ic { width: 27px; height: 27px; color: var(--accent-dark); }
+  #hubMenu button span { letter-spacing: .14em; text-indent: .14em; }
+  /* 2 用量（僅爸爸）：圖示卡片格 */
+  #usageSheet .sheet { max-height: 92dvh; }
+  .usageGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .usageCard { background: var(--peach); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 12px 10px; min-width: 0; }
+  .usageCard .uHead { display: flex; align-items: center; gap: 6px; color: var(--accent-dark);
+    font-size: 13px; font-weight: 700; letter-spacing: .06em; }
+  .usageCard .uHead svg { width: 19px; height: 19px; flex: none; }
+  .usageCard .uVal { font-size: 21px; font-weight: 800; line-height: 1.35; margin-top: 2px;
+    overflow-wrap: anywhere; }
+  .usageCard .uSub { font-size: 12.5px; color: var(--muted); line-height: 1.55; overflow-wrap: anywhere; }
+  .usageBar { height: 8px; border-radius: 999px; background: var(--card); overflow: hidden;
+    margin: 7px 0 2px; border: 1px solid var(--line); }
+  .usageBarFill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--accent-dark)); }
+  .usageBarFill.warn { background: linear-gradient(90deg, #e0a100, #d96c00); }
+  .usageRows { margin: 6px 0 2px; }
+  .usageRow { display: flex; justify-content: space-between; gap: 12px; padding: 7px 2px;
+    border-top: 1px solid var(--line); font-size: 14px; }
+  .usageRow .uK { color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
+  .usageRow .uV { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+  .usageNote { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  @media (max-width: 360px) { .usageGrid { grid-template-columns: 1fr; } }
+  /* 2b 集點兌換禮物+兌換紀錄 */
+  #pointsGiftSheet { z-index: 62; }
+  #pointsGiftSheet .sheet { border-radius: 20px 20px 0 0; }
+  .pointsGiftLabel { display: block; font-size: 15px; font-weight: 700; margin: 10px 0 6px; }
+  #pointsGiftInput { width: 100%; box-sizing: border-box; font-size: 17px; padding: 13px 14px;
+    border: 2px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--ink); }
+  #pointsGiftInput:focus { border-color: #e0a100; outline: none; }
+  #pointsGiftInput.err { border-color: #d64545; }
+  .pointsGiftBtns { display: flex; gap: 8px; margin-top: 14px; }
+  .pointsGiftBtns button { flex: 1; padding: 14px 8px; font-size: 17px; border-radius: 14px; }
+  #pointsGiftCancel { background: var(--peach); color: var(--accent-dark); }
+  #pointsGiftOk { background: #e0a100; color: #fff; }
+  .pointsHistoryTitle { font-size: 17px; font-weight: 800; letter-spacing: .06em; margin: 18px 2px 4px; }
+  .pointsHistoryItem { display: flex; align-items: center; gap: 10px; padding: 10px 4px;
+    border-top: 1px solid var(--line); }
+  .pointsHistoryItem .hGift { flex: 1; min-width: 0; font-size: 16px; font-weight: 700;
+    overflow-wrap: anywhere; }
+  .pointsHistoryItem .hKid { flex: none; font-size: 13px; font-weight: 700; padding: 3px 10px;
+    border-radius: 999px; background: var(--peach); color: var(--accent-dark); }
+  .pointsHistoryItem .hDate { flex: none; font-size: 13px; color: var(--muted); }
+  /* 3 集點卡三佈景強化：漸層+圖案+緞帶+標籤，星星特效/音效不變 */
+  .pointsCard { position: relative; border-width: 3px; border-radius: 24px;
+    padding: 20px 16px 16px; box-shadow: 0 8px 22px rgba(55,51,44,.14); overflow: hidden; }
+  .pointsCard > * { position: relative; z-index: 1; }
+  .pointsCard::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; z-index: 0; }
+  .pointsCard::after { position: absolute; right: 8px; top: 14px; font-size: 46px; line-height: 1;
+    opacity: .16; z-index: 0; pointer-events: none; }
+  .pointsCard.theme-melody { border-color: #e7548c;
+    background: radial-gradient(circle at 90% 8%, rgba(255,183,213,.75) 0 40px, transparent 41px),
+      radial-gradient(circle at 6% 92%, rgba(255,214,231,.8) 0 30px, transparent 31px),
+      repeating-radial-gradient(circle at 18px 18px, rgba(244,154,193,.20) 0 3px, transparent 3px 34px),
+      linear-gradient(160deg, #ffd9e8, #fff0f6 48%, #fffafd); }
+  .pointsCard.theme-melody::before { background: repeating-linear-gradient(90deg, #e7548c 0 18px, #f49ac1 18px 36px, #ffd6e7 36px 54px); }
+  .pointsCard.theme-melody::after { content: "🎀"; }
+  .pointsCard.theme-kuromi { border-color: #a855f7;
+    background: radial-gradient(circle at 90% 8%, rgba(255,122,217,.45) 0 38px, transparent 39px),
+      radial-gradient(circle at 6% 92%, rgba(200,107,255,.42) 0 28px, transparent 29px),
+      repeating-radial-gradient(circle at 18px 18px, rgba(233,213,255,.22) 0 2px, transparent 2px 30px),
+      linear-gradient(160deg, #4c2a85, #2a1650 55%, #170b2a); color: #f6eaff; }
+  .pointsCard.theme-kuromi::before { background: repeating-linear-gradient(90deg, #7c3aed 0 18px, #c86bff 18px 36px, #ff7ad9 36px 54px); }
+  .pointsCard.theme-kuromi::after { content: "🌙"; }
+  .pointsCard.theme-dino { border-color: #4c9a3f;
+    background: radial-gradient(circle at 90% 8%, rgba(158,214,126,.65) 0 40px, transparent 41px),
+      radial-gradient(circle at 6% 92%, rgba(191,232,168,.75) 0 30px, transparent 31px),
+      repeating-radial-gradient(circle at 18px 18px, rgba(122,199,79,.20) 0 3px, transparent 3px 34px),
+      linear-gradient(160deg, #d8f0c2, #eef7e6 48%, #fbfff7); }
+  .pointsCard.theme-dino::before { background: repeating-linear-gradient(90deg, #35702a 0 18px, #7ac74f 18px 36px, #cdeedd 36px 54px); }
+  .pointsCard.theme-dino::after { content: "🦕"; }
+  html[data-theme="dark"] .pointsCard.theme-melody {
+    background: radial-gradient(circle at 90% 8%, rgba(240,120,168,.35) 0 40px, transparent 41px),
+      linear-gradient(160deg, #4a2438, #2b1620 60%); color: #fbe7ef; }
+  html[data-theme="dark"] .pointsCard.theme-dino {
+    background: radial-gradient(circle at 90% 8%, rgba(111,191,87,.32) 0 40px, transparent 41px),
+      linear-gradient(160deg, #2c4a22, #16240f 60%); color: #eaf6df; }
+  .pointsIcon { width: 62px; height: 62px; border: 3px solid #fff; }
+  .theme-melody .pointsIcon { background: #ffd6e7; box-shadow: 0 4px 12px rgba(231,84,140,.35); }
+  .theme-kuromi .pointsIcon { background: #4c2a85; box-shadow: 0 4px 12px rgba(168,85,247,.5); }
+  .theme-dino .pointsIcon { background: #dff0d2; box-shadow: 0 4px 12px rgba(76,154,63,.35); }
+  .theme-melody .pointsName { color: #b83a6e; } .theme-kuromi .pointsName { color: #ffd6f2; }
+  .theme-dino .pointsName { color: #2f6624; }
+  html[data-theme="dark"] .theme-melody .pointsName { color: #ffa4c6; }
+  html[data-theme="dark"] .theme-dino .pointsName { color: #a5dd8f; }
+  .pointsThemeTag { padding: 3px 11px; font-size: 13.5px; border: 1.5px solid currentColor; }
+  .theme-melody .pointsThemeTag::before { content: "🎀 "; }
+  .theme-kuromi .pointsThemeTag::before { content: "🌙 "; }
+  .theme-dino .pointsThemeTag::before { content: "🦕 "; }
+  .pointsStars { background: rgba(255,255,255,.45); border-radius: 16px; padding: 8px 6px 4px; }
+  .theme-kuromi .pointsStars { background: rgba(23,11,42,.45); }
+  html[data-theme="dark"] .pointsStars { background: rgba(0,0,0,.22); }
+  .pointsBar { height: 16px; border-width: 1.5px; }
+  .pointsBtns button { border-radius: 14px; box-shadow: 0 4px 12px rgba(55,51,44,.18); }
 </style>
 </head>
 <body>
@@ -1237,9 +1342,10 @@
     <button id="fontBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6M12 4.5V20M9.5 20h5"/></svg><span>字體大小：標準</span></button>
     <button id="albumBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg><span>精選相簿</span></button>
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
+    <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v30</div>
+    <div class="versionTag">佳話 v31</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1360,7 +1466,7 @@
       <details>
         <summary>🎮 遊戲（井字／猜拳／記憶／尋找人物）</summary>
         <div class="body">
-          頂欄四格選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局（不在線的家人反白不能選），不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
+          頂欄四格選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局（反白的家人不能選），不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
         </div>
       </details>
       <details>
@@ -1385,7 +1491,7 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換」歸零開始新的一輪。小孩只能看，不能給星。頂欄右上四格圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          爸爸媽媽按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。三張卡各有佈景：子彤美樂蒂粉🎀、筠棋庫洛米紫🌙、銘晨恐龍綠🦕。頂欄右上四格小圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1465,6 +1571,12 @@
           專屬網址和密鑰不要給別人，知道的人就能假傳通知進來。
         </div>
       </details>
+      <details id="manualUsage" class="hidden">
+        <summary>📊 用量（僅爸爸）</summary>
+        <div class="body">
+          點左上頭像開選單，按「用量」看 Cloud 使用量：請求次數、容量、流量與免費額度剩餘，圖示卡片顯示，用量接近上限進度條會變橘色。家人看不到這個項目。
+        </div>
+      </details>
       <div class="groupTitle">系統</div>
       <details>
         <summary>🔔 通知與登入</summary>
@@ -1496,7 +1608,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v30</div>
+      <div class="versionTag">佳話 v31</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1661,7 +1773,29 @@
       <h2 id="pointsTitle">集點卡</h2>
       <p class="hint" id="pointsHint">集滿 10 顆星星就可以兌換獎勵，點星星會唸鼓勵的話喔！</p>
       <div id="pointsList"><p class="hint">載入中…</p></div>
+      <div class="pointsHistoryTitle">🎁 兌換紀錄</div>
+      <div id="pointsHistoryList"><p class="hint">載入中…</p></div>
       <button id="pointsClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="pointsGiftSheet" class="sheetOverlay hidden" role="dialog" aria-modal="true" aria-label="填禮物名稱">
+    <div class="sheet">
+      <h2>🎁 兌換獎勵</h2>
+      <p class="hint" id="pointsGiftHint">填上這次換到的禮物，星星會歸零，開始新的一輪。</p>
+      <label class="pointsGiftLabel" for="pointsGiftInput">禮物名稱</label>
+      <input id="pointsGiftInput" type="text" maxlength="40" placeholder="例如：冰淇淋、貼紙書、小玩具" autocomplete="off" enterkeyhint="done">
+      <div class="pointsGiftBtns">
+        <button id="pointsGiftCancel" type="button">取消</button>
+        <button id="pointsGiftOk" type="button">確定兌換</button>
+      </div>
+    </div>
+  </div>
+  <div id="usageSheet" class="sheetOverlay hidden" role="dialog" aria-label="用量">
+    <div class="sheet">
+      <h2>📊 用量</h2>
+      <p class="hint">Cloud 使用量與免費額度（僅爸爸可見）。</p>
+      <div id="usageBody"><p class="hint">載入中…</p></div>
+      <button id="usageClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
   <div id="alertSheet" class="sheetOverlay hidden" role="dialog" aria-label="家裡警報">
@@ -1831,10 +1965,11 @@ function closeTopOverlay() {
   if (vis("pinPop")) { $("pinPop").classList.add("hidden"); return true; }
   if (vis("calPop")) { $("calPop").classList.add("hidden"); return true; }
   if (vis("photoViewer")) { closePhotoViewer(); return true; }
+  if (vis("pointsGiftSheet")) { $("pointsGiftSheet").classList.add("hidden"); return true; }
   if (vis("incomingCall")) return true; // 來電中返回不掛斷也不離開，先擋下
   if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
   const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
-    ["spectateSheet","spectateClose"],["findSheet","findClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],
+    ["spectateSheet","spectateClose"],["findSheet","findClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],
     ["callSheet","callSheetClose"],["manual","manualClose"]];
   for (const [sheetId, closeId] of sheets) {
     if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
@@ -1851,7 +1986,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox"]
+    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -1868,7 +2003,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","gameSheet","alertSheet","memberSheet","notifySheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap"];
+    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -1913,7 +2048,7 @@ function addSwipeClose(el, dir, closeFn, scrollEl) {
 (function initSwipeClose() {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
     spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
-    callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose" };
+    callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = document.querySelector("#" + sheetId + " .sheet");
     // v22 待辦整個選單捲動：選單滑到頂才觸發下滑收摺
@@ -5181,7 +5316,7 @@ document.addEventListener("pointerdown", (e) => {
   let closed = false;
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
     spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose",
-    callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel", notifySheet: "notifyClose" };
+    callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel", notifySheet: "notifyClose", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
     if (sheet && !sheet.classList.contains("hidden") && t === sheet) { $(closeId).click(); closed = true; break; }
@@ -5219,7 +5354,7 @@ document.addEventListener("pointerdown", (e) => {
 document.addEventListener("click", (e) => {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
     spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", memberSheet: "memberClose", callSheet: "callSheetClose",
-    photoChoiceSheet: "photoChoiceCancel" };
+    photoChoiceSheet: "photoChoiceCancel", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
     if (sheet && !sheet.classList.contains("hidden") && e.target === sheet) { $(closeId).click(); return; }
@@ -5702,7 +5837,7 @@ function openGameMenu() {
   for (const n of others) {
     const b = document.createElement("button");
     const on = isOnline(n);
-    b.textContent = n + (on ? "" : "（不在線）");
+    b.textContent = n; // v31 離線只反白（disabled+灰階），不加文字
     b.className = n === gameOppPick ? "sel" : "";
     b.disabled = !on;
     if (!on) { b.style.opacity = ".38"; b.style.filter = "grayscale(1)"; }
@@ -6483,10 +6618,7 @@ function renderPoints(cards, animateKid) {
         redeem.type = "button"; redeem.className = "pointsRedeem";
         rubyText(redeem, "兌換獎勵");
         redeem.setAttribute("aria-label", "幫" + c.kid + "兌換獎勵");
-        redeem.onclick = () => {
-          if (confirm("確定幫" + c.kid + "兌換獎勵嗎？星星會歸零，開始新的一輪。"))
-            postPoints("redeem", c.kid, redeem);
-        };
+        redeem.onclick = () => openPointsGift(c.kid, redeem);
         btns.appendChild(redeem);
       } else {
         const give = document.createElement("button");
@@ -6508,6 +6640,97 @@ function renderPoints(cards, animateKid) {
     list.appendChild(card);
   }
 }
+// v31 兌換禮物+紀錄：後端格式防禦性支援 GET /points/history 或 GET /points 回傳含 history（records/redeems 等別名亦可）
+function extractPointsHistory(d) {
+  if (!d) return null;
+  if (Array.isArray(d)) return d;
+  for (const k of ["history", "records", "redeems", "redemptions", "items"])
+    if (Array.isArray(d[k])) return d[k];
+  if (d.data && typeof d.data === "object") return extractPointsHistory(d.data);
+  return null;
+}
+function pointsHistoryTs(v) {
+  if (v == null || v === "") return null;
+  const n = Number(v);
+  if (Number.isFinite(n) && n > 0) return n < 1e11 ? n * 1000 : n;
+  const t = Date.parse(v);
+  return Number.isFinite(t) ? t : null;
+}
+function normalizePointsHistory(list) {
+  return (Array.isArray(list) ? list : []).map((h) => {
+    if (!h || typeof h !== "object") return null;
+    return {
+      kid: String(h.kid ?? h.name ?? h.child ?? h.member ?? "").trim(),
+      gift: String(h.gift ?? h.gift_name ?? h.giftName ?? h.reward ?? h.prize ?? h.item ?? h.title ?? "").trim(),
+      ts: pointsHistoryTs(h.ts ?? h.timestamp ?? h.created_at ?? h.createdAt ?? h.redeemed_at ?? h.redeemedAt ?? h.date ?? h.time),
+    };
+  }).filter((h) => h && (h.gift || h.kid))
+    .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+function renderPointsHistory(list) {
+  const box = $("pointsHistoryList");
+  if (!box) return;
+  const rows = normalizePointsHistory(list);
+  box.textContent = "";
+  if (!rows.length) {
+    const p = document.createElement("p"); p.className = "hint";
+    p.textContent = "還沒有兌換紀錄，集滿兌換後會出現在這裡。";
+    box.appendChild(p); return;
+  }
+  for (const h of rows) {
+    const row = document.createElement("div"); row.className = "pointsHistoryItem";
+    const gift = document.createElement("div"); gift.className = "hGift";
+    gift.textContent = "🎁 " + (h.gift || "獎勵");
+    row.appendChild(gift);
+    if (h.kid) { const k = document.createElement("span"); k.className = "hKid"; k.textContent = h.kid; row.appendChild(k); }
+    const date = document.createElement("span"); date.className = "hDate";
+    if (h.ts) { const d = new Date(h.ts);
+      date.textContent = d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); }
+    row.appendChild(date);
+    box.appendChild(row);
+  }
+}
+async function loadPointsHistory(optimistic) {
+  try {
+    const r = await fetch(api + "/points/history", { headers: authHeaders() });
+    const d = r.ok ? await r.json().catch(() => null) : null;
+    const hist = extractPointsHistory(d);
+    if (hist && hist.length) { renderPointsHistory(hist); return; }
+    if (hist && !optimistic) { renderPointsHistory(hist); return; }
+    throw new Error("no-history");
+  } catch (e) {
+    // 後端尚未提供紀錄端點/無紀錄：兌換剛完成先顯示本次禮物，否則顯示空狀態，不跳錯誤
+    if (optimistic) renderPointsHistory([optimistic]);
+    else renderPointsHistory([]);
+  }
+}
+let pointsGiftPending = null;
+function openPointsGift(kid, btn) {
+  pointsGiftPending = { kid, btn };
+  $("pointsGiftHint").textContent = "幫" + kid + "兌換：填上這次換到的禮物，星星會歸零，開始新的一輪。";
+  const input = $("pointsGiftInput");
+  input.value = ""; input.classList.remove("err");
+  $("pointsGiftSheet").classList.remove("hidden");
+  setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+}
+function closePointsGift() {
+  $("pointsGiftSheet").classList.add("hidden");
+  pointsGiftPending = null;
+}
+$("pointsGiftCancel").onclick = closePointsGift;
+$("pointsGiftSheet").addEventListener("click", (e) => { if (e.target === $("pointsGiftSheet")) closePointsGift(); });
+$("pointsGiftInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); $("pointsGiftOk").click(); }
+});
+$("pointsGiftOk").onclick = () => {
+  if (!pointsGiftPending) return closePointsGift();
+  const input = $("pointsGiftInput");
+  const gift = input.value.trim().slice(0, 40);
+  if (!gift) { input.classList.add("err"); input.focus(); return; }
+  const { kid, btn } = pointsGiftPending;
+  closePointsGift();
+  postPoints("redeem", kid, btn, gift);
+};
 async function loadPoints() {
   const list = $("pointsList");
   list.innerHTML = '<p class="hint">載入中…</p>';
@@ -6516,6 +6739,8 @@ async function loadPoints() {
     const d = r.ok ? await r.json().catch(() => null) : null;
     if (!d || !Array.isArray(d.cards)) throw new Error("bad");
     renderPoints(d.cards);
+    const hist = extractPointsHistory(d);
+    if (hist) renderPointsHistory(hist); else loadPointsHistory();
   } catch (e) {
     list.textContent = "";
     const p = document.createElement("p"); p.className = "hint";
@@ -6525,6 +6750,7 @@ async function loadPoints() {
     retry.style.cssText = "width:100%;margin-top:8px";
     retry.onclick = loadPoints;
     list.append(p, retry);
+    renderPointsHistory([]);
   }
 }
 async function pointsVerify() { // v24 先指紋，不行才密碼
@@ -6548,19 +6774,25 @@ async function pointsVerify() { // v24 先指紋，不行才密碼
   if (!pw) return null;
   return { type: "password", password: pw };
 }
-async function postPoints(action, kid, btn) {
+async function postPoints(action, kid, btn, gift) {
   const verify = await pointsVerify();
   if (!verify) return;
   btn.disabled = true;
   try {
     const r = await fetch(api + "/points/" + action, { method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth(), kid, verify }) });
+      body: JSON.stringify({ ...bodyAuth(), kid, verify, ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "失敗");
     if (Array.isArray(d.cards)) renderPoints(d.cards, action === "give" ? kid : null); else await loadPoints();
+    if (action === "redeem") {
+      const hist = extractPointsHistory(d);
+      if (hist) renderPointsHistory(hist);
+      else if (!Array.isArray(d.cards)) { /* loadPoints 已處理紀錄 */ }
+      else loadPointsHistory({ kid, gift: gift || "", ts: Date.now() });
+    }
     if (action === "give") starSound();
-    speakText(action === "give" ? kid + "得到一顆星星，好棒！" : action === "ungive" ? "取消一顆星星" : kid + "兌換獎勵成功，新的開始，加油！");
+    speakText(action === "give" ? kid + "得到一顆星星，好棒！" : action === "ungive" ? "取消一顆星星" : kid + "兌換" + (gift ? "「" + gift + "」" : "獎勵") + "成功，新的開始，加油！");
     if (action === "redeem") playFx("fireworks");
   } catch (e) {
     alert("集點卡操作失敗：" + (e.message || "檢查網路再試"));
@@ -6576,6 +6808,203 @@ $("pointsBtn").onclick = () => {
   loadPoints();
 };
 $("pointsClose").onclick = () => $("pointsSheet").classList.add("hidden");
+// ---------- v31 用量（僅爸爸，GET /usage；後端格式防禦性顯示）----------
+const USAGE_ICONS = {
+  count: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg>',
+  storage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13"/><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8"/></svg>',
+  traffic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c3-6 6-9 8-9s5 3 8 9"/><path d="M12 8V4M9.5 6 12 3.5 14.5 6"/></svg>',
+  free: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5.5 12v8h13v-8M12 8v12M12 8a3 3 0 1 1 3-3c0 2-3 3-3 3Zm0 0a3 3 0 1 0-3-3c0 2 3 3 3 3Z"/></svg>',
+  gauge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4.5-5"/><path d="M3.5 19.5h17"/></svg>',
+};
+function usageNum(v) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+function usageFmtCount(v) {
+  const n = usageNum(v); if (n === null) return String(v);
+  if (Math.abs(n) >= 1e8) return (n / 1e8).toFixed(2).replace(/\.?0+$/, "") + " 億";
+  if (Math.abs(n) >= 1e4) return (n / 1e4).toFixed(1).replace(/\.0$/, "") + " 萬";
+  return n.toLocaleString("zh-TW");
+}
+function usageFmtBytes(v) {
+  const n = usageNum(v); if (n === null) return String(v);
+  const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0, x = n;
+  while (Math.abs(x) >= 1024 && i < u.length - 1) { x /= 1024; i++; }
+  return (i === 0 ? String(Math.round(x)) : x.toFixed(x >= 100 ? 0 : 1).replace(/\.0$/, "")) + " " + u[i];
+}
+function usageFmt(v, kind, unit) {
+  if (kind === "bytes") return usageFmtBytes(v);
+  if (kind === "count") return usageFmtCount(v) + (unit ? " " + unit : "");
+  if (kind === "percent") { const n = usageNum(v); return n === null ? String(v) : (n <= 1 ? Math.round(n * 100) : Math.round(n)) + "%"; }
+  return String(v) + (unit ? " " + unit : "");
+}
+// 已知指標：label/icon/格式 + 值/上限/剩餘的可能欄位名（後端格式未定，全部防禦性比對）
+const USAGE_METRICS = [
+  { label: "請求次數", icon: "count", kind: "count", unit: "次",
+    keys: ["requests", "requestCount", "workersRequests", "workerRequests", "totalRequests", "invocations", "calls"],
+    limitKeys: ["requestsLimit", "requestLimit", "workersRequestsLimit", "freeRequests"],
+    remainKeys: ["requestsRemaining", "requestRemaining", "remainingRequests"] },
+  { label: "讀取次數", icon: "count", kind: "count", unit: "次",
+    keys: ["reads", "readCount", "kvReads", "d1Reads", "rowsRead"],
+    limitKeys: ["readsLimit", "readLimit", "kvReadsLimit"], remainKeys: ["readsRemaining", "remainingReads"] },
+  { label: "寫入次數", icon: "count", kind: "count", unit: "次",
+    keys: ["writes", "writeCount", "kvWrites", "d1Writes", "rowsWritten"],
+    limitKeys: ["writesLimit", "writeLimit", "kvWritesLimit"], remainKeys: ["writesRemaining", "remainingWrites"] },
+  { label: "容量", icon: "storage", kind: "bytes",
+    keys: ["storageBytes", "storage", "usedBytes", "sizeBytes", "kvStorageBytes", "d1StorageBytes", "totalBytes"],
+    limitKeys: ["storageLimitBytes", "storageLimit", "limitBytes", "freeStorageBytes"],
+    remainKeys: ["storageRemainingBytes", "storageRemaining", "remainingBytes"] },
+  { label: "流量", icon: "traffic", kind: "bytes",
+    keys: ["bandwidthBytes", "bandwidth", "trafficBytes", "traffic", "egressBytes", "transferBytes"],
+    limitKeys: ["bandwidthLimitBytes", "bandwidthLimit", "trafficLimitBytes", "trafficLimit"],
+    remainKeys: ["bandwidthRemainingBytes", "bandwidthRemaining", "trafficRemaining"] },
+  { label: "免費剩餘", icon: "free", kind: "text",
+    keys: ["freeRemaining", "freeQuotaRemaining", "quotaRemaining", "remaining"],
+    limitKeys: [], remainKeys: [] },
+];
+function usagePick(obj, keys) {
+  if (!obj || typeof obj !== "object") return undefined;
+  for (const k of keys) if (obj[k] !== undefined && obj[k] !== null && obj[k] !== "") return obj[k];
+  return undefined;
+}
+function usageCard(label, icon, valueText, subText, ratio) {
+  const card = document.createElement("div"); card.className = "usageCard";
+  const head = document.createElement("div"); head.className = "uHead";
+  head.innerHTML = USAGE_ICONS[icon] || USAGE_ICONS.gauge;
+  const lt = document.createElement("span"); lt.textContent = label; head.appendChild(lt);
+  const val = document.createElement("div"); val.className = "uVal"; val.textContent = valueText;
+  card.append(head, val);
+  if (ratio !== null && ratio !== undefined && Number.isFinite(ratio)) {
+    const bar = document.createElement("div"); bar.className = "usageBar";
+    const fill = document.createElement("div");
+    fill.className = "usageBarFill" + (ratio >= 0.8 ? " warn" : "");
+    fill.style.width = Math.max(0, Math.min(100, Math.round(ratio * 100))) + "%";
+    bar.appendChild(fill); card.appendChild(bar);
+  }
+  if (subText) { const sub = document.createElement("div"); sub.className = "uSub"; sub.textContent = subText; card.appendChild(sub); }
+  return card;
+}
+// 把一包物件（可能是頂層或某服務子物件）掃成卡片；usedKeys 記錄已顯示欄位避免重複列
+function usageScanObject(obj, prefix, cards, usedKeys) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
+  for (const m of USAGE_METRICS) {
+    const v = usagePick(obj, m.keys);
+    if (v === undefined || typeof v === "object") continue;
+    const limit = usagePick(obj, m.limitKeys);
+    const remain = usagePick(obj, m.remainKeys);
+    m.keys.concat(m.limitKeys, m.remainKeys).forEach((k) => usedKeys.add((prefix || "") + k));
+    const vn = usageNum(v), ln = usageNum(limit);
+    let sub = "";
+    if (remain !== undefined) sub = "免費剩餘 " + usageFmt(remain, m.kind === "text" ? "count" : m.kind, m.unit);
+    else if (vn !== null && ln !== null && ln > 0)
+      sub = "上限 " + usageFmt(limit, m.kind, m.unit) + "・免費剩餘 " + usageFmt(Math.max(0, ln - vn), m.kind, m.unit);
+    else if (limit !== undefined) sub = "上限 " + usageFmt(limit, m.kind, m.unit);
+    const ratio = (vn !== null && ln !== null && ln > 0) ? vn / ln : null;
+    cards.push(usageCard((prefix ? prefix + " " : "") + m.label, m.icon,
+      usageFmt(v, m.kind, m.unit), sub, ratio));
+  }
+}
+function renderUsage(d) {
+  const body = $("usageBody"); body.textContent = "";
+  const root = (d && typeof d === "object" && (d.usage || d.data)) || d || {};
+  const cards = [], usedKeys = new Set(), rows = [];
+  // 陣列型：{items|metrics|services:[{label/name, used/value, limit, remaining, unit}]}
+  const arr = [root.items, root.metrics, root.services, Array.isArray(root) ? root : null]
+    .find((a) => Array.isArray(a) && a.length);
+  if (arr) {
+    for (const it of arr.slice(0, 24)) {
+      if (!it || typeof it !== "object") continue;
+      const label = String(it.label || it.name || it.title || it.key || "用量");
+      const v = usagePick(it, ["used", "value", "usage", "count", "amount", "current"]);
+      const limit = usagePick(it, ["limit", "quota", "freeLimit", "max", "total"]);
+      const remain = usagePick(it, ["remaining", "freeRemaining", "left"]);
+      const unit = String(it.unit || "");
+      const isBytes = /byte|storage|bandwidth|traffic|容量|流量/i.test(label + unit);
+      const kind = isBytes ? "bytes" : "count";
+      const vn = usageNum(v), ln = usageNum(limit);
+      let sub = "";
+      if (remain !== undefined) sub = "免費剩餘 " + usageFmt(remain, kind, isBytes ? "" : unit);
+      else if (vn !== null && ln !== null && ln > 0)
+        sub = "上限 " + usageFmt(limit, kind, isBytes ? "" : unit) + "・免費剩餘 " + usageFmt(Math.max(0, ln - vn), kind, isBytes ? "" : unit);
+      const icon = /容量|storage|kv|d1|r2/i.test(label) ? "storage"
+        : /流量|bandwidth|traffic/i.test(label) ? "traffic"
+        : /剩餘|free/i.test(label) ? "free" : "count";
+      cards.push(usageCard(label, icon,
+        v === undefined ? "—" : usageFmt(v, kind, isBytes ? "" : unit), sub,
+        (vn !== null && ln !== null && ln > 0) ? vn / ln : null));
+    }
+  }
+  // 物件型：頂層已知欄位 + 各服務子物件（cloudflare/kv/d1/workers…）
+  usageScanObject(root, "", cards, usedKeys);
+  const sectionLabel = { cloudflare: "Cloudflare", workers: "Workers", worker: "Workers",
+    kv: "KV", d1: "D1", r2: "R2", pages: "Pages", durableObjects: "DO" };
+  for (const [k, v] of Object.entries(root)) {
+    if (!v || typeof v !== "object" || Array.isArray(v)) continue;
+    const before = cards.length;
+    usageScanObject(v, sectionLabel[k] || k, cards, usedKeys);
+    if (cards.length === before) { // 子物件沒有已知欄位：把裡面的數字欄位原樣列出
+      for (const [kk, vv] of Object.entries(v).slice(0, 12)) {
+        if (vv === null || typeof vv === "object" || typeof vv === "boolean") continue;
+        rows.push([(sectionLabel[k] || k) + "・" + kk, String(vv)]);
+      }
+    }
+  }
+  // 其餘未被卡片用掉的純量欄位原樣列出（不漏後端回傳資訊）
+  const skip = new Set(["ok", "error", "success"]);
+  for (const [k, v] of Object.entries(root)) {
+    if (skip.has(k) || usedKeys.has(k) || v === null || typeof v === "object" || typeof v === "boolean") continue;
+    if (/updated|time|date|period|reset/i.test(k)) rows.unshift([k, String(v)]);
+    else rows.push([k, String(v)]);
+  }
+  if (cards.length) {
+    const grid = document.createElement("div"); grid.className = "usageGrid";
+    cards.slice(0, 24).forEach((c) => grid.appendChild(c));
+    body.appendChild(grid);
+  }
+  if (rows.length) {
+    const box = document.createElement("div"); box.className = "usageRows";
+    for (const [k, v] of rows.slice(0, 30)) {
+      const row = document.createElement("div"); row.className = "usageRow";
+      const kk = document.createElement("span"); kk.className = "uK"; kk.textContent = k;
+      const vv = document.createElement("span"); vv.className = "uV"; vv.textContent = v;
+      row.append(kk, vv); box.appendChild(row);
+    }
+    body.appendChild(box);
+  }
+  if (!cards.length && !rows.length) {
+    const p = document.createElement("p"); p.className = "hint";
+    p.textContent = "後端有回應，但沒有可顯示的用量欄位。";
+    body.appendChild(p);
+  }
+  const note = document.createElement("div"); note.className = "usageNote";
+  note.textContent = "數字以 Cloud 後台為準，這裡是方便快速看的摘要。";
+  body.appendChild(note);
+}
+async function loadUsage() {
+  const body = $("usageBody");
+  body.innerHTML = '<p class="hint">載入中…</p>';
+  try {
+    const r = await fetch(api + "/usage", { headers: authHeaders() });
+    const d = await r.json().catch(() => null);
+    if (!r.ok || !d) throw new Error((d && d.error) || ("HTTP " + r.status));
+    renderUsage(d);
+  } catch (e) {
+    body.textContent = "";
+    const p = document.createElement("p"); p.className = "hint";
+    p.textContent = "用量載入失敗（" + (e.message || "檢查網路") + "），稍後再試。";
+    const retry = document.createElement("button");
+    retry.type = "button"; retry.textContent = "重新載入";
+    retry.style.cssText = "width:100%;margin-top:8px";
+    retry.onclick = loadUsage;
+    body.append(p, retry);
+  }
+}
+$("usageBtn").onclick = () => {
+  if (name !== "爸爸") return; // 僅爸爸
+  $("menuPanel").classList.add("hidden");
+  $("hubMenu").classList.add("hidden");
+  $("usageSheet").classList.remove("hidden");
+  loadUsage();
+};
+$("usageClose").onclick = () => $("usageSheet").classList.add("hidden");
+
 
 // ---------- v15 湯圓房間（僅爸爸）----------
 let currentRoom = "family";
@@ -7066,6 +7495,8 @@ function enterChat(data) {
   refreshPins(); refreshFeaturedIds();
   refreshGames().catch(() => {}); refreshRps().catch(() => {}); refreshMemory().catch(() => {}); refreshFind().catch(() => {}); // 遊戲卡片提早定高，定位錨定才準
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
+  $("usageBtn").classList.toggle("hidden", name !== "爸爸"); // v31 用量僅爸爸
+  $("manualUsage").classList.toggle("hidden", name !== "爸爸");
   $("alertBtn").classList.toggle("hidden", !canSeeAlerts());
   $("notifyBtn").classList.toggle("hidden", name !== "爸爸");
   updateTangyuanEntry(); // v23 湯圓入口僅爸爸+電腦寬>640
