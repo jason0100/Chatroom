@@ -313,16 +313,28 @@
   }
   #menuPanel button + button { border-top: 1px solid var(--line); }
   #menuPanel button:active { background: var(--peach); }
-  /* 訊息選單：手機長按／點 ⋯／電腦右鍵，從底部彈出（v34） */
+  /* 訊息選單：手機長按訊息跳出懸浮小選單（表情一排＋圖示按鈕，貼在訊息旁），手機長按／點 ⋯／電腦右鍵，從底部彈出（v34） */
   #msgMenu {
-    position: fixed; inset: 0; z-index: 50; background: rgba(55, 51, 44, .35);
-    display: flex; align-items: flex-end; justify-content: center;
+    position: fixed; inset: 0; z-index: 50; background: rgba(55, 51, 44, .18);
   }
   #msgMenu .sheet {
-    width: min(100%, 640px); background: var(--card); border-top: 1px solid var(--line);
-    border-radius: 16px 16px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column;
+    position: fixed; width: min(92vw, 340px); background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 10px; box-shadow: 0 12px 36px rgba(55,51,44,.28);
+    display: flex; flex-direction: column; max-height: 70dvh; overflow-y: auto;
   }
+  #msgMenu .msgActions { display: flex; flex-wrap: wrap; gap: 6px; }
+  #msgMenu .msgActions button { flex: 1 1 68px; flex-direction: column; gap: 3px; justify-content: center;
+    font-size: 13px; padding: 9px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--peach); }
+  #msgMenu .msgActions button + button { border-top: 1px solid var(--line); }
+  #msgMenu, #msgMenu *, #messages, #messages * { -webkit-user-select: none !important; user-select: none !important; -webkit-touch-callout: none !important; }
+  .gearBtn { background: none; box-shadow: none; color: var(--muted); font-size: 20px; padding: 4px 8px; }
+  .sheetHead { display: flex; align-items: center; } .sheetHead h2 { flex: 1; }
+  .calIcon { display: inline-flex; flex-direction: column; align-items: center; width: 26px; flex: none;
+    border: 1.5px solid var(--accent); border-radius: 5px; overflow: hidden; background: var(--card); line-height: 1; }
+  .calIcon b { background: var(--accent); color: #fff; width: 100%; text-align: center; font-size: 8px; padding: 2px 0; }
+  .calIcon span { font-size: 14px; font-weight: 800; padding: 2px 0; color: var(--ink); }
+  .calIcon.today { border-color: #e07b24; } .calIcon.today b { background: #e07b24; }
+  .calIcon.overdue { border-color: #c0392b; } .calIcon.overdue b { background: #c0392b; } .calIcon.overdue span { color: #c0392b; }
   #msgMenu .preview {
     font-size: 13px; color: var(--muted); padding: 2px 4px 10px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -1408,11 +1420,11 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v35</div>
+    <div class="versionTag">佳話 v36</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
-  <div id="calBanner" class="hidden"><span>📅</span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
+  <div id="calBanner" class="hidden"><span class="calIcon today" id="calBannerIcon"><b id="calBannerMon"></b><span id="calBannerDay"></span></span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
   <div id="pinBar" class="hidden" aria-label="置頂訊息"></div>
   <div id="searchBar" class="hidden">
     <input id="searchInput" placeholder="搜尋" maxlength="100" autocomplete="off">
@@ -1458,7 +1470,7 @@
         <button type="button" data-react="😢" aria-label="用難過回覆">😢</button>
         <button type="button" data-react="🙏" aria-label="用拜託謝謝回覆">🙏</button>
       </div>
-      <button id="msgMenuReply"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 4.5 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 5.5 5.5v2.5"/></svg><span>回覆</span></button>
+      <div class="msgActions"><button id="msgMenuReply"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 4.5 10.5l5 5"/><path d="M4.5 10.5H14a5.5 5.5 0 0 1 5.5 5.5v2.5"/></svg><span>回覆</span></button>
       <button id="msgMenuSpeak"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/></svg><span>唸出來</span></button>
       <button id="msgMenuCopy"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>複製</span></button>
       <button id="msgMenuRecall" class="danger">收回</button>
@@ -1467,7 +1479,7 @@
       <button id="msgMenuDownload" class="hidden"><span>下載圖片</span></button>
       <button id="msgMenuShare" class="hidden"><span>分享</span></button>
       <button id="msgMenuDownloadAll" class="hidden"><span>下載全部</span></button>
-      <button id="msgMenuCancel">取消</button>
+      <button id="msgMenuCancel">取消</button></div>
     </div>
   </div>
   <div id="fxLayer" class="hidden"><canvas id="fxCanvas"></canvas></div>
@@ -1643,7 +1655,7 @@
       <details id="manualNotify" class="hidden">
         <summary>🔔 我的通知（僅爸爸，LINE／簡訊轉發）</summary>
         <div class="body">
-          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。推播時間可設定星期幾和起訖時間，預設週一至週五 08:00–18:00，時段外只存不推播。<br><br>
+          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙可設定推播星期幾和起訖時間，預設週一至週五 08:00–18:00，時段外只存不推播。<br><br>
           <b>手機設定一次（MacroDroid）</b><br>
           1. 新增巨集「LINE 轉佳話」：觸發選「通知已接收」→ 應用程式選 LINE。<br>
           2. 動作選「HTTP 請求」→ POST，網址貼湯圓給你的專屬網址（/notify?key=密鑰），內容類型選 JSON，內容填 {"source":"line","title":"[notification_title]","text":"[notification_text]"}（方括號是 MacroDroid 變數，用插入變數選）。<br>
@@ -1689,7 +1701,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v35</div>
+      <div class="versionTag">佳話 v36</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1966,9 +1978,9 @@
   </div>
   <div id="notifySheet" class="sheetOverlay hidden" role="dialog" aria-label="我的通知">
     <div class="sheet">
-      <h2>我的通知</h2>
+      <div class="sheetHead"><h2>我的通知</h2><button class="gearBtn" id="notifyGear" aria-label="推播時間設定">⚙</button></div>
       <p class="hint">手機收到的 LINE 通知與簡訊會轉到這裡，只有爸爸看得到，保留 7 天。</p>
-      <div class="notifySchedule">
+      <div class="notifySchedule hidden" id="notifySchedule">
         <h3>推播時間</h3>
         <label><input type="checkbox" id="notifyScheduleEnabled"> 只在設定時段推播</label>
         <div class="notifyDays" id="notifyDays">
@@ -3701,7 +3713,7 @@ function buildRow(m, grouped) {
     moreBtn.textContent = "⋯";
     moreBtn.title = "訊息選單";
     moreBtn.setAttribute("aria-label", "訊息選單");
-    moreBtn.onclick = (e) => { e.stopPropagation(); openMsgMenu(m); };
+    moreBtn.onclick = (e) => { e.stopPropagation(); openMsgMenu(m, moreBtn); };
     metaRow.appendChild(moreBtn);
   }
   row.appendChild(metaRow);
@@ -3944,7 +3956,7 @@ function buildRow(m, grouped) {
       suppressBubbleClickUntil = Date.now() + 900;
       if (window.getSelection) { try { window.getSelection().removeAllRanges(); } catch (e) { /* ignore */ } }
       if (navigator.vibrate) navigator.vibrate(15);
-      openMsgMenu(m);
+      openMsgMenu(m, body);
     };
     body.addEventListener("pointerdown", (e) => {
       if (e.pointerType && e.pointerType !== "touch" && e.pointerType !== "pen") return; // 滑鼠用右鍵
@@ -3963,7 +3975,7 @@ function buildRow(m, grouped) {
       e.preventDefault(); // 不跳系統選字/搜尋選單
       lpCancel();
       suppressBubbleClickUntil = Date.now() + 900;
-      openMsgMenu(m); // 電腦右鍵；手機長按若先觸發 contextmenu 也開同選單
+      openMsgMenu(m, body); // 電腦右鍵；手機長按若先觸發 contextmenu 也開同選單
     });
   }
   row.appendChild(body);
@@ -4024,7 +4036,7 @@ function linkPreviewCard(url) {
 // 訊息選單：手機長按／點 ⋯／電腦右鍵彈出（表情/回覆/唸出來/複製/收回/置頂）
 let menuMsg = null;
 let suppressBubbleClickUntil = 0;
-function openMsgMenu(m) {
+function openMsgMenu(m, anchor) {
   menuMsg = m;
   $("msgMenuPreview").textContent = m.name + "：" + msgPreview(m);
   $("msgMenuCopy").classList.toggle("hidden", !copyTextOf(m));
@@ -4041,9 +4053,25 @@ function openMsgMenu(m) {
   $("msgMenuShare").classList.toggle("hidden", !pids.length);
   $("msgMenuDownloadAll").classList.toggle("hidden", pids.length <= 1);
   if (pids.length > 1) $("msgMenuDownloadAll").querySelector("span").textContent = "下載全部";
+  if (window.getSelection) { try { window.getSelection().removeAllRanges(); } catch (e) {} }
   $("msgMenu").classList.remove("hidden");
+  const sheet = document.querySelector("#msgMenu .sheet");
+  const r = anchor && anchor.getBoundingClientRect ? anchor.getBoundingClientRect() : null;
+  const w = Math.min(innerWidth * .92, 340);
+  let x = r ? Math.min(Math.max(8, r.left), innerWidth - w - 8) : (innerWidth - w) / 2;
+  sheet.style.left = x + "px";
+  const h = sheet.offsetHeight;
+  let y = r ? r.bottom + 6 : innerHeight / 3;
+  if (y + h > innerHeight - 8) y = Math.max(8, (r ? r.top : innerHeight / 2) - h - 6);
+  sheet.style.top = y + "px";
 }
 function closeMsgMenu() { menuMsg = null; $("msgMenu").classList.add("hidden"); }
+document.addEventListener("selectstart", (e) => {
+  if (e.target.closest("#messages, #msgMenu, #tangyuanMsgs")) e.preventDefault();
+});
+document.addEventListener("contextmenu", (e) => {
+  if (e.target.closest("#msgMenu")) e.preventDefault();
+});
 $("msgMenu").addEventListener("click", (e) => { if (e.target === $("msgMenu")) closeMsgMenu(); });
 $("msgMenuCancel").onclick = closeMsgMenu;
 $("msgMenuReply").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) startReply(m); };
@@ -6118,6 +6146,10 @@ function renderCalBanner() {
   if (todays.length) parts.push("今天：" + todays.map((e) => calTimeLabel(e) + " " + e.title).join("、"));
   if (dues.length) parts.push("待辦到期：" + dues.map((t) => t.title).join("、"));
   $("calBannerText").textContent = parts.join("；");
+  const dueDate = dues.length ? new Date(Math.min(...dues.map((t) => t.dueAt))) : today;
+  $("calBannerMon").textContent = (dueDate.getMonth() + 1) + "月";
+  $("calBannerDay").textContent = dueDate.getDate();
+  $("calBannerIcon").className = "calIcon " + (dueDate.getTime() < today.getTime() ? "overdue" : "today");
   $("calBanner").classList.remove("hidden");
 }
 const CAL_COLORS = [
@@ -6785,6 +6817,7 @@ document.querySelectorAll("#notifyDays button").forEach((b) => {
     renderNotifySchedule();
   };
 });
+$("notifyGear").onclick = () => $("notifySchedule").classList.toggle("hidden");
 $("notifyScheduleSave").onclick = async () => {
   notifySchedule = { enabled:$("notifyScheduleEnabled").checked, days:notifySchedule.days,
     start:$("notifyStart").value || "08:00", end:$("notifyEnd").value || "18:00" };
