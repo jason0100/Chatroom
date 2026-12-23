@@ -1260,6 +1260,21 @@
   html[data-theme="dark"] .pointsStars { background: rgba(0,0,0,.22); }
   .pointsBar { height: 16px; border-width: 1.5px; }
   .pointsBtns button { border-radius: 14px; box-shadow: 0 4px 12px rgba(55,51,44,.18); }
+
+  /* v33 集點佈景同樣品風格 + 驗證窗 + 跨日色條 */
+  .pointsCard.theme-melody{background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 18px,transparent 19px),radial-gradient(circle at 88% 82%,#ffd6e7 0 26px,transparent 27px),repeating-linear-gradient(45deg,rgba(244,154,193,.14) 0 10px,transparent 10px 20px),linear-gradient(180deg,#fff0f6,#fffafc 65%);border-color:#e7548c;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #ffd6e7}
+  .pointsCard.theme-melody::after{content:"🍓🎀";font-size:34px}
+  .pointsCard.theme-kuromi{background:radial-gradient(circle at 85% 15%,rgba(255,122,217,.4) 0 24px,transparent 25px),radial-gradient(circle at 12% 85%,rgba(200,107,255,.35) 0 20px,transparent 21px),repeating-linear-gradient(-45deg,rgba(200,107,255,.16) 0 10px,transparent 10px 20px),linear-gradient(180deg,#341a5e,#1d1038 65%);box-shadow:inset 0 0 0 4px #2a154d,inset 0 0 0 7px #7c3aed}
+  .pointsCard.theme-kuromi::after{content:"🌙💜";font-size:34px}
+  .pointsCard.theme-dino{background:radial-gradient(circle at 88% 14%,#cdeedd 0 26px,transparent 27px),radial-gradient(circle at 10% 86%,#dff0d2 0 22px,transparent 23px),repeating-linear-gradient(45deg,rgba(122,199,79,.15) 0 10px,transparent 10px 20px),linear-gradient(180deg,#eef7e6,#fbfff7 65%);box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #cdeedd}
+  .pointsCard.theme-dino::after{content:"🦕🌿";font-size:34px}
+  #pointsVerifySheet{z-index:64}
+  #pointsVerifyInput{width:100%;box-sizing:border-box;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+  .calHoliday{min-height:15px;line-height:15px}
+  .calChip.span{margin:0 -7px}
+  .calChip.spanStart{margin:0 -7px 0 -2px}
+  .calChip.spanEnd{margin:0 -2px 0 -7px}
+  .calChip.spanStart.spanEnd{margin:0}
 </style>
 </head>
 <body>
@@ -1345,7 +1360,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v32</div>
+    <div class="versionTag">佳話 v33</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1491,7 +1506,7 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽點空的星星或按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。三張卡各有佈景：子彤美樂蒂粉🎀、筠棋庫洛米紫🌙、銘晨恐龍綠🦕。頂欄右上四格小圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。三張卡各有佈景：子彤美樂蒂粉🎀、筠棋庫洛米紫🌙、銘晨恐龍綠🦕。頂欄右上四格小圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1608,7 +1623,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v32</div>
+      <div class="versionTag">佳話 v33</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1787,6 +1802,17 @@
       <div class="pointsGiftBtns">
         <button id="pointsGiftCancel" type="button">取消</button>
         <button id="pointsGiftOk" type="button">確定兌換</button>
+      </div>
+    </div>
+  </div>
+  <div id="pointsVerifySheet" class="sheetOverlay hidden" role="dialog" aria-modal="true" aria-label="爸媽驗證">
+    <div class="sheet">
+      <h2>🔐 爸媽驗證</h2>
+      <p class="hint" id="pointsVerifyHint">給星星前要確認是爸爸或媽媽。輸入爸媽密碼：</p>
+      <input id="pointsVerifyInput" type="password" placeholder="爸爸或媽媽的密碼" autocomplete="current-password" enterkeyhint="done">
+      <div class="pointsGiftBtns">
+        <button id="pointsVerifyCancel" type="button">取消</button>
+        <button id="pointsVerifyOk" type="button">確認給星</button>
       </div>
     </div>
   </div>
@@ -6024,7 +6050,7 @@ function renderCalendar() {
     const num = document.createElement("span"); num.className = "calNum"; num.textContent = d.getDate();
     cell.appendChild(num);
     const hol = holidayName(d);
-    if (hol) { const hs = document.createElement("span"); hs.className = "calHoliday"; hs.textContent = hol; cell.appendChild(hs); }
+    { const hs = document.createElement("span"); hs.className = "calHoliday"; hs.textContent = hol || "\u00a0"; cell.appendChild(hs); } // v33 每格同高，跨日色條對齊連續
     const chipMax = hol ? 2 : 3;
     for (const e of evs.slice(0, chipMax)) {
       const chip = document.createElement("span");
@@ -6753,11 +6779,34 @@ async function loadPoints() {
     renderPointsHistory([]);
   }
 }
-async function pointsVerify() { // v24 先指紋，不行才密碼
-  if (webauthnSupported) {
+let pointsVerifyResolve = null;
+function pointsPasswordVerify(hint) { // v33 網頁版用站內密碼窗，不用 prompt
+  return new Promise((resolve) => {
+    pointsVerifyResolve = resolve;
+    $("pointsVerifyHint").textContent = hint || "給星星前要確認是爸爸或媽媽。輸入爸媽密碼：";
+    const input = $("pointsVerifyInput"); input.value = "";
+    $("pointsVerifySheet").classList.remove("hidden");
+    setTimeout(() => { try { input.focus(); } catch (e) {} }, 60);
+  });
+}
+function closePointsVerify(v) {
+  $("pointsVerifySheet").classList.add("hidden");
+  if (pointsVerifyResolve) { const r = pointsVerifyResolve; pointsVerifyResolve = null; r(v); }
+}
+$("pointsVerifyCancel").onclick = () => closePointsVerify(null);
+$("pointsVerifyOk").onclick = () => {
+  const pw = $("pointsVerifyInput").value;
+  if (!pw) { $("pointsVerifyInput").focus(); return; }
+  closePointsVerify({ type: "password", password: pw });
+};
+$("pointsVerifyInput").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") { e.preventDefault(); $("pointsVerifyOk").click(); }
+});
+async function pointsVerify() { // v33 有註冊指紋才先指紋，網頁版直接密碼窗
+  const credId = localStorage.getItem("fc_credential_id");
+  if (webauthnSupported && credId) {
     try {
-      const opts = await webauthnPost("/webauthn/login/options", {
-        credentialId: localStorage.getItem("fc_credential_id") || undefined });
+      const opts = await webauthnPost("/webauthn/login/options", { credentialId: credId });
       const cred = await navigator.credentials.get({ publicKey: {
         challenge: b64uToBytes(opts.challenge), rpId: opts.rpId, timeout: opts.timeout,
         userVerification: "required",
@@ -6770,9 +6819,7 @@ async function pointsVerify() { // v24 先指紋，不行才密碼
         userHandle: cred.response.userHandle ? bytesToB64u(cred.response.userHandle) : null } } };
     } catch (e) { /* 指紋不行改密碼 */ }
   }
-  const pw = prompt("請輸入爸爸或媽媽的密碼確認");
-  if (!pw) return null;
-  return { type: "password", password: pw };
+  return pointsPasswordVerify();
 }
 async function postPoints(action, kid, btn, gift) {
   const verify = await pointsVerify();
@@ -6784,8 +6831,9 @@ async function postPoints(action, kid, btn, gift) {
       body: JSON.stringify({ ...bodyAuth(), kid, verify, ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
     let d = await r.json().catch(() => ({}));
     if (!r.ok && r.status === 403 && verify.type === "webauthn") { // v32 指紋驗證不過改密碼重試
-      const pw = prompt("指紋驗證沒過，請輸入爸爸或媽媽的密碼確認");
-      if (!pw) throw new Error("已取消");
+      const pv = await pointsPasswordVerify("指紋驗證沒過，輸入爸媽密碼確認：");
+      if (!pv) throw new Error("已取消");
+      const pw = pv.password;
       const r2 = await fetch(api + "/points/" + action, { method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...bodyAuth(), kid, verify: { type: "password", password: pw }, ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
