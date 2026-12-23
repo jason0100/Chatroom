@@ -734,6 +734,14 @@
     border: 1.5px solid var(--line); box-shadow: none; color: var(--ink); font-size: 15px; }
   .notifyTabs button.sel { border-color: var(--accent); background: var(--peach); font-weight: 700; }
   #notifySearch { width: 100%; box-sizing: border-box; }
+  .notifySchedule { border:1.5px solid var(--line); border-radius:14px; padding:12px; margin:10px 0; background:var(--card); }
+  .notifySchedule h3 { margin:0 0 8px; font-size:16px; }
+  .notifyDays { display:flex; gap:6px; margin:8px 0; }
+  .notifyDays button { flex:1; padding:8px 0; border-radius:999px; background:var(--bg); color:var(--ink); border:1.5px solid var(--line); box-shadow:none; }
+  .notifyDays button.sel { background:var(--peach); border-color:var(--accent); font-weight:700; }
+  .notifyTimes { display:flex; gap:8px; align-items:center; }
+  .notifyTimes input { flex:1; min-width:0; }
+
   .notifyItem { padding: 10px 2px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
   .notifyItem .nBody { flex: 1; min-width: 0; }
   .notifyItem .nTitle { font-weight: 600; word-break: break-word; }
@@ -1400,7 +1408,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v34</div>
+    <div class="versionTag">佳話 v35</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1635,7 +1643,7 @@
       <details id="manualNotify" class="hidden">
         <summary>🔔 我的通知（僅爸爸，LINE／簡訊轉發）</summary>
         <div class="body">
-          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。<br><br>
+          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。推播時間可設定星期幾和起訖時間，預設週一至週五 08:00–18:00，時段外只存不推播。<br><br>
           <b>手機設定一次（MacroDroid）</b><br>
           1. 新增巨集「LINE 轉佳話」：觸發選「通知已接收」→ 應用程式選 LINE。<br>
           2. 動作選「HTTP 請求」→ POST，網址貼湯圓給你的專屬網址（/notify?key=密鑰），內容類型選 JSON，內容填 {"source":"line","title":"[notification_title]","text":"[notification_text]"}（方括號是 MacroDroid 變數，用插入變數選）。<br>
@@ -1681,7 +1689,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v34</div>
+      <div class="versionTag">佳話 v35</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1960,6 +1968,16 @@
     <div class="sheet">
       <h2>我的通知</h2>
       <p class="hint">手機收到的 LINE 通知與簡訊會轉到這裡，只有爸爸看得到，保留 7 天。</p>
+      <div class="notifySchedule">
+        <h3>推播時間</h3>
+        <label><input type="checkbox" id="notifyScheduleEnabled"> 只在設定時段推播</label>
+        <div class="notifyDays" id="notifyDays">
+          <button type="button" data-day="1">一</button><button type="button" data-day="2">二</button><button type="button" data-day="3">三</button><button type="button" data-day="4">四</button><button type="button" data-day="5">五</button><button type="button" data-day="6">六</button><button type="button" data-day="0">日</button>
+        </div>
+        <div class="notifyTimes"><input type="time" id="notifyStart" value="08:00"><span>到</span><input type="time" id="notifyEnd" value="18:00"></div>
+        <p class="hint" id="notifyScheduleHint">時段外只存不推播。</p>
+        <button id="notifyScheduleSave" style="width:100%">儲存推播時間</button>
+      </div>
       <div class="notifyTabs">
         <button data-nsrc="" class="sel">全部</button>
         <button data-nsrc="line">LINE</button>
@@ -6750,6 +6768,33 @@ async function openNotifications() {
   $("notifySheet").classList.remove("hidden");
   loadNotifications();
 }
+
+let notifySchedule = { enabled:true, days:[1,2,3,4,5], start:"08:00", end:"18:00" };
+function renderNotifySchedule() {
+  $("notifyScheduleEnabled").checked = notifySchedule.enabled !== false;
+  $("notifyStart").value = notifySchedule.start || "08:00";
+  $("notifyEnd").value = notifySchedule.end || "18:00";
+  document.querySelectorAll("#notifyDays button").forEach((b) =>
+    b.classList.toggle("sel", notifySchedule.days.includes(Number(b.dataset.day))));
+}
+document.querySelectorAll("#notifyDays button").forEach((b) => {
+  b.onclick = () => {
+    const d = Number(b.dataset.day);
+    notifySchedule.days = notifySchedule.days.includes(d)
+      ? notifySchedule.days.filter((x) => x !== d) : [...notifySchedule.days, d].sort();
+    renderNotifySchedule();
+  };
+});
+$("notifyScheduleSave").onclick = async () => {
+  notifySchedule = { enabled:$("notifyScheduleEnabled").checked, days:notifySchedule.days,
+    start:$("notifyStart").value || "08:00", end:$("notifyEnd").value || "18:00" };
+  const r = await fetch(api + "/notifications", { method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({ ...bodyAuth(), action:"schedule", schedule:notifySchedule }) });
+  const d = await r.json().catch(() => ({}));
+  if (r.ok && d.schedule) { notifySchedule = d.schedule; renderNotifySchedule(); $("notifyScheduleHint").textContent = "已儲存。時段外只存不推播。"; }
+  else $("notifyScheduleHint").textContent = "儲存失敗，請再試一次。";
+};
 async function loadNotifications() {
   const list = $("notifyList");
   list.innerHTML = '<p class="hint">載入中…</p>';
@@ -6759,6 +6804,7 @@ async function loadNotifications() {
       "&q=" + encodeURIComponent(q), { headers: authHeaders() });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "載入失敗");
+    if (d.schedule) { notifySchedule = d.schedule; renderNotifySchedule(); }
     const items = d.notifications || [];
     if (items.length && !q && !notifySrc) markBadgeSeen("notify", Math.max(...items.map((n) => n.ts || 0)));
     if (!items.length) {
