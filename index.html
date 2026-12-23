@@ -1345,7 +1345,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v31</div>
+    <div class="versionTag">佳話 v32</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1491,7 +1491,7 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。三張卡各有佈景：子彤美樂蒂粉🎀、筠棋庫洛米紫🌙、銘晨恐龍綠🦕。頂欄右上四格小圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          爸爸媽媽點空的星星或按「給一顆星」要先指紋驗證（不行才輸入密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。三張卡各有佈景：子彤美樂蒂粉🎀、筠棋庫洛米紫🌙、銘晨恐龍綠🦕。頂欄右上四格小圖示裡有美食、集點、遊戲、位置。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1608,7 +1608,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v31</div>
+      <div class="versionTag">佳話 v32</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -6588,7 +6588,7 @@ function renderPoints(cards, animateKid) {
       b.type = "button";
       b.innerHTML = pointsStarSvg(i < stars);
       b.setAttribute("aria-label", c.kid + "第 " + (i + 1) + " 顆星星" + (i < stars ? "（已集到）" : "") + "，點我聽鼓勵的話");
-      b.onclick = () => pointsCheer(c.kid, stars);
+      b.onclick = () => { if (isParent() && i >= stars && stars < 10) postPoints("give", c.kid, b); else pointsCheer(c.kid, stars); }; // v32 爸媽點空星直接給星
       if (animateKid === c.kid && i === stars - 1) {
         b.classList.add("starPop");
         for (let k = 0; k < 8; k++) {
@@ -6782,8 +6782,16 @@ async function postPoints(action, kid, btn, gift) {
     const r = await fetch(api + "/points/" + action, { method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...bodyAuth(), kid, verify, ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error || "失敗");
+    let d = await r.json().catch(() => ({}));
+    if (!r.ok && r.status === 403 && verify.type === "webauthn") { // v32 指紋驗證不過改密碼重試
+      const pw = prompt("指紋驗證沒過，請輸入爸爸或媽媽的密碼確認");
+      if (!pw) throw new Error("已取消");
+      const r2 = await fetch(api + "/points/" + action, { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...bodyAuth(), kid, verify: { type: "password", password: pw }, ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
+      d = await r2.json().catch(() => ({}));
+      if (!r2.ok) throw new Error(d.error || "失敗");
+    } else if (!r.ok) throw new Error(d.error || "失敗");
     if (Array.isArray(d.cards)) renderPoints(d.cards, action === "give" ? kid : null); else await loadPoints();
     if (action === "redeem") {
       const hist = extractPointsHistory(d);
