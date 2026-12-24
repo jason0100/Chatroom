@@ -1,6 +1,6 @@
 // 佳話 service worker（最小版，讓 Chrome/Edge 可安裝為應用程式）
 // 只快取聊天頁本身的外殼檔案；聊天 API（workers.dev）完全不快取，永遠走網路。
-const CACHE = "jia-hua-v46";
+const CACHE = "jia-hua-v47";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./xmas-top.webp", "./xmas-bottom.webp"];
 
 self.addEventListener("install", (e) => {
@@ -65,6 +65,7 @@ self.addEventListener("notificationclick", (e) => {
         if (url.includes("view=alerts")) win.postMessage({ type: "open-alerts" });
         if (url.includes("view=notifications")) win.postMessage({ type: "open-notifications" });
         if (url.includes("view=tangyuan")) win.postMessage({ type: "open-tangyuan" });
+        if (url.includes("view=points")) win.postMessage({ type: "open-points" });
         return win.focus();
       }
     }
