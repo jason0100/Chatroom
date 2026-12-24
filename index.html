@@ -118,7 +118,7 @@
     line-height: 1.6; white-space: pre-wrap; font-size: var(--msg-font); touch-action: pan-y;
   }
   .row.me .bubble { background: var(--me); border-color: #c9d3df; border-radius: 14px; border-bottom-right-radius: 4px; }
-  .sticker { font-size: 64px; line-height: 1.15; padding: 2px 6px; }
+  .sticker { font-size: min(32vw, 128px); line-height: 1.12; padding: 2px 4px; } /* v38 貼圖約畫面寬35% */
 
   /* ---------- 輸入區與貼圖面板 ---------- */
   #panelWrap { display: none; flex: none; background: var(--card); border-top: 1px solid var(--line); }
@@ -130,7 +130,7 @@
   }
   #panelTabs button.active { background: var(--peach); color: var(--accent-dark); font-weight: 700; }
   #panel {
-    display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+    display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
     padding: 10px 12px; max-height: 42dvh; overflow-y: auto;
   }
   #fxPanel {
@@ -143,14 +143,14 @@
   }
   #fxPanel button small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
   #panel button {
-    background: none; box-shadow: none; font-size: 30px; padding: 7px 0; border-radius: 12px; line-height: 1.2;
+    background: none; box-shadow: none; font-size: 24px; padding: 5px 0; border-radius: 12px; line-height: 1.2;
   }
   #panel button:hover, #panel button:active { background: var(--peach); }
   #panel button.panelAction {
     grid-column: 1 / -1; font-size: 16px; font-weight: 700; padding: 10px 0;
     background: var(--peach); color: var(--accent-dark); border-radius: 999px;
   }
-  @media (max-width: 420px) { #panel { grid-template-columns: repeat(6, 1fr); } }
+  @media (max-width: 420px) { #panel { grid-template-columns: repeat(8, 1fr); } }
   #composer {
     flex: none;
     display: flex; flex-direction: column; gap: 4px;
@@ -470,7 +470,7 @@
   #pinBar .pinItem .pinText { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #pinBar .pinItem button { padding: 2px 8px; font-size: 12px; background: transparent; color: var(--muted); }
   .photoBubble { padding: 4px !important; }
-  .photoBubble img { display: block; width: min(72vw, 320px); aspect-ratio: 3 / 4; max-height: 360px; object-fit: cover; background: var(--peach); border-radius: 10px; cursor: zoom-in; }
+  .photoBubble img { display: block; width: min(55vw, 260px); aspect-ratio: 3 / 4; max-height: 300px; object-fit: cover; background: var(--peach); border-radius: 10px; cursor: zoom-in; }
   .photoExpired { padding: 18px 14px; color: var(--muted); font-size: 14px; }
   #photoViewer { position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.92);
     display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
@@ -682,12 +682,12 @@
   #mentionBox button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 7px 14px; }
 
   /* v14：照片群組/待辦篩選/月曆待辦/檢視器工具列 */
-  .photoGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: min(72vw, 320px); }
+  .photoGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: min(55vw, 260px); }
   .photoGrid.n2 { grid-template-columns: repeat(2, 1fr); }
   .photoGrid .photoCell { position: relative; aspect-ratio: 1; background: var(--peach); border-radius: 6px; overflow: hidden; }
   .photoGrid img { width: 100%; height: 100%; aspect-ratio: auto; max-height: none; object-fit: cover; border-radius: 6px; cursor: zoom-in; display: block; }
   .photoGrid .photoExpired { padding: 8px 4px; font-size: 11px; text-align: center; }
-  .photoDlAll { display: block; width: min(72vw, 320px); margin-top: 6px; padding: 8px 0; font-size: 14px;
+  .photoDlAll { display: block; width: min(55vw, 260px); margin-top: 6px; padding: 8px 0; font-size: 14px;
     background: var(--peach); color: var(--accent-dark); box-shadow: none; border-radius: 10px; }
   #pvBar { position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 2;
     display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; padding: 0 12px; }
@@ -1227,8 +1227,8 @@
   /* 長按選單上方表情列 */
   #msgMenu .msgReactions { display: flex; justify-content: space-between; gap: 4px;
     padding: 2px 2px 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
-  #msgMenu .msgReactions button { flex: 1; justify-content: center; font-size: 26px;
-    padding: 6px 0; border-radius: 12px; background: var(--peach); line-height: 1.2; }
+  #msgMenu .msgReactions button { flex: 1; justify-content: center; font-size: 20px;
+    padding: 6px 0; min-width: 0; border-radius: 12px; background: var(--peach); line-height: 1.2; }
   #msgMenu .msgReactions button + button { border-top: none; }
   #msgMenu .msgReactions button:active { background: var(--line); transform: scale(.94); }
   /* 長按不選字、不跳系統選單；圖片不拖曳 */
@@ -1351,6 +1351,34 @@
   .calChip.spanStart{margin:0 -7px 0 -2px}
   .calChip.spanEnd{margin:0 -2px 0 -7px}
   .calChip.spanStart.spanEnd{margin:0}
+
+  /* ---------- v38 訊息列照 LINE：已讀/時間/⋯ 在泡泡旁同列 ---------- */
+  #messages .row { max-width: 96%; }
+  .msgLine { display: flex; align-items: flex-end; gap: 4px; max-width: 100%; }
+  .row.me .msgLine { justify-content: flex-end; }
+  .msgLine .bubble { max-width: min(70vw, 520px); min-width: 0; }
+  .msgLine .bubble.photoBubble, .msgLine .bubble.locBubble, .msgLine .bubble.gameBubble { max-width: 100%; }
+  .sideMeta { display: flex; align-items: center; gap: 1px; flex: none; padding-bottom: 2px;
+    font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .sideMeta .readBy { margin: 0; font-size: 11px; }
+  .sideMeta .msgTime { margin: 0 1px; }
+  .sideMeta .moreBtn { min-width: 22px; height: 22px; padding: 0 2px; font-size: 13px; }
+  .row .meta.nameOnly { margin-bottom: 2px; }
+  @media (max-width: 420px) { .msgLine .bubble { max-width: 66vw; } .sideMeta .readBy { max-width: 72px; overflow: hidden; text-overflow: ellipsis; } }
+  /* v38 通知未開：頭像泡泡 */
+  #avatarMenuBtn { position: relative; overflow: visible; }
+  #pushBubble { position: absolute; top: -7px; left: 30px; z-index: 3; pointer-events: auto;
+    background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; line-height: 1;
+    padding: 5px 8px; border-radius: 999px; white-space: nowrap; box-shadow: 0 3px 10px rgba(55,51,44,.28); }
+  #pushBubble::after { content: ""; position: absolute; left: 8px; bottom: -4px; width: 8px; height: 8px;
+    background: var(--accent); transform: rotate(45deg); border-radius: 1px; }
+  #pushBubble.hidden { display: none !important; }
+  #pushPromptSheet .sheet { text-align: center; }
+  #pushPromptSheet .pushBell { font-size: 44px; line-height: 1.2; }
+  #pushPromptText { font-size: 16px; line-height: 1.7; margin: 6px 0 4px; }
+  #pushPromptSheet .pushBtns { display: flex; gap: 8px; margin-top: 16px; }
+  #pushPromptSheet .pushBtns button { flex: 1; padding: 14px 8px; font-size: 16px; }
+  #pushPromptLater { background: var(--peach); color: var(--accent-dark); }
 </style>
 </head>
 <body>
@@ -1406,7 +1434,7 @@
 
   <!-- 聊天室 -->
   <header id="chatHead" class="hidden">
-    <button id="avatarMenuBtn" type="button" title="點頭像開選單" aria-label="點頭像開選單" aria-expanded="false" aria-haspopup="true"><img id="headImg" alt=""></button>
+    <button id="avatarMenuBtn" type="button" title="點頭像開選單" aria-label="點頭像開選單" aria-expanded="false" aria-haspopup="true"><img id="headImg" alt=""><span id="pushBubble" class="hidden" role="button" aria-label="通知未開，點開開啟">通知未開</span></button>
     <span class="title">佳話</span>
     <span class="who" id="who"></span>
     <nav id="topActions" aria-label="頂欄功能">
@@ -1437,7 +1465,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v37</div>
+    <div class="versionTag">佳話 v38</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1480,6 +1508,9 @@
     <div class="sheet">
       <div class="preview" id="msgMenuPreview"></div>
       <div class="msgReactions" role="group" aria-label="用表情回覆">
+        <button type="button" data-react="🆗" aria-label="用OK回覆">🆗</button>
+        <button type="button" data-react="✅" aria-label="用打勾回覆">✅</button>
+        <button type="button" data-react="❌" aria-label="用打叉回覆">❌</button>
         <button type="button" data-react="❤️" aria-label="用愛心回覆">❤️</button>
         <button type="button" data-react="👍" aria-label="用讚回覆">👍</button>
         <button type="button" data-react="😂" aria-label="用笑到哭回覆">😂</button>
@@ -1499,6 +1530,17 @@
       <button id="msgMenuCancel">取消</button></div>
     </div>
   </div>
+  <div id="pushPromptSheet" class="sheetOverlay hidden" role="dialog" aria-label="開啟通知">
+    <div class="sheet">
+      <div class="pushBell">🔔</div>
+      <h2 id="pushPromptTitle">通知未開</h2>
+      <p id="pushPromptText">開啟通知，家人傳訊息才會跳出來提醒。</p>
+      <div class="pushBtns">
+        <button id="pushPromptLater" type="button">稍後</button>
+        <button id="pushPromptEnable" type="button">開啟通知</button>
+      </div>
+    </div>
+  </div>
   <div id="fxLayer" class="hidden"><canvas id="fxCanvas"></canvas></div>
   <div id="manual" class="hidden" role="dialog" aria-label="說明書">
     <div class="sheet">
@@ -1508,7 +1550,7 @@
         <summary>💬 基本操作</summary>
         <div class="body">
           打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
-          😊 貼圖分「常用／上班苦水／心情」三類，點貼圖會唸出誰傳了什麼圖案。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
+          😊 貼圖分「常用／上班苦水／心情」三類，常用最前面是 🆗OK／✅打勾／❌打叉，點貼圖會唸出誰傳了什麼圖案。訊息旁邊同列顯示已讀、時間和 ⋯，照片點開看大圖。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
           很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。手機長按訊息會跳出選單（表情／回覆／更多），也可以點訊息旁的 ⋯，電腦版用右鍵點訊息。<br>
@@ -1528,7 +1570,7 @@
       <details>
         <summary>👆 訊息選單</summary>
         <div class="body">
-          手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情點了會引用原訊息送出該表情；也可以點訊息旁的 ⋯，電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
+          手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情（🆗✅❌也在裡面）點了會引用原訊息送出該表情；也可以點訊息旁的 ⋯，電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
           回覆：選單選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。<br>
           選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂，照片訊息另有下載／分享／精選。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。原訊息被收回後，引用文會一起消失。
         </div>
@@ -1698,7 +1740,7 @@
       <details>
         <summary>🔔 通知與登入</summary>
         <div class="body">
-          點左上頭像開選單，裡面開關背景推播和新訊息音效。iPhone 要先「加入主畫面」再從圖示開啟，推播才會動。<br>
+          點左上頭像開選單，裡面開關背景推播和新訊息音效。通知沒開時頭像會冒「通知未開」泡泡，點泡泡一鍵開啟；開佳話也會彈窗提醒（按稍後當天不再彈）。iPhone 要先「加入主畫面」再從圖示開啟，推播才會動。<br>
           指紋／臉部登入：登入頁下方「首次使用指紋登入」註冊一次，之後按指紋就進。<br>新家人加入：登入頁「新家人註冊」填名字、自設密碼、家庭邀請碼並選頭像（邀請碼由爸爸點左上頭像、在成員管理設定、用一次就失效，成員管理只有爸爸看得到）。<br>平板免密碼：爸爸在平板的成員管理啟用後，登入頁出現家人頭像，小孩點頭像直接進，爸爸媽媽仍要密碼。<br>
           爸爸、媽媽不會閒置登出，一直保持登入（手動登出照常）；小孩閒置 1 小時自動登出，操作會自動續期。登出後推播和來電通知照樣收到。<br>
           省電：佳話切到背景會暫停抓訊息（推播照常通知），回來自動補最新；來電在背景靠推播叫醒，點進來就接。
@@ -1720,12 +1762,12 @@
       <details>
         <summary>❓ 常見問題</summary>
         <div class="body">
-          收不到通知：開一次聊天室重新整理登入，並確認頭像選單裡背景推播是開的、瀏覽器通知權限允許。<br>
+          收不到通知：看頭像有沒有「通知未開」泡泡，點泡泡開啟；或開頭像選單確認背景推播是「開」、瀏覽器通知權限允許。<br>
           錄音沒反應：Android 用 Chrome；iPhone 用 Safari 開，允許麥克風。<br>
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v37</div>
+      <div class="versionTag">佳話 v38</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2101,7 +2143,8 @@ const DEFAULT_API = "https://snowy-darkness-7964.jasonwaidog.workers.dev";
 // 貼圖清單（v19 分類：常用／上班苦水／心情；點選以大圖送出，點貼圖會唸出誰傳什麼）
 const STICKER_GROUPS = [
   { title: "常用", items: [
-    "😀","😂","🥰","😍","😘","😎","🤗","😴",
+    "🆗","✅","❌","😀","😂","🥰","😍","😘",
+    "😎","🤗","😴",
     "👍","👏","🙏","💪","❤️","🎂","🎉","🌸",
     "🍰","🍜","☕","🍎","🚗","🏠","🌙","⭐",
     "🐶","🐱","🐰","🦖","⚽","🎈","💤","🤔",
@@ -2118,6 +2161,7 @@ const STICKER_GROUPS = [
 const STICKERS = STICKER_GROUPS.flatMap((g) => g.items);
 // emoji 名稱對照（唸貼圖用；新貼圖與常用全收）
 const STICKER_NAMES = {
+  "🆗":"OK","✅":"打勾","❌":"打叉",
   "😀":"開心笑臉","😂":"笑到哭","🥰":"幸福","😍":"愛心眼","😘":"飛吻","😎":"帥氣墨鏡",
   "🤗":"抱抱","😴":"睡覺","👍":"讚","👏":"拍手","🙏":"拜託謝謝","💪":"加油",
   "❤️":"愛心","🎂":"生日蛋糕","🎉":"慶祝","🌸":"櫻花","🍰":"蛋糕","🍜":"麵",
@@ -2179,7 +2223,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox"]
+    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -2196,7 +2240,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap"];
+    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -3771,13 +3815,22 @@ function buildRow(m, grouped) {
   const row = document.createElement("div");
   row.className = "row" + (m.name === name ? " me" : "") + (grouped ? " grouped" : "");
   row.dataset.id = m.id;
-  const meta = document.createElement("div");
-  meta.className = "meta";
-  meta.textContent = (m.name === name ? "" : m.name + " · ") + fmtTime(m.ts);
-  const metaRow = document.createElement("div");
-  metaRow.className = "metaRow";
-  metaRow.appendChild(meta);
-  if (!m.deleted) { // v24 修回 ⋯（先前移除回覆箭頭時誤刪）
+  // v38 照 LINE：名字在泡泡上方（自己不顯示）；已讀/時間/⋯ 在泡泡旁同列（sideMeta，body 建好後組裝）
+  if (m.name !== name) {
+    const meta = document.createElement("div");
+    meta.className = "meta nameOnly";
+    meta.textContent = m.name;
+    row.appendChild(meta);
+  }
+  const sideMeta = document.createElement("div");
+  sideMeta.className = "sideMeta";
+  const rb = document.createElement("span"); // 已讀標示（誰讀到這則之後；不含作者自己）
+  rb.className = "readBy";
+  const msgTime = document.createElement("span");
+  msgTime.className = "msgTime";
+  msgTime.textContent = fmtTime(m.ts);
+  sideMeta.append(rb, msgTime);
+  if (!m.deleted) {
     const moreBtn = document.createElement("button");
     moreBtn.type = "button";
     moreBtn.className = "moreBtn";
@@ -3785,9 +3838,8 @@ function buildRow(m, grouped) {
     moreBtn.title = "訊息選單";
     moreBtn.setAttribute("aria-label", "訊息選單");
     moreBtn.onclick = (e) => { e.stopPropagation(); openMsgMenu(m, moreBtn); };
-    metaRow.appendChild(moreBtn);
+    sideMeta.appendChild(moreBtn);
   }
-  row.appendChild(metaRow);
   // 引用回覆區塊：點了跳轉到原訊息
   if (m.reply_to && !m.reply_deleted) {
     const q = document.createElement("div");
@@ -4057,16 +4109,16 @@ function buildRow(m, grouped) {
       openMsgMenu(m, body); // 電腦右鍵；手機長按若先觸發 contextmenu 也開同選單
     });
   }
-  row.appendChild(body);
+  // v38 組裝：自己的訊息 sideMeta 在泡泡左邊，家人訊息在右邊，都貼泡泡下緣同列
+  const msgLine = document.createElement("div");
+  msgLine.className = "msgLine";
+  if (m.name === name) msgLine.append(sideMeta, body); else msgLine.append(body, sideMeta);
+  row.appendChild(msgLine);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
   if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text) && !isWeather(m.text)) {
     const url = firstUrl(m.text);
     if (url) row.appendChild(linkPreviewCard(url));
   }
-  // 已讀標示（誰讀到這則之後；不含作者自己）
-  const rb = document.createElement("div");
-  rb.className = "readBy";
-  row.appendChild(rb);
   return row;
 }
 // 連結預覽：後端 /preview 抓 OG 標題縮圖，前端快取避免重抓
@@ -4797,27 +4849,69 @@ function urlBase64ToUint8Array(base64String) {
   for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
   return out;
 }
+// v38 推播狀態誠實顯示：開/未開/已封鎖/不支援/關；未開時頭像冒泡泡
+function pushState() {
+  if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "unsupported";
+  if (Notification.permission === "denied") return "denied";
+  if (!pushOn) return "off";
+  if (pushSubscribed && Notification.permission === "granted") return "on";
+  return "off"; // 權限未允許或訂閱未成功，都算未開
+}
 function updatePushBtn() {
   const btn = $("pushBtn");
-  setMenuLabel("pushBtn", "背景推播：" + (pushOn ? (pushSubscribed ? "開" : "開啟中…") : "關"));
-  btn.title = pushOn
-    ? (pushSubscribed ? "背景推播已開（點按關閉）" : "背景推播開啟中…（點按重試）")
-    : "背景推播已關（點按開啟）";
+  const st = pushState();
+  const label = { on: "開", off: "未開", denied: "已封鎖", unsupported: "不支援" }[st];
+  setMenuLabel("pushBtn", "背景推播：" + label);
+  btn.title = st === "on" ? "背景推播已開（點按關閉）" : "背景推播" + label + "（點按開啟）";
+  const bubble = $("pushBubble");
+  if (bubble) bubble.classList.toggle("hidden", st === "on" || !name);
 }
+let pushPromptShown = false;
+function maybeShowPushPrompt(force) {
+  if (!name || pushState() === "on") { updatePushBtn(); return; }
+  updatePushBtn();
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" });
+  if (!force && (pushPromptShown || localStorage.getItem("fc_push_prompt_date") === today)) return;
+  if (!force && document.querySelector(".sheetOverlay:not(.hidden)")) return; // 有其他彈窗先不吵
+  pushPromptShown = true;
+  const st = pushState();
+  $("pushPromptTitle").textContent = st === "denied" ? "通知被封鎖" : st === "unsupported" ? "這台不支援通知" : "通知未開";
+  $("pushPromptText").textContent =
+    st === "denied" ? "瀏覽器把通知封鎖了。點網址列左邊圖示 → 網站設定 → 通知改「允許」，再回來按開啟通知。"
+    : st === "unsupported" ? "iPhone 請先用 Safari「加入主畫面」，再從主畫面圖示開啟佳話（需 iOS 16.4 以上），通知才能開。"
+    : "開啟通知，家人傳訊息才會跳出來提醒。";
+  $("pushPromptEnable").textContent = st === "unsupported" ? "知道了" : "開啟通知";
+  $("pushPromptSheet").classList.remove("hidden");
+}
+$("pushPromptLater").onclick = () => {
+  localStorage.setItem("fc_push_prompt_date", new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Taipei" }));
+  $("pushPromptSheet").classList.add("hidden"); // 今天不再彈，頭像泡泡還在
+};
+$("pushPromptEnable").onclick = async () => {
+  if (pushState() === "unsupported") { $("pushPromptLater").click(); return; }
+  pushOn = true;
+  localStorage.setItem("fc_push", "on");
+  await setupPush(true); // 使用者點擊觸發，Chrome 才會跳權限詢問
+  if (pushState() === "on") $("pushPromptSheet").classList.add("hidden");
+  else maybeShowPushPrompt(true); // 還沒開就更新說明（例如被封鎖）
+  updatePushBtn();
+};
+$("pushPromptSheet").addEventListener("click", (e) => { if (e.target === $("pushPromptSheet")) $("pushPromptLater").click(); });
 async function setupPush(interactive) {
   updatePushBtn();
   if (!pushOn) return;
   if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-    $("pushBtn").title = "此瀏覽器不支援背景推播（iPhone 需 iOS 16.4+ 並先加到主畫面）";
     if (interactive) alert("此瀏覽器不支援背景推播。iPhone 請先用 Safari「加入主畫面」，再從主畫面圖示開啟（需 iOS 16.4 以上）。");
+    updatePushBtn();
     return;
   }
   try {
     let perm = Notification.permission;
-    if (perm === "default") perm = await Notification.requestPermission();
+    // v38 非使用者點擊不請求權限（Chrome 會安靜擋下）；改由彈窗/泡泡一鍵開啟
+    if (perm === "default" && interactive) perm = await Notification.requestPermission();
     if (perm !== "granted") {
-      $("pushBtn").title = "通知權限未允許，請到瀏覽器網站設定開啟通知";
-      if (interactive) alert("通知權限未允許，請到瀏覽器網站設定把通知改為允許，再按一次推播按鈕。");
+      if (interactive) alert("通知權限未允許，請到瀏覽器網站設定把通知改為允許，再按一次開啟通知。");
+      updatePushBtn();
       return;
     }
     const reg = await swReady;
@@ -7993,7 +8087,8 @@ $("fontBtn").onclick = () => {
 applyFontSize();
 
 // 頭像 摺疊選單開關
-$("avatarMenuBtn").onclick = () => {
+$("avatarMenuBtn").onclick = (e) => {
+  if (e.target.closest("#pushBubble")) { maybeShowPushPrompt(true); return; } // v38 點泡泡顯示未開通知+一鍵開啟
   const panel = $("menuPanel");
   const open = panel.classList.toggle("hidden") === false;
   $("avatarMenuBtn").setAttribute("aria-expanded", String(open));
@@ -8143,7 +8238,7 @@ function enterChat(data) {
   if (pendingNotifyView && name === "爸爸") { pendingNotifyView = false; openNotifications(); }
   if (pendingTangyuanView && name === "爸爸" && isTangyuanDesktop()) { pendingTangyuanView = false; switchRoom("tangyuan"); }
   startBadgePolling(); // v23 綠點輪詢 /badges
-  setupPush(false); // 登入後訂閱背景推播（手機切背景/鎖屏也收得到）
+  setupPush(false).then(() => setTimeout(() => maybeShowPushPrompt(false), 800)); // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
 }
 async function fetchInitialList() {
