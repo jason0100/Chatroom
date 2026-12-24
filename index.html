@@ -1440,6 +1440,76 @@
   .pointsBtns button{padding:10px 8px}
   .alertCompany{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--card);display:grid;gap:8px}
   .alertCompany input[type="text"]{width:100%;box-sizing:border-box}
+  /* ---------- v40 版面修復/已讀時間兩列/按鈕文字/齒輪避✕ ---------- */
+  /* 聖誕底圖退最底層淡化：不壓訊息與輸入，深淺色都可讀，節日感保留在邊緣 */
+  #xmasTop,#xmasBottom{z-index:0!important;pointer-events:none}
+  #xmasTop{top:0!important;height:104px!important;opacity:.5!important;filter:saturate(1.15)!important;
+    -webkit-mask-image:linear-gradient(to bottom,#000 30%,transparent 92%)!important;mask-image:linear-gradient(to bottom,#000 30%,transparent 92%)!important}
+  #xmasBottom{bottom:0!important;height:150px!important;opacity:.48!important;filter:saturate(1.15)!important;
+    -webkit-mask-image:linear-gradient(to top,#000 28%,transparent 92%)!important;mask-image:linear-gradient(to top,#000 28%,transparent 92%)!important}
+  #xmasTop::after,#xmasBottom::after{content:none!important}
+  html[data-holiday="xmas"][data-theme="dark"] #xmasTop,html[data-holiday="xmas"][data-theme="dark"] #xmasBottom{opacity:.34!important}
+  @media (prefers-color-scheme:dark){html[data-holiday="xmas"]:not([data-theme]) #xmasTop,html[data-holiday="xmas"]:not([data-theme]) #xmasBottom{opacity:.34!important}}
+  @media(min-width:700px){#xmasBottom{height:175px!important}#xmasTop{height:120px!important}}
+  @media(max-width:420px){#xmasBottom{height:128px!important}#xmasTop{height:92px!important}}
+  html[data-holiday="xmas"] #messages{padding-bottom:26px}
+  html[data-holiday="xmas"] .bubble{background:color-mix(in srgb,var(--card) 97%,transparent)}
+  html[data-holiday="xmas"] .row.me .bubble{background:var(--me)}
+  #composer{background:var(--card)}
+  /* 名字不被切：頂欄名字給足寬、圖示列橫滑讓位；訊息名字不截斷 */
+  #chatHead .who{max-width:none!important;min-width:max-content;flex:none;overflow:visible;text-overflow:clip;letter-spacing:0;font-size:13px}
+  @media(max-width:520px){#chatHead .who{max-width:none!important;font-size:13px}}
+  @media(max-width:360px){#chatHead .who{max-width:none!important;font-size:12.5px}#chatHead{gap:3px;padding:5px 4px}}
+  .row .meta.nameOnly{white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1.35}
+  /* 已讀上、時間下：上下兩列貼泡泡旁，只佔泡泡一列高度 */
+  .msgLine{align-items:flex-end}
+  .sideMeta{flex-direction:column!important;align-items:flex-end;justify-content:flex-end;gap:0!important;padding-bottom:1px;line-height:1.3}
+  .row:not(.me) .sideMeta{align-items:flex-start}
+  .sideMeta .readBy{display:block;min-height:14px;line-height:14px;white-space:nowrap}
+  .sideMeta .sideBottom{display:flex;align-items:center;gap:1px;line-height:1}
+  .sideMeta .msgTime{line-height:22px}
+  .sideMeta .moreBtn{min-width:24px;width:24px;height:22px;padding:0!important;font-size:14px;line-height:1}
+  @media(max-width:420px){.msgLine .bubble{max-width:64vw}.sideMeta .readBy{max-width:84px}}
+  /* 齒輪移左避開右上✕（警報/我的通知同規格）；sheet標題也留✕空間 */
+  .sheetHead{padding-right:50px;box-sizing:border-box}
+  .sheetHead .gearBtn{flex:none;width:38px;height:38px;padding:0!important;border-radius:50%}
+  .sheetOverlay .sheet>h2{padding-right:46px;box-sizing:border-box}
+  /* 按鈕文字比例：窄機/大字體不擠不溢出，重要字不截斷 */
+  button{max-width:100%;line-height:1.35}
+  .sheet button,.sheetOverlay button{white-space:normal;overflow-wrap:break-word}
+  #menuPanel button{font-size:14px;padding:11px 8px;min-width:0;text-align:left}
+  #hubMenu button{min-width:0;font-size:13px}
+  #hubMenu button span{white-space:nowrap}
+  .pointsTabs button{min-width:0;padding:10px 2px;font-size:15px}
+  .alertFilter button{flex:none;font-size:14px;padding:8px 12px;white-space:nowrap}
+  .notifyTabs button{min-width:0;padding:9px 2px;font-size:14px;white-space:nowrap}
+  .todoForm button{min-width:0}
+  #trustBtn{grid-column:1/-1;white-space:normal}
+  .garageBtns button{min-width:0}
+  #composer button{white-space:nowrap}
+  .usageClearBtn{flex:none;padding:7px 12px!important;font-size:13px!important;background:var(--peach);color:#a33b2e;box-shadow:none;border:1.5px solid var(--line)}
+  .usageFileRow{display:flex;align-items:center;gap:8px;padding:9px 2px;border-top:1px solid var(--line)}
+  .usageFileRow .ufMain{flex:1;min-width:0}
+  .usageFileRow .ufLabel{font-weight:700;font-size:15px}
+  .usageFileRow .ufSub{font-size:12px;color:var(--muted);line-height:1.5}
+  .alertCompany .alertPrefRow{margin:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
+
+  /* v40 齒輪懸浮小窗（我的通知/警報）：預設收摺，點齒輪開小窗不佔整頁 */
+  #notifySchedule,#alertCompany{position:fixed;z-index:58;top:calc(env(safe-area-inset-top) + 64px);
+    right:max(10px,calc((100vw - 640px)/2 + 10px));width:min(88vw,340px);max-height:min(72dvh,560px);
+    overflow-y:auto;box-sizing:border-box;margin:0;padding:14px;border-radius:18px;
+    background:var(--card);border:1.5px solid var(--line);box-shadow:0 16px 42px rgba(55,51,44,.3)}
+  #notifySchedule h3{margin:0 0 8px;font-size:16px}
+  #notifySchedule button,#alertCompany button{min-height:44px}
+  #alertCompanyDad{display:grid;gap:8px;margin-top:10px}
+  #alertCompanyDad.hidden{display:none!important}
+  /* v40 全站縮緊：手機小畫面優先，sheet/選單不放大版面，按鈕仍好按 */
+  .sheetOverlay .sheet{padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:88dvh}
+  .sheetOverlay h2{font-size:17px;margin-bottom:8px}
+  #menuPanel{width:min(320px,calc(100vw - 16px))}
+  #msgMenu .sheet{width:min(92vw,330px)}
+  @media(max-width:420px){.sheetOverlay .sheet{padding:12px 12px calc(12px + env(safe-area-inset-bottom))}}
+
 </style>
 </head>
 <body>
@@ -1526,7 +1596,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v39</div>
+    <div class="versionTag">佳話 v40</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1748,8 +1818,8 @@
         <summary>🛡 家裡警報（爸爸媽媽）</summary>
         <div class="body">
           車道攝影機偵測到人時推播通知並附截圖，不會出現在聊天室；爸爸媽媽可看，小孩看不到。<br>
-          頂欄盾牌圖示「家裡警報」看紀錄（爸爸媽媽可看，小孩看不到這個圖示）；有新警報圖示會出現綠點，打開看過就消失，點截圖放大（大圖左右滑切換、向下滑關閉）；上方可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點）。截圖和紀錄保留 7 天自動刪除。<br>
-          警報推播每人自己開關（預設爸爸開、媽媽關）：在警報頁上方「警報推播通知」切換，關掉仍可進來查看紀錄。<br>
+          頂欄盾牌圖示「家裡警報」看紀錄（爸爸媽媽可看，小孩看不到這個圖示）；有新警報圖示會出現綠點，打開看過就消失，點截圖放大（大圖左右滑切換、向下滑關閉）；打開預設看今天，上方可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點）。截圖和紀錄保留 7 天自動刪除。<br>
+          警報推播每人自己開關（預設爸爸開、媽媽關）：點警報頁右上齒輪，在設定裡切換「警報推播通知」，關掉仍可進來查看紀錄。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
           警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（約 30 秒內，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
         </div>
@@ -1788,7 +1858,7 @@
       <details id="manualUsage" class="hidden">
         <summary>📊 用量（僅爸爸）</summary>
         <div class="body">
-          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線點日期看當天排行。家人看不到這個項目。
+          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線點日期看當天排行。下方「檔案佔用」列出照片、精選、語音、警報截圖等各項數量與大小（舊檔案抽樣估算會標「估」），每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：沒新訊息時檢查間隔慢慢拉長，有新訊息、送出或回前景立刻恢復快；來電平常檢查較慢、來鈴與通話中較快，背景靠推播。家人看不到這個項目。
         </div>
       </details>
       <div class="groupTitle">系統</div>
@@ -1828,7 +1898,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v39</div>
+      <div class="versionTag">佳話 v40</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2042,18 +2112,20 @@
       <div class="sheetHead"><h2>家裡警報</h2><button class="gearBtn" id="alertGear" aria-label="警報推播設定">⚙</button></div>
       <p class="hint">最新在最上面，點縮圖看大圖。爸媽可看，保留 7 天。</p>
       <div class="alertCompany hidden" id="alertCompany">
-        <label><input type="checkbox" id="alertCompanyOnly"> 只在公司推播給爸爸（不在公司關閉）</label>
-        <input type="text" id="alertCompanySsid" placeholder="公司 Wi-Fi 關鍵字（模糊比對）" maxlength="64" autocomplete="off">
-        <p class="hint" id="alertCompanyHint">與我的通知共用手機 SSID 回報，模糊比對。</p>
-        <button id="alertCompanySave" style="width:100%">儲存</button>
-      </div>
-      <div class="alertPrefRow">
-        <span class="apText"><span class="apTitle">警報推播通知</span><span class="apStatus" id="alertPrefStatus" style="display:block">讀取中…</span></span>
-        <button id="alertPrefBtn" aria-pressed="false">關</button>
+        <div class="alertPrefRow">
+          <span class="apText"><span class="apTitle">警報推播通知</span><span class="apStatus" id="alertPrefStatus" style="display:block">讀取中…</span></span>
+          <button id="alertPrefBtn" aria-pressed="false">關</button>
+        </div>
+        <div id="alertCompanyDad">
+          <label><input type="checkbox" id="alertCompanyOnly"> 只在公司推播給爸爸（不在公司關閉）</label>
+          <input type="text" id="alertCompanySsid" placeholder="公司 Wi-Fi 關鍵字（模糊比對）" maxlength="64" autocomplete="off">
+          <p class="hint" id="alertCompanyHint">與我的通知共用手機 SSID 回報，模糊比對。</p>
+          <button id="alertCompanySave" style="width:100%">儲存</button>
+        </div>
       </div>
       <div class="alertFilter" role="group" aria-label="警報日期篩選">
-        <button data-alert-range="all" class="sel">全部</button>
-        <button data-alert-range="today">今天</button>
+        <button data-alert-range="all">全部</button>
+        <button data-alert-range="today" class="sel">今天</button>
         <button data-alert-range="yesterday">昨天</button>
         <button data-alert-range="7d">近 7 天</button>
         <span id="alertDays" style="display:flex;gap:6px;flex-wrap:wrap"></span>
@@ -2441,7 +2513,7 @@ setInterval(() => {
 function expireToLogin(msg) {
   clearSession();
   password = "";
-  if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+  pollLoopOn = false; if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
   $("chatHead").classList.add("hidden");
   $("presenceBar").classList.add("hidden");
   $("messages").classList.add("hidden");
@@ -2494,14 +2566,8 @@ function applyBadges() {
     b.tangyuanLatest && b.tangyuanLatest > badgeSeen("tangyuan"));
   setGreenDot("todoDot", !!name && Number(b.todoTodayUndone) > 0);
 }
-async function refreshBadges() {
-  if (!name || document.hidden || badgePolling) return; // 背景暫停，回前景由 visibilitychange 補抓
-  badgePolling = true;
-  try {
-    const r = await fetch(api + "/badges", { headers: authHeaders() });
-    if (!r.ok) return;
-    const d = await r.json().catch(() => null);
-    if (!d || !d.ok) return;
+function applyBadgeData(d) {
+  if (!d || !d.ok) return;
     badgeState = { notifyLatest: d.notifyLatest || null, alertLatest: d.alertLatest || null,
       tangyuanLatest: d.tangyuanLatest || null, todoTodayUndone: Number(d.todoTodayUndone) || 0 };
     // 正在看對應頁就直接標已看，綠點不亮
@@ -2512,11 +2578,18 @@ async function refreshBadges() {
     if (document.documentElement.dataset.room === "tangyuan" && badgeState.tangyuanLatest)
       localStorage.setItem(badgeSeenKey("tangyuan"), String(Math.max(badgeSeen("tangyuan"), badgeState.tangyuanLatest)));
     applyBadges();
-  } catch (e) { /* 下次輪詢再試 */ } finally { badgePolling = false; }
+}
+async function refreshBadges() {
+  if (!name || document.hidden || badgePolling) return;
+  badgePolling = true;
+  try {
+    const r = await fetch(api + "/badges", { headers: authHeaders() });
+    if (!r.ok) return;
+    applyBadgeData(await r.json().catch(() => null));
+  } catch (e) { /* 下次再試 */ } finally { badgePolling = false; }
 }
 function startBadgePolling() {
-  refreshBadges();
-  if (!badgeTimer) badgeTimer = setInterval(refreshBadges, 20000);
+  refreshBadges(); // v40 之後綠點併入 /list?sync=1，不再獨立輪詢
 }
 
 let lastTs = 0;
@@ -2769,6 +2842,8 @@ function paintGame(body, gid) {
 async function refreshGames() {
   for (const el of document.querySelectorAll("[data-game]")) {
     const gid = el.dataset.game;
+    const knownG = gameStates.get(gid);
+    if (knownG && (knownG.winner || knownG.cancelled)) continue; // v40 結束的不再輪詢省請求
     const before = JSON.stringify(gameStates.get(gid) || {});
     const g = await fetchGame(gid);
     if (g && JSON.stringify(g) !== before) {
@@ -2975,6 +3050,8 @@ function paintMemory(body, mid) {
 async function refreshMemory() {
   for (const el of document.querySelectorAll("[data-memory]")) {
     const mid = el.dataset.memory;
+    const knownM = memStates.get(mid);
+    if (knownM && knownM.winner) continue; // v40 結束的不再輪詢
     const before = JSON.stringify(memStates.get(mid) || {});
     const g = await fetchMemory(mid);
     if (g && JSON.stringify(g) !== before) {
@@ -3894,7 +3971,10 @@ function buildRow(m, grouped) {
   const msgTime = document.createElement("span");
   msgTime.className = "msgTime";
   msgTime.textContent = fmtTime(m.ts);
-  sideMeta.append(rb, msgTime);
+  const sideBottom = document.createElement("span");
+  sideBottom.className = "sideBottom";
+  sideBottom.appendChild(msgTime);
+  sideMeta.append(rb, sideBottom);
   if (!m.deleted) {
     const moreBtn = document.createElement("button");
     moreBtn.type = "button";
@@ -3903,7 +3983,7 @@ function buildRow(m, grouped) {
     moreBtn.title = "訊息選單";
     moreBtn.setAttribute("aria-label", "訊息選單");
     moreBtn.onclick = (e) => { e.stopPropagation(); openMsgMenu(m, moreBtn); };
-    sideMeta.appendChild(moreBtn);
+    sideBottom.appendChild(moreBtn);
   }
   // 引用回覆區塊：點了跳轉到原訊息
   if (m.reply_to && !m.reply_deleted) {
@@ -4655,7 +4735,7 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) {
     checkDayRollover(); reportRead();
     // 省電：背景暫停輪詢（推播不受影響），回前景立刻補抓
-    if (name) { poll(); refreshPins(); pollSignals(); refreshBadges(); }
+    if (name) { resetPollFast(); poll(); pollSignals(); }
     if (typeof tangyuanPoll === "function") tangyuanPoll();
   }
 });
@@ -4753,7 +4833,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 async function poll() {
-  if (document.hidden) return; // 背景暫停訊息輪詢，回前景補抓；推播照常
+  if (document.hidden) return false; // 背景暫停訊息輪詢，回前景補抓；推播照常
   refreshGames().catch(() => {});
   refreshRps().catch(() => {});
   refreshMemory().catch(() => {});
@@ -4762,18 +4842,38 @@ async function poll() {
   try {
     // act = 最後操作時間，後端據此顯示活躍狀態（輪詢本身不算操作）
     const act = lastActivityAt ? "&act=" + lastActivityAt : "";
-    const r = await fetch(api + "/list?since=" + lastTs + act, { headers: authHeaders() });
-    if (r.status === 401 && sessionToken) { expireToLogin("閒置超過 1 小時，已自動登出，請重新登入"); return; }
-    if (!r.ok) return;
+    const r = await fetch(api + "/list?since=" + lastTs + act + "&sync=1", { headers: authHeaders() }); // v40 合併置頂+綠點
+    if (r.status === 401 && sessionToken) { expireToLogin("閒置超過 1 小時，已自動登出，請重新登入"); return false; }
+    if (!r.ok) return false;
     const data = await r.json();
     applyMeta(data); // 已讀位置 / 家人名單
+    if (data.pins) applyPins(data.pins);
+    if (data.badges) applyBadgeData(data.badges);
     let hasFamilyNew = false;
     data.messages.forEach((m) => { if (ingest(m, { defer: true })) hasFamilyNew = true; });
     if (data.messages.length) rebuildMessages(false);
     reportRead();
     if (hasFamilyNew) playDing(); // 一批只響一次，自己送的不響
-  } catch (e) { /* 網路暫時失敗，下次輪詢再試 */ }
+    return data.messages.length > 0;
+  } catch (e) { /* 網路暫時失敗，下次輪詢再試 */ return false; }
 }
+// v40 自適應輪詢：沒新訊息 3 秒逐步拉長到 10 秒；有新訊息/送出/回前景立刻恢復快
+let pollDelay = 3000, pollLoopOn = false;
+const POLL_STEPS = [3000, 4000, 5000, 6500, 8000, 10000];
+function resetPollFast() { pollDelay = 3000; }
+function schedulePoll() {
+  if (pollTimer) clearTimeout(pollTimer);
+  pollTimer = setTimeout(async () => {
+    const hasNew = await poll().catch(() => false);
+    if (hasNew) pollDelay = 3000;
+    else {
+      const i = POLL_STEPS.indexOf(pollDelay);
+      pollDelay = POLL_STEPS[Math.min(POLL_STEPS.length - 1, (i < 0 ? 0 : i) + 1)];
+    }
+    if (pollLoopOn) schedulePoll();
+  }, pollDelay);
+}
+function startPollLoop() { pollLoopOn = true; resetPollFast(); schedulePoll(); }
 
 async function post(text) {
   let r = null;
@@ -4787,7 +4887,7 @@ async function post(text) {
         replyTo: replyToMsg ? replyToMsg.id : undefined, mentions }),
     });
   } catch (e) { /* 下方統一處理 */ }
-  if (r && r.ok) { const d = await r.json(); ingest(d.message); cancelReply(); reportRead(); return true; }
+  if (r && r.ok) { const d = await r.json(); ingest(d.message); cancelReply(); reportRead(); resetPollFast(); return true; }
   if (r && r.status === 401 && sessionToken) expireToLogin("閒置超過 1 小時，已自動登出，請重新登入");
   return false;
 }
@@ -5323,7 +5423,11 @@ async function pollSignals() {
     }
   } catch (e) { /* 下次再試 */ }
 }
-setInterval(pollSignals, 1500);
+// v40 來電平常 5 秒、來鈴/通話中 1.5 秒（背景來電靠推播）
+(function callPollLoop() {
+  const delay = (typeof call !== "undefined" && call) || (typeof incomingInvite !== "undefined" && incomingInvite) ? 1500 : 5000;
+  setTimeout(async () => { await pollSignals().catch(() => {}); callPollLoop(); }, delay);
+})();
 $("acceptCall").onclick = acceptInvite;
 $("rejectCall").onclick = async () => {
   stopRingtone();
@@ -5868,12 +5972,8 @@ $("msgMenuFeature").onclick = async () => {
 };
 // 置頂列
 let hasSystemPinToday = false; // v22 有系統今日提醒置頂時，今日橫幅不重複顯示
-async function refreshPins() {
-  if (!name || document.hidden) return;
-  try {
-    const r = await fetch(api + "/pins", { headers: authHeaders() });
-    if (!r.ok) return;
-    const pins = (await r.json()).pins || [];
+function applyPins(pins) {
+  pins = pins || [];
     pinnedIds = pins.map((x) => x.msgId);
     // v22 系統今日提醒置頂已含今日行程+待辦，綠色橫幅不再重複顯示同一批
     const todayLabel = "📌 今日提醒（" + (new Date().getMonth() + 1) + "/" + new Date().getDate() + "）";
@@ -5904,9 +6004,16 @@ async function refreshPins() {
       div.onclick = () => openPinPop(pin);
       bar.appendChild(div);
     }
+}
+async function refreshPins() {
+  if (!name || document.hidden) return;
+  try {
+    const r = await fetch(api + "/pins", { headers: authHeaders() });
+    if (!r.ok) return;
+    applyPins((await r.json()).pins || []);
   } catch (e) { /* 忽略 */ }
 }
-setInterval(refreshPins, 15000);
+// v40 置頂併入 /list?sync=1，不再獨立 15 秒輪詢
 // v23 置頂提醒每約 30 秒輕抖 0.5 秒（背景/減少動態不抖）
 setInterval(() => {
   if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -6593,8 +6700,13 @@ if ("serviceWorker" in navigator) {
 }
 async function openAlerts() {
   if (!canSeeAlerts()) return;
+  alertRange = "today"; alertDate = ""; // v40 每次打開預設今日
+  document.querySelectorAll("[data-alert-range]").forEach((x) =>
+    x.classList.toggle("sel", x.dataset.alertRange === "today"));
+  if (typeof renderAlertDays === "function") renderAlertDays();
   if (badgeState.alertLatest) markBadgeSeen("alert", badgeState.alertLatest); // v23 看過綠點消失
   $("menuPanel").classList.add("hidden");
+  $("alertCompany").classList.add("hidden"); // v40 齒輪設定預設收摺
   $("alertSheet").classList.remove("hidden");
   loadAlertPref();
   loadLatestSnapshot();
@@ -6602,7 +6714,7 @@ async function openAlerts() {
 }
 // v19 警報：爸爸媽媽可看、小孩隱藏；日期篩選；推播開關每人一組（後端 /alert-pref，約定回 {ok,enabled}）
 function canSeeAlerts() { return name === "爸爸" || name === "媽媽"; }
-let alertRange = "all"; // all/today/yesterday/7d/date
+let alertRange = "today"; // v40 打開預設今日 all/today/yesterday/7d/date
 let alertDate = "";     // yyyy-mm-dd（date 篩選）
 let alertItemsCache = [];
 let alertPrefEnabled = false;
@@ -7035,6 +7147,7 @@ async function openNotifications() {
   if (name !== "爸爸") return;
   if (badgeState.notifyLatest) markBadgeSeen("notify", badgeState.notifyLatest); // v23 看過綠點消失
   $("menuPanel").classList.add("hidden");
+  $("notifySchedule").classList.add("hidden"); // v40 設定預設收摺
   $("notifySheet").classList.remove("hidden");
   loadNotifications();
 }
@@ -7056,7 +7169,14 @@ function renderNotifySchedule() {
   $("notifyCompanySsid").value = notifySchedule.companySsid || "";
   renderNotifyPresence();
 }
-$("notifyGear").onclick = () => $("notifySchedule").classList.toggle("hidden");
+$("notifyGear").onclick = (e) => { e.stopPropagation(); $("notifySchedule").classList.toggle("hidden"); };
+document.addEventListener("click", (e) => {
+  for (const [pop, gear] of [["notifySchedule","notifyGear"],["alertCompany","alertGear"]]) {
+    const el = $(pop);
+    if (el && !el.classList.contains("hidden") && !el.contains(e.target) && e.target !== $(gear) && !$(gear).contains(e.target))
+      el.classList.add("hidden");
+  }
+});
 $("notifyScheduleSave").onclick = async () => {
   notifySchedule = { companyOnly:$("notifyCompanyOnly").checked,
     companySsid:$("notifyCompanySsid").value.trim() };
@@ -7604,7 +7724,7 @@ const USAGE_TABLE_LABELS = { messages:"聊天訊息", tangyuan_msgs:"湯圓房�
   find_games:"尋找人物", settings:"設定", notify_log:"通知紀錄", alert_prefs:"警報偏好",
   trusted_devices:"信任裝置", webauthn_credentials:"指紋登入", webauthn_challenges:"指紋驗證" };
 const USAGE_KV_LABELS = { alert:"警報截圖", photo:"聊天照片", voice:"語音訊息", featured:"精選照片",
-  snapshot:"即時截圖", preview:"連結預覽", garage:"車庫截圖" };
+  snap:"即時截圖", preview:"連結預覽", tts:"語音合成快取" };
 function usageBar(ratio) {
   const bar = document.createElement("div"); bar.className = "usageBar";
   const fill = document.createElement("div");
@@ -7675,9 +7795,9 @@ function renderUsage(d) {
     { label:"今日請求次數", icon:"count", used:Number(req.todayEstimate) || 0, limit:Number(req.limitPerDay) || 100000,
       usedText:usageFmtCount(req.todayEstimate || 0) + " 次", limitText:usageFmtCount(req.limitPerDay || 100000) + " 次",
       reset:dailyReset, note:"佳話自行累計的估計值，可能少算；以雲端後台為準。",
-      ranking:[{label:"訊息輪詢（開著佳話每 3 秒）",value:50,valueText:"最大宗"},
-        {label:"來電檢查（每 1.5 秒）",value:30,valueText:"第二"},
-        {label:"綠點與置頂檢查",value:12,valueText:"第三"},
+      ranking:[{label:"訊息輪詢（自適應 3→10 秒，含置頂/綠點）",value:50,valueText:"最大宗"},
+        {label:"來電檢查（平常 5 秒，通話 1.5 秒）",value:30,valueText:"第二"},
+        {label:"家裡 HA 車庫/截圖檢查（每 3 秒）",value:12,valueText:"第三"},
         {label:"車庫與截圖檢查（每 3 秒）",value:8,valueText:"第四"}] },
     { label:"資料庫容量", icon:"storage", used:Number(d1.sizeBytesEstimate) || 0, limit:Number(d1.limitBytes) || 5 * 1024 ** 3,
       usedText:d1.sizeBytesEstimate ? usageFmtBytes(d1.sizeBytesEstimate) : "查不到",
@@ -7773,9 +7893,55 @@ function renderUsage(d) {
     grid.appendChild(card);
   }
   body.appendChild(grid);
+  // v40 檔案各項數量+佔用+清除（僅爸爸，後端再驗證）
+  const cats = Array.isArray(kv.categories) ? kv.categories : [];
+  if (cats.length) {
+    const fh = document.createElement("h3"); fh.textContent = "檔案佔用（總計約 " + usageFmtBytes(kv.totalBytesEstimate || 0) + "）";
+    fh.style.margin = "16px 0 2px"; body.appendChild(fh);
+    const fHint = document.createElement("p"); fHint.className = "hint";
+    fHint.textContent = "大小優先用檔案紀錄，舊檔案抽樣估算並標「估」。清除會同步清相關紀錄，避免破圖；車庫/截圖指令等系統鍵不清。";
+    body.appendChild(fHint);
+    for (const c of cats) {
+      const row = document.createElement("div"); row.className = "usageFileRow";
+      const main = document.createElement("div"); main.className = "ufMain";
+      const lab = document.createElement("div"); lab.className = "ufLabel"; lab.textContent = c.label;
+      const sub = document.createElement("div"); sub.className = "ufSub";
+      sub.textContent = usageFmtCount(c.count || 0) + " 個・約 " + usageFmtBytes(c.bytesEstimate || 0) +
+        (c.estimated ? "（估，抽樣 " + (c.sampled || 0) + " 個）" : "");
+      main.append(lab, sub); row.appendChild(main);
+      if (c.clearable && Number(c.count) > 0) {
+        const btn = document.createElement("button"); btn.type = "button";
+        btn.className = "usageClearBtn"; btn.textContent = "清除";
+        btn.dataset.clearCat = c.id; btn.dataset.clearLabel = c.label;
+        btn.onclick = () => clearUsageCategory(c, btn);
+        row.appendChild(btn);
+      }
+      body.appendChild(row);
+    }
+  }
   const note = document.createElement("div"); note.className = "usageNote";
   note.textContent = "數字是佳話估計與量測，雲端後台為準。";
   body.appendChild(note);
+}
+async function clearUsageCategory(c, btn) {
+  const warn = c.id === "featured" ? "\n精選相簿會一併清空，過期的照片訊息會顯示已過期。"
+    : c.id === "photo" ? "\n聊天照片訊息會改顯示已清除（精選副本保留）。"
+    : c.id === "voice" ? "\n語音訊息會改顯示已清除。"
+    : c.id === "alert" ? "\n警報紀錄會一併清除。" : "";
+  if (!confirm("確定清除「" + c.label + "」全部 " + (c.count || 0) + " 個檔案？" + warn + "\n此動作無法復原。")) return;
+  btn.disabled = true; btn.textContent = "清除中…";
+  try {
+    const r = await fetch(api + "/usage/clear", { method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify({ ...bodyAuth(), category: c.id }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || "清除失敗");
+    alert("已清除「" + c.label + "」" + (d.deleted || 0) + " 個檔案。");
+    loadUsage();
+  } catch (e) {
+    alert("清除失敗：" + (e.message || "檢查網路"));
+    btn.disabled = false; btn.textContent = "清除";
+  }
 }
 async function loadUsage() {
   const body = $("usageBody");
@@ -8292,8 +8458,7 @@ function enterChat(data) {
   rebuildMessages(false);
   initialLoad = false; // 之後輪詢到的家人新訊息才響鈴
   reportRead();
-  if (pollTimer) clearInterval(pollTimer);
-  pollTimer = setInterval(poll, 3000); // 每 3 秒輪詢新訊息
+  startPollLoop(); // v40 自適應 3→10 秒，合併置頂/綠點
   refreshPins(); refreshFeaturedIds();
   refreshGames().catch(() => {}); refreshRps().catch(() => {}); refreshMemory().catch(() => {}); refreshFind().catch(() => {}); // 遊戲卡片提早定高，定位錨定才準
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
@@ -8673,7 +8838,7 @@ $("logoutBtn").onclick = async () => {
         if(d.presence) $("alertCompanyHint").textContent="目前："+(d.presence.atCompany?"在公司":"不在公司")+"，與我的通知共用 SSID 回報，模糊比對。";
       } }catch(e){}
   }
-  $("alertGear").onclick=()=>{ $("alertCompany").classList.toggle("hidden"); loadAlertCompany(); };
+  $("alertGear").onclick=(e)=>{ e.stopPropagation(); $("alertCompanyDad").classList.toggle("hidden", name!=="爸爸"); $("alertCompany").classList.toggle("hidden"); loadAlertPref(); if(name==="爸爸") loadAlertCompany(); };
   $("alertCompanySave").onclick=async()=>{
     alertCompany={companyOnly:$("alertCompanyOnly").checked,companySsid:$("alertCompanySsid").value.trim()};
     const r=await fetch(api+"/alert-pref",{method:"POST",headers:{"Content-Type":"application/json"},
