@@ -753,6 +753,14 @@
   .notifyDays button.sel { background:var(--peach); border-color:var(--accent); font-weight:700; }
   .notifyTimes { display:flex; gap:8px; align-items:center; }
   .notifyTimes input { flex:1; min-width:0; }
+  .notifyCompany { margin-top:10px; display:grid; gap:8px; }
+  .notifyCompany input[type="text"] { width:100%; box-sizing:border-box; }
+  .weatherCard { cursor:pointer; text-align:left; }
+  .weatherCard .wTitle { font-weight:700; }
+  .weatherCard .wMore { color:var(--muted); font-size:13px; margin-top:2px; }
+  .weatherDays { display:grid; gap:6px; margin:10px 0; }
+  .weatherDay { display:flex; justify-content:space-between; gap:8px; padding:8px 10px;
+    border:1.5px solid var(--line); border-radius:12px; background:var(--bg); font-size:14px; }
 
   .notifyItem { padding: 10px 2px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-start; }
   .notifyItem .nBody { flex: 1; min-width: 0; }
@@ -1247,6 +1255,15 @@
   .usageRow .uK { color: var(--muted); min-width: 0; overflow-wrap: anywhere; }
   .usageRow .uV { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
   .usageNote { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .usageCard { cursor:pointer; text-align:left; width:100%; box-sizing:border-box; font:inherit; color:var(--ink); }
+  .usagePct { font-size:13px; font-weight:800; color:var(--accent-dark); }
+  .usageRank { display:grid; gap:8px; margin:10px 0; }
+  .usageChart { border:1.5px solid var(--line); border-radius:16px; padding:12px; margin:10px 0; background:var(--card); }
+  .usageChart h3 { margin:0 0 4px; font-size:15px; }
+  .usageChart svg { width:100%; height:auto; display:block; }
+  .usageChart circle { cursor:pointer; }
+  .usageRankRow { font-size:14px; }
+  .usageRankRow .rHead { display:flex; justify-content:space-between; gap:8px; }
   @media (max-width: 360px) { .usageGrid { grid-template-columns: 1fr; } }
   /* 2b 集點兌換禮物+兌換紀錄 */
   #pointsGiftSheet { z-index: 62; }
@@ -1420,7 +1437,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v36</div>
+    <div class="versionTag">佳話 v37</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1513,7 +1530,7 @@
         <div class="body">
           手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情點了會引用原訊息送出該表情；也可以點訊息旁的 ⋯，電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
           回覆：選單選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。<br>
-          選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂，照片訊息另有下載／分享／精選。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。
+          選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂，照片訊息另有下載／分享／精選。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。原訊息被收回後，引用文會一起消失。
         </div>
       </details>
       <details>
@@ -1655,22 +1672,29 @@
       <details id="manualNotify" class="hidden">
         <summary>🔔 我的通知（僅爸爸，LINE／簡訊轉發）</summary>
         <div class="body">
-          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙可設定推播星期幾和起訖時間，預設週一至週五 08:00–18:00，時段外只存不推播。<br><br>
+          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙可設定推播星期幾和起訖時間，預設週一至週五 08:00–18:00，時段外只存不推播。也可以開「只在公司推播」並填公司 Wi-Fi 名稱（SSID）：手機偵測到公司 SSID 才推播，不在公司只存不推。<br><br>
           <b>手機設定一次（MacroDroid）</b><br>
           1. 新增巨集「LINE 轉佳話」：觸發選「通知已接收」→ 應用程式選 LINE。<br>
           2. 動作選「HTTP 請求」→ POST，網址貼湯圓給你的專屬網址（/notify?key=密鑰），內容類型選 JSON，內容填 {"source":"line","title":"[notification_title]","text":"[notification_text]"}（方括號是 MacroDroid 變數，用插入變數選）。<br>
           3. 再新增巨集「簡訊轉佳話」：觸發選「收到簡訊」→ 任何號碼；動作同上，內容填 {"source":"sms","title":"[sms_number]","text":"[sms_message]"}。<br>
           4. 允許 MacroDroid 通知存取與簡訊權限，電池設「不受限制」；LINE 通知預覽要開著，不然只抓得到「您有新訊息」。<br>
+          <b>公司 SSID 偵測（MacroDroid）</b>：新增巨集，觸發選 Wi-Fi「SSID 在範圍內」選公司 Wi-Fi，動作 HTTP 請求 POST 到專屬網址把 /notify 換成 /notify-presence（密鑰同一把），內容類型 JSON，內容填 {"atCompany":true,"ssid":"公司Wi-Fi名稱"}；再新增巨集，觸發選「SSID 不在範圍內」，內容填 {"atCompany":false}。不用連上公司網路，偵測得到就好。回報 45 分鐘沒更新會當作不在公司。<br>
           專屬網址和密鑰不要給別人，知道的人就能假傳通知進來。
         </div>
       </details>
       <details id="manualUsage" class="hidden">
         <summary>📊 用量（僅爸爸）</summary>
         <div class="body">
-          點左上頭像開選單，按「用量」看 Cloud 使用量：請求次數、容量、流量與免費額度剩餘，圖示卡片顯示，用量接近上限進度條會變橘色。家人看不到這個項目。
+          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線點日期看當天排行。家人看不到這個項目。
         </div>
       </details>
       <div class="groupTitle">系統</div>
+      <details>
+        <summary>🌦 天氣大變化</summary>
+        <div class="body">
+          台南天氣大變化時（變冷變熱 8 度以上、低溫、大雨、強風），聊天室會出現一張簡潔天氣卡，點開看逐日溫度、降雨和穿衣提醒。一天最多一張，不洗版。
+        </div>
+      </details>
       <details>
         <summary>🔔 通知與登入</summary>
         <div class="body">
@@ -1701,7 +1725,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v36</div>
+      <div class="versionTag">佳話 v37</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1897,9 +1921,16 @@
   <div id="usageSheet" class="sheetOverlay hidden" role="dialog" aria-label="用量">
     <div class="sheet">
       <h2>📊 用量</h2>
-      <p class="hint">Cloud 使用量與免費額度（僅爸爸可見）。</p>
+      <p class="hint">雲端使用量與免費額度（僅爸爸可見），點卡片看佔用排行。</p>
       <div id="usageBody"><p class="hint">載入中…</p></div>
       <button id="usageClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="usageDetailSheet" class="sheetOverlay hidden" role="dialog" aria-label="用量詳細" style="z-index:63">
+    <div class="sheet">
+      <h2 id="usageDetailTitle">用量詳細</h2>
+      <div id="usageDetailBody"></div>
+      <button id="usageDetailClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
   <div id="alertSheet" class="sheetOverlay hidden" role="dialog" aria-label="家裡警報">
@@ -1987,6 +2018,11 @@
           <button type="button" data-day="1">一</button><button type="button" data-day="2">二</button><button type="button" data-day="3">三</button><button type="button" data-day="4">四</button><button type="button" data-day="5">五</button><button type="button" data-day="6">六</button><button type="button" data-day="0">日</button>
         </div>
         <div class="notifyTimes"><input type="time" id="notifyStart" value="08:00"><span>到</span><input type="time" id="notifyEnd" value="18:00"></div>
+        <div class="notifyCompany">
+          <label><input type="checkbox" id="notifyCompanyOnly"> 只在公司推播（不在公司關閉）</label>
+          <input type="text" id="notifyCompanySsid" placeholder="公司 Wi-Fi 名稱（SSID）" maxlength="64" autocomplete="off">
+          <p class="hint" id="notifyPresenceHint">手機 MacroDroid 偵測到公司 SSID 就回報在公司，不用連上公司網路。</p>
+        </div>
         <p class="hint" id="notifyScheduleHint">時段外只存不推播。</p>
         <button id="notifyScheduleSave" style="width:100%">儲存推播時間</button>
       </div>
@@ -2010,6 +2046,16 @@
         <button id="pinPopJump">跳到原訊息</button>
         <button id="pinPopClose" class="secondary">關閉</button>
       </div>
+    </div>
+  </div>
+  <div id="weatherSheet" class="sheetOverlay hidden" role="dialog" aria-label="天氣詳細">
+    <div class="sheet">
+      <h2 id="weatherTitle">🌦 天氣大變化</h2>
+      <p class="hint" id="weatherSummary"></p>
+      <div class="weatherDays" id="weatherDays"></div>
+      <p class="hint" id="weatherAdvice"></p>
+      <p class="hint" id="weatherSource"></p>
+      <button id="weatherClose" style="width:100%">關閉</button>
     </div>
   </div>
   <div id="photoViewer" class="hidden"><img id="photoViewerImg" alt="照片大圖">
@@ -2427,6 +2473,9 @@ function checkDayRollover() {
 }
 function isSticker(text) { return text.startsWith(STICKER_PREFIX); }
 function isLocation(text) { return text.startsWith(LOCATION_PREFIX); }
+const WEATHER_PREFIX = "::weather::";
+function isWeather(text) { return String(text || "").startsWith(WEATHER_PREFIX); }
+function weatherData(text) { try { return JSON.parse(String(text).slice(WEATHER_PREFIX.length)); } catch (e) { return null; } }
 function isVoice(text) { return String(text || "").startsWith(VOICE_PREFIX); }
 function isPhoto(text) { const t = String(text || ""); return t.startsWith(PHOTO_PREFIX) || t.startsWith(PHOTOS_PREFIX); }
 function photoIdsOf(text) {
@@ -3569,6 +3618,7 @@ function msgPreview(m) {
   if (!m || m.deleted) return "訊息已收回";
   if (isSticker(m.text)) { const e = m.text.slice(STICKER_PREFIX.length); return "貼圖 " + e + (stickerName(e) ? " " + stickerName(e) : ""); }
   if (isLocation(m.text)) return "📍 位置";
+  if (isWeather(m.text)) { const w = weatherData(m.text); return "🌦 " + ((w && w.summary) || "天氣大變化"); }
   if (isVoice(m.text)) return "🎙 語音訊息" + (m.transcript ? "：" + m.transcript : "");
   if (isPhoto(m.text)) { const n = photoIdsOf(m.text).length; return n > 1 ? "🖼 " + n + " 張照片" : "🖼 照片"; }
   if (isGame(m.text)) return "🎮 井字遊戲";
@@ -3577,6 +3627,27 @@ function msgPreview(m) {
   if (isFind(m.text)) return "🔍 尋找人物";
   return m.text;
 }
+
+function openWeather(w) {
+  $("weatherTitle").textContent = "🌦 " + (w.title || "天氣大變化");
+  $("weatherSummary").textContent = w.summary || "";
+  const box = $("weatherDays"); box.innerHTML = "";
+  for (const d of w.detail || []) {
+    const row = document.createElement("div"); row.className = "weatherDay";
+    const a = document.createElement("span"); a.textContent = d.date + " " + d.text;
+    const b = document.createElement("span");
+    b.textContent = d.tmin + "–" + d.tmax + "°C" + (d.rainProb ? " · 雨 " + d.rainProb + "%" : "") +
+      (d.gust >= 40 ? " · 陣風 " + d.gust : "");
+    row.append(a, b); box.appendChild(row);
+  }
+  $("weatherAdvice").textContent = (w.advice || []).join("；");
+  $("weatherSource").textContent = w.source ? "來源：" + w.source : "";
+  $("weatherSheet").classList.remove("hidden");
+}
+$("weatherClose").onclick = () => $("weatherSheet").classList.add("hidden");
+$("weatherSheet").addEventListener("click", (e) => {
+  if (e.target === $("weatherSheet")) $("weatherSheet").classList.add("hidden");
+});
 
 // 新訊息提示音：Web Audio 合成兩聲短音，不用外部檔案
 function ensureAudio() {
@@ -3718,7 +3789,7 @@ function buildRow(m, grouped) {
   }
   row.appendChild(metaRow);
   // 引用回覆區塊：點了跳轉到原訊息
-  if (m.reply_to) {
+  if (m.reply_to && !m.reply_deleted) {
     const q = document.createElement("div");
     q.className = "quote";
     q.title = "點我跳到原訊息";
@@ -3726,8 +3797,7 @@ function buildRow(m, grouped) {
     who.textContent = (m.reply_name || "家人") + "：";
     q.appendChild(who);
     q.appendChild(document.createTextNode(
-      m.reply_deleted ? "訊息已收回"
-        : isSticker(m.reply_text || "") ? "貼圖 " + m.reply_text.slice(STICKER_PREFIX.length)
+      isSticker(m.reply_text || "") ? "貼圖 " + m.reply_text.slice(STICKER_PREFIX.length)
         : isLocation(m.reply_text || "") ? "📍 位置"
         : isVoice(m.reply_text || "") ? "🎙 語音訊息"
         : isPhoto(m.reply_text || "") ? (photoIdsOf(m.reply_text).length > 1 ? "🖼 " + photoIdsOf(m.reply_text).length + " 張照片" : "🖼 照片")
@@ -3739,6 +3809,15 @@ function buildRow(m, grouped) {
   if (m.deleted) {
     body.className = "bubble recalled";
     body.textContent = "訊息已收回";
+  } else if (isWeather(m.text)) {
+    const w = weatherData(m.text) || {};
+    body.className = "bubble weatherCard";
+    const wt = document.createElement("div"); wt.className = "wTitle";
+    wt.textContent = "🌦 " + (w.title || "天氣大變化");
+    const ws = document.createElement("div"); ws.textContent = w.summary || "";
+    const wm = document.createElement("div"); wm.className = "wMore"; wm.textContent = "點開看詳細 ›";
+    body.append(wt, ws, wm);
+    body.onclick = (e) => { e.stopPropagation(); openWeather(w); };
   } else if (isSticker(m.text)) {
     body.className = "sticker";
     body.textContent = m.text.slice(STICKER_PREFIX.length);
@@ -3980,7 +4059,7 @@ function buildRow(m, grouped) {
   }
   row.appendChild(body);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
-  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text)) {
+  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text) && !isWeather(m.text)) {
     const url = firstUrl(m.text);
     if (url) row.appendChild(linkPreviewCard(url));
   }
@@ -6801,13 +6880,27 @@ async function openNotifications() {
   loadNotifications();
 }
 
-let notifySchedule = { enabled:true, days:[1,2,3,4,5], start:"08:00", end:"18:00" };
+let notifySchedule = { enabled:true, days:[1,2,3,4,5], start:"08:00", end:"18:00", companyOnly:false, companySsid:"" };
+let notifyPresence = null;
+function renderNotifyPresence() {
+  const el = $("notifyPresenceHint"); if (!el) return;
+  if (!notifyPresence || !notifyPresence.ts) {
+    el.textContent = "手機 MacroDroid 偵測到公司 SSID 就回報在公司，不用連上公司網路。目前尚未回報。";
+    return;
+  }
+  const mins = Math.max(0, Math.round((Date.now() - notifyPresence.ts) / 60000));
+  el.textContent = "目前：" + (notifyPresence.atCompany ? "在公司" : "不在公司") +
+    (notifyPresence.ssid ? "（" + notifyPresence.ssid + "）" : "") + "，" + mins + " 分鐘前回報。";
+}
 function renderNotifySchedule() {
   $("notifyScheduleEnabled").checked = notifySchedule.enabled !== false;
   $("notifyStart").value = notifySchedule.start || "08:00";
   $("notifyEnd").value = notifySchedule.end || "18:00";
   document.querySelectorAll("#notifyDays button").forEach((b) =>
     b.classList.toggle("sel", notifySchedule.days.includes(Number(b.dataset.day))));
+  $("notifyCompanyOnly").checked = notifySchedule.companyOnly === true;
+  $("notifyCompanySsid").value = notifySchedule.companySsid || "";
+  renderNotifyPresence();
 }
 document.querySelectorAll("#notifyDays button").forEach((b) => {
   b.onclick = () => {
@@ -6820,7 +6913,9 @@ document.querySelectorAll("#notifyDays button").forEach((b) => {
 $("notifyGear").onclick = () => $("notifySchedule").classList.toggle("hidden");
 $("notifyScheduleSave").onclick = async () => {
   notifySchedule = { enabled:$("notifyScheduleEnabled").checked, days:notifySchedule.days,
-    start:$("notifyStart").value || "08:00", end:$("notifyEnd").value || "18:00" };
+    start:$("notifyStart").value || "08:00", end:$("notifyEnd").value || "18:00",
+    companyOnly:$("notifyCompanyOnly").checked,
+    companySsid:$("notifyCompanySsid").value.trim() };
   const r = await fetch(api + "/notifications", { method:"POST",
     headers:{ "Content-Type":"application/json" },
     body:JSON.stringify({ ...bodyAuth(), action:"schedule", schedule:notifySchedule }) });
@@ -6837,7 +6932,9 @@ async function loadNotifications() {
       "&q=" + encodeURIComponent(q), { headers: authHeaders() });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "載入失敗");
-    if (d.schedule) { notifySchedule = d.schedule; renderNotifySchedule(); }
+    if (d.schedule) { notifySchedule = d.schedule; }
+    if (d.presence) notifyPresence = d.presence;
+    renderNotifySchedule();
     const items = d.notifications || [];
     if (items.length && !q && !notifySrc) markBadgeSeen("notify", Math.max(...items.map((n) => n.ts || 0)));
     if (!items.length) {
@@ -7330,80 +7427,185 @@ function usageScanObject(obj, prefix, cards, usedKeys) {
       usageFmt(v, m.kind, m.unit), sub, ratio));
   }
 }
+const USAGE_TABLE_LABELS = { messages:"聊天訊息", tangyuan_msgs:"湯圓房間", dad_notifications:"我的通知",
+  alerts:"家裡警報", todos:"待辦清單", calendar_events:"家庭行事曆", call_signals:"視訊信令",
+  sessions:"登入狀態", subscriptions:"推播訂閱", members:"成員", presence:"在線狀態",
+  read_receipts:"已讀紀錄", pins:"置頂", featured:"精選相簿", food_checkins:"美食打卡",
+  points_cards:"集點卡", points_redeems:"集點兌換", games:"井字遊戲", rps:"猜拳", memory_games:"記憶翻牌",
+  find_games:"尋找人物", settings:"設定", notify_log:"通知紀錄", alert_prefs:"警報偏好",
+  trusted_devices:"信任裝置", webauthn_credentials:"指紋登入", webauthn_challenges:"指紋驗證" };
+const USAGE_KV_LABELS = { alert:"警報截圖", photo:"聊天照片", voice:"語音訊息", featured:"精選照片",
+  snapshot:"即時截圖", preview:"連結預覽", garage:"車庫截圖" };
+function usageBar(ratio) {
+  const bar = document.createElement("div"); bar.className = "usageBar";
+  const fill = document.createElement("div");
+  fill.className = "usageBarFill" + (ratio >= 0.8 ? " warn" : "");
+  fill.style.width = Math.max(ratio > 0 ? 1 : 0, Math.min(100, ratio * 100)) + "%";
+  bar.appendChild(fill); return bar;
+}
+function openUsageDetail(item) {
+  $("usageDetailTitle").textContent = item.label;
+  const body = $("usageDetailBody"); body.textContent = "";
+  const ratio = item.limit > 0 ? item.used / item.limit : 0;
+  const head = document.createElement("p"); head.className = "hint";
+  head.textContent = "已用 " + item.usedText + "／上限 " + item.limitText +
+    "（" + (ratio * 100).toFixed(ratio < 0.01 && ratio > 0 ? 2 : 1) + "%），剩餘 " + item.remainText;
+  body.append(head, usageBar(ratio));
+  const reset = document.createElement("p"); reset.className = "hint";
+  reset.textContent = "歸零時間：" + item.reset;
+  body.appendChild(reset);
+  const title = document.createElement("h3"); title.textContent = "佔用排行";
+  title.style.margin = "12px 0 4px"; body.appendChild(title);
+  const rank = document.createElement("div"); rank.className = "usageRank";
+  const max = Math.max(1, ...item.ranking.map((r) => r.value));
+  item.ranking.forEach((r, i) => {
+    const row = document.createElement("div"); row.className = "usageRankRow";
+    const rh = document.createElement("div"); rh.className = "rHead";
+    const a = document.createElement("span"); a.textContent = (i + 1) + ". " + r.label;
+    const b = document.createElement("span"); b.textContent = r.valueText;
+    rh.append(a, b); row.append(rh, usageBar(r.value / max)); rank.appendChild(row);
+  });
+  if (!item.ranking.length) {
+    const p = document.createElement("p"); p.className = "hint"; p.textContent = "目前沒有佔用紀錄。";
+    rank.appendChild(p);
+  }
+  body.appendChild(rank);
+  if (item.note) {
+    const note = document.createElement("p"); note.className = "usageNote"; note.textContent = item.note;
+    body.appendChild(note);
+  }
+  $("usageDetailSheet").classList.remove("hidden");
+}
+$("usageDetailClose").onclick = () => $("usageDetailSheet").classList.add("hidden");
+$("usageDetailSheet").addEventListener("click", (e) => {
+  if (e.target === $("usageDetailSheet")) $("usageDetailSheet").classList.add("hidden");
+});
 function renderUsage(d) {
   const body = $("usageBody"); body.textContent = "";
-  const root = (d && typeof d === "object" && (d.usage || d.data)) || d || {};
-  const cards = [], usedKeys = new Set(), rows = [];
-  // 陣列型：{items|metrics|services:[{label/name, used/value, limit, remaining, unit}]}
-  const arr = [root.items, root.metrics, root.services, Array.isArray(root) ? root : null]
-    .find((a) => Array.isArray(a) && a.length);
-  if (arr) {
-    for (const it of arr.slice(0, 24)) {
-      if (!it || typeof it !== "object") continue;
-      const label = String(it.label || it.name || it.title || it.key || "用量");
-      const v = usagePick(it, ["used", "value", "usage", "count", "amount", "current"]);
-      const limit = usagePick(it, ["limit", "quota", "freeLimit", "max", "total"]);
-      const remain = usagePick(it, ["remaining", "freeRemaining", "left"]);
-      const unit = String(it.unit || "");
-      const isBytes = /byte|storage|bandwidth|traffic|容量|流量/i.test(label + unit);
-      const kind = isBytes ? "bytes" : "count";
-      const vn = usageNum(v), ln = usageNum(limit);
-      let sub = "";
-      if (remain !== undefined) sub = "免費剩餘 " + usageFmt(remain, kind, isBytes ? "" : unit);
-      else if (vn !== null && ln !== null && ln > 0)
-        sub = "上限 " + usageFmt(limit, kind, isBytes ? "" : unit) + "・免費剩餘 " + usageFmt(Math.max(0, ln - vn), kind, isBytes ? "" : unit);
-      const icon = /容量|storage|kv|d1|r2/i.test(label) ? "storage"
-        : /流量|bandwidth|traffic/i.test(label) ? "traffic"
-        : /剩餘|free/i.test(label) ? "free" : "count";
-      cards.push(usageCard(label, icon,
-        v === undefined ? "—" : usageFmt(v, kind, isBytes ? "" : unit), sub,
-        (vn !== null && ln !== null && ln > 0) ? vn / ln : null));
-    }
+  const req = d.requests || {}, d1 = d.d1 || {}, kv = d.kv || {};
+  const tables = d1.tables || {};
+  const tableRank = Object.entries(tables).filter(([, n]) => Number(n) > 0)
+    .sort((a, b) => b[1] - a[1]).slice(0, 8)
+    .map(([k, n]) => ({ label: USAGE_TABLE_LABELS[k] || "其他資料", value: Number(n),
+      valueText: usageFmtCount(n) + " 列" }));
+  const kvRank = Object.entries(kv.keysByPrefix || {}).filter(([, n]) => Number(n) > 0)
+    .sort((a, b) => b[1] - a[1]).slice(0, 8)
+    .map(([k, n]) => ({ label: USAGE_KV_LABELS[k] || "其他檔案", value: Number(n),
+      valueText: usageFmtCount(n) + " 個" }));
+  const sample = d.rowsReadSample || {};
+  const sampleLabels = { listNew:"抓新訊息", listDeleted:"抓收回訊息", pins:"置頂",
+    tangyuanCount:"湯圓未讀檢查", callPoll:"來電檢查", badgesTodo:"待辦綠點",
+    badgesNotify:"通知綠點", badgesAlert:"警報綠點", badgesTangyuan:"湯圓綠點" };
+  const sampleRank = Object.entries(sample).filter(([, n]) => n !== null && n !== undefined)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, n]) => ({ label: sampleLabels[k] || "其他查詢", value: Number(n),
+      valueText: "每次 " + usageFmtCount(n) + " 列" }));
+  const sampleTotal = sampleRank.reduce((s, r) => s + r.value, 0);
+  const dailyReset = "每天台北早上 8 點（免費額度以世界時間午夜計算）";
+  const items = [
+    { label:"今日請求次數", icon:"count", used:Number(req.todayEstimate) || 0, limit:Number(req.limitPerDay) || 100000,
+      usedText:usageFmtCount(req.todayEstimate || 0) + " 次", limitText:usageFmtCount(req.limitPerDay || 100000) + " 次",
+      reset:dailyReset, note:"佳話自行累計的估計值，可能少算；以雲端後台為準。",
+      ranking:[{label:"訊息輪詢（開著佳話每 3 秒）",value:50,valueText:"最大宗"},
+        {label:"來電檢查（每 1.5 秒）",value:30,valueText:"第二"},
+        {label:"綠點與置頂檢查",value:12,valueText:"第三"},
+        {label:"車庫與截圖檢查（每 3 秒）",value:8,valueText:"第四"}] },
+    { label:"資料庫容量", icon:"storage", used:Number(d1.sizeBytesEstimate) || 0, limit:Number(d1.limitBytes) || 5 * 1024 ** 3,
+      usedText:d1.sizeBytesEstimate ? usageFmtBytes(d1.sizeBytesEstimate) : "查不到",
+      limitText:usageFmtBytes(d1.limitBytes || 5 * 1024 ** 3), reset:"不歸零，刪資料才會變小",
+      note:"訊息最多保留 1 萬則，舊的自動清掉。", ranking:tableRank },
+    { label:"聊天訊息數量", icon:"storage", used:Number(d1.messages) || 0, limit:10000,
+      usedText:usageFmtCount(d1.messages || 0) + " 則", limitText:"10,000 則",
+      reset:"不歸零，超過 1 萬則自動刪最舊的", note:"", ranking:tableRank },
+    { label:"輪詢每次讀取列數", icon:"gauge", used:sampleTotal, limit:Number(d1.rowsReadLimitPerDay) || 5000000,
+      usedText:"一輪約 " + usageFmtCount(sampleTotal) + " 列",
+      limitText:"每日 " + usageFmtCount(d1.rowsReadLimitPerDay || 5000000) + " 列",
+      reset:dailyReset, note:"這是剛剛實際量測的一輪輪詢讀取列數；每日上限 500 萬列，寫入上限每日 10 萬列。",
+      ranking:sampleRank },
+    { label:"檔案數量", icon:"storage", used:Number(kv.keys) || 0, limit:10000,
+      usedText:usageFmtCount(kv.keys || 0) + " 個", limitText:"容量上限 1 GB",
+      reset:"照片、語音、截圖 7 天自動刪；精選照片永久保留",
+      note:"檔案讀取每日上限 10 萬次、寫入每日 1,000 次。" + (kv.truncated ? "檔案很多，只掃到前 1 萬個。" : ""),
+      ranking:kvRank },
+  ];
+  for (const item of items) {
+    item.remainText = item.label === "檔案數量" ? "—"
+      : item.label === "輪詢每次讀取列數" ? usageFmtCount(item.limit) + " 列／日"
+      : usageFmtCount(Math.max(0, item.limit - item.used)) +
+        (item.label === "資料庫容量" ? "" : item.label === "今日請求次數" ? " 次" : " 則");
+    if (item.label === "資料庫容量") item.remainText = usageFmtBytes(Math.max(0, item.limit - item.used));
   }
-  // 物件型：頂層已知欄位 + 各服務子物件（cloudflare/kv/d1/workers…）
-  usageScanObject(root, "", cards, usedKeys);
-  const sectionLabel = { cloudflare: "Cloudflare", workers: "Workers", worker: "Workers",
-    kv: "KV", d1: "D1", r2: "R2", pages: "Pages", durableObjects: "DO" };
-  for (const [k, v] of Object.entries(root)) {
-    if (!v || typeof v !== "object" || Array.isArray(v)) continue;
-    const before = cards.length;
-    usageScanObject(v, sectionLabel[k] || k, cards, usedKeys);
-    if (cards.length === before) { // 子物件沒有已知欄位：把裡面的數字欄位原樣列出
-      for (const [kk, vv] of Object.entries(v).slice(0, 12)) {
-        if (vv === null || typeof vv === "object" || typeof vv === "boolean") continue;
-        rows.push([(sectionLabel[k] || k) + "・" + kk, String(vv)]);
-      }
-    }
-  }
-  // 其餘未被卡片用掉的純量欄位原樣列出（不漏後端回傳資訊）
-  const skip = new Set(["ok", "error", "success"]);
-  for (const [k, v] of Object.entries(root)) {
-    if (skip.has(k) || usedKeys.has(k) || v === null || typeof v === "object" || typeof v === "boolean") continue;
-    if (/updated|time|date|period|reset/i.test(k)) rows.unshift([k, String(v)]);
-    else rows.push([k, String(v)]);
-  }
-  if (cards.length) {
-    const grid = document.createElement("div"); grid.className = "usageGrid";
-    cards.slice(0, 24).forEach((c) => grid.appendChild(c));
-    body.appendChild(grid);
-  }
-  if (rows.length) {
-    const box = document.createElement("div"); box.className = "usageRows";
-    for (const [k, v] of rows.slice(0, 30)) {
-      const row = document.createElement("div"); row.className = "usageRow";
-      const kk = document.createElement("span"); kk.className = "uK"; kk.textContent = k;
-      const vv = document.createElement("span"); vv.className = "uV"; vv.textContent = v;
-      row.append(kk, vv); box.appendChild(row);
-    }
+  // 歷史曲線（近 30 天請求次數，點日期看當天排行）
+  const history = Array.isArray(d.history) ? d.history : [];
+  if (history.length) {
+    const box = document.createElement("div"); box.className = "usageChart";
+    const title = document.createElement("h3"); title.textContent = "歷史紀錄（近 30 天）";
+    const hint = document.createElement("p"); hint.className = "hint";
+    hint.textContent = "曲線是每日請求次數，點日期看當天主要使用量排行。";
+    box.append(title, hint);
+    const W = 640, H = 200, padL = 44, padR = 16, padT = 16, padB = 34;
+    const maxReq = Math.max(1, ...history.map((x) => Number(x.requests) || 0));
+    const xAt = (i) => history.length === 1 ? W / 2
+      : padL + i * (W - padL - padR) / (history.length - 1);
+    const yAt = (v) => padT + (1 - (Number(v) || 0) / maxReq) * (H - padT - padB);
+    const pts = history.map((x, i) => xAt(i).toFixed(1) + "," + yAt(x.requests).toFixed(1)).join(" ");
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="用量歷史曲線">';
+    svg += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="currentColor" opacity=".25"/>';
+    svg += '<text x="4" y="' + (padT + 4) + '" font-size="13" fill="currentColor">' + usageFmtCount(maxReq) + '</text>';
+    if (history.length > 1) svg += '<polyline points="' + pts + '" fill="none" stroke="#b5502f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    history.forEach((x, i) => {
+      svg += '<circle data-hist="' + i + '" cx="' + xAt(i) + '" cy="' + yAt(x.requests) +
+        '" r="9" fill="#b5502f" stroke="#fff" stroke-width="2"><title>' + x.date + '</title></circle>';
+      if (i === 0 || i === history.length - 1 || history.length <= 7)
+        svg += '<text x="' + xAt(i) + '" y="' + (H - 10) + '" font-size="13" text-anchor="middle" fill="currentColor">' +
+          String(x.date).slice(5).replace("-", "/") + '</text>';
+    });
+    svg += "</svg>";
+    const chart = document.createElement("div"); chart.innerHTML = svg;
+    chart.querySelectorAll("circle[data-hist]").forEach((c) => {
+      c.onclick = () => {
+        const x = history[Number(c.dataset.hist)];
+        const ranking = [
+          ...Object.entries(x.tables || {}).filter(([, n]) => Number(n) > 0)
+            .sort((a, b) => b[1] - a[1]).slice(0, 6)
+            .map(([k, n]) => ({ label: USAGE_TABLE_LABELS[k] || "其他資料", value: Number(n),
+              valueText: usageFmtCount(n) + " 列" })),
+          ...Object.entries(x.kvByPrefix || {}).filter(([, n]) => Number(n) > 0)
+            .sort((a, b) => b[1] - a[1]).slice(0, 4)
+            .map(([k, n]) => ({ label: USAGE_KV_LABELS[k] || "其他檔案", value: Number(n),
+              valueText: usageFmtCount(n) + " 個" })),
+        ];
+        openUsageDetail({ label: x.date + " 使用量", used: Number(x.requests) || 0, limit: 100000,
+          usedText: usageFmtCount(x.requests || 0) + " 次請求", limitText: "100,000 次",
+          remainText: usageFmtCount(Math.max(0, 100000 - (Number(x.requests) || 0))) + " 次",
+          reset: "每天台北早上 8 點歸零",
+          note: "當天聊天訊息 " + usageFmtCount(x.messages || 0) + " 則、資料總列數 " +
+            usageFmtCount(x.totalRows || 0) + " 列、檔案 " + usageFmtCount(x.kvKeys || 0) + " 個。",
+          ranking });
+      };
+    });
+    box.appendChild(chart);
     body.appendChild(box);
   }
-  if (!cards.length && !rows.length) {
-    const p = document.createElement("p"); p.className = "hint";
-    p.textContent = "後端有回應，但沒有可顯示的用量欄位。";
-    body.appendChild(p);
+  const grid = document.createElement("div"); grid.className = "usageGrid";
+  for (const item of items) {
+    const ratio = item.limit > 0 ? item.used / item.limit : 0;
+    const card = document.createElement("button"); card.type = "button"; card.className = "usageCard";
+    const head = document.createElement("div"); head.className = "uHead";
+    head.innerHTML = USAGE_ICONS[item.icon] || USAGE_ICONS.gauge;
+    const lt = document.createElement("span"); lt.textContent = item.label; head.appendChild(lt);
+    const val = document.createElement("div"); val.className = "uVal"; val.textContent = item.usedText;
+    const pct = document.createElement("div"); pct.className = "usagePct";
+    pct.textContent = "用了 " + (ratio * 100).toFixed(ratio < 0.01 && ratio > 0 ? 2 : 1) + "%";
+    const sub = document.createElement("div"); sub.className = "uSub";
+    sub.textContent = "上限 " + item.limitText + "・點開看排行 ›";
+    card.append(head, val, usageBar(ratio), pct, sub);
+    card.onclick = () => openUsageDetail(item);
+    grid.appendChild(card);
   }
+  body.appendChild(grid);
   const note = document.createElement("div"); note.className = "usageNote";
-  note.textContent = "數字以 Cloud 後台為準，這裡是方便快速看的摘要。";
+  note.textContent = "數字是佳話估計與量測，雲端後台為準。";
   body.appendChild(note);
 }
 async function loadUsage() {
