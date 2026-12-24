@@ -1562,6 +1562,13 @@
   .usageHistRow{display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 4px;background:none;color:var(--ink);box-shadow:none;border-top:1px solid var(--line);border-radius:0;text-align:left;font-size:14px}
   .usageHistRow b{flex:none}
   @media(max-width:360px){.todoItem .todoBtns button{padding:6px 7px;font-size:12.5px}}
+
+  /* v47 齒輪置中/找人物圖下不留白 */
+  #notifySchedule,#alertCompany{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:min(92vw,360px);max-height:min(82dvh,560px)}
+  #findSheet.sceneMode .sheet{height:auto;max-height:94dvh}
+  #findSheet.sceneMode .findWrap{flex:none;overflow:hidden}
+  #findSheet.sceneMode .sceneWrap{line-height:0}
+  #findSheet.sceneMode .findResults{margin-top:6px}
 </style>
 </head>
 <body>
@@ -1648,7 +1655,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v46</div>
+    <div class="versionTag">佳話 v47</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1799,7 +1806,7 @@
         <summary>🔍 尋找人物</summary>
         <div class="body">
           頂欄選單遊戲 →「尋找人物」→ 開始，全家同時找，不用選對手。<br>
-          AI 預產人群圖已先快取，開啟直接玩不用等產圖；每次開局隨機換一張圖和尋找條件（畫面上方會寫要找誰），答案只有一個，點他就贏！點錯只會打叉、不會顯示名次，繼續找就好。<br>
+          AI 預產人群圖已先快取，開啟直接玩不用等產圖，圖片下方不留大片空白；每次開局隨機換一張圖和尋找條件（畫面上方會寫要找誰），答案只有一個，點他就贏！點錯只會打叉、不會顯示名次，繼續找就好。<br>
           找到後才會圈出位置、顯示排名和用了幾秒，並語音唸出來；按「下一局」馬上再開一局，全家一起找。<br>
           放著 30 分鐘沒人找到會自動取消。
         </div>
@@ -1824,7 +1831,7 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。先點上方人名才秀出那張卡：子彤美樂蒂粉紅兜帽兔🎀🍓、筠棋庫洛米紫色小惡魔🌙、銘晨恐龍綠🦕，圖案滿版。頂欄右上選單裡有美食、集點、遊戲、位置，爸爸媽媽還多一個車庫。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，並推播通知得到星星的小孩（點通知直接開集點卡），點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。先點上方人名才秀出那張卡：子彤美樂蒂粉紅兜帽兔🎀🍓、筠棋庫洛米紫色小惡魔🌙、銘晨恐龍綠🦕，圖案滿版。頂欄右上選單裡有美食、集點、遊戲、位置，爸爸媽媽還多一個車庫。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1867,7 +1874,7 @@
       <details>
         <summary>🎨 外觀設定</summary>
         <div class="body">
-          點左上頭像開選單，裡面可以切換：顏色模式（米白／深色／跟隨系統）、背景色、字體大小。<br>
+          點左上頭像開選單，裡面可以切換：顏色模式（米白／深色／跟隨系統／櫻花粉／抹茶綠／天空藍／柚子黃／美樂蒂粉／庫洛米紫／恐龍綠）、背景色、字體大小；顏色模式與背景會同步，選米白就是米白，不會被兒童布景蓋成粉色。<br>
           小孩登入會自動套用自己的布景：子彤美樂蒂粉、筠棋庫洛米紫、銘晨恐龍綠；不喜歡可以點左上頭像、在選單「背景」一直按切換到喜歡的（也能切回自己的布景），選擇會記住、每個人分開存，下次登入優先用你選的。<br>
           設定存在這台裝置，每個人可以不一樣。<br>
           平安夜與聖誕節（12/24–12/25）佳話會自動換上聖誕佈景＋飄雪，平常是正常版面；「聖誕飄雪」開關只在這兩天出現在頭像選單。輸入區照 LINE 一列：打字時工具收進左邊「›」、輸入框放大，有字時語音換送出。
@@ -1904,7 +1911,7 @@
       <details id="manualNotify" class="hidden">
         <summary>🔔 我的通知（僅爸爸，LINE／簡訊轉發）</summary>
         <div class="body">
-          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙開「只在公司推播」並填公司 Wi-Fi 關鍵字（SSID 模糊比對，含關鍵字就算）：手機偵測到公司 SSID 才轉發＋推播，不在公司不轉發也不推播，沒有時間日期限制。家裡警報右上小齒輪⚙也可設同樣條件：不在公司爸爸不推播、不抓警報圖（媽媽開警報通知時照常抓圖推播媽媽）。<br><br>
+          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙會在畫面正中間開設定窗，填好按「儲存」會自動關閉；開「只在公司推播」並填公司 Wi-Fi 關鍵字（SSID 模糊比對，含關鍵字就算）：手機偵測到公司 SSID 才轉發＋推播，不在公司不轉發也不推播，沒有時間日期限制。家裡警報右上小齒輪⚙設定窗同樣置中、儲存後自動關閉，也可設同樣條件：不在公司爸爸不推播、不抓警報圖（媽媽開警報通知時照常抓圖推播媽媽）。<br><br>
           <b>手機設定一次（MacroDroid）</b><br>
           1. 新增巨集「LINE 轉佳話」：觸發選「通知已接收」→ 應用程式選 LINE。<br>
           2. 動作選「HTTP 請求」→ POST，網址貼湯圓給你的專屬網址（/notify?key=密鑰），內容類型選 JSON，內容填 {"source":"line","title":"[notification_title]","text":"[notification_text]"}（方括號是 MacroDroid 變數，用插入變數選）。<br>
@@ -1957,7 +1964,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v46</div>
+      <div class="versionTag">佳話 v47</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -3639,6 +3646,7 @@ function paintFindSheet() {
   const hintEl = $("findHint");
   if (hintEl) hintEl.textContent = "人群裡藏著一個" + cond + "，點他就贏！點錯會打叉，繼續找。";
   const sceneSrc = FIND_SCENE_SRC[g.scene_id];
+  $("findSheet").classList.toggle("sceneMode", !!sceneSrc);
   if (sceneSrc) { paintFindScene(g, sceneSrc, w); return; }
   grid.className = "findGrid"; grid.style.display = ""; grid.onclick = null;
   const wrong = findWrong.get(findOpenId) || new Set();
@@ -5617,50 +5625,72 @@ $("soundBtn").onclick = () => {
   if (soundOn) { ensureAudio(); playDing(); } // 開啟時試聽一聲
 };
 
-// 顏色模式（預設米白淺色）+ 背景色，存在這台裝置
-const THEMES = ["light", "dark", "system"];
-const THEME_LABELS = { light: "米白", dark: "深色", system: "跟隨系統" };
-function applyTheme() {
-  const v = localStorage.getItem("fc_theme") || "light";
-  if (v === "system") delete document.documentElement.dataset.theme;
-  else document.documentElement.dataset.theme = v;
-  setMenuLabel("themeBtn", "顏色模式：" + THEME_LABELS[v]);
-}
-$("themeBtn").onclick = () => {
-  const cur = THEMES.indexOf(localStorage.getItem("fc_theme") || "light");
-  localStorage.setItem("fc_theme", THEMES[(cur + 1) % THEMES.length]);
-  applyTheme();
-};
-applyTheme();
+// v47 顏色模式補齊並與背景同步：米白就是米白，不被兒童布景蓋過
+const COLOR_MODES = [
+  { id:"light", label:"米白", theme:"light", bg:"" },
+  { id:"dark", label:"深色", theme:"dark", bg:"" },
+  { id:"system", label:"跟隨系統", theme:"system", bg:"" },
+  { id:"sakura", label:"櫻花粉", theme:"light", bg:"sakura" },
+  { id:"matcha", label:"抹茶綠", theme:"light", bg:"matcha" },
+  { id:"sky", label:"天空藍", theme:"light", bg:"sky" },
+  { id:"yuzu", label:"柚子黃", theme:"light", bg:"yuzu" },
+  { id:"melody", label:"美樂蒂粉", theme:"light", bg:"melody" },
+  { id:"kuromi", label:"庫洛米紫", theme:"light", bg:"kuromi" },
+  { id:"dino", label:"恐龍綠", theme:"light", bg:"dino" },
+];
 const BGS = ["", "sakura", "matcha", "sky", "yuzu", "melody", "kuromi", "dino"];
 const BG_LABELS = { "": "米白", sakura: "櫻花粉", matcha: "抹茶綠", sky: "天空藍", yuzu: "柚子黃",
-  melody: "美樂蒂粉", kuromi: "庫洛米紫", dino: "恐龍綠" };
-// v20 小孩預設布景：登入自動套用；頭像 背景可手動切換，記住個人選擇（每人分開存）優先於預設
+  melody: "美樂蒂粉", kuromi: "庫洛米紫", dino: "恐龍綠", dark:"深色", system:"跟隨系統" };
 const KID_DEFAULT_BG = { "子彤": "melody", "筠棋": "kuromi", "銘晨": "dino" };
-function resolveBg() {
-  const who = name || (localStorage.getItem("fc_session_token") ? localStorage.getItem("fc_name") || "" : ""); // v45 登出後登入頁恢復預設主題
+const colorModeById = (id) => COLOR_MODES.find((m) => m.id === id) || COLOR_MODES[0];
+function resolveColorMode() {
+  const who = name || (localStorage.getItem("fc_session_token") ? localStorage.getItem("fc_name") || "" : "");
   if (who) {
-    const saved = localStorage.getItem("fc_bg_" + who);
-    if (saved !== null && BGS.includes(saved)) return saved; // 個人選擇優先
-    if (KID_DEFAULT_BG[who]) return KID_DEFAULT_BG[who]; // 小孩預設布景
+    const savedMode = localStorage.getItem("fc_color_mode_" + who);
+    if (COLOR_MODES.some((m) => m.id === savedMode)) return colorModeById(savedMode);
+    const savedBg = localStorage.getItem("fc_bg_" + who);
+    if (savedBg) return colorModeById(savedBg); // 舊版布景如實顯示，不再寫米白卻粉色
+    if (savedBg === "") return colorModeById(localStorage.getItem("fc_theme") || "light");
+    if (KID_DEFAULT_BG[who]) return colorModeById(KID_DEFAULT_BG[who]);
   }
-  const legacy = localStorage.getItem("fc_bg") || "";
-  return BGS.includes(legacy) ? legacy : "";
+  const deviceMode = localStorage.getItem("fc_color_mode");
+  if (COLOR_MODES.some((m) => m.id === deviceMode)) return colorModeById(deviceMode);
+  const legacyBg = localStorage.getItem("fc_bg") || "";
+  return colorModeById(legacyBg || localStorage.getItem("fc_theme") || "light");
 }
-function applyBg() {
-  const v = resolveBg();
-  if (v) document.documentElement.dataset.bg = v;
+function saveColorMode(mode) {
+  if (name) {
+    localStorage.setItem("fc_color_mode_" + name, mode.id);
+    localStorage.setItem("fc_bg_" + name, mode.bg);
+  } else {
+    localStorage.setItem("fc_color_mode", mode.id);
+    localStorage.setItem("fc_bg", mode.bg);
+    localStorage.setItem("fc_theme", mode.theme);
+  }
+}
+function applyColorMode() {
+  const mode = resolveColorMode();
+  if (mode.theme === "system") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = mode.theme;
+  if (mode.bg) document.documentElement.dataset.bg = mode.bg;
   else delete document.documentElement.dataset.bg;
-  setMenuLabel("bgBtn", "背景：" + BG_LABELS[v]);
+  setMenuLabel("themeBtn", "顏色模式：" + mode.label);
+  setMenuLabel("bgBtn", "背景：" + (mode.bg ? BG_LABELS[mode.bg] : mode.label));
 }
-$("bgBtn").onclick = () => {
-  const cur = BGS.indexOf(resolveBg());
-  const next = BGS[(cur + 1) % BGS.length];
-  if (name) localStorage.setItem("fc_bg_" + name, next); // 每人分開存
-  else localStorage.setItem("fc_bg", next);
-  applyBg();
+function applyTheme() { applyColorMode(); }
+function applyBg() { applyColorMode(); }
+$("themeBtn").onclick = () => {
+  const cur = COLOR_MODES.findIndex((m) => m.id === resolveColorMode().id);
+  saveColorMode(COLOR_MODES[(cur + 1) % COLOR_MODES.length]);
+  applyColorMode();
 };
-applyBg();
+$("bgBtn").onclick = () => {
+  const cur = BGS.indexOf(resolveColorMode().bg);
+  const nextBg = BGS[(cur + 1) % BGS.length];
+  saveColorMode(colorModeById(nextBg || "light"));
+  applyColorMode();
+};
+applyColorMode();
 
 // ---------- WebRTC 視訊（雙向 / 單向觀看 / 分享畫面）----------
 // 判斷這台裝置鏡頭狀態：granted 已授權 / denied 被拒或無鏡頭 / prompt 未決定
@@ -7185,6 +7215,7 @@ $("calBannerClose").onclick = (e) => {
 let pendingAlertView = new URLSearchParams(location.search).get("view") === "alerts";
 let pendingNotifyView = new URLSearchParams(location.search).get("view") === "notifications";
 let pendingTangyuanView = new URLSearchParams(location.search).get("view") === "tangyuan";
+let pendingPointsView = new URLSearchParams(location.search).get("view") === "points";
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("message", (e) => {
     if (e.data && e.data.type === "open-alerts") {
@@ -7193,6 +7224,7 @@ if ("serviceWorker" in navigator) {
     if (e.data && e.data.type === "open-notifications") {
       if (name === "爸爸") openNotifications(); else pendingNotifyView = true;
     }
+    if (e.data && e.data.type === "open-points") { $("pointsSheet").classList.remove("hidden"); loadPoints(); }
     if (e.data && e.data.type === "open-tangyuan") {
       if (name === "爸爸" && isTangyuanDesktop()) switchRoom("tangyuan");
       else if (name !== "爸爸") pendingTangyuanView = true; // 手機不進湯圓頁，也不留待處理
@@ -7685,7 +7717,7 @@ $("notifyScheduleSave").onclick = async () => {
     headers:{ "Content-Type":"application/json" },
     body:JSON.stringify({ ...bodyAuth(), action:"schedule", schedule:notifySchedule }) });
   const d = await r.json().catch(() => ({}));
-  if (r.ok && d.schedule) { notifySchedule = d.schedule; renderNotifySchedule(); $("notifyScheduleHint").textContent = "已儲存。不在公司只存不推播。"; }
+  if (r.ok && d.schedule) { notifySchedule = d.schedule; renderNotifySchedule(); $("notifyScheduleHint").textContent = "已儲存。"; $("notifySchedule").classList.add("hidden"); }
   else $("notifyScheduleHint").textContent = "儲存失敗，請再試一次。";
 };
 async function loadNotifications() {
@@ -8088,7 +8120,7 @@ async function postPoints(action, kid, btn, gift) {
   try {
     const r = await fetch(api + "/points/" + action, { method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth(), kid, verify, ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
+      body: JSON.stringify({ ...bodyAuth(), kid, verify, pushEndpoint: localStorage.getItem("fc_push_endpoint") || "", ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
     let d = await r.json().catch(() => ({}));
     if (!r.ok && r.status === 403 && verify.type === "webauthn") { // v32 指紋驗證不過改密碼重試
       const pv = await pointsPasswordVerify("指紋驗證沒過，輸入爸媽密碼確認：");
@@ -8096,7 +8128,7 @@ async function postPoints(action, kid, btn, gift) {
       const pw = pv.password;
       const r2 = await fetch(api + "/points/" + action, { method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...bodyAuth(), kid, verify: { type: "password", password: pw }, ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
+        body: JSON.stringify({ ...bodyAuth(), kid, verify: { type: "password", password: pw }, pushEndpoint: localStorage.getItem("fc_push_endpoint") || "", ...(action === "redeem" ? { gift: gift || "" } : {}) }) });
       d = await r2.json().catch(() => ({}));
       if (!r2.ok) throw new Error(d.error || "失敗");
     } else if (!r.ok) throw new Error(d.error || "失敗");
@@ -8996,6 +9028,7 @@ function enterChat(data) {
   $("manualNotify").classList.toggle("hidden", name !== "爸爸");
   $("manualTangyuan").classList.toggle("hidden", name !== "爸爸" || !isTangyuanDesktop());
   if (pendingAlertView && canSeeAlerts()) { pendingAlertView = false; openAlerts(); }
+  if (pendingPointsView) { pendingPointsView = false; $("pointsSheet").classList.remove("hidden"); loadPoints(); }
   if (pendingNotifyView && name === "爸爸") { pendingNotifyView = false; openNotifications(); }
   if (pendingTangyuanView && name === "爸爸" && isTangyuanDesktop()) { pendingTangyuanView = false; switchRoom("tangyuan"); }
   startBadgePolling(); // v23 綠點輪詢 /badges
@@ -9364,7 +9397,7 @@ $("logoutBtn").onclick = async () => {
     alertCompany={companyOnly:$("alertCompanyOnly").checked,companySsid:$("alertCompanySsid").value.trim()};
     const r=await fetch(api+"/alert-pref",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({...bodyAuth(),company:alertCompany})});
-    $("alertCompanyHint").textContent=r.ok?"已儲存。不在公司不推播給爸爸（媽媽照舊）。":"儲存失敗，請再試一次。";
+    $("alertCompanyHint").textContent=r.ok?"已儲存。":"儲存失敗，請再試一次。"; if(r.ok) $("alertCompany").classList.add("hidden");
   };
 })();
 
