@@ -1461,7 +1461,7 @@
   @media(max-width:520px){#chatHead .who{max-width:none!important;font-size:13px}}
   @media(max-width:360px){#chatHead .who{max-width:none!important;font-size:12.5px}#chatHead{gap:3px;padding:5px 4px}}
   .row .meta.nameOnly{white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1.35}
-  /* 已讀上、時間下：上下兩列貼泡泡旁，只佔泡泡一列高度 */
+  /* 時間上、已讀下（v41 對調）：上下兩列貼泡泡旁 */
   .msgLine{align-items:flex-end}
   .sideMeta{flex-direction:column!important;align-items:flex-end;justify-content:flex-end;gap:0!important;padding-bottom:1px;line-height:1.3}
   .row:not(.me) .sideMeta{align-items:flex-start}
@@ -1510,6 +1510,22 @@
   #msgMenu .sheet{width:min(92vw,330px)}
   @media(max-width:420px){.sheetOverlay .sheet{padding:12px 12px calc(12px + env(safe-area-inset-bottom))}}
 
+
+  /* v41 時間上已讀下/待辦表單修復+編輯/用量歷史清單 */
+  .sideMeta .readBy{min-height:0}
+  .todoForm{display:flex!important;flex-direction:column;gap:8px}
+  .todoForm #todoTitle{width:100%;height:46px;box-sizing:border-box}
+  .todoForm .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .todoForm .row2 select,.todoForm .row2 input,.todoForm .row2 button{min-width:0;width:100%;box-sizing:border-box;height:46px}
+  .todoForm #todoDue{grid-column:1/2}
+  .todoForm #todoAdd{grid-column:2/3}
+  .todoForm #todoCancelEdit{grid-column:1/-1;background:var(--peach);color:var(--ink);box-shadow:none}
+  .todoItem .todoBtns{display:flex;gap:6px;flex:none}
+  .todoItem .todoBtns button{min-height:38px}
+  .usageHistList{display:grid;gap:2px;margin-top:8px}
+  .usageHistRow{display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 4px;background:none;color:var(--ink);box-shadow:none;border-top:1px solid var(--line);border-radius:0;text-align:left;font-size:14px}
+  .usageHistRow b{flex:none}
+  @media(max-width:360px){.todoItem .todoBtns button{padding:6px 7px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -1596,7 +1612,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v40</div>
+    <div class="versionTag">佳話 v41</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1781,7 +1797,7 @@
           頂欄待辦圖示（今日有未完成待辦時圖示有綠點，完成後消失）：分購物／待辦、可指定負責人、到期預設明日上午 10 點；清單上方可用負責人篩選；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，置頂當日有效、隔天自動取消，打勾完成。<br>
           點訊息旁的 ⋯ 選「置頂訊息」，上方常駐顯示（最多 3 則，系統每日提醒只占一則、不顯示「系統提醒」字樣）；點置頂跳出小視窗看完整內容，可再跳到原訊息。置頂提醒每約 30 秒會輕輕抖一下提醒（背景或減少動態設定時不抖）。原訊息被收回或刪除，置頂會自動消失。<br>
           整個待辦選單可以上下滑動查看（滑到最頂再往下滑才會收摺面板）；選單開著時點選單外只會關閉選單，不會誤開其他選單；清單上方「排序」可切換加入順序／到期時間，已選的那個再點一次切換正序↑／倒序↓，會記住你的選擇。<br>
-          待辦只有加入的人或負責人可以勾選完成和刪除（負責人是「全家」時全家人都可以）；完成的項目會摺疊起來，點「已完成」展開看。
+          待辦只有加入的人或負責人可以勾選完成、編輯和刪除（負責人是「全家」時全家人都可以）；點待辦旁「編輯」可改文字、分類、負責人和到期時間，按「儲存」同步全家。完成的項目會摺疊起來，點「已完成」展開看。
         </div>
       </details>
       <details>
@@ -1845,7 +1861,7 @@
       <details id="manualNotify" class="hidden">
         <summary>🔔 我的通知（僅爸爸，LINE／簡訊轉發）</summary>
         <div class="body">
-          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙開「只在公司推播」並填公司 Wi-Fi 關鍵字（SSID 模糊比對，含關鍵字就算）：手機偵測到公司 SSID 才推播，不在公司只存不推，沒有時間日期限制。家裡警報右上小齒輪⚙也可設同樣條件（只影響爸爸，媽媽照舊）。<br><br>
+          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙開「只在公司推播」並填公司 Wi-Fi 關鍵字（SSID 模糊比對，含關鍵字就算）：手機偵測到公司 SSID 才轉發＋推播，不在公司不轉發也不推播，沒有時間日期限制。家裡警報右上小齒輪⚙也可設同樣條件：不在公司爸爸不推播、不抓警報圖（媽媽開警報通知時照常抓圖推播媽媽）。<br><br>
           <b>手機設定一次（MacroDroid）</b><br>
           1. 新增巨集「LINE 轉佳話」：觸發選「通知已接收」→ 應用程式選 LINE。<br>
           2. 動作選「HTTP 請求」→ POST，網址貼湯圓給你的專屬網址（/notify?key=密鑰），內容類型選 JSON，內容填 {"source":"line","title":"[notification_title]","text":"[notification_text]"}（方括號是 MacroDroid 變數，用插入變數選）。<br>
@@ -1858,7 +1874,7 @@
       <details id="manualUsage" class="hidden">
         <summary>📊 用量（僅爸爸）</summary>
         <div class="body">
-          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線點日期看當天排行。下方「檔案佔用」列出照片、精選、語音、警報截圖等各項數量與大小（舊檔案抽樣估算會標「估」），每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：沒新訊息時檢查間隔慢慢拉長，有新訊息、送出或回前景立刻恢復快；來電平常檢查較慢、來鈴與通話中較快，背景靠推播。家人看不到這個項目。
+          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線與下方清單列最近一個月每日請求，點日期看當天排行；打開先顯示上次快取、背景更新。下方「檔案佔用」列出照片、精選、語音、警報截圖等各項數量與大小（舊檔案抽樣估算會標「估」），每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：沒新訊息時檢查間隔慢慢拉長，有新訊息、送出或回前景立刻恢復快；來電平常檢查較慢、來鈴與通話中較快，背景靠推播。家人看不到這個項目。
         </div>
       </details>
       <div class="groupTitle">系統</div>
@@ -1898,7 +1914,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v40</div>
+      <div class="versionTag">佳話 v41</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -1950,6 +1966,7 @@
           <select id="todoAssignee"></select>
           <input id="todoDue" type="datetime-local" title="到期提醒（可不填）">
           <button id="todoAdd">加入</button>
+          <button id="todoCancelEdit" class="hidden" type="button">取消編輯</button>
         </div>
       </div>
       <div class="todoFilter" id="todoFilter"></div>
@@ -2117,7 +2134,7 @@
           <button id="alertPrefBtn" aria-pressed="false">關</button>
         </div>
         <div id="alertCompanyDad">
-          <label><input type="checkbox" id="alertCompanyOnly"> 只在公司推播給爸爸（不在公司關閉）</label>
+          <label><input type="checkbox" id="alertCompanyOnly"> 只在公司抓圖＋推播給爸爸（不在公司關閉）</label>
           <input type="text" id="alertCompanySsid" placeholder="公司 Wi-Fi 關鍵字（模糊比對）" maxlength="64" autocomplete="off">
           <p class="hint" id="alertCompanyHint">與我的通知共用手機 SSID 回報，模糊比對。</p>
           <button id="alertCompanySave" style="width:100%">儲存</button>
@@ -2196,11 +2213,11 @@
       <div class="notifySchedule hidden" id="notifySchedule">
         <h3>推播條件</h3>
         <div class="notifyCompany">
-          <label><input type="checkbox" id="notifyCompanyOnly"> 只在公司推播（不在公司關閉）</label>
+          <label><input type="checkbox" id="notifyCompanyOnly"> 只在公司轉發＋推播（不在公司關閉）</label>
           <input type="text" id="notifyCompanySsid" placeholder="公司 Wi-Fi 關鍵字（模糊比對）" maxlength="64" autocomplete="off">
           <p class="hint" id="notifyPresenceHint">手機 MacroDroid 偵測到公司 SSID 就回報在公司，不用連上公司網路。</p>
         </div>
-        <p class="hint" id="notifyScheduleHint">不在公司只存不推播。SSID 模糊比對，填關鍵字即可。</p>
+        <p class="hint" id="notifyScheduleHint">不在公司不轉發、不推播。SSID 模糊比對，填關鍵字即可。</p>
         <button id="notifyScheduleSave" style="width:100%">儲存</button>
       </div>
       <div class="notifyTabs">
@@ -3974,7 +3991,7 @@ function buildRow(m, grouped) {
   const sideBottom = document.createElement("span");
   sideBottom.className = "sideBottom";
   sideBottom.appendChild(msgTime);
-  sideMeta.append(rb, sideBottom);
+  sideMeta.append(sideBottom, rb); // v41 時間上、已讀下
   if (!m.deleted) {
     const moreBtn = document.createElement("button");
     moreBtn.type = "button";
@@ -6062,6 +6079,7 @@ function renderTodoFilter() {
   }
 }
 let todoDoneOpen = false;
+let todoEditingId = null; // v41 編輯中待辦 id
 function todoCanEdit(t) {
   return name === t.createdBy || name === t.assignee || !t.assignee || t.assignee === "全家";
 }
@@ -6084,10 +6102,15 @@ function todoRow(t) {
   mid.appendChild(title); mid.appendChild(meta);
   div.appendChild(cb); div.appendChild(mid);
   if (can) {
+    const btns = document.createElement("span"); btns.className = "todoBtns";
+    const edit = document.createElement("button");
+    edit.textContent = "編輯";
+    edit.onclick = () => startTodoEdit(t);
     const del = document.createElement("button");
     del.textContent = "刪除";
     del.onclick = async () => { await todoAction({ action: "delete", id: t.id }); refreshTodos(); loadCalendar(); };
-    div.appendChild(del);
+    btns.append(edit, del);
+    div.appendChild(btns);
   } else {
     const tag = document.createElement("span");
     tag.className = "noPerm"; tag.textContent = "僅加入者/負責人";
@@ -6188,14 +6211,41 @@ $("todoBtn").onclick = () => {
   $("todoSheet").classList.remove("hidden");
   refreshTodos();
 };
+function startTodoEdit(t) {
+  todoEditingId = t.id;
+  $("todoTitle").value = t.title || "";
+  $("todoCat").value = t.cat === "購物" ? "購物" : "待辦";
+  const sel = $("todoAssignee");
+  if (![...sel.options].some((o) => o.value === (t.assignee || "全家"))) {
+    const o = document.createElement("option"); o.textContent = t.assignee || "全家"; sel.appendChild(o);
+  }
+  sel.value = t.assignee || "全家";
+  if (t.dueAt) {
+    const d = new Date(t.dueAt), pad = (n) => String(n).padStart(2, "0");
+    $("todoDue").value = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) +
+      "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+  } else $("todoDue").value = "";
+  $("todoAdd").textContent = "儲存";
+  $("todoCancelEdit").classList.remove("hidden");
+  $("todoTitle").focus();
+  $("todoSheet").querySelector(".sheet").scrollTop = 0;
+}
+function cancelTodoEdit() {
+  todoEditingId = null;
+  $("todoTitle").value = "";
+  $("todoAdd").textContent = "加入";
+  $("todoCancelEdit").classList.add("hidden");
+  setTodoDueDefault();
+}
+$("todoCancelEdit").onclick = cancelTodoEdit;
 $("todoAdd").onclick = async () => {
   const title = $("todoTitle").value.trim();
   if (!title) return;
   const dueVal = $("todoDue").value;
-  await todoAction({ action: "add", title, cat: $("todoCat").value,
+  await todoAction({ action: todoEditingId ? "edit" : "add", id: todoEditingId || undefined,
+    title, cat: $("todoCat").value,
     assignee: $("todoAssignee").value, dueAt: dueVal ? new Date(dueVal).getTime() : null });
-  $("todoTitle").value = "";
-  setTodoDueDefault();
+  cancelTodoEdit();
   refreshTodos();
   loadCalendar();
 };
@@ -7800,7 +7850,7 @@ function renderUsage(d) {
         {label:"家裡 HA 車庫/截圖檢查（每 3 秒）",value:12,valueText:"第三"},
         {label:"車庫與截圖檢查（每 3 秒）",value:8,valueText:"第四"}] },
     { label:"資料庫容量", icon:"storage", used:Number(d1.sizeBytesEstimate) || 0, limit:Number(d1.limitBytes) || 5 * 1024 ** 3,
-      usedText:d1.sizeBytesEstimate ? usageFmtBytes(d1.sizeBytesEstimate) : "查不到",
+      usedText:d1.sizeBytesEstimate ? usageFmtBytes(d1.sizeBytesEstimate) + (d1.sizeEstimated ? "（估）" : "") : "查不到",
       limitText:usageFmtBytes(d1.limitBytes || 5 * 1024 ** 3), reset:"不歸零，刪資料才會變小",
       note:"訊息最多保留 1 萬則，舊的自動清掉。", ranking:tableRank },
     { label:"聊天訊息數量", icon:"storage", used:Number(d1.messages) || 0, limit:10000,
@@ -7874,6 +7924,16 @@ function renderUsage(d) {
       };
     });
     box.appendChild(chart);
+    const histList = document.createElement("div"); histList.className = "usageHistList";
+    [...history].reverse().forEach((x) => {
+      const row = document.createElement("button"); row.type = "button"; row.className = "usageHistRow";
+      const a = document.createElement("span"); a.textContent = x.date;
+      const b = document.createElement("b"); b.textContent = usageFmtCount(x.requests || 0) + " 次";
+      row.append(a, b);
+      row.onclick = () => { const c = chart.querySelector('circle[data-hist="' + history.indexOf(x) + '"]'); if (c) c.onclick(); };
+      histList.appendChild(row);
+    });
+    box.appendChild(histList);
     body.appendChild(box);
   }
   const grid = document.createElement("div"); grid.className = "usageGrid";
@@ -7945,13 +8005,22 @@ async function clearUsageCategory(c, btn) {
 }
 async function loadUsage() {
   const body = $("usageBody");
-  body.innerHTML = '<p class="hint">載入中…</p>';
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem("fc_usage_cache") || "null"); } catch (e) {}
+  if (cached && cached.d) { // v41 先用快取立刻顯示，背景更新
+    renderUsage(cached.d);
+    const note = document.createElement("p"); note.className = "hint"; note.id = "usageCacheNote";
+    note.textContent = "先顯示上次資料，背景更新中…";
+    body.prepend(note);
+  } else body.innerHTML = '<p class="hint">載入中…</p>';
   try {
     const r = await fetch(api + "/usage", { headers: authHeaders() });
     const d = await r.json().catch(() => null);
     if (!r.ok || !d) throw new Error((d && d.error) || ("HTTP " + r.status));
+    try { localStorage.setItem("fc_usage_cache", JSON.stringify({ ts: Date.now(), d })); } catch (e) {}
     renderUsage(d);
   } catch (e) {
+    if (cached && cached.d) { const n = $("usageCacheNote"); if (n) n.textContent = "背景更新失敗，先看上次資料。"; return; }
     body.textContent = "";
     const p = document.createElement("p"); p.className = "hint";
     p.textContent = "用量載入失敗（" + (e.message || "檢查網路") + "），稍後再試。";
