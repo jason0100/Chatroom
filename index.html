@@ -35,10 +35,21 @@
     html:not([data-theme]) input { background: #1c1a17; }
   }
   /* 背景色（淺色模式下換底色氛圍） */
-  html[data-bg="sakura"] { --bg: #faf0f2; --peach: #f6e3e8; --line: #ecd6dd; }
-  html[data-bg="matcha"] { --bg: #f0f4ea; --peach: #e2ead4; --line: #d5dfc2; }
-  html[data-bg="sky"]    { --bg: #edf3f8; --peach: #dbe8f2; --line: #c9dcea; }
-  html[data-bg="yuzu"]   { --bg: #faf6e3; --peach: #f3ead0; --line: #e8dcb8; }
+  /* v45 粉綠藍黃明顯化：底色/卡片/自己泡泡/強調色一起換，深色模式也有對應色 */
+  html[data-bg="sakura"] { --bg: #ffd9e6; --card: #fff5f8; --ink: #5b2a3a; --muted: #a06a7d; --accent: #d64f83; --accent-dark: #b83a6b; --peach: #ffc2d6; --line: #f0a8c0; --me: #ffb3cc; }
+  html[data-bg="matcha"] { --bg: #d8ecc4; --card: #f6fbef; --ink: #2e4a26; --muted: #6d8a5f; --accent: #4c9a3f; --accent-dark: #35702a; --peach: #bfe3a8; --line: #a5d18c; --me: #b5e39a; }
+  html[data-bg="sky"]    { --bg: #c9e4f7; --card: #f2f9ff; --ink: #24455e; --muted: #64839c; --accent: #2f7fc4; --accent-dark: #1f639e; --peach: #a9d4f2; --line: #8fc3ea; --me: #a5d2f5; }
+  html[data-bg="yuzu"]   { --bg: #fbe9a8; --card: #fffaf0; --ink: #5a4714; --muted: #9c843f; --accent: #d99a16; --accent-dark: #b57d0a; --peach: #f7d97e; --line: #ecc95e; --me: #f9dc8a; }
+  html[data-theme="dark"][data-bg="sakura"] { --bg: #3a1a28; --card: #4a2436; --ink: #fbe7ef; --muted: #d3a3b6; --accent: #f078a8; --accent-dark: #ffa4c6; --peach: #5c2e44; --line: #7a425c; --me: #8a3a5e; }
+  html[data-theme="dark"][data-bg="matcha"] { --bg: #1e3316; --card: #2a4420; --ink: #eaf6df; --muted: #a8c496; --accent: #6fbf57; --accent-dark: #a5dd8f; --peach: #365a2a; --line: #4a7038; --me: #43702e; }
+  html[data-theme="dark"][data-bg="sky"]    { --bg: #16304a; --card: #1f4060; --ink: #e2f1fd; --muted: #9dc2de; --accent: #5aa9e6; --accent-dark: #8fc7f2; --peach: #2a5278; --line: #3a6a96; --me: #2f639c; }
+  html[data-theme="dark"][data-bg="yuzu"]   { --bg: #3d3010; --card: #4f3f18; --ink: #fdf3d0; --muted: #d8c284; --accent: #eab54a; --accent-dark: #f5cd7a; --peach: #63511f; --line: #7d682c; --me: #8a6d1e; }
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme])[data-bg="sakura"] { --bg: #3a1a28; --card: #4a2436; --ink: #fbe7ef; --muted: #d3a3b6; --accent: #f078a8; --accent-dark: #ffa4c6; --peach: #5c2e44; --line: #7a425c; --me: #8a3a5e; }
+    html:not([data-theme])[data-bg="matcha"] { --bg: #1e3316; --card: #2a4420; --ink: #eaf6df; --muted: #a8c496; --accent: #6fbf57; --accent-dark: #a5dd8f; --peach: #365a2a; --line: #4a7038; --me: #43702e; }
+    html:not([data-theme])[data-bg="sky"]    { --bg: #16304a; --card: #1f4060; --ink: #e2f1fd; --muted: #9dc2de; --accent: #5aa9e6; --accent-dark: #8fc7f2; --peach: #2a5278; --line: #3a6a96; --me: #2f639c; }
+    html:not([data-theme])[data-bg="yuzu"]   { --bg: #3d3010; --card: #4f3f18; --ink: #fdf3d0; --muted: #d8c284; --accent: #eab54a; --accent-dark: #f5cd7a; --peach: #63511f; --line: #7d682c; --me: #8a6d1e; }
+  }
   html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
   body {
     font-family: "Hiragino Sans", "Noto Sans TC", system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
@@ -54,11 +65,12 @@
   /* ---------- 登入入口 ---------- */
   #login { flex: 1; overflow-y: auto; padding: 18px 18px 28px; display: flex; flex-direction: column; align-items: center; }
   .hero {
-    width: min(62vw, 250px); border-radius: 14px; overflow: hidden;
+    flex: none; width: min(72vw, 340px); border-radius: 14px;
     border: 1px solid var(--line); background: var(--card); padding: 6px;
   }
-  /* 全家福完整顯示不裁切，縮小尺寸讓登入卡不用捲太遠 */
-  .hero img { display: block; width: 100%; height: auto; }
+  /* v45 全家福完整顯示不裁切：flex 不壓縮、contain，平板也整張看得到 */
+  .hero img { display: block; width: 100%; height: auto; object-fit: contain; }
+  #login > * { flex: none; }
   h1 { margin: 16px 0 2px; font-size: 25px; font-weight: 600; letter-spacing: .12em; }
   .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; letter-spacing: .14em; }
   .sub .heart { color: var(--accent); }
@@ -101,7 +113,7 @@
   header .who { font-size: 13px; font-weight: 400; color: var(--muted); }
   #messages.prePosition { visibility: hidden; }
   .versionTag { text-align: center; font-size: 11px; color: var(--muted); padding: 8px 0 4px; letter-spacing: .1em; }
-  #messages { flex: 1; overflow-y: auto; overflow-anchor: none; padding: 14px 14px 8px; display: flex; flex-direction: column; gap: 10px; }
+  #messages { flex: 1; min-height: 0; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; padding: 14px 14px 22px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
   .day {
     align-self: center; font-size: 12px; color: var(--muted);
     background: var(--card); border: 1px solid var(--line);
@@ -195,7 +207,7 @@
   .memCard:disabled { opacity: 1; }
 
   /* ===== v19C：觀戰/取消/尋找人物/美食 ===== */
-  .gamePick { grid-template-columns: repeat(2, 1fr); }
+  .gamePick { grid-template-columns: repeat(3, 1fr); }
   .watchBadge { display: inline-block; margin-top: 6px; padding: 3px 12px; border-radius: 999px;
     background: var(--peach); color: var(--accent-dark); font-size: 13px; font-weight: 700; }
   .cancelledBadge { margin-top: 6px; padding: 7px 12px; border-radius: 10px; font-size: 14px; font-weight: 700;
@@ -231,6 +243,30 @@
   .findCell.wrong::after { content: "✕"; position: absolute; inset: 0; display: flex; align-items: center;
     justify-content: center; font-size: 26px; font-weight: 800; color: var(--accent); }
   .findCell:disabled { opacity: 1; cursor: default; }
+  /* v45 遊戲包：AI 圖場景/找不同/難度 */
+  .sceneWrap { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #f6ead9; }
+  .sceneWrap img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+  .sceneMark { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 3px solid #e7548c;
+    border-radius: 50%; background: rgba(255,255,255,.18); pointer-events: none; z-index: 3;
+    box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+  .sceneWrong { position: absolute; transform: translate(-50%,-50%); color: #c0392b; font-weight: 900;
+    font-size: 24px; text-shadow: 0 1px 0 #fff, 0 -1px 0 #fff; pointer-events: none; z-index: 3; }
+  #diffSheet .sheet { height: min(94dvh, 900px); max-height: 94dvh; overflow: hidden; display: flex; flex-direction: column;
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
+  #diffSheet h2 { margin: 0 0 2px; font-size: 17px; flex: none; }
+  #diffSheet .findStatus { font-size: 18px; flex: none; }
+  #diffSheet .findWrap { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; align-items: flex-start; }
+  #diffSheet .findResults { flex: none; max-height: 18dvh; overflow-y: auto; margin-top: 8px; font-size: 15px; line-height: 1.7; }
+  .levelPick { display: flex; gap: 6px; margin: 8px 0 4px; }
+  .levelPick button { flex: 1; padding: 9px 2px; border-radius: 999px; background: var(--card); color: var(--ink);
+    border: 1.5px solid var(--line); box-shadow: none; font-size: 14px; }
+  .levelPick button.sel { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 800; }
+  .memGrid.big { gap: 4px; }
+  .memGrid.big .memCard { height: 44px; font-size: 21px; border-radius: 8px; }
+  .memGrid.huge { gap: 3px; }
+  .memGrid.huge .memCard { height: 34px; font-size: 16px; border-radius: 6px; }
+  #spectateBody .memGrid.big .memCard { height: min(11vw, 54px); font-size: 26px; }
+  #spectateBody .memGrid.huge .memCard { height: min(9vw, 44px); font-size: 20px; }
   .findCell.wrong:disabled { opacity: .32; }
   .findRing { position: absolute; width: 11%; aspect-ratio: 1; border: 4px solid var(--accent); border-radius: 50%;
     transform: translate(-50%, -50%); pointer-events: none; box-shadow: 0 0 0 3px var(--card);
@@ -1612,7 +1648,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v44</div>
+    <div class="versionTag">佳話 v45</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1754,18 +1790,25 @@
         </div>
       </details>
       <details>
-        <summary>🎮 遊戲（井字／猜拳／記憶／尋找人物）</summary>
+        <summary>🎮 遊戲（井字／猜拳／記憶／尋找人物／找不同）</summary>
         <div class="body">
-          頂欄選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局（反白的家人不能選），不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：12 張牌 6 組圖案，輪流翻兩張，配對成功得星星並再翻一次，翻錯自動蓋回，畫面大字顯示輪到誰，語音唸「換○○翻」。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
+          頂欄選單按遊戲，跳出遊戲選單，選井字遊戲／猜拳對戰／記憶翻牌，再選家人開局（反白的家人不能選），不用打字；尋找人物是全家一起玩，不用選對手。<br>井字：點空格自動填 O／X，連成一線畫出連線＋音效＋特效；點棋盤標題語音唸輪到誰，下完棋自動語音播報下一位。<br>猜拳：兩人各選石頭／剪刀／布，同時揭曉，三戰兩勝，語音唸結果和比分。<br>記憶翻牌：開局先選難度 1–5 級，牌數 4／8／16／32／64 張（每級翻倍），輪流一次翻兩張，雙方裝置同步看得到翻開的牌，配對成功得星星並再翻一次，翻錯兩張會留給對方看再蓋回，畫面大字顯示輪到誰。遊戲進行中雙方約 1 秒同步一次，按「再來一局」對方也會馬上看到新局。<br>結束後可按「再來一局／再來一場」。<br>👀 觀戰：不是對戰的家人點遊戲訊息（或按「觀戰大畫面」）可以看即時畫面，不能操作，畫面會自己更新。<br>🚫 取消：對戰的人可以按「取消這局」；放著 30 分鐘沒動也會自動取消，訊息會顯示已取消。<br>家庭行事曆：頂列行事曆圖示打開月曆，有行程的日期有紅點，點日期看當日行程與待辦，點行程語音唸出來；行程與待辦到期當天聊天室頂部自動置頂顯示，前一天晚上系統會發訊息＋推播提醒全家。
         </div>
       </details>
       <details>
         <summary>🔍 尋找人物</summary>
         <div class="body">
           頂欄選單遊戲 →「尋找人物」→ 開始，全家同時找，不用選對手。<br>
-          滿滿的人群一頁看完、不用捲動，裡面藏著一個戴紅白條紋帽的人，點他就贏！有很多長得很像，點錯只會打叉、不會顯示名次，繼續找就好。<br>
+          AI 預產人群圖已先快取，開啟直接玩不用等產圖；每次開局隨機換一張圖和尋找條件（畫面上方會寫要找誰），答案只有一個，點他就贏！點錯只會打叉、不會顯示名次，繼續找就好。<br>
           找到後才會圈出位置、顯示排名和用了幾秒，並語音唸出來；按「下一局」馬上再開一局，全家一起找。<br>
           放著 30 分鐘沒人找到會自動取消。
+        </div>
+      </details>
+      <details>
+        <summary>🖼️ 找不同</summary>
+        <div class="body">
+          頂欄選單遊戲 →「找不同」→ 開始，全家一起找，不用選對手。<br>
+          上下兩張圖幾乎一樣，有 5 處不同，點不同處（上圖或下圖都可以）就圈起來並顯示找到幾處；點錯打叉繼續找。AI 圖已預產快取，每次隨機換一組。5 處全找到顯示完成時間，按「下一局」再換一組。放著 30 分鐘自動取消。
         </div>
       </details>
       <details>
@@ -1889,7 +1932,7 @@
         <div class="body">
           點左上頭像開選單，裡面開關背景推播和新訊息音效。通知沒開時頭像會冒「通知未開」泡泡，點泡泡一鍵開啟；開佳話也會彈窗提醒（按稍後當天不再彈）。iPhone 要先「加入主畫面」再從圖示開啟，推播才會動。<br>
           指紋／臉部登入：登入頁下方「首次使用指紋登入」註冊一次，之後按指紋就進。<br>新家人加入：登入頁「新家人註冊」填名字、自設密碼、家庭邀請碼並選頭像（邀請碼由爸爸點左上頭像、在成員管理設定、用一次就失效，成員管理只有爸爸看得到）。<br>平板免密碼：爸爸在平板的成員管理啟用後，登入頁出現家人頭像，小孩點頭像直接進，爸爸媽媽仍要密碼。<br>
-          爸爸、媽媽不會閒置登出，一直保持登入（手動登出照常）；小孩閒置 1 小時自動登出，操作會自動續期。登出後推播和來電通知照樣收到。<br>
+          爸爸、媽媽不會閒置登出，一直保持登入（手動登出照常）；小孩閒置 1 小時自動登出，操作會自動續期。登出後推播和來電通知照樣收到，登入頁恢復預設主題（全家福完整顯示不裁切）。背景粉／綠／藍／黃切換會明顯變色，深色模式也適用。<br>
           省電：佳話切到背景會暫停抓訊息（推播照常通知），回來自動補最新；來電在背景靠推播叫醒，點進來就接。
         </div>
       </details>
@@ -1914,7 +1957,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v44</div>
+      <div class="versionTag">佳話 v45</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2011,7 +2054,10 @@
         <button data-game-kind="rps"><span class="gEmoji">✊✌️</span>猜拳對戰</button>
         <button data-game-kind="memory"><span class="gEmoji">🃏</span>記憶翻牌</button>
         <button data-game-kind="find"><span class="gEmoji">🔍</span>尋找人物</button>
+        <button data-game-kind="diff"><span class="gEmoji">🖼️</span>找不同</button>
       </div>
+      <div id="levelWrap" class="hidden"><p class="hint">翻牌難度（牌數翻倍）</p>
+        <div class="levelPick" id="levelPick"></div></div>
       <p class="hint" id="oppHint">跟誰玩？</p>
       <div class="oppPick" id="oppPick"></div>
       <button id="gameStart" style="width:100%">開始</button>
@@ -2030,7 +2076,7 @@
     <div class="sheet">
       <h2>🔍 尋找人物</h2>
       <div class="findStatus" id="findStatus">載入中…</div>
-      <p class="findHint">滿滿的人群裡藏著一個戴<b>紅白條紋帽</b>的人，點他就贏！有很多長得很像，點錯會打叉，繼續找。</p>
+      <p class="findHint" id="findHint">找找看，點他就贏！點錯會打叉，繼續找。</p>
       <div class="findTools">
         <button id="findSpeak">🔊 唸給我聽</button>
       </div>
@@ -2039,6 +2085,20 @@
       <div class="findFooter">
         <button id="findNext" class="hidden">▶ 下一局</button>
         <button id="findClose">關閉</button>
+      </div>
+    </div>
+  </div>
+  <div id="diffSheet" class="sheetOverlay hidden" role="dialog" aria-label="找不同">
+    <div class="sheet">
+      <h2>🖼️ 找不同</h2>
+      <div class="findStatus" id="diffStatus">載入中…</div>
+      <p class="findHint">上下兩張圖有 <b>5 處不同</b>，點不同處就圈起來。</p>
+      <div class="findTools"><button id="diffSpeak">🔊 唸給我聽</button></div>
+      <div class="findWrap"><div class="sceneWrap" id="diffWrap"></div></div>
+      <div class="findResults" id="diffResults"></div>
+      <div class="findFooter">
+        <button id="diffNext" class="hidden">▶ 下一局</button>
+        <button id="diffClose">關閉</button>
       </div>
     </div>
   </div>
@@ -2360,7 +2420,7 @@ function closeTopOverlay() {
   if (vis("incomingCall")) return true; // 來電中返回不掛斷也不離開，先擋下
   if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
   const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
-    ["spectateSheet","spectateClose"],["findSheet","findClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["garageSheet","garageClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],
+    ["spectateSheet","spectateClose"],["findSheet","findClose"],["diffSheet","diffClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["garageSheet","garageClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],
     ["callSheet","callSheetClose"],["manual","manualClose"]];
   for (const [sheetId, closeId] of sheets) {
     if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
@@ -2377,7 +2437,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet"]
+    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -2394,7 +2454,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet"];
+    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -2438,7 +2498,7 @@ function addSwipeClose(el, dir, closeFn, scrollEl) {
 }
 (function initSwipeClose() {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", memberSheet: "memberClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", diffSheet: "diffClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", memberSheet: "memberClose",
     callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = document.querySelector("#" + sheetId + " .sheet");
@@ -2529,6 +2589,7 @@ setInterval(() => {
 // session 過期/被登出：清掉並回登入頁
 function expireToLogin(msg) {
   clearSession();
+  try { name = ""; localStorage.removeItem("fc_name"); applyBg(); } catch (e) {} // v45 登出恢復登入頁主題
   password = "";
   pollLoopOn = false; if (pollTimer) { clearTimeout(pollTimer); pollTimer = null; }
   $("chatHead").classList.add("hidden");
@@ -2758,9 +2819,9 @@ function playTone(freq, delay, dur, vol) {
   if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
   const t0 = audioCtx.currentTime + delay;
   const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-  osc.type = "sine"; osc.frequency.value = freq;
+  osc.type = "triangle"; osc.frequency.value = freq;
   gain.gain.setValueAtTime(0.0001, t0);
-  gain.gain.exponentialRampToValueAtTime(vol || 0.16, t0 + 0.02);
+  gain.gain.exponentialRampToValueAtTime(vol || 0.34, t0 + 0.015);
   gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   osc.connect(gain).connect(audioCtx.destination);
   osc.start(t0); osc.stop(t0 + dur + 0.05);
@@ -3006,7 +3067,7 @@ function paintMemory(body, mid) {
   const g = memStates.get(mid);
   body.textContent = "";
   const title = document.createElement("div");
-  title.textContent = "🃏 記憶翻牌";
+  title.textContent = "🃏 記憶翻牌" + (g && g.level ? "・難度 " + g.level + "（" + g.cards.length + " 張）" : "");
   title.style.fontWeight = "700"; title.style.cursor = "pointer";
   title.onclick = (e) => { e.stopPropagation(); speakText(memAnnounce(g)); };
   body.appendChild(title);
@@ -3020,7 +3081,10 @@ function paintMemory(body, mid) {
     : "輪到" + g.turn + "翻牌" + (g.p1score || g.p2score ? "　" + g.p1 + stars(g.p1score) + "　" + g.p2 + stars(g.p2score) : "");
   body.appendChild(status);
   const grid = document.createElement("div");
-  grid.className = "memGrid";
+  const nCards = g.cards.length;
+  const cols = nCards <= 4 ? 2 : nCards <= 16 ? 4 : 8;
+  grid.className = "memGrid" + (nCards >= 64 ? " huge" : nCards >= 32 ? " big" : "");
+  grid.style.gridTemplateColumns = "repeat(" + cols + ", " + (cols === 8 ? "min(9.5vw,40px)" : cols === 2 ? "64px" : "52px") + ")";
   g.cards.forEach((face, i) => {
     const c = document.createElement("button");
     const done = g.matched.includes(i), open = face !== null;
@@ -3090,12 +3154,164 @@ function isFind(text) { return String(text || "").startsWith(FIND_PREFIX); }
 const findStates = new Map();   // findId -> find（不含目標座標）
 const findWrong = new Map();    // findId -> Set(格子index) 自己點錯的
 const findTarget = new Map();   // findId -> {x,y} 命中後後端回的座標（圈出用）
-const GAME_PATH = { game: "/game", rps: "/rps", memory: "/memory", find: "/find" };
-const GAME_ID_KEY = { game: "gameId", rps: "rpsId", memory: "memoryId", find: "findId" };
+// v45 預產 AI 圖目錄（只有圖片與條件，答案座標在後端）；開啟佳話後背景預載進快取
+const FIND_SCENE_SRC = {
+  "find-1": "./game-assets/find-1.webp", "find-2": "./game-assets/find-2.webp",
+  "find-3": "./game-assets/find-3.webp", "find-4": "./game-assets/find-4.webp",
+};
+const DIFF_SCENE_SRC = {
+  "diff-1": "./game-assets/diff-1.webp", "diff-2": "./game-assets/diff-2.webp",
+  "diff-3": "./game-assets/diff-3.webp",
+};
+let scenePreloaded = false;
+function preloadGameScenes() {
+  if (scenePreloaded) return; scenePreloaded = true;
+  const urls = [...Object.values(FIND_SCENE_SRC), ...Object.values(DIFF_SCENE_SRC)];
+  const load = () => urls.forEach((u) => { const im = new Image(); im.src = u; });
+  if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 4000 });
+  else setTimeout(load, 2500);
+}
+const DIFF_PREFIX = "::diff::";
+function isDiff(text) { return String(text || "").startsWith(DIFF_PREFIX); }
+const diffStates = new Map();
+const diffWrong = new Map();
+async function fetchDiff(did) {
+  const r = await fetch(api + "/diff?id=" + encodeURIComponent(did), { headers: authHeaders() }).catch(() => null);
+  if (!r || !r.ok) return null;
+  const d = await r.json().catch(() => null);
+  if (d && d.diff) { diffStates.set(did, d.diff); return d.diff; }
+  return null;
+}
+function diffAnnounce(g) {
+  if (!g) return "找不同載入中";
+  if (g.cancelled) return "找不同已取消";
+  if (g.winner) return "五處不同全部找到了";
+  return "上下兩張圖有五處不同，已經找到" + (g.found || []).length + "處";
+}
+function paintDiffBubble(body, did) {
+  const g = diffStates.get(did);
+  body.textContent = "";
+  const title = document.createElement("div");
+  title.textContent = "🖼️ 找不同";
+  title.style.fontWeight = "700"; title.style.cursor = "pointer";
+  title.onclick = (e) => { e.stopPropagation(); speakText(diffAnnounce(g)); };
+  body.appendChild(title);
+  const status = document.createElement("div");
+  status.className = "gameStatus";
+  if (!g) { status.textContent = "載入中…"; body.appendChild(status); return; }
+  status.textContent = g.cancelled ? "🚫 已取消"
+    : g.winner ? "🏆 5 處全找到了！"
+    : "已找到 " + (g.found || []).length + " / " + (g.total || 5) + " 處，全家一起找！";
+  body.appendChild(status);
+  if (!g.cancelled) {
+    const b = document.createElement("button");
+    b.className = "findBubbleBtn";
+    b.textContent = g.winner ? "👀 看結果" : "🖼️ 開始找";
+    b.onclick = (e) => { e.stopPropagation(); openDiff(did); };
+    body.appendChild(b);
+    if (g.winner) {
+      const nb = document.createElement("button");
+      nb.className = "findBubbleBtn"; nb.style.marginLeft = "8px";
+      nb.textContent = "▶ 下一局";
+      nb.onclick = (e) => { e.stopPropagation(); nextDiff(did); };
+      body.appendChild(nb);
+    }
+  }
+  gameFooter(body, "diff", did, g);
+}
+let diffOpenId = "", diffGuessing = false, diffNextBusy = false;
+function paintDiffSheet() {
+  const g = diffStates.get(diffOpenId);
+  const status = $("diffStatus"), wrap = $("diffWrap"), results = $("diffResults");
+  if (!g) { status.textContent = "載入中…"; return; }
+  status.textContent = g.cancelled ? "🚫 這局已取消"
+    : g.winner ? "🏆 5 處全找到了！"
+    : "找到 " + (g.found || []).length + " / " + (g.total || 5) + " 處，點不同處！";
+  $("diffNext").classList.toggle("hidden", !g.winner);
+  wrap.textContent = "";
+  const src = DIFF_SCENE_SRC[g.scene_id];
+  if (!src) { wrap.textContent = "圖片載入中…"; return; }
+  const img = document.createElement("img");
+  img.src = src; img.alt = "找不同上下兩張圖"; img.draggable = false;
+  wrap.appendChild(img);
+  for (const f of g.found || []) {
+    [f.y / 2, 0.5 + f.y / 2].forEach((yy) => {
+      const m = document.createElement("div");
+      m.className = "sceneMark";
+      m.style.left = (f.x * 100) + "%"; m.style.top = (yy * 100) + "%";
+      wrap.appendChild(m);
+    });
+  }
+  for (const w of diffWrong.get(diffOpenId) || []) {
+    const m = document.createElement("div");
+    m.className = "sceneWrong"; m.textContent = "✕";
+    m.style.left = (w.x * 100) + "%"; m.style.top = (w.y * 100) + "%";
+    wrap.appendChild(m);
+  }
+  wrap.onclick = (e) => guessDiff(e);
+  results.textContent = g.winner ? "全部找到，按下一局換一組圖。"
+    : g.cancelled ? "" : "點錯會打叉，繼續找。";
+}
+async function guessDiff(ev) {
+  if (diffGuessing) return;
+  const g = diffStates.get(diffOpenId);
+  if (!g || g.cancelled || g.winner) return;
+  const rect = $("diffWrap").getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const x = Math.min(0.99, Math.max(0.01, (ev.clientX - rect.left) / rect.width));
+  const y = Math.min(0.99, Math.max(0.01, (ev.clientY - rect.top) / rect.height));
+  diffGuessing = true;
+  const r = await fetch(api + "/diff", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), action: "guess", diffId: diffOpenId, x, y }) }).catch(() => null);
+  const d = r ? await r.json().catch(() => ({})) : {};
+  diffGuessing = false;
+  if (!r || !r.ok) { if (d.error) alert(d.error); return; }
+  if (d.diff) diffStates.set(diffOpenId, d.diff);
+  if (d.hit) {
+    gameSound(d.diff && d.diff.winner ? "win" : "reveal");
+    if (d.diff && d.diff.winner) { playFx("fireworks"); speakText("五處不同全部找到了"); }
+    else speakText("找到一處，還剩" + ((d.diff.total || 5) - d.diff.found.length) + "處");
+  } else {
+    if (!diffWrong.has(diffOpenId)) diffWrong.set(diffOpenId, []);
+    diffWrong.get(diffOpenId).push({ x, y });
+    gameSound("draw"); speakText("這裡一樣，再找找");
+  }
+  paintDiffSheet();
+  document.querySelectorAll("[data-diff]").forEach((el) => {
+    if (el.dataset.diff === diffOpenId) paintDiffBubble(el, diffOpenId);
+  });
+}
+function openDiff(did) {
+  diffOpenId = did;
+  $("diffSheet").classList.remove("hidden");
+  paintDiffSheet();
+  fetchDiff(did).then(() => paintDiffSheet());
+  ensureGameSync();
+}
+function closeDiff() { $("diffSheet").classList.add("hidden"); diffOpenId = ""; }
+async function nextDiff(oldId) {
+  if (!oldId || diffNextBusy) return;
+  diffNextBusy = true;
+  try {
+    const r = await fetch(api + "/diff", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), action: "next", id: oldId }) });
+    const d = await r.json().catch(() => ({}));
+    const nid = d.id || (d.diff && d.diff.id);
+    if (!r.ok || !nid) throw new Error(d.error || "開新局失敗");
+    if (d.diff) diffStates.set(nid, d.diff);
+    await poll();
+    openDiff(nid);
+  } catch (e) { alert("下一局開不起來：" + (e.message || "檢查網路再試")); }
+  finally { diffNextBusy = false; }
+}
+const GAME_PATH = { game: "/game", rps: "/rps", memory: "/memory", find: "/find", diff: "/diff" };
+const GAME_ID_KEY = { game: "gameId", rps: "rpsId", memory: "memoryId", find: "findId", diff: "diffId" };
 function isGamePlayer(g) { return !!g && (name === g.p1 || name === g.p2); }
 function gameStateOf(kind, id) {
   return kind === "game" ? gameStates.get(id) : kind === "rps" ? rpsStates.get(id)
-    : kind === "memory" ? memStates.get(id) : findStates.get(id);
+    : kind === "memory" ? memStates.get(id) : kind === "diff" ? diffStates.get(id) : findStates.get(id);
 }
 function paintGameKind(kind, body, id) {
   if (kind === "game") paintGame(body, id);
@@ -3106,6 +3322,7 @@ async function fetchGameKind(kind, id) {
   if (kind === "game") return fetchGame(id);
   if (kind === "rps") return fetchRps(id);
   if (kind === "memory") return fetchMemory(id);
+  if (kind === "diff") return fetchDiff(id);
   return fetchFind(id);
 }
 // 取消這局（對戰者；尋找人物為開局者）。閒置 30 分自動取消由後端標記 cancelled。
@@ -3117,17 +3334,18 @@ async function cancelGame(kind, id) {
     headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => null);
   const d = r ? await r.json().catch(() => ({})) : {};
   if (r && r.ok) {
-    const st = d.game || d.rps || d.memory || d.find;
+    const st = d.game || d.rps || d.memory || d.find || d.diff;
     if (st) {
       if (kind === "game") gameStates.set(id, st);
       else if (kind === "rps") rpsStates.set(id, st);
       else if (kind === "memory") memStates.set(id, st);
+      else if (kind === "diff") diffStates.set(id, st);
       else findStates.set(id, st);
     } else await fetchGameKind(kind, id);
-    document.querySelectorAll("[data-game],[data-rps],[data-memory],[data-find]").forEach((el) => {
-      const k = el.dataset.game ? "game" : el.dataset.rps ? "rps" : el.dataset.memory ? "memory" : "find";
-      const i = el.dataset.game || el.dataset.rps || el.dataset.memory || el.dataset.find;
-      if (k === kind && i === id) { if (k === "find") paintFindBubble(el, i); else paintGameKind(k, el, i); }
+    document.querySelectorAll("[data-game],[data-rps],[data-memory],[data-find],[data-diff]").forEach((el) => {
+      const k = el.dataset.game ? "game" : el.dataset.rps ? "rps" : el.dataset.memory ? "memory" : el.dataset.diff ? "diff" : "find";
+      const i = el.dataset.game || el.dataset.rps || el.dataset.memory || el.dataset.find || el.dataset.diff;
+      if (k === kind && i === id) { if (k === "find") paintFindBubble(el, i); else if (k === "diff") paintDiffBubble(el, i); else paintGameKind(k, el, i); }
     });
     if (spectateKind === kind && spectateId === id) paintSpectate();
     if (kind === "find" && findOpenId === id) paintFindSheet();
@@ -3145,14 +3363,14 @@ function gameFooter(body, kind, id, g) {
     return;
   }
   if (g.winner || g.finished) return;
-  const mine = kind === "find" ? name === g.created_by : isGamePlayer(g);
+  const mine = (kind === "find" || kind === "diff") ? name === g.created_by : isGamePlayer(g);
   if (mine) {
     const b = document.createElement("button");
     b.className = "gameCancelBtn";
     b.textContent = "🚫 取消這局";
     b.onclick = (e) => { e.stopPropagation(); cancelGame(kind, id); };
     body.appendChild(b);
-  } else if (kind !== "find") {
+  } else if (kind !== "find" && kind !== "diff") {
     const badge = document.createElement("span");
     badge.className = "watchBadge";
     badge.textContent = "👀 觀戰中";
@@ -3188,7 +3406,7 @@ function openSpectate(kind, id) {
   paintSpectate();
   refreshSpectate();
   clearInterval(spectateTimer);
-  spectateTimer = setInterval(refreshSpectate, 2000);
+  spectateTimer = setInterval(refreshSpectate, 1000);
 }
 function closeSpectate() {
   $("spectateSheet").classList.add("hidden");
@@ -3197,12 +3415,13 @@ function closeSpectate() {
 }
 $("spectateClose").onclick = closeSpectate;
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) { refreshSpectate(); refreshFindSheet(); }
+  if (!document.hidden) { refreshSpectate(); refreshFindSheet(); ensureGameSync(); gameSyncOnce(); }
 });
 // 點遊戲訊息：非對戰者開觀戰、尋找人物開大圖；對戰者維持原本唸出來
 function openGameFromBubble(m) {
   const t = String(m.text || "");
   if (isFind(t)) { openFind(t.slice(FIND_PREFIX.length)); return true; }
+  if (isDiff(t)) { openDiff(t.slice(DIFF_PREFIX.length)); return true; }
   const kind = isGame(t) ? "game" : isRps(t) ? "rps" : isMemory(t) ? "memory" : "";
   if (!kind) return false;
   const id = t.slice((kind === "game" ? GAME_PREFIX : kind === "rps" ? RPS_PREFIX : MEM_PREFIX).length);
@@ -3256,9 +3475,9 @@ function findAnnounce(g) {
   if (w) {
     const first = findResultsList(g)[0];
     const t = first ? findElapsedText(first.elapsed) : findElapsedText(g.elapsed);
-    return w + "找到戴紅白條紋帽的人了" + (t ? "，用了" + t : "");
+    return w + "找到" + (g.condition || "戴紅白條紋帽的人") + "了" + (t ? "，用了" + t : "");
   }
-  return "快找戴紅白條紋帽的人，點他就贏";
+  return "快找" + (g.condition || "戴紅白條紋帽的人") + "，點他就贏";
 }
 function paintFindBubble(body, fid) {
   const g = findStates.get(fid);
@@ -3275,7 +3494,7 @@ function paintFindBubble(body, fid) {
   status.textContent = g.cancelled ? "🚫 已取消"
     : w ? "🏆 " + w + " 找到了！" + (findElapsedText((findResultsList(g)[0] || {}).elapsed ?? g.elapsed)
         ? "用了 " + findElapsedText((findResultsList(g)[0] || {}).elapsed ?? g.elapsed) : "")
-    : "全家一起找戴紅白條紋帽的人，點他就贏！";
+    : "全家一起找" + (g.condition || "戴紅白條紋帽的人") + "，點他就贏！";
   body.appendChild(status);
   const strip = document.createElement("div");
   strip.className = "findCrowdStrip";
@@ -3396,6 +3615,14 @@ function paintFindSheet() {
     : w ? "🏆 " + w + " 找到了！" + (firstT ? "用了 " + firstT : "")
     : "快找戴紅白條紋帽的人，點他！";
   $("findNext").classList.toggle("hidden", !w); // 找到後才有下一局
+  const cond = g.condition || "戴紅白條紋帽的人";
+  status.textContent = g.cancelled ? "🚫 這局已取消"
+    : w ? status.textContent : "快找" + cond + "，點他！";
+  const hintEl = $("findHint");
+  if (hintEl) hintEl.textContent = "人群裡藏著一個" + cond + "，點他就贏！點錯會打叉，繼續找。";
+  const sceneSrc = FIND_SCENE_SRC[g.scene_id];
+  if (sceneSrc) { paintFindScene(g, sceneSrc, w); return; }
+  grid.className = "findGrid"; grid.style.display = ""; grid.onclick = null;
   const wrong = findWrong.get(findOpenId) || new Set();
   const done = !!(g.cancelled || g.finished || w);
   const rand = findSeedRand(g.seed ?? findOpenId);
@@ -3441,6 +3668,74 @@ function paintFindSheet() {
   } else if (!done) results.textContent = "還沒有人找到，加油！";
 }
 
+function paintFindScene(g, src, w) {
+  const grid = $("findGrid"), results = $("findResults");
+  grid.className = "sceneWrap";
+  grid.style.display = "block";
+  grid.textContent = "";
+  const img = document.createElement("img");
+  img.src = src; img.alt = "尋找人物人群圖"; img.draggable = false;
+  grid.appendChild(img);
+  const wrongPts = findWrongPts.get(findOpenId) || [];
+  for (const pt of wrongPts) {
+    const m = document.createElement("div");
+    m.className = "sceneWrong"; m.textContent = "✕";
+    m.style.left = (pt.x * 100) + "%"; m.style.top = (pt.y * 100) + "%";
+    grid.appendChild(m);
+  }
+  const saved = findTarget.get(findOpenId);
+  const tx = g.target_x ?? (saved && saved.x), ty = g.target_y ?? (saved && saved.y);
+  if (w && Number.isFinite(Number(tx)) && Number.isFinite(Number(ty))) {
+    const ring = document.createElement("div");
+    ring.className = "sceneMark";
+    ring.style.left = (Number(tx) * 100) + "%"; ring.style.top = (Number(ty) * 100) + "%";
+    grid.appendChild(ring);
+  }
+  grid.onclick = (e) => guessFindScene(e);
+  results.textContent = "";
+  if (w) {
+    const list = findResultsList(g);
+    const medals = ["🥇", "🥈", "🥉"];
+    (list.length ? list : [{ name: w, elapsed: g.elapsed ?? null }]).forEach((r, idx) => {
+      const line = document.createElement("div");
+      if (idx === 0) line.className = "rank1";
+      const t = findElapsedText(r.elapsed);
+      line.textContent = (medals[idx] || "第 " + (idx + 1) + " 名") + " " + r.name + (t ? "・" + t : "");
+      results.appendChild(line);
+    });
+  } else if (!g.cancelled) results.textContent = "還沒有人找到，加油！";
+}
+const findWrongPts = new Map();
+async function guessFindScene(ev) {
+  if (findGuessing) return;
+  const g = findStates.get(findOpenId);
+  if (!g || g.cancelled || g.finished || findWinnerName(g)) return;
+  const rect = $("findGrid").getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const x = Math.min(0.99, Math.max(0.01, (ev.clientX - rect.left) / rect.width));
+  const y = Math.min(0.99, Math.max(0.01, (ev.clientY - rect.top) / rect.height));
+  findGuessing = true;
+  const r = await fetch(api + "/find", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), action: "guess", findId: findOpenId, x, y }) }).catch(() => null);
+  const d = r ? await r.json().catch(() => ({})) : {};
+  findGuessing = false;
+  if (!r || !r.ok) { if (d.error) alert(d.error); return; }
+  if (d.find) findStates.set(findOpenId, d.find);
+  if (d.hit) {
+    gameSound("win"); playFx("fireworks");
+    const t = findElapsedText(d.elapsed_ms != null ? Number(d.elapsed_ms) / 1000 : null);
+    speakText("找到了！你贏了" + (t ? "，用了" + t : ""));
+  } else {
+    if (!findWrongPts.has(findOpenId)) findWrongPts.set(findOpenId, []);
+    findWrongPts.get(findOpenId).push({ x, y });
+    gameSound("draw"); speakText("不是他，再找找");
+  }
+  paintFindSheet();
+  document.querySelectorAll("[data-find]").forEach((el) => {
+    if (el.dataset.find === findOpenId) paintFindBubble(el, findOpenId);
+  });
+}
 async function guessFind(i, cell, ev) {
   if (findGuessing) return;
   const g = findStates.get(findOpenId);
@@ -3506,7 +3801,7 @@ function openFind(fid) {
   paintFindSheet();
   refreshFindSheet().then(() => paintFindSheet());
   clearInterval(findTimer);
-  findTimer = setInterval(refreshFindSheet, 2000); // 背景在 refreshFindSheet 內暫停
+  findTimer = setInterval(refreshFindSheet, 1000); // 背景在 refreshFindSheet 內暫停
 }
 function closeFind() {
   $("findSheet").classList.add("hidden");
@@ -3514,6 +3809,9 @@ function closeFind() {
   findOpenId = "";
 }
 $("findClose").onclick = closeFind;
+$("diffClose").onclick = closeDiff;
+$("diffNext").onclick = () => nextDiff(diffOpenId);
+$("diffSpeak").onclick = () => speakText(diffAnnounce(diffStates.get(diffOpenId)));
 // 下一局：POST /find {action:"next", id:舊局id} 回 {ok,id}，開新局並發訊息通知全家
 async function nextFind(oldId) {
   if (!oldId || findNextBusy) return;
@@ -3536,6 +3834,107 @@ async function nextFind(oldId) {
 }
 $("findNext").onclick = () => nextFind(findOpenId);
 $("findSpeak").onclick = () => speakText(findAnnounce(findStates.get(findOpenId)));
+// ===== v45 遊戲合併同步：進行中 1 秒一次請求回全部遊戲；剛結束 2.5 秒（接再一局）；
+// 沒有進行中/剛結束的遊戲就不打請求省額度。取代舊版跟著訊息輪詢（最慢 10 秒）。=====
+let gameSyncTimer = null, gameSyncBusy = false;
+function gameSyncIds() {
+  const ids = { game: [], rps: [], memory: [], find: [], diff: [] };
+  const els = [...document.querySelectorAll("[data-game],[data-rps],[data-memory],[data-find],[data-diff]")];
+  for (const el of els.slice(-24)) {
+    if (el.dataset.game) ids.game.push(el.dataset.game);
+    else if (el.dataset.rps) ids.rps.push(el.dataset.rps);
+    else if (el.dataset.memory) ids.memory.push(el.dataset.memory);
+    else if (el.dataset.find) ids.find.push(el.dataset.find);
+    else if (el.dataset.diff) ids.diff.push(el.dataset.diff);
+  }
+  if (findOpenId && !ids.find.includes(findOpenId)) ids.find.push(findOpenId);
+  if (diffOpenId && !ids.diff.includes(diffOpenId)) ids.diff.push(diffOpenId);
+  if (spectateId && ids[spectateKind] && !ids[spectateKind].includes(spectateId)) ids[spectateKind].push(spectateId);
+  for (const k of Object.keys(ids)) ids[k] = [...new Set(ids[k])].slice(-16);
+  return ids;
+}
+function gameSyncDelay() {
+  const now = Date.now();
+  let active = false, recent = false;
+  const check = (g) => {
+    if (!g) { active = true; return; }
+    const done = g.cancelled || g.winner || g.finished;
+    if (!done) active = true;
+    else if (now - (Number(g.updated_at) || 0) < 30 * 60 * 1000) recent = true;
+  };
+  const ids = gameSyncIds();
+  ids.game.forEach((id) => check(gameStates.get(id)));
+  ids.rps.forEach((id) => check(rpsStates.get(id)));
+  ids.memory.forEach((id) => check(memStates.get(id)));
+  ids.find.forEach((id) => check(findStates.get(id)));
+  ids.diff.forEach((id) => check(diffStates.get(id)));
+  if (active) return 1000;
+  if (recent) return 2500;
+  return 0;
+}
+function applyGameSync(kind, list) {
+  const map = kind === "game" ? gameStates : kind === "rps" ? rpsStates
+    : kind === "memory" ? memStates : kind === "find" ? findStates : diffStates;
+  for (const g of list || []) {
+    const before = JSON.stringify(map.get(g.id) || {});
+    if (JSON.stringify(g) === before) continue;
+    const prev = before === "{}" ? null : JSON.parse(before);
+    map.set(g.id, g);
+    document.querySelectorAll("[data-" + kind + "]").forEach((el) => {
+      if (el.dataset[kind] !== g.id) return;
+      if (kind === "find") paintFindBubble(el, g.id);
+      else if (kind === "diff") paintDiffBubble(el, g.id);
+      else paintGameKind(kind, el, g.id);
+    });
+    if (spectateKind === kind && spectateId === g.id) paintSpectate();
+    if (kind === "find" && findOpenId === g.id) paintFindSheet();
+    if (kind === "diff" && diffOpenId === g.id) paintDiffSheet();
+    if (!prev) continue;
+    const mine = kind === "find" || kind === "diff" ? true : (name === g.p1 || name === g.p2);
+    if (!mine) continue;
+    if (prev.winner && !g.winner && !g.cancelled) { // 對方按再一局
+      gameSound("reveal"); speakText("新的一局開始了");
+    } else if (g.winner && !prev.winner) {
+      gameSound("win");
+      speakText(kind === "game" ? gameAnnounce(g) : kind === "rps" ? rpsAnnounce(g)
+        : kind === "memory" ? memAnnounce(g) : kind === "find" ? findAnnounce(g) : diffAnnounce(g));
+      if (g.winner === name) playFx("fireworks");
+    } else if (g.turn === name && prev.turn !== name && !g.winner) {
+      gameSound("move");
+      speakText(kind === "memory" ? "換" + name + "翻" : gameAnnounce(g));
+    } else if (kind === "memory" && (g.flipped || []).length !== (prev.flipped || []).length) {
+      gameSound("move"); // 對方翻牌看得到
+    } else if (kind === "diff" && (g.found || []).length > (prev.found || []).length) {
+      gameSound("reveal"); speakText("有人找到一處不同");
+    }
+  }
+}
+async function gameSyncOnce() {
+  if (gameSyncBusy || document.hidden || !name) return;
+  const ids = gameSyncIds();
+  if (!Object.values(ids).some((a) => a.length)) return;
+  gameSyncBusy = true;
+  try {
+    const r = await fetch(api + "/games/sync", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), ...ids }) }).catch(() => null);
+    if (r && r.ok) {
+      const d = await r.json().catch(() => null);
+      if (d) for (const k of ["game", "rps", "memory", "find", "diff"]) applyGameSync(k, d[k]);
+    }
+  } finally { gameSyncBusy = false; }
+}
+function ensureGameSync() {
+  if (gameSyncTimer) return;
+  const loop = async () => {
+    gameSyncTimer = null;
+    await gameSyncOnce().catch(() => {});
+    const delay = gameSyncDelay();
+    if (delay > 0) gameSyncTimer = setTimeout(loop, delay);
+    else gameSyncTimer = setTimeout(loop, 15000); // 無進行中遊戲時 15 秒輕查有沒有新局
+  };
+  gameSyncTimer = setTimeout(loop, 300);
+}
 // ----- 美食打卡 -----
 let foodLat = null, foodLng = null, foodRating = 5, foodPhotoFile = null, foodNearbyToken = 0;
 function foodLocate() {
@@ -3828,6 +4227,7 @@ function msgPreview(m) {
   if (isRps(m.text)) return "✊ 猜拳對戰";
   if (isMemory(m.text)) return "🃏 記憶翻牌";
   if (isFind(m.text)) return "🔍 尋找人物";
+  if (isDiff(m.text)) return "🖼️ 找不同";
   return m.text;
 }
 
@@ -3863,15 +4263,19 @@ function ensureAudio() {
 function playDing() {
   if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
   const t0 = audioCtx.currentTime;
-  [[880, 0], [1318.5, 0.12]].forEach(([freq, delay]) => {
-    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-    osc.type = "sine"; osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.0001, t0 + delay);
-    gain.gain.exponentialRampToValueAtTime(0.18, t0 + delay + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + delay + 0.35);
-    osc.connect(gain).connect(audioCtx.destination);
-    osc.start(t0 + delay); osc.stop(t0 + delay + 0.4);
+  // v45 明顯提示音：三聲上揚鈴聲＋泛音，音量加大（仍尊重靜音開關）
+  [[1046.5, 0], [1318.5, 0.14], [1760, 0.28]].forEach(([freq, delay]) => {
+    [1, 2].forEach((mul) => {
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = mul === 1 ? "triangle" : "sine"; osc.frequency.value = freq * mul;
+      gain.gain.setValueAtTime(0.0001, t0 + delay);
+      gain.gain.exponentialRampToValueAtTime(mul === 1 ? 0.5 : 0.14, t0 + delay + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + delay + 0.42);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t0 + delay); osc.stop(t0 + delay + 0.48);
+    });
   });
+  if (navigator.vibrate) navigator.vibrate(60);
 }
 function setMenuLabel(id, text) { const sp = $(id).querySelector("span"); if (sp) sp.textContent = text; }
 function updateSoundBtn() { setMenuLabel("soundBtn", "新訊息音效：" + (soundOn ? "開" : "關")); }
@@ -4108,6 +4512,12 @@ function buildRow(m, grouped) {
     body.dataset.find = fid;
     paintFindBubble(body, fid);
     if (!findStates.has(fid)) fetchFind(fid).then(() => paintFindBubble(body, fid));
+  } else if (isDiff(m.text)) {
+    body.className = "bubble gameBubble";
+    const did = m.text.slice(DIFF_PREFIX.length);
+    body.dataset.diff = did;
+    paintDiffBubble(body, did);
+    if (!diffStates.has(did)) fetchDiff(did).then(() => paintDiffBubble(body, did));
   } else if (isPhoto(m.text)) {
     body.className = "bubble photoBubble";
     const pids = photoIdsOf(m.text);
@@ -4277,7 +4687,7 @@ function buildRow(m, grouped) {
   if (m.name === name) msgLine.append(sideMeta, body); else msgLine.append(body, sideMeta);
   row.appendChild(msgLine);
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
-  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text) && !isWeather(m.text)) {
+  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text) && !isDiff(m.text) && !isWeather(m.text)) {
     const url = firstUrl(m.text);
     if (url) row.appendChild(linkPreviewCard(url));
   }
@@ -4583,8 +4993,11 @@ function updateToBottom() {
 }
 window.addEventListener("resize", updateToBottom);
 $("toBottom").onclick = () => {
+  // v45 兒童布景拉不到最新修復：取消錨定干擾、直接到底並在圖片/遊戲卡高度變化後補捲
+  anchorUserMoved = true; anchorHoldUntil = 0; pendingInitialPosition = false;
   const box = $("messages");
-  box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  const go = () => { box.scrollTop = box.scrollHeight; updateToBottom(); };
+  go(); requestAnimationFrame(go); setTimeout(go, 140); setTimeout(go, 380);
   newMsgCount = 0;
 };
 // 收進一則訊息：新的就顯示；已存在的（被收回等更新）就更新畫面
@@ -4851,10 +5264,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function poll() {
   if (document.hidden) return false; // 背景暫停訊息輪詢，回前景補抓；推播照常
-  refreshGames().catch(() => {});
-  refreshRps().catch(() => {});
-  refreshMemory().catch(() => {});
-  refreshFind().catch(() => {});
+  ensureGameSync(); preloadGameScenes();
   checkDayRollover(); // 跨午夜先更新日期分隔，不用等新訊息、不用重新登入
   try {
     // act = 最後操作時間，後端據此顯示活躍狀態（輪詢本身不算操作）
@@ -5210,7 +5620,7 @@ const BG_LABELS = { "": "米白", sakura: "櫻花粉", matcha: "抹茶綠", sky:
 // v20 小孩預設布景：登入自動套用；頭像 背景可手動切換，記住個人選擇（每人分開存）優先於預設
 const KID_DEFAULT_BG = { "子彤": "melody", "筠棋": "kuromi", "銘晨": "dino" };
 function resolveBg() {
-  const who = name || localStorage.getItem("fc_name") || "";
+  const who = name || (localStorage.getItem("fc_session_token") ? localStorage.getItem("fc_name") || "" : ""); // v45 登出後登入頁恢復預設主題
   if (who) {
     const saved = localStorage.getItem("fc_bg_" + who);
     if (saved !== null && BGS.includes(saved)) return saved; // 個人選擇優先
@@ -5881,7 +6291,7 @@ document.addEventListener("pointerdown", (e) => {
   const t = e.target;
   let closed = false;
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", garageConfirmSheet: "garageConfirmCancel", memberSheet: "memberClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", diffSheet: "diffClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", garageConfirmSheet: "garageConfirmCancel", memberSheet: "memberClose",
     callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel", notifySheet: "notifyClose", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
@@ -5919,7 +6329,7 @@ document.addEventListener("pointerdown", (e) => {
 // 全域點外面收摺：各 sheet 點背景關閉、狀態列展開點外收起、@選單點外收起、訊息選單點背景關閉
 document.addEventListener("click", (e) => {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
-    spectateSheet: "spectateClose", findSheet: "findClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", garageConfirmSheet: "garageConfirmCancel", memberSheet: "memberClose", callSheet: "callSheetClose",
+    spectateSheet: "spectateClose", findSheet: "findClose", diffSheet: "diffClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", garageConfirmSheet: "garageConfirmCancel", memberSheet: "memberClose", callSheet: "callSheetClose",
     photoChoiceSheet: "photoChoiceCancel", usageSheet: "usageClose" };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
@@ -6427,10 +6837,10 @@ $("trustBtn").onclick = async () => {
 
 
 // 井字遊戲開局 + 貼圖選單點外收起
-let gameKindPick = "game", gameOppPick = "";
+let gameKindPick = "game", gameOppPick = "", gameLevelPick = 3;
 function openGameMenu() {
   const others = members.filter((n) => n !== name);
-  if (!others.length && gameKindPick !== "find") { alert("還沒有其他家人"); return; }
+  if (!others.length && gameKindPick !== "find" && gameKindPick !== "diff") { alert("還沒有其他家人"); return; }
   const isOnline = (n) => { const pr = presence.find((x) => x.name === n);
     return !!(pr && pr.state === "online" && pr.sessionValid); };
   if (!others.includes(gameOppPick) || !isOnline(gameOppPick))
@@ -6450,14 +6860,37 @@ function openGameMenu() {
     b.className = b.dataset.gameKind === gameKindPick ? "sel" : "";
     b.onclick = () => { gameKindPick = b.dataset.gameKind; openGameMenu(); };
   });
-  const isFindPick = gameKindPick === "find";
+  const isFindPick = gameKindPick === "find" || gameKindPick === "diff";
   $("oppHint").textContent = isFindPick ? "全家同時找，不用選對手。" : "跟誰玩？";
   $("oppPick").classList.toggle("hidden", isFindPick);
+  $("levelWrap").classList.toggle("hidden", gameKindPick !== "memory");
+  const lp = $("levelPick"); lp.textContent = "";
+  [1,2,3,4,5].forEach((lv) => {
+    const b = document.createElement("button");
+    b.textContent = lv + "級 " + (4 * Math.pow(2, lv - 1)) + "張";
+    b.className = lv === gameLevelPick ? "sel" : "";
+    b.onclick = () => { gameLevelPick = lv; openGameMenu(); };
+    lp.appendChild(b);
+  });
   $("gameSheet").classList.remove("hidden");
 };
 $("gameCancel").onclick = () => $("gameSheet").classList.add("hidden");
 $("gameStart").onclick = async () => {
   $("gameSheet").classList.add("hidden");
+  if (gameKindPick === "diff") {
+    const r = await fetch(api + "/diff", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), action: "create",
+        pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }) });
+    const d = await r.json().catch(() => ({}));
+    const did = d.diff && d.diff.id;
+    if (r.ok && did) {
+      diffStates.set(did, d.diff);
+      await post(DIFF_PREFIX + did);
+      openDiff(did);
+    } else alert(d.error || "開局失敗");
+    return;
+  }
   if (gameKindPick === "find") {
     const r = await fetch(api + "/find", { method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -6476,7 +6909,7 @@ $("gameStart").onclick = async () => {
   const path = gameKindPick === "rps" ? "/rps" : gameKindPick === "memory" ? "/memory" : "/game";
   const r = await fetch(api + path, { method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...bodyAuth(), action: "create", to: gameOppPick,
+    body: JSON.stringify({ ...bodyAuth(), action: "create", to: gameOppPick, level: gameLevelPick,
       pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }) });
   const d = await r.json().catch(() => ({}));
   if (r.ok && d.message) ingest(d.message);
@@ -7771,7 +8204,7 @@ const USAGE_TABLE_LABELS = { messages:"聊天訊息", tangyuan_msgs:"湯圓房�
   sessions:"登入狀態", subscriptions:"推播訂閱", members:"成員", presence:"在線狀態",
   read_receipts:"已讀紀錄", pins:"置頂", featured:"精選相簿", food_checkins:"美食打卡",
   points_cards:"集點卡", points_redeems:"集點兌換", games:"井字遊戲", rps:"猜拳", memory_games:"記憶翻牌",
-  find_games:"尋找人物", settings:"設定", notify_log:"通知紀錄", alert_prefs:"警報偏好",
+  find_games:"尋找人物", diff_games:"找不同", settings:"設定", notify_log:"通知紀錄", alert_prefs:"警報偏好",
   trusted_devices:"信任裝置", webauthn_credentials:"指紋登入", webauthn_challenges:"指紋驗證" };
 const USAGE_KV_LABELS = { alert:"警報截圖", photo:"聊天照片", voice:"語音訊息", featured:"精選照片",
   snap:"即時截圖", preview:"連結預覽", tts:"語音合成快取" };
@@ -8529,7 +8962,7 @@ function enterChat(data) {
   reportRead();
   startPollLoop(); // v40 自適應 3→10 秒，合併置頂/綠點
   refreshPins(); refreshFeaturedIds();
-  refreshGames().catch(() => {}); refreshRps().catch(() => {}); refreshMemory().catch(() => {}); refreshFind().catch(() => {}); // 遊戲卡片提早定高，定位錨定才準
+  ensureGameSync(); gameSyncOnce().catch(() => {}); // v45 遊戲合併同步
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
   $("usageBtn").classList.toggle("hidden", name !== "爸爸"); // v31 用量僅爸爸
   $("manualUsage").classList.toggle("hidden", name !== "爸爸");
@@ -8848,6 +9281,7 @@ $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shift
 $("logoutBtn").onclick = async () => {
   const token = sessionToken;
   clearSession();
+  localStorage.removeItem("fc_name"); // v45 登出後登入頁恢復預設主題
   password = "";
   if (token) {
     try {
