@@ -1655,7 +1655,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v47</div>
+    <div class="versionTag">佳話 v48</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1855,7 +1855,7 @@
         <div class="body">
           頂欄行事曆圖示看月曆，事件直接寫在日期格子裡，不同事件不同顏色；多日行程會跨格子連成橫條。<br>
           點日期或格子裡的事件，下方清單會顯示那天的全部行程與待辦（不跳小視窗）；格子塞不下會顯示 +N。<br>
-          行事曆每天早上從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增。<br>
+          行事曆每天早上約 7:19 從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增；月曆上方會顯示最後同步時間，連線中斷會自動安全重試、同一天推播只送一次。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
           台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
           警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點），點縮圖看大圖，可左右滑切換、向下滑關閉；只推播一次。
@@ -1924,7 +1924,7 @@
       <details id="manualUsage" class="hidden">
         <summary>📊 用量（僅爸爸）</summary>
         <div class="body">
-          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線與下方清單列最近一個月每日請求，點日期看當天排行；打開先顯示上次快取、背景更新。下方「檔案佔用」列出照片、精選、語音、警報截圖等各項數量與大小（舊檔案抽樣估算會標「估」），每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：沒新訊息時檢查間隔慢慢拉長，有新訊息、送出或回前景立刻恢復快；來電平常檢查較慢、來鈴與通話中較快，背景靠推播。家人看不到這個項目。
+          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線與下方清單列最近一個月每日請求，點日期看當天排行；打開先顯示上次快取、背景更新（跨台北早上 8 點額度週期不顯示舊數字，詳細彈窗會跟著更新）；歷史過去日期補雲端官方數字。下方「檔案佔用」列出照片、精選、語音、警報截圖等各項數量與大小（舊檔案抽樣估算會標「估」），每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：訊息、來電、遊戲、綠點合併單一路檢查，一般每 3 秒一次，遊戲進行中或通話中才每 1 秒，背景暫停靠推播。家人看不到這個項目。
         </div>
       </details>
       <div class="groupTitle">系統</div>
@@ -1964,7 +1964,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v47</div>
+      <div class="versionTag">佳話 v48</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2036,6 +2036,7 @@
   <div id="calSheet" class="sheetOverlay hidden" role="dialog" aria-label="家庭行事曆">
     <div class="sheet">
       <h2>家庭行事曆</h2>
+      <p class="hint" id="calSyncHint" style="margin:2px 0 8px"></p>
       <div class="calNav">
         <button id="calPrev" aria-label="上個月">‹</button>
         <span class="calMonthTitle" id="calMonthTitle"></span>
@@ -2682,15 +2683,7 @@ function applyBadgeData(d) {
       localStorage.setItem(badgeSeenKey("tangyuan"), String(Math.max(badgeSeen("tangyuan"), badgeState.tangyuanLatest)));
     applyBadges();
 }
-async function refreshBadges() {
-  if (!name || document.hidden || badgePolling) return;
-  badgePolling = true;
-  try {
-    const r = await fetch(api + "/badges", { headers: authHeaders() });
-    if (!r.ok) return;
-    applyBadgeData(await r.json().catch(() => null));
-  } catch (e) { /* 下次再試 */ } finally { badgePolling = false; }
-}
+function refreshBadges() { syncOnce(); } // v48 併入單一路
 function startBadgePolling() {
   refreshBadges(); // v40 之後綠點併入 /list?sync=1，不再獨立輪詢
 }
@@ -3418,20 +3411,12 @@ function paintSpectate() {
   // 保險：觀戰畫面所有按鈕一律不能操作（取消/再來一局/棋格）
   box.querySelectorAll("button").forEach((b) => { b.disabled = true; });
 }
-async function refreshSpectate() {
-  if (!spectateId || $("spectateSheet").classList.contains("hidden")) return;
-  if (document.hidden) return; // 背景暫停，回前景由 visibilitychange 補抓
-  const before = JSON.stringify(gameStateOf(spectateKind, spectateId) || {});
-  const g = await fetchGameKind(spectateKind, spectateId);
-  if (g && JSON.stringify(g) !== before) paintSpectate();
-}
+function refreshSpectate() { if (spectateId) syncOnce(); } // v48 併入單一路同步
 function openSpectate(kind, id) {
   spectateKind = kind; spectateId = id;
   $("spectateSheet").classList.remove("hidden");
   paintSpectate();
   refreshSpectate();
-  clearInterval(spectateTimer);
-  spectateTimer = setInterval(refreshSpectate, 1000);
 }
 function closeSpectate() {
   $("spectateSheet").classList.add("hidden");
@@ -3440,7 +3425,7 @@ function closeSpectate() {
 }
 $("spectateClose").onclick = closeSpectate;
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) { refreshSpectate(); refreshFindSheet(); ensureGameSync(); gameSyncOnce(); }
+  if (!document.hidden) syncOnce();
 });
 // 點遊戲訊息：非對戰者開觀戰、尋找人物開大圖；對戰者維持原本唸出來
 function openGameFromBubble(m) {
@@ -3810,24 +3795,12 @@ async function guessFind(i, cell, ev) {
     refreshFindSheet(); // 順便看別人是不是已找到
   }
 }
-async function refreshFindSheet() {
-  if (!findOpenId || $("findSheet").classList.contains("hidden") || document.hidden) return;
-  const before = JSON.stringify(findStates.get(findOpenId) || {});
-  const g = await fetchFind(findOpenId);
-  if (g && JSON.stringify(g) !== before) {
-    paintFindSheet();
-    if (before !== "{}" && findWinnerName(g) && findWinnerName(g) !== name) {
-      gameSound("win"); speakText(findAnnounce(g));
-    }
-  }
-}
+function refreshFindSheet() { if (findOpenId) syncOnce(); } // v48 併入單一路同步
 function openFind(fid) {
   findOpenId = fid;
   $("findSheet").classList.remove("hidden");
   paintFindSheet();
-  refreshFindSheet().then(() => paintFindSheet());
-  clearInterval(findTimer);
-  findTimer = setInterval(refreshFindSheet, 1000); // 背景在 refreshFindSheet 內暫停
+  refreshFindSheet();
 }
 function closeFind() {
   $("findSheet").classList.add("hidden");
@@ -3894,9 +3867,7 @@ function gameSyncDelay() {
   ids.memory.forEach((id) => check(memStates.get(id)));
   ids.find.forEach((id) => check(findStates.get(id)));
   ids.diff.forEach((id) => check(diffStates.get(id)));
-  if (active) return 1000;
-  if (recent) return 2500;
-  return 0;
+  return active ? 1000 : 0; // v48 只有進行中遊戲加速，結束回一般 3 秒
 }
 function applyGameSync(kind, list) {
   const map = kind === "game" ? gameStates : kind === "rps" ? rpsStates
@@ -3935,32 +3906,8 @@ function applyGameSync(kind, list) {
     }
   }
 }
-async function gameSyncOnce() {
-  if (gameSyncBusy || document.hidden || !name) return;
-  const ids = gameSyncIds();
-  if (!Object.values(ids).some((a) => a.length)) return;
-  gameSyncBusy = true;
-  try {
-    const r = await fetch(api + "/games/sync", { method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth(), ...ids }) }).catch(() => null);
-    if (r && r.ok) {
-      const d = await r.json().catch(() => null);
-      if (d) for (const k of ["game", "rps", "memory", "find", "diff"]) applyGameSync(k, d[k]);
-    }
-  } finally { gameSyncBusy = false; }
-}
-function ensureGameSync() {
-  if (gameSyncTimer) return;
-  const loop = async () => {
-    gameSyncTimer = null;
-    await gameSyncOnce().catch(() => {});
-    const delay = gameSyncDelay();
-    if (delay > 0) gameSyncTimer = setTimeout(loop, delay);
-    else gameSyncTimer = setTimeout(loop, 15000); // 無進行中遊戲時 15 秒輕查有沒有新局
-  };
-  gameSyncTimer = setTimeout(loop, 300);
-}
+function gameSyncOnce() { syncOnce(); } // v48 併入單一路同步
+function ensureGameSync() { /* v48 不再獨立輪詢 */ }
 // ----- 美食打卡 -----
 let foodLat = null, foodLng = null, foodRating = 5, foodPhotoFile = null, foodNearbyToken = 0;
 function foodLocate() {
@@ -5288,45 +5235,70 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-async function poll() {
-  if (document.hidden) return false; // 背景暫停訊息輪詢，回前景補抓；推播照常
-  ensureGameSync(); preloadGameScenes();
-  checkDayRollover(); // 跨午夜先更新日期分隔，不用等新訊息、不用重新登入
+// v48 單一路同步：訊息/置頂/綠點/來電/遊戲/湯圓/截圖車庫狀態一次請求
+let syncBusy = false, syncQueued = false;
+let snapWaitReq = null, garageWaitReq = false;
+const syncWaiters = [];
+function waitSyncTick() { return new Promise((res) => syncWaiters.push(res)); }
+async function syncOnce() {
+  if (!name || !sessionToken && !password) return false;
+  if (document.hidden && !call && !incomingInvite) return false; // 背景暫停，推播照常；通話中保持
+  if (syncBusy) { syncQueued = true; return false; }
+  syncBusy = true;
+  let hasNew = false, data = null;
   try {
-    // act = 最後操作時間，後端據此顯示活躍狀態（輪詢本身不算操作）
-    const act = lastActivityAt ? "&act=" + lastActivityAt : "";
-    const r = await fetch(api + "/list?since=" + lastTs + act + "&sync=1", { headers: authHeaders() }); // v40 合併置頂+綠點
+    checkDayRollover();
+    const r = await fetch(api + "/sync", { method: "POST",
+      headers: { "Content-Type": "application/json", ...authHeaders() },
+      body: JSON.stringify({ ...bodyAuth(), since: lastTs, act: lastActivityAt || 0,
+        signalSince: lastSignalId, games: gameSyncIds(),
+        tangyuanSince: (typeof currentRoom !== "undefined" && currentRoom === "tangyuan") ? tangyuanLastTs : null,
+        snap: snapWaitReq, garage: garageWaitReq }) });
     if (r.status === 401 && sessionToken) { expireToLogin("閒置超過 1 小時，已自動登出，請重新登入"); return false; }
     if (!r.ok) return false;
-    const data = await r.json();
-    applyMeta(data); // 已讀位置 / 家人名單
+    data = await r.json();
+    applyMeta(data);
     if (data.pins) applyPins(data.pins);
     if (data.badges) applyBadgeData(data.badges);
     let hasFamilyNew = false;
-    data.messages.forEach((m) => { if (ingest(m, { defer: true })) hasFamilyNew = true; });
-    if (data.messages.length) rebuildMessages(false);
+    (data.messages || []).forEach((m) => { if (ingest(m, { defer: true })) hasFamilyNew = true; });
+    if ((data.messages || []).length) rebuildMessages(false);
     reportRead();
-    if (hasFamilyNew) playDing(); // 一批只響一次，自己送的不響
-    return data.messages.length > 0;
-  } catch (e) { /* 網路暫時失敗，下次輪詢再試 */ return false; }
+    if (hasFamilyNew) playDing();
+    hasNew = hasFamilyNew;
+    for (const sig of data.signals || []) {
+      lastSignalId = Math.max(lastSignalId, sig.id);
+      await handleSignal(sig);
+    }
+    if (data.games) for (const k of ["game", "rps", "memory", "find", "diff"]) applyGameSync(k, data.games[k]);
+    if (data.tangyuan) {
+      data.tangyuan.forEach(tangyuanRender);
+      if (badgeState.tangyuanLatest) markBadgeSeen("tangyuan", badgeState.tangyuanLatest);
+    }
+    return hasNew;
+  } catch (e) { return false; }
+  finally {
+    syncBusy = false;
+    const waiters = syncWaiters.splice(0);
+    waiters.forEach((res) => res(data));
+    if (syncQueued) { syncQueued = false; syncOnce(); }
+  }
 }
-// v40 自適應輪詢：沒新訊息 3 秒逐步拉長到 10 秒；有新訊息/送出/回前景立刻恢復快
-let pollDelay = 3000, pollLoopOn = false;
-const POLL_STEPS = [3000, 4000, 5000, 6500, 8000, 10000];
-function resetPollFast() { pollDelay = 3000; }
-function schedulePoll() {
+async function poll() { return syncOnce(); }
+let pollLoopOn = false;
+function syncDelay() {
+  const inCall = (typeof call !== "undefined" && call) || (typeof incomingInvite !== "undefined" && incomingInvite);
+  return (inCall || gameSyncDelay() === 1000) ? 1000 : 3000;
+}
+function resetPollFast() { if (pollLoopOn) schedulePoll(300); }
+function schedulePoll(delay) {
   if (pollTimer) clearTimeout(pollTimer);
   pollTimer = setTimeout(async () => {
-    const hasNew = await poll().catch(() => false);
-    if (hasNew) pollDelay = 3000;
-    else {
-      const i = POLL_STEPS.indexOf(pollDelay);
-      pollDelay = POLL_STEPS[Math.min(POLL_STEPS.length - 1, (i < 0 ? 0 : i) + 1)];
-    }
+    await syncOnce().catch(() => false);
     if (pollLoopOn) schedulePoll();
-  }, pollDelay);
+  }, delay == null ? syncDelay() : delay);
 }
-function startPollLoop() { pollLoopOn = true; resetPollFast(); schedulePoll(); }
+function startPollLoop() { pollLoopOn = true; schedulePoll(300); }
 
 async function post(text) {
   let r = null;
@@ -5884,25 +5856,7 @@ async function handleSignal(sig) {
     endCall(false);
   }
 }
-async function pollSignals() {
-  if (!name || $("chatHead").classList.contains("hidden")) return;
-  // 來電輪詢只在前景；通話中/來電中保持（背景來電靠推播喚醒）
-  if (document.hidden && !call && !incomingInvite) return;
-  try {
-    const r = await fetch(api + "/call/poll?since=" + lastSignalId, { headers: authHeaders() });
-    if (!r.ok) return;
-    const d = await r.json();
-    for (const sig of d.signals || []) {
-      lastSignalId = Math.max(lastSignalId, sig.id);
-      await handleSignal(sig);
-    }
-  } catch (e) { /* 下次再試 */ }
-}
-// v40 來電平常 5 秒、來鈴/通話中 1.5 秒（背景來電靠推播）
-(function callPollLoop() {
-  const delay = (typeof call !== "undefined" && call) || (typeof incomingInvite !== "undefined" && incomingInvite) ? 1500 : 5000;
-  setTimeout(async () => { await pollSignals().catch(() => {}); callPollLoop(); }, delay);
-})();
+function pollSignals() { syncOnce(); } // v48
 $("acceptCall").onclick = acceptInvite;
 $("rejectCall").onclick = async () => {
   stopRingtone();
@@ -6992,13 +6946,14 @@ function calRange() { // 前後各半年
            to: new Date(t.getFullYear(), t.getMonth() + 7, 1).getTime() };
 }
 let calLoadedAt = 0;
-async function loadCalendar() {
-  if (Date.now() - calLoadedAt > 5 * 60 * 1000) { // 半年資料快取 5 分鐘，翻月不重抓
+let calSyncInfo = null;
+async function loadCalendar(force) {
+  if (force || Date.now() - calLoadedAt > 5 * 60 * 1000) { // 半年資料快取 5 分鐘，翻月不重抓
     try {
       const r0 = calRange();
       const r = await fetch(api + "/calendar?from=" + r0.from + "&to=" + r0.to, { headers: authHeaders() });
       const d = await r.json();
-      if (r.ok) { calEvents = d.events || []; calLoadedAt = Date.now(); }
+      if (r.ok) { calEvents = d.events || []; calLoadedAt = Date.now(); calSyncInfo = d; const sh = $("calSyncHint"); if (sh) sh.textContent = d.lastSyncAt ? "最後同步 " + new Date(d.lastSyncAt).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) + (d.lastSyncCount != null ? "・" + d.lastSyncCount + " 筆" : "") : "尚未同步"; }
     } catch (e) { /* 離線就維持舊資料 */ }
   }
   try {
@@ -7199,9 +7154,9 @@ function calMonthOffset() { // 目前檢視月份與本月差幾個月
 $("calPrev").onclick = () => { if (calMonthOffset() <= -6) return; calView = new Date(calView.getFullYear(), calView.getMonth() - 1, 1); renderCalendar(); loadCalendar(); };
 $("calNext").onclick = () => { if (calMonthOffset() >= 6) return; calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1); renderCalendar(); loadCalendar(); };
 $("calTodayBtn").onclick = () => { const t = new Date(); calView = new Date(t.getFullYear(), t.getMonth(), 1); calSel = new Date(t.getFullYear(), t.getMonth(), t.getDate()); renderCalendar(); loadCalendar(); };
-$("calBtn").onclick = () => { $("menuPanel").classList.add("hidden"); $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
+$("calBtn").onclick = () => { $("menuPanel").classList.add("hidden"); $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(true); };
 $("calClose").onclick = () => $("calSheet").classList.add("hidden");
-$("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(); };
+$("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(true); };
 localStorage.removeItem("fc_cal_banner");
 $("calBannerClose").onclick = (e) => {
   e.stopPropagation();
@@ -7492,14 +7447,15 @@ async function requestSnapshot() {
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || "指令送出失敗");
     const after = d.requestedAt, deadline = Date.now() + 60000;
-    while (Date.now() < deadline) {
-      await new Promise((res) => setTimeout(res, 3000));
-      if (token !== snapPollToken) return; // 已關閉或重新按，舊輪詢作廢
-      const sr = await fetch(api + "/alerts/snapshot-status?camera=" + encodeURIComponent(camera) + "&after=" + after, { headers: authHeaders() }).catch(() => null);
-      if (!sr || !sr.ok) continue;
-      const sd = await sr.json();
-      if (sd.ready) { await showSnapshotPhoto(sd.ts, camera); loadAlertMerged(); return; }
-    }
+    snapWaitReq = { camera, after };
+    try {
+      while (Date.now() < deadline) {
+        const data = await waitSyncTick();
+        if (token !== snapPollToken) return;
+        const sd = data && data.snap;
+        if (sd && sd.camera === camera && sd.ready) { await showSnapshotPhoto(sd.ts, camera); loadAlertMerged(); return; }
+      }
+    } finally { if (snapWaitReq && snapWaitReq.camera === camera) snapWaitReq = null; }
     if (token === snapPollToken)
       status.textContent = "等不到截圖（家裡 HA 可能離線），再按一次重試。";
   } catch (e) {
@@ -7566,17 +7522,17 @@ function askGarage(action) {
   $("garageConfirmSheet").classList.remove("hidden");
 }
 async function pollGarageStatus(token) {
-  for (let i = 0; i < 30; i++) {
-    await new Promise((res) => setTimeout(res, 3000));
-    if (token !== garageOpToken || $("garageSheet").classList.contains("hidden")) return;
-    try {
-      const r = await fetch(api + "/garage/status", { headers: authHeaders() });
-      const d = await r.json().catch(() => ({}));
-      if (!r.ok) continue;
+  garageWaitReq = true;
+  try {
+    for (let i = 0; i < 30; i++) {
+      const data = await waitSyncTick();
+      if (token !== garageOpToken || $("garageSheet").classList.contains("hidden")) return;
+      const d = data && data.garage;
+      if (!d) continue;
       $("garageStatus").textContent = garageStatusLine(d);
       if (["done", "failed", "expired"].includes(d.status)) return;
-    } catch (e) { /* 下次再查 */ }
-  }
+    }
+  } finally { garageWaitReq = false; }
 }
 async function requestGarageSnapshot(token) {
   const btn = $("garageSnapBtn"), status = $("garageSnapStatus");
@@ -7588,14 +7544,13 @@ async function requestGarageSnapshot(token) {
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "截圖指令送出失敗");
     const after = d.requestedAt, deadline = Date.now() + 60000;
+    snapWaitReq = { camera: "garage", after };
+    try {
     while (Date.now() < deadline) {
-      await new Promise((res) => setTimeout(res, 3000));
-      if (token !== garageSnapToken) return; // 已關閉或重拍，舊輪詢作廢
-      const sr = await fetch(api + "/alerts/snapshot-status?camera=garage&after=" + after,
-        { headers: authHeaders() }).catch(() => null);
-      if (!sr || !sr.ok) continue;
-      const sd = await sr.json().catch(() => ({}));
-      if (sd.ready) {
+      const data = await waitSyncTick();
+      if (token !== garageSnapToken) return;
+      const sd = (data && data.snap) || {};
+      if (sd.camera === "garage" && sd.ready) {
         const pr = await fetch(api + "/alerts/snapshot-photo?camera=garage", { headers: authHeaders() });
         if (!pr.ok) throw new Error("截圖載入失敗");
         const u = URL.createObjectURL(await pr.blob());
@@ -7609,6 +7564,7 @@ async function requestGarageSnapshot(token) {
     }
     if (token === garageSnapToken)
       status.textContent = "等不到截圖（逾時，家裡 HA 可能離線），按「重拍」再試一次。";
+    } finally { if (snapWaitReq && snapWaitReq.camera === "garage") snapWaitReq = null; }
   } catch (e) {
     if (token === garageSnapToken)
       status.textContent = (e.message || "截圖失敗") + "，按「重拍」再試一次。";
@@ -8265,7 +8221,9 @@ function usageBar(ratio) {
   fill.style.width = Math.max(ratio > 0 ? 1 : 0, Math.min(100, ratio * 100)) + "%";
   bar.appendChild(fill); return bar;
 }
+let usageDetailLabel = "";
 function openUsageDetail(item) {
+  usageDetailLabel = item.label;
   $("usageDetailTitle").textContent = item.label;
   const body = $("usageDetailBody"); body.textContent = "";
   const ratio = item.limit > 0 ? item.used / item.limit : 0;
@@ -8298,7 +8256,7 @@ function openUsageDetail(item) {
   }
   $("usageDetailSheet").classList.remove("hidden");
 }
-$("usageDetailClose").onclick = () => $("usageDetailSheet").classList.add("hidden");
+$("usageDetailClose").onclick = () => { usageDetailLabel = ""; $("usageDetailSheet").classList.add("hidden"); };
 $("usageDetailSheet").addEventListener("click", (e) => {
   if (e.target === $("usageDetailSheet")) $("usageDetailSheet").classList.add("hidden");
 });
@@ -8328,7 +8286,7 @@ function renderUsage(d) {
     { label:"今日請求次數", icon:"count", used:Number(req.todayEstimate) || 0, limit:Number(req.limitPerDay) || 100000,
       usedText:usageFmtCount(req.todayEstimate || 0) + " 次", limitText:usageFmtCount(req.limitPerDay || 100000) + " 次",
       reset:dailyReset, note:"佳話自行累計的估計值，可能少算；以雲端後台為準。",
-      ranking:[{label:"訊息輪詢（自適應 3→10 秒，含置頂/綠點）",value:50,valueText:"最大宗"},
+      ranking:[{label:"單一路同步（一般 3 秒、遊戲/通話 1 秒）",value:50,valueText:"最大宗"},
         {label:"來電檢查（平常 5 秒，通話 1.5 秒）",value:30,valueText:"第二"},
         {label:"家裡 HA 車庫/截圖檢查（每 3 秒）",value:12,valueText:"第三"},
         {label:"車庫與截圖檢查（每 3 秒）",value:8,valueText:"第四"}] },
@@ -8401,7 +8359,7 @@ function renderUsage(d) {
           usedText: usageFmtCount(x.requests || 0) + " 次請求", limitText: "100,000 次",
           remainText: usageFmtCount(Math.max(0, 100000 - (Number(x.requests) || 0))) + " 次",
           reset: "每天台北早上 8 點歸零",
-          note: "當天聊天訊息 " + usageFmtCount(x.messages || 0) + " 則、資料總列數 " +
+          note: (x.official ? "雲端官方數字。" : "") + "當天聊天訊息 " + usageFmtCount(x.messages || 0) + " 則、資料總列數 " +
             usageFmtCount(x.totalRows || 0) + " 列、檔案 " + usageFmtCount(x.kvKeys || 0) + " 個。",
           ranking });
       };
@@ -8463,7 +8421,11 @@ function renderUsage(d) {
     }
   }
   const note = document.createElement("div"); note.className = "usageNote";
-  note.textContent = "數字是佳話估計與量測，雲端後台為準。";
+  note.textContent = "數字是佳話估計與量測，雲端後台為準。" + (d.date ? " 本週期 " + d.date + "（台北早上 8 點切換）" : "") + (d.ts ? "・更新 " + new Date(d.ts).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }) : "");
+  if (usageDetailLabel && !$("usageDetailSheet").classList.contains("hidden")) {
+    const cur = items.find((x) => x.label === usageDetailLabel);
+    if (cur) openUsageDetail(cur); else { usageDetailLabel = ""; $("usageDetailSheet").classList.add("hidden"); }
+  }
   body.appendChild(note);
 }
 async function clearUsageCategory(c, btn) {
@@ -8490,6 +8452,8 @@ async function loadUsage() {
   const body = $("usageBody");
   let cached = null;
   try { cached = JSON.parse(localStorage.getItem("fc_usage_cache") || "null"); } catch (e) {}
+  const period = new Date().toISOString().slice(0, 10); // UTC 日＝台北早上 8 點切換
+  if (cached && cached.d && cached.d.date !== period) cached = null; // v48 跨週期不顯示舊數字
   if (cached && cached.d) { // v41 先用快取立刻顯示，背景更新
     renderUsage(cached.d);
     const note = document.createElement("p"); note.className = "hint"; note.id = "usageCacheNote";
@@ -8590,17 +8554,7 @@ function tangyuanRender(m) {
   box.scrollTop = box.scrollHeight;
   $("tangyuanWaiting").classList.toggle("hidden", m.sender !== "爸爸");
 }
-async function tangyuanPoll() {
-  if (name !== "爸爸" || currentRoom !== "tangyuan" || document.hidden) return;
-  try {
-    const r = await fetch(api + "/tangyuan?since=" + tangyuanLastTs, { headers: authHeaders() });
-    if (!r.ok) return;
-    const d = await r.json();
-    (d.messages || []).forEach(tangyuanRender);
-    if (badgeState.tangyuanLatest) markBadgeSeen("tangyuan", badgeState.tangyuanLatest);
-  } catch (e) { /* 下次再抓 */ }
-}
-setInterval(tangyuanPoll, 4000);
+function tangyuanPoll() { syncOnce(); } // v48 併入單一路同步
 async function tangyuanSend() {
   const input = $("tangyuanText");
   const text = input.value.trim();
