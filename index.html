@@ -1668,7 +1668,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v49</div>
+    <div class="versionTag">佳話 v50</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1851,7 +1851,7 @@
         <summary>🖼 照片與精選相簿</summary>
         <div class="body">
           輸入區工具列按照片圖示，選「選擇照片」（可一次選多張）或「開啟相機」現拍；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換、向下滑關閉，泡泡下方可下載全部。<br>
-          照片自動壓縮並清除拍攝位置，保留 7 天過期。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。點照片訊息旁的 ⋯ 選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，上方分頁切換「全部／精選」。
+          照片自動壓縮並清除拍攝位置，保留 7 天過期。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。點照片訊息旁的 ⋯ 選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，上方分頁切換「全部／精選」；點開大圖可左右滑看上一張／下一張，也可按下方「‹ 上一張／下一張 ›」，向下滑關閉。
         </div>
       </details>
       <details>
@@ -1977,7 +1977,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v49</div>
+      <div class="versionTag">佳話 v50</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -4182,7 +4182,17 @@ $("foodSubmit").onclick = async () => {
     btn.textContent = "🍜 打卡";
   }
 };
+function applyHubVisibility() { // v50 每次開四格選單重套權限顯示，防登入流程中斷沒套用到
+  const who = name || localStorage.getItem("fc_name") || "";
+  const parent = who === "爸爸" || who === "媽媽";
+  for (const [id, show] of [["alertBtn", parent], ["garageBtn", parent], ["notifyBtn", who === "爸爸"]]) {
+    $(id).classList.toggle("hidden", !show);
+    $(id).style.display = show ? "" : "none";
+  }
+  $("hubMenu").classList.toggle("hasGarage", parent);
+}
 $("hubBtn").onclick = () => {
+  applyHubVisibility();
   const m = $("hubMenu"); const open = m.classList.toggle("hidden") === false;
   $("hubBtn").setAttribute("aria-expanded", String(open));
 };
@@ -6377,13 +6387,14 @@ async function loadAlbum(tab) {
     if (tab === "featured") featuredIds = list.map((f) => f.photoId);
     grid.textContent = "";
     if (!list.length) { grid.innerHTML = '<p class="hint">' + (tab === "all" ? "還沒有照片。" : "還沒有精選照片。點照片訊息旁的 ⋯ 選「精選照片」。") + '</p>'; return; }
-    for (const f of list) {
+    const albumIds = list.map((f) => f.photoId); // v50 大圖左右滑看上下張（全部/精選各自清單）
+    list.forEach((f, idx) => {
       const img = document.createElement("img");
       img.alt = "照片"; img.loading = "lazy";
       grid.appendChild(img);
       loadPhoto(f.photoId, img, grid, false);
-      img.onclick = () => { if (img.src) { $("photoViewerImg").src = img.src; openPhotoViewer(); } };
-    }
+      img.onclick = () => { if (img.src) openPhotoViewer(albumIds, idx); };
+    });
   } catch (e) { grid.textContent = "載入失敗"; }
 }
 function openAlbum(tab) {
@@ -8300,7 +8311,7 @@ function renderUsage(d) {
       valueText: usageFmtCount(n) + " 個" }));
   const sample = d.rowsReadSample || {};
   const sampleLabels = { listNew:"抓新訊息", listDeleted:"抓收回訊息", pins:"置頂",
-    tangyuanCount:"湯圓未讀檢查", callPoll:"來電檢查", badgesTodo:"待辦綠點",
+    tangyuanCount:"湯圓未讀檢查", callPoll:"來電訊號（併入同步）", badgesTodo:"待辦綠點",
     badgesNotify:"通知綠點", badgesAlert:"警報綠點", badgesTangyuan:"湯圓綠點" };
   const sampleRank = Object.entries(sample).filter(([, n]) => n !== null && n !== undefined)
     .sort((a, b) => b[1] - a[1])
@@ -8312,10 +8323,10 @@ function renderUsage(d) {
     { label:"今日請求次數", icon:"count", used:Number(req.todayEstimate) || 0, limit:Number(req.limitPerDay) || 100000,
       usedText:usageFmtCount(req.todayEstimate || 0) + " 次", limitText:usageFmtCount(req.limitPerDay || 100000) + " 次",
       reset:dailyReset, note:"佳話自行累計的估計值，可能少算；以雲端後台為準。",
-      ranking:[{label:"單一路同步（一般 3 秒、遊戲/通話 1 秒）",value:50,valueText:"最大宗"},
-        {label:"來電檢查（平常 5 秒，通話 1.5 秒）",value:30,valueText:"第二"},
-        {label:"家裡 HA 車庫/截圖檢查（每 3 秒）",value:12,valueText:"第三"},
-        {label:"車庫與截圖檢查（每 3 秒）",value:8,valueText:"第四"}] },
+      ranking:[{label:"單一路同步（一般 3 秒、遊戲/通話 1 秒，含訊息/來電/遊戲/集點）",value:50,valueText:"最大宗"},
+        {label:"家裡 HA 車庫/截圖/捷徑檢查（每 3 秒）",value:30,valueText:"第二"},
+        {label:"湯圓未讀檢查（每 15 秒）",value:12,valueText:"第三"},
+        {label:"其他操作（傳訊息、開照片/警報/通知等）",value:8,valueText:"第四"}] },
     { label:"資料庫容量", icon:"storage", used:Number(d1.sizeBytesEstimate) || 0, limit:Number(d1.limitBytes) || 5 * 1024 ** 3,
       usedText:d1.sizeBytesEstimate ? usageFmtBytes(d1.sizeBytesEstimate) + (d1.sizeEstimated ? "（估）" : "") : "查不到",
       limitText:usageFmtBytes(d1.limitBytes || 5 * 1024 ** 3), reset:"不歸零，刪資料才會變小",
@@ -8997,10 +9008,7 @@ function enterChat(data) {
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
   $("usageBtn").classList.toggle("hidden", name !== "爸爸"); $("usageBtn").style.display = name === "爸爸" ? "" : "none"; // v49 用量僅爸爸，強制顯示防被藏
   $("manualUsage").classList.toggle("hidden", name !== "爸爸");
-  $("alertBtn").classList.toggle("hidden", !canSeeAlerts());
-  $("garageBtn").classList.toggle("hidden", !canSeeAlerts()); // v34 車庫爸媽限定
-  $("hubMenu").classList.toggle("hasGarage", canSeeAlerts());
-  $("notifyBtn").classList.toggle("hidden", name !== "爸爸");
+  applyHubVisibility(); // v50 警報/車庫/我的通知顯示（開選單也會重套）
   updateTangyuanEntry(); // v23 湯圓入口僅爸爸+電腦寬>640
   if (name !== "爸爸" || !isTangyuanDesktop()) switchRoom("family");
   loadCalendar();
