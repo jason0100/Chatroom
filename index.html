@@ -1233,6 +1233,18 @@
   #hubMenu button span { letter-spacing: .14em; text-indent: .14em; }
   /* ---------- v34 車庫＋長按選單 ---------- */
   /* 爸媽 5 項（美食/集點/遊戲/位置/車庫）：3 欄寬一點不擠；小孩維持 2x2 */
+  /* v49 四格選單：照片/警報/我的通知併入，3欄格狀不擠頂欄 */
+  #hubMenu { grid-template-columns: repeat(3, 1fr); width: min(288px, calc(100vw - 16px)); }
+  #hubMenu button { position: relative; padding: 10px 2px 8px; }
+  #hubMenu button .greenDot { top: 4px; right: 6px; }
+  .albumTabs{display:flex;gap:8px;margin:8px 0}
+  .albumTabs button{flex:1;padding:9px 4px;border-radius:999px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none;font-weight:800}
+  .albumTabs button.sel{background:var(--peach);border-color:var(--accent-dark)}
+  .calSyncRow{display:flex;align-items:center;gap:6px;margin:2px 0 8px}
+  .calSyncRow .hint{margin:0}
+  #calRefreshBtn{flex:none;width:26px;height:26px;padding:0;border-radius:50%;background:var(--peach);color:var(--accent-dark);box-shadow:none;font-size:15px;line-height:1}
+  #calRefreshBtn.spin{animation:calSpin .8s linear infinite}
+  @keyframes calSpin{to{transform:rotate(360deg)}}
   #hubMenu.hasGarage { grid-template-columns: repeat(3, 1fr);
     width: min(288px, calc(100vw - 16px)); }
   #hubMenu.hasGarage button { padding: 10px 2px 8px; }
@@ -1632,8 +1644,6 @@
       <button class="iconBtn" id="calBtn" title="行事曆" aria-label="行事曆"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.8" cy="14" r="1" fill="currentColor"/></svg></button>
       <button class="iconBtn" id="hubBtn" title="更多" aria-label="更多" aria-expanded="false" aria-haspopup="true"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
       <button class="iconBtn" id="searchBtn" title="搜尋" aria-label="搜尋"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></svg></button>
-      <button class="iconBtn hidden" title="警報" aria-label="警報" id="alertBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span class="greenDot hidden" id="alertDot" aria-hidden="true"></span></button>
-      <button class="iconBtn hidden" title="我的通知" aria-label="我的通知" id="notifyBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span class="greenDot hidden" id="notifyDot" aria-hidden="true"></span></button>
     </nav>
   </header>
   <div id="hubMenu" class="hidden" role="menu" aria-label="更多功能">
@@ -1642,6 +1652,9 @@
     <button id="hubGameBtn" title="遊戲" aria-label="遊戲"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 8h9.6a4.8 4.8 0 0 1 4.7 5.9l-.7 2.6a2.6 2.6 0 0 1-4.4 1.4L14.6 16H9.4l-1.8 1.9a2.6 2.6 0 0 1-4.4-1.4l-.7-2.6A4.8 4.8 0 0 1 7.2 8Z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg><span>遊戲</span></button>
     <button id="garageBtn" class="hidden" title="車庫" aria-label="車庫"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M7 21v-8.5h10V21"/><path d="M7 15.8h10M7 18.4h10"/></svg><span>車庫</span></button>
     <button id="hubLocBtn" title="位置" aria-label="位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>位置</span></button>
+    <button id="photosBtn" title="照片" aria-label="照片"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>照片</span></button>
+    <button class="hidden" title="警報" aria-label="警報" id="alertBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>警報</span><span class="greenDot hidden" id="alertDot" aria-hidden="true"></span></button>
+    <button class="hidden" title="我的通知" aria-label="我的通知" id="notifyBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span>我的通知</span><span class="greenDot hidden" id="notifyDot" aria-hidden="true"></span></button>
   </div>
   <div id="menuPanel" class="hidden">
     <button id="pushBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></svg><span>背景推播</span></button>
@@ -1655,7 +1668,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v48</div>
+    <div class="versionTag">佳話 v49</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1831,14 +1844,14 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，並推播通知得到星星的小孩（點通知直接開集點卡），點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。先點上方人名才秀出那張卡：子彤美樂蒂粉紅兜帽兔🎀🍓、筠棋庫洛米紫色小惡魔🌙、銘晨恐龍綠🦕，圖案滿版。頂欄右上選單裡有美食、集點、遊戲、位置，爸爸媽媽還多一個車庫。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，並推播通知得到星星的小孩（點通知直接開集點卡），點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。先點上方人名才秀出那張卡：子彤美樂蒂粉紅兜帽兔🎀🍓、筠棋庫洛米紫色小惡魔🌙、銘晨恐龍綠🦕，圖案滿版。頂欄右上四格選單裡有美食、集點、遊戲、位置、照片，爸爸媽媽還多車庫和警報，爸爸再多我的通知。集點卡開著時每 3 秒自動同步最新星星；點集點卡會唸現在幾點、還差幾點和鼓勵的話。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
         <summary>🖼 照片與精選相簿</summary>
         <div class="body">
           輸入區工具列按照片圖示，選「選擇照片」（可一次選多張）或「開啟相機」現拍；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換、向下滑關閉，泡泡下方可下載全部。<br>
-          照片自動壓縮並清除拍攝位置，保留 7 天過期。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。點照片訊息旁的 ⋯ 選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張），點左上頭像開選單、在「精選相簿」瀏覽。
+          照片自動壓縮並清除拍攝位置，保留 7 天過期。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。點照片訊息旁的 ⋯ 選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，上方分頁切換「全部／精選」。
         </div>
       </details>
       <details>
@@ -1855,7 +1868,7 @@
         <div class="body">
           頂欄行事曆圖示看月曆，事件直接寫在日期格子裡，不同事件不同顏色；多日行程會跨格子連成橫條。<br>
           點日期或格子裡的事件，下方清單會顯示那天的全部行程與待辦（不跳小視窗）；格子塞不下會顯示 +N。<br>
-          行事曆每天早上約 7:19 從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增；月曆上方會顯示最後同步時間，連線中斷會自動安全重試、同一天推播只送一次。<br>
+          行事曆每天早上約 7:19 從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增；月曆上方顯示更新時間，旁邊小圓鈕 ↻ 可手動更新，連線中斷會自動安全重試、同一天推播只送一次。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
           台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
           警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點），點縮圖看大圖，可左右滑切換、向下滑關閉；只推播一次。
@@ -1884,7 +1897,7 @@
         <summary>🛡 家裡警報（爸爸媽媽）</summary>
         <div class="body">
           車道攝影機偵測到人時推播通知並附截圖，不會出現在聊天室；爸爸媽媽可看，小孩看不到。<br>
-          頂欄盾牌圖示「家裡警報」看紀錄（爸爸媽媽可看，小孩看不到這個圖示）；有新警報圖示會出現綠點，打開看過就消失，點截圖放大（大圖左右滑切換、向下滑關閉）；打開預設看今天，上方可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點）。截圖和紀錄保留 7 天自動刪除。<br>
+          頂欄四格選單「警報」看紀錄（爸爸媽媽可看，小孩看不到）；有新警報圖示會出現綠點，打開看過就消失，點截圖放大（大圖左右滑切換、向下滑關閉）；打開預設看今天，上方可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點）。截圖和紀錄保留 7 天自動刪除。<br>
           警報推播每人自己開關（預設爸爸開、媽媽關）：點警報頁右上齒輪，在設定裡切換「警報推播通知」，關掉仍可進來查看紀錄。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
           警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（約 30 秒內，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
@@ -1911,7 +1924,7 @@
       <details id="manualNotify" class="hidden">
         <summary>🔔 我的通知（僅爸爸，LINE／簡訊轉發）</summary>
         <div class="body">
-          頂欄鈴鐺圖示「我的通知」（僅爸爸，選單裡不再重複）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙會在畫面正中間開設定窗，填好按「儲存」會自動關閉；開「只在公司推播」並填公司 Wi-Fi 關鍵字（SSID 模糊比對，含關鍵字就算）：手機偵測到公司 SSID 才轉發＋推播，不在公司不轉發也不推播，沒有時間日期限制。家裡警報右上小齒輪⚙設定窗同樣置中、儲存後自動關閉，也可設同樣條件：不在公司爸爸不推播、不抓警報圖（媽媽開警報通知時照常抓圖推播媽媽）。<br><br>
+          頂欄四格選單「我的通知」（僅爸爸）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙會在畫面正中間開設定窗，填好按「儲存」會自動關閉；開「只在公司推播」並填公司 Wi-Fi 關鍵字（SSID 模糊比對，含關鍵字就算）：手機偵測到公司 SSID 才轉發＋推播，不在公司不轉發也不推播，沒有時間日期限制。家裡警報右上小齒輪⚙設定窗同樣置中、儲存後自動關閉，也可設同樣條件：不在公司爸爸不推播、不抓警報圖（媽媽開警報通知時照常抓圖推播媽媽）。<br><br>
           <b>手機設定一次（MacroDroid）</b><br>
           1. 新增巨集「LINE 轉佳話」：觸發選「通知已接收」→ 應用程式選 LINE。<br>
           2. 動作選「HTTP 請求」→ POST，網址貼湯圓給你的專屬網址（/notify?key=密鑰），內容類型選 JSON，內容填 {"source":"line","title":"[notification_title]","text":"[notification_text]"}（方括號是 MacroDroid 變數，用插入變數選）。<br>
@@ -1964,7 +1977,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v48</div>
+      <div class="versionTag">佳話 v49</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2025,10 +2038,10 @@
       <button id="todoClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
-  <div id="albumSheet" class="sheetOverlay hidden" role="dialog" aria-label="精選相簿">
+  <div id="albumSheet" class="sheetOverlay hidden" role="dialog" aria-label="照片">
     <div class="sheet">
-      <h2>精選相簿</h2>
-      <p class="hint">標記精選的照片永久保留（上限 300 張），一般照片 7 天過期。</p>
+      <h2>照片</h2>
+      <div class="albumTabs"><button id="albumTabAll" type="button">全部</button><button id="albumTabFeatured" type="button">精選</button></div>
       <div id="albumGrid"></div>
       <button id="albumClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
@@ -2036,7 +2049,7 @@
   <div id="calSheet" class="sheetOverlay hidden" role="dialog" aria-label="家庭行事曆">
     <div class="sheet">
       <h2>家庭行事曆</h2>
-      <p class="hint" id="calSyncHint" style="margin:2px 0 8px"></p>
+      <div class="calSyncRow"><p class="hint" id="calSyncHint"></p><button id="calRefreshBtn" type="button" aria-label="更新行事曆" title="更新">↻</button></div>
       <div class="calNav">
         <button id="calPrev" aria-label="上個月">‹</button>
         <span class="calMonthTitle" id="calMonthTitle"></span>
@@ -5253,6 +5266,7 @@ async function syncOnce() {
       body: JSON.stringify({ ...bodyAuth(), since: lastTs, act: lastActivityAt || 0,
         signalSince: lastSignalId, games: gameSyncIds(),
         tangyuanSince: (typeof currentRoom !== "undefined" && currentRoom === "tangyuan") ? tangyuanLastTs : null,
+        points: !$("pointsSheet").classList.contains("hidden"),
         snap: snapWaitReq, garage: garageWaitReq }) });
     if (r.status === 401 && sessionToken) { expireToLogin("閒置超過 1 小時，已自動登出，請重新登入"); return false; }
     if (!r.ok) return false;
@@ -5271,6 +5285,7 @@ async function syncOnce() {
       await handleSignal(sig);
     }
     if (data.games) for (const k of ["game", "rps", "memory", "find", "diff"]) applyGameSync(k, data.games[k]);
+    if (data.points && !$("pointsSheet").classList.contains("hidden")) renderPoints(data.points); // v49 集點併3秒同步
     if (data.tangyuan) {
       data.tangyuan.forEach(tangyuanRender);
       if (badgeState.tangyuanLatest) markBadgeSeen("tangyuan", badgeState.tangyuanLatest);
@@ -6348,29 +6363,38 @@ document.addEventListener("click", (e) => {
 });
 // 貼圖面板加「傳照片」按鈕（跟分享位置並列）
 // 精選相簿
-$("albumBtn").onclick = async () => {
-  $("menuPanel").classList.add("hidden");
-  $("albumSheet").classList.remove("hidden");
+let albumTab = "all";
+async function loadAlbum(tab) {
+  albumTab = tab;
+  $("albumTabAll").classList.toggle("sel", tab === "all");
+  $("albumTabFeatured").classList.toggle("sel", tab === "featured");
   const grid = $("albumGrid");
   grid.textContent = "載入中…";
   try {
-    const r = await fetch(api + "/featured", { headers: authHeaders() });
-    const list = r.ok ? ((await r.json()).featured || []) : [];
-    featuredIds = list.map((f) => f.photoId);
+    const r = await fetch(api + (tab === "all" ? "/album" : "/featured"), { headers: authHeaders() });
+    const d = r.ok ? await r.json() : {};
+    const list = tab === "all" ? (d.photos || []) : (d.featured || []);
+    if (tab === "featured") featuredIds = list.map((f) => f.photoId);
     grid.textContent = "";
-    if (!list.length) { grid.innerHTML = '<p class="hint">還沒有精選照片。點照片訊息旁的 ⋯ 選「精選照片」。</p>'; return; }
+    if (!list.length) { grid.innerHTML = '<p class="hint">' + (tab === "all" ? "還沒有照片。" : "還沒有精選照片。點照片訊息旁的 ⋯ 選「精選照片」。") + '</p>'; return; }
     for (const f of list) {
       const img = document.createElement("img");
-      img.alt = "精選照片";
-      img.loading = "lazy";
+      img.alt = "照片"; img.loading = "lazy";
       grid.appendChild(img);
       loadPhoto(f.photoId, img, grid, false);
-      img.onclick = () => {
-        if (img.src) { $("photoViewerImg").src = img.src; openPhotoViewer(); }
-      };
+      img.onclick = () => { if (img.src) { $("photoViewerImg").src = img.src; openPhotoViewer(); } };
     }
   } catch (e) { grid.textContent = "載入失敗"; }
-};
+}
+function openAlbum(tab) {
+  $("menuPanel").classList.add("hidden"); $("hubMenu").classList.add("hidden");
+  $("albumSheet").classList.remove("hidden");
+  loadAlbum(tab || "all");
+}
+$("albumBtn").onclick = () => openAlbum("featured");
+$("photosBtn").onclick = () => openAlbum("all");
+$("albumTabAll").onclick = () => loadAlbum("all");
+$("albumTabFeatured").onclick = () => loadAlbum("featured");
 $("albumClose").onclick = () => $("albumSheet").classList.add("hidden");
 // 訊息選單：置頂 / 精選
 $("msgMenuPin").onclick = async () => {
@@ -6953,7 +6977,7 @@ async function loadCalendar(force) {
       const r0 = calRange();
       const r = await fetch(api + "/calendar?from=" + r0.from + "&to=" + r0.to, { headers: authHeaders() });
       const d = await r.json();
-      if (r.ok) { calEvents = d.events || []; calLoadedAt = Date.now(); calSyncInfo = d; const sh = $("calSyncHint"); if (sh) sh.textContent = d.lastSyncAt ? "最後同步 " + new Date(d.lastSyncAt).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) + (d.lastSyncCount != null ? "・" + d.lastSyncCount + " 筆" : "") : "尚未同步"; }
+      if (r.ok) { calEvents = d.events || []; calLoadedAt = Date.now(); calSyncInfo = d; const sh = $("calSyncHint"); if (sh) sh.textContent = d.lastSyncAt ? "更新 " + new Date(d.lastSyncAt).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) + (d.lastSyncCount != null ? "・" + d.lastSyncCount + " 筆" : "") : "尚未同步"; }
     } catch (e) { /* 離線就維持舊資料 */ }
   }
   try {
@@ -7155,6 +7179,7 @@ $("calPrev").onclick = () => { if (calMonthOffset() <= -6) return; calView = new
 $("calNext").onclick = () => { if (calMonthOffset() >= 6) return; calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1); renderCalendar(); loadCalendar(); };
 $("calTodayBtn").onclick = () => { const t = new Date(); calView = new Date(t.getFullYear(), t.getMonth(), 1); calSel = new Date(t.getFullYear(), t.getMonth(), t.getDate()); renderCalendar(); loadCalendar(); };
 $("calBtn").onclick = () => { $("menuPanel").classList.add("hidden"); $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(true); };
+$("calRefreshBtn").onclick = async () => { const b = $("calRefreshBtn"); b.classList.add("spin"); await loadCalendar(true); b.classList.remove("spin"); };
 $("calClose").onclick = () => $("calSheet").classList.add("hidden");
 $("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(true); };
 localStorage.removeItem("fc_cal_banner");
@@ -7465,7 +7490,7 @@ async function requestSnapshot() {
   }
 }
 $("snapBtn").onclick = requestSnapshot;
-$("alertBtn").onclick = openAlerts;
+$("alertBtn").onclick = () => { $("hubMenu").classList.add("hidden"); openAlerts(); };
 $("alertClose").onclick = () => { snapPollToken++; $("snapBtn").disabled = false; $("alertSheet").classList.add("hidden"); };
 // ---------- v34 車庫（爸媽限定）：三鈕＋確認窗＋操作後自動截圖 ----------
 const GARAGE_ACTIONS = {
@@ -7725,7 +7750,7 @@ async function loadNotifications() {
     }
   } catch (e) { list.innerHTML = '<p class="hint">載入失敗，請再試一次。</p>'; }
 }
-$("notifyBtn").onclick = openNotifications;
+$("notifyBtn").onclick = () => { $("hubMenu").classList.add("hidden"); openNotifications(); };
 $("notifyClose").onclick = () => $("notifySheet").classList.add("hidden");
 document.querySelectorAll(".notifyTabs button").forEach((b) => {
   b.onclick = () => {
@@ -7808,8 +7833,8 @@ function starSound() { // 清脆星星聲，尊重靜音設定
 function pointsCheer(kid, stars) {
   starSound();
   const phrase = POINTS_CHEERS[Math.floor(Math.random() * POINTS_CHEERS.length)];
-  speakText(kid + "，" + phrase + (stars >= 10 ? "已經集滿十顆星星了，可以兌換獎勵囉！"
-    : "現在有" + stars + "顆星星，還差" + (10 - stars) + "顆就集滿了！"));
+  speakText(kid + "現在" + stars + "點，" + (stars >= 10 ? "集滿十點了，可以兌換獎勵囉！"
+    : "還差" + (10 - stars) + "點就集滿了！") + phrase);
 }
 let pointsSelKid = "";
 function renderPoints(cards, animateKid) {
@@ -7911,6 +7936,7 @@ function renderPoints(cards, animateKid) {
       }
       card.appendChild(btns);
     }
+    card.onclick = (e) => { if (!e.target.closest("button")) pointsCheer(c.kid, stars); }; // v49 點卡片唸點數
     list.appendChild(card);
   }
 }
@@ -8838,6 +8864,7 @@ applyFontSize();
 $("avatarMenuBtn").onclick = (e) => {
   if (e.target.closest("#pushBubble")) { maybeShowPushPrompt(true); return; } // v38 點泡泡顯示未開通知+一鍵開啟
   const panel = $("menuPanel");
+  $("usageBtn").classList.toggle("hidden", name !== "爸爸"); $("usageBtn").style.display = name === "爸爸" ? "" : "none"; // v49 開選單重套用量顯示
   const open = panel.classList.toggle("hidden") === false;
   $("avatarMenuBtn").setAttribute("aria-expanded", String(open));
 };
@@ -8968,7 +8995,7 @@ function enterChat(data) {
   refreshPins(); refreshFeaturedIds();
   ensureGameSync(); gameSyncOnce().catch(() => {}); // v45 遊戲合併同步
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
-  $("usageBtn").classList.toggle("hidden", name !== "爸爸"); // v31 用量僅爸爸
+  $("usageBtn").classList.toggle("hidden", name !== "爸爸"); $("usageBtn").style.display = name === "爸爸" ? "" : "none"; // v49 用量僅爸爸，強制顯示防被藏
   $("manualUsage").classList.toggle("hidden", name !== "爸爸");
   $("alertBtn").classList.toggle("hidden", !canSeeAlerts());
   $("garageBtn").classList.toggle("hidden", !canSeeAlerts()); // v34 車庫爸媽限定
