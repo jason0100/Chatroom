@@ -594,7 +594,7 @@
     display: flex; flex-direction: column; align-items: stretch; gap: 2px; overflow: hidden; text-align: left; }
   .calCell .calNum { text-align: center; line-height: 1.2; }
    .calChip { max-width: 100%; box-sizing: border-box; font-size: 10px; line-height: 1.35; padding: 1px 4px; border-radius: 4px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    white-space: nowrap; overflow: hidden; text-overflow: clip; } /* v53 放不下的字直接截掉不用…，全文看底下清單 */
   .calChip.span { margin: 0 -3px; border-radius: 0; min-height: 15px; }
   .calChip.spanStart { border-radius: 4px 0 0 4px; margin-left: 0; }
   .calChip.spanEnd { border-radius: 0 4px 4px 0; margin-right: 0; }
@@ -832,7 +832,7 @@
   @media (prefers-reduced-motion: reduce) { .thumbPh { animation: none; } .alertThumb img { transition: none; } }
   @media (max-width: 380px) { .alertThumb { width: 60px; } }
   .calHoliday { font-size: 10px; line-height: 1.3; text-align: center; color: var(--accent);
-    font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: clip; } /* v53 直接截掉不用… */
   .calHolidayRow { color: var(--accent); font-weight: 700; }
   #tangyuanPlusBtn { color: var(--accent); }
   .todoSortRow { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
@@ -1668,7 +1668,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v52</div>
+    <div class="versionTag">佳話 v53</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1867,7 +1867,7 @@
         <summary>📅 家庭行事曆</summary>
         <div class="body">
           頂欄行事曆圖示看月曆，事件直接寫在日期格子裡，不同事件不同顏色；多日行程會跨格子連成橫條。<br>
-          點日期或格子裡的事件，下方清單會顯示那天的全部行程與待辦（不跳小視窗）；格子塞不下會顯示 +N。<br>
+          點日期或格子裡的事件，下方清單會顯示那天的全部行程與待辦（不跳小視窗）；格子裡放不下的字直接截掉（不用省略號），全文看下方清單；格子塞不下會顯示 +N。<br>
           行事曆每天早上約 7:19 從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增；月曆上方顯示更新時間，旁邊小圓鈕 ↻ 可手動更新，連線中斷會自動安全重試、同一天推播只送一次。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
           台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
@@ -1937,7 +1937,7 @@
       <details id="manualUsage" class="hidden">
         <summary>📊 用量（僅爸爸）</summary>
         <div class="body">
-          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線與下方清單列最近一個月每日請求，點日期看當天排行；打開先顯示上次快取、背景更新（跨台北早上 8 點額度週期不顯示舊數字，詳細彈窗會跟著更新）；歷史過去日期補雲端官方數字。下方「檔案佔用」列出照片、精選、語音、警報截圖等各項數量與大小（舊檔案抽樣估算會標「估」），每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：訊息、來電、遊戲、綠點合併單一路檢查，一般每 3 秒一次，遊戲進行中或通話中才每 1 秒，背景暫停靠推播。家人看不到這個項目。
+          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線與下方清單列最近一個月每日請求，點今天或任一日期看當天請求分類排行（單一路同步／HA／湯圓檢查／其他，寫次數和佔比，不是累計列數；v53 前的日期沒有分類資料會誠實標示）；打開先顯示上次快取、背景更新（跨台北早上 8 點額度週期不顯示舊數字，詳細彈窗會跟著更新）；歷史過去日期補雲端官方數字。下方「檔案佔用」列出照片、精選、語音、警報截圖等各項數量與大小（舊檔案抽樣估算會標「估」），每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：訊息、來電、遊戲、綠點合併單一路檢查，一般每 3 秒一次，遊戲進行中或通話中才每 1 秒，背景暫停靠推播。家人看不到這個項目。
         </div>
       </details>
       <div class="groupTitle">系統</div>
@@ -1945,6 +1945,12 @@
         <summary>🌦 天氣大變化</summary>
         <div class="body">
           台南天氣大變化時（變冷變熱 8 度以上、低溫、大雨、強風），聊天室會出現一張簡潔天氣卡，點開看逐日溫度、降雨和穿衣提醒。一天最多一張，不洗版。
+        </div>
+      </details>
+      <details>
+        <summary>📢 系統公告（停電／停水／地震）</summary>
+        <div class="body">
+          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。
         </div>
       </details>
       <details>
@@ -1977,7 +1983,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v52</div>
+      <div class="versionTag">佳話 v53</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -8283,7 +8289,7 @@ function openUsageDetail(item) {
     rh.append(a, b); row.append(rh, usageBar(r.value / max)); rank.appendChild(row);
   });
   if (!item.ranking.length) {
-    const p = document.createElement("p"); p.className = "hint"; p.textContent = "目前沒有佔用紀錄。";
+    const p = document.createElement("p"); p.className = "hint"; p.textContent = item.emptyText || "目前沒有佔用紀錄。";
     rank.appendChild(p);
   }
   body.appendChild(rank);
@@ -8297,6 +8303,22 @@ $("usageDetailClose").onclick = () => { usageDetailLabel = ""; $("usageDetailShe
 $("usageDetailSheet").addEventListener("click", (e) => {
   if (e.target === $("usageDetailSheet")) $("usageDetailSheet").classList.add("hidden");
 });
+// v53 請求分類排行：後端依路由實計次數（非累計列數、非寫死估計）
+const USAGE_CAT_LABELS = { sync:"單一路同步（一般 3 秒、遊戲/通話 1 秒，含訊息/來電/遊戲/集點）",
+  ha:"家裡 HA 車庫/截圖/警報檢查（每 3 秒）", tangyuan:"湯圓未讀檢查/房間",
+  shortcut:"手機捷徑指令", announce:"系統公告", other:"其他操作（傳訊息、開照片/警報/通知等）" };
+function usageCatRanking(byCat, total) {
+  if (!byCat || typeof byCat !== "object") return null;
+  const rows = Object.entries(byCat).filter(([, n]) => Number(n) > 0)
+    .map(([k, n]) => ({ label: USAGE_CAT_LABELS[k] || "其他", value: Number(n) }));
+  const sum = rows.reduce((a, r) => a + r.value, 0);
+  const rest = (Number(total) || 0) - sum;
+  if (rest > 0) rows.push({ label: "未分類（v53 分類上線前）", value: rest });
+  const denom = Math.max(1, Number(total) || sum);
+  return rows.sort((a, b) => b.value - a.value)
+    .map((r) => ({ ...r, valueText: usageFmtCount(r.value) + " 次（" +
+      (r.value / denom * 100).toFixed(r.value / denom < 0.01 && r.value > 0 ? 2 : 1) + "%）" }));
+}
 function renderUsage(d) {
   const body = $("usageBody"); body.textContent = "";
   const req = d.requests || {}, d1 = d.d1 || {}, kv = d.kv || {};
@@ -8322,11 +8344,9 @@ function renderUsage(d) {
   const items = [
     { label:"今日請求次數", icon:"count", used:Number(req.todayEstimate) || 0, limit:Number(req.limitPerDay) || 100000,
       usedText:usageFmtCount(req.todayEstimate || 0) + " 次", limitText:usageFmtCount(req.limitPerDay || 100000) + " 次",
-      reset:dailyReset, note:"佳話自行累計的估計值，可能少算；以雲端後台為準。",
-      ranking:[{label:"單一路同步（一般 3 秒、遊戲/通話 1 秒，含訊息/來電/遊戲/集點）",value:50,valueText:"最大宗"},
-        {label:"家裡 HA 車庫/截圖/捷徑檢查（每 3 秒）",value:30,valueText:"第二"},
-        {label:"湯圓未讀檢查（每 15 秒）",value:12,valueText:"第三"},
-        {label:"其他操作（傳訊息、開照片/警報/通知等）",value:8,valueText:"第四"}] },
+      reset:dailyReset, note:"佳話自行累計的估計值，可能少算；以雲端後台為準。排行是今天依路由分類實計的請求次數與佔比（v53 起分類，今天稍早未分類的部分列「未分類」）。",
+      emptyText:"今天還沒有分類紀錄，稍後再打開看。",
+      ranking:usageCatRanking(req.byCat, Number(req.todayEstimate) || 0) || [] },
     { label:"資料庫容量", icon:"storage", used:Number(d1.sizeBytesEstimate) || 0, limit:Number(d1.limitBytes) || 5 * 1024 ** 3,
       usedText:d1.sizeBytesEstimate ? usageFmtBytes(d1.sizeBytesEstimate) + (d1.sizeEstimated ? "（估）" : "") : "查不到",
       limitText:usageFmtBytes(d1.limitBytes || 5 * 1024 ** 3), reset:"不歸零，刪資料才會變小",
@@ -8358,7 +8378,7 @@ function renderUsage(d) {
     const box = document.createElement("div"); box.className = "usageChart";
     const title = document.createElement("h3"); title.textContent = "歷史紀錄（近 30 天）";
     const hint = document.createElement("p"); hint.className = "hint";
-    hint.textContent = "曲線是每日請求次數，點日期看當天主要使用量排行。";
+    hint.textContent = "曲線是每日請求次數，點日期看當天請求分類排行（次數＋佔比；v53 前的日期無分類資料會標示）。";
     box.append(title, hint);
     const W = 640, H = 228, padL = 44, padR = 16, padT = 16, padB = 62; // v51 x軸每節點標日期（斜排不擠）
     const maxReq = Math.max(1, ...history.map((x) => Number(x.requests) || 0));
@@ -8381,23 +8401,19 @@ function renderUsage(d) {
     chart.querySelectorAll("circle[data-hist]").forEach((c) => {
       c.onclick = () => {
         const x = history[Number(c.dataset.hist)];
-        const ranking = [
-          ...Object.entries(x.tables || {}).filter(([, n]) => Number(n) > 0)
-            .sort((a, b) => b[1] - a[1]).slice(0, 6)
-            .map(([k, n]) => ({ label: USAGE_TABLE_LABELS[k] || "其他資料", value: Number(n),
-              valueText: usageFmtCount(n) + " 列" })),
-          ...Object.entries(x.kvByPrefix || {}).filter(([, n]) => Number(n) > 0)
-            .sort((a, b) => b[1] - a[1]).slice(0, 4)
-            .map(([k, n]) => ({ label: USAGE_KV_LABELS[k] || "其他檔案", value: Number(n),
-              valueText: usageFmtCount(n) + " 個" })),
-        ];
+        const catRank = usageCatRanking(x.byCat, Number(x.requests) || 0);
         openUsageDetail({ label: x.date + " 使用量", used: Number(x.requests) || 0, limit: 100000,
           usedText: usageFmtCount(x.requests || 0) + " 次請求", limitText: "100,000 次",
           remainText: usageFmtCount(Math.max(0, 100000 - (Number(x.requests) || 0))) + " 次",
           reset: "每天台北早上 8 點歸零",
-          note: (x.official ? "雲端官方數字。" : "") + "當天聊天訊息 " + usageFmtCount(x.messages || 0) + " 則、資料總列數 " +
-            usageFmtCount(x.totalRows || 0) + " 列、檔案 " + usageFmtCount(x.kvKeys || 0) + " 個。",
-          ranking });
+          note: (x.official ? "雲端官方數字。" : "") +
+            (catRank && catRank.length
+              ? "排行是當天依路由分類實計的請求次數與佔比。"
+              : "這天沒有分類資料（v53 前未依路由分類），只有總請求次數，不拿累計列數充排行。") +
+            "當天聊天訊息 " + usageFmtCount(x.messages || 0) + " 則、檔案 " +
+            usageFmtCount(x.kvKeys || 0) + " 個。",
+          emptyText: "這天沒有分類資料（v53 前未依路由分類）。",
+          ranking: catRank || [] });
       };
     });
     box.appendChild(chart);
