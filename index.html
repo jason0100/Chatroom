@@ -1668,7 +1668,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v51</div>
+    <div class="versionTag">佳話 v52</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1977,7 +1977,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v51</div>
+      <div class="versionTag">佳話 v52</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -6988,7 +6988,7 @@ async function loadCalendar(force) {
       const r0 = calRange();
       const r = await fetch(api + "/calendar?from=" + r0.from + "&to=" + r0.to, { headers: authHeaders() });
       const d = await r.json();
-      if (r.ok) { calEvents = d.events || []; calLoadedAt = Date.now(); calSyncInfo = d; const sh = $("calSyncHint"); if (sh) sh.textContent = d.lastSyncAt ? "更新 " + new Date(d.lastSyncAt).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) + (d.lastSyncCount != null ? "・" + d.lastSyncCount + " 筆" : "") : "尚未同步"; }
+      if (r.ok) { calEvents = d.events || []; calLoadedAt = Date.now(); calSyncInfo = d; const sh = $("calSyncHint"); if (sh) sh.textContent = d.lastSyncAt ? "更新 " + new Date(d.lastSyncAt).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) + (d.lastSyncCount != null ? "・" + d.lastSyncCount + " 筆" : "") : ((d.events || []).length ? "已同步・" + d.events.length + " 筆" : "尚未同步"); } // v52 有行程不顯示尚未同步
     } catch (e) { /* 離線就維持舊資料 */ }
   }
   try {
