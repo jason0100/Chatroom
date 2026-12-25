@@ -1668,7 +1668,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v50</div>
+    <div class="versionTag">佳話 v51</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1749,7 +1749,7 @@
     <div class="sheet">
       <h2>佳話說明書</h2>
       <div class="groupTitle">日常聊天</div>
-      <details open>
+      <details>
         <summary>💬 基本操作</summary>
         <div class="body">
           打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
@@ -1977,7 +1977,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v50</div>
+      <div class="versionTag">佳話 v51</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -7662,7 +7662,7 @@ $("garageSnapBtn").onclick = () => {
   if (!canSeeAlerts()) return;
   requestGarageSnapshot(++garageSnapToken);
 };
-$("manualBtn").onclick = () => { $("manual").classList.remove("hidden"); $("menuPanel").classList.add("hidden"); };
+$("manualBtn").onclick = () => { document.querySelectorAll("#manual details").forEach((d) => { d.open = false; }); $("manual").classList.remove("hidden"); $("menuPanel").classList.add("hidden"); }; // v51 說明書預設全部摺疊
 $("manualClose").onclick = () => $("manual").classList.add("hidden");
 $("manual").addEventListener("click", (e) => { if (e.target === $("manual")) $("manual").classList.add("hidden"); });
 
@@ -8360,7 +8360,7 @@ function renderUsage(d) {
     const hint = document.createElement("p"); hint.className = "hint";
     hint.textContent = "曲線是每日請求次數，點日期看當天主要使用量排行。";
     box.append(title, hint);
-    const W = 640, H = 200, padL = 44, padR = 16, padT = 16, padB = 34;
+    const W = 640, H = 228, padL = 44, padR = 16, padT = 16, padB = 62; // v51 x軸每節點標日期（斜排不擠）
     const maxReq = Math.max(1, ...history.map((x) => Number(x.requests) || 0));
     const xAt = (i) => history.length === 1 ? W / 2
       : padL + i * (W - padL - padR) / (history.length - 1);
@@ -8373,9 +8373,8 @@ function renderUsage(d) {
     history.forEach((x, i) => {
       svg += '<circle data-hist="' + i + '" cx="' + xAt(i) + '" cy="' + yAt(x.requests) +
         '" r="9" fill="#b5502f" stroke="#fff" stroke-width="2"><title>' + x.date + '</title></circle>';
-      if (i === 0 || i === history.length - 1 || history.length <= 7)
-        svg += '<text x="' + xAt(i) + '" y="' + (H - 10) + '" font-size="13" text-anchor="middle" fill="currentColor">' +
-          String(x.date).slice(5).replace("-", "/") + '</text>';
+      svg += '<text x="' + xAt(i) + '" y="' + (H - padB + 16) + '" font-size="12" text-anchor="end" fill="currentColor" transform="rotate(-45 ' + xAt(i) + ' ' + (H - padB + 16) + ')">' +
+        String(x.date).slice(5).replace("-", "/") + '</text>'; // v51 每節點日期
     });
     svg += "</svg>";
     const chart = document.createElement("div"); chart.innerHTML = svg;
