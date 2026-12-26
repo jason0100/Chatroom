@@ -529,7 +529,7 @@
   .todoForm select, .todoForm input { padding: 10px; border: 1px solid var(--line); border-radius: 10px;
     background: var(--card); color: var(--ink); font-size: 15px; }
   .todoForm #todoTitle { width: 100%; box-sizing: border-box; }
-  #albumGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  #albumGrid { display: grid; grid-template-columns: repeat(4, 1fr); /* v54 照片牆四格寬 */ gap: 6px; }
   #albumGrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; cursor: zoom-in; }
   /* 家裡警報（爸爸媽媽可看，小孩隱藏） */
   .alertItem { display: flex; gap: 12px; align-items: center; padding: 10px 2px; border-top: 1px solid var(--line); }
@@ -661,6 +661,8 @@
   }
   #searchBar input { flex: 1; border-radius: 999px; padding: 9px 14px; font-size: 15px; }
   #searchBar button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 8px 12px; }
+  #searchBar button.sel { background: var(--accent); color: #fff; } /* v54 公告篩選選中 */
+  #searchBar input { min-width: 0; }
   #searchCount { font-size: 13px; color: var(--muted); white-space: nowrap; min-width: 3.2em; text-align: center; }
   .bubble mark { background: #ffe08a; color: inherit; border-radius: 3px; padding: 0 1px; }
   .row.hit .bubble, .row.hit .sticker { outline: 2px solid #f0b429; outline-offset: 1px; }
@@ -718,7 +720,7 @@
   #mentionBox button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 7px 14px; }
 
   /* v14：照片群組/待辦篩選/月曆待辦/檢視器工具列 */
-  .photoGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: min(55vw, 260px); }
+  .photoGrid { display: grid; grid-template-columns: repeat(4, 1fr); /* v54 照片牆四格寬 */ gap: 3px; width: min(55vw, 260px); }
   .photoGrid.n2 { grid-template-columns: repeat(2, 1fr); }
   .photoGrid .photoCell { position: relative; aspect-ratio: 1; background: var(--peach); border-radius: 6px; overflow: hidden; }
   .photoGrid img { width: 100%; height: 100%; aspect-ratio: auto; max-height: none; object-fit: cover; border-radius: 6px; cursor: zoom-in; display: block; }
@@ -1663,18 +1665,18 @@
     <button id="bgBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>背景：米白</span></button>
     <button id="snowBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2.2 2.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/></svg><span>聖誕飄雪：開</span></button>
     <button id="fontBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6M12 4.5V20M9.5 20h5"/></svg><span>字體大小：標準</span></button>
-    <button id="albumBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8Z"/></svg><span>精選相簿</span></button>
     <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v53</div>
+    <div class="versionTag">佳話 v54</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
   <div id="calBanner" class="hidden"><span class="calIcon today" id="calBannerIcon"><b id="calBannerMon"></b><span id="calBannerDay"></span></span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
   <div id="pinBar" class="hidden" aria-label="置頂訊息"></div>
   <div id="searchBar" class="hidden">
+    <button id="searchAnnounce" type="button" aria-pressed="false" title="只看系統公告">📢 公告</button>
     <input id="searchInput" placeholder="搜尋" maxlength="100" autocomplete="off">
     <span id="searchCount"></span>
     <button id="searchPrev" title="上一筆" aria-label="上一筆">↑</button>
@@ -1753,10 +1755,10 @@
         <summary>💬 基本操作</summary>
         <div class="body">
           打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
-          😊 貼圖分「常用／上班苦水／心情」三類，常用最前面是 🆗OK／✅打勾／❌打叉，點貼圖會唸出誰傳了什麼圖案。訊息旁邊同列顯示已讀、時間和 ⋯，照片點開看大圖。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
+          😊 貼圖分「常用／上班苦水／心情」三類，常用最前面是 🆗OK／✅打勾／❌打叉，點貼圖會唸出誰傳了什麼圖案。訊息旁邊同列顯示已讀和時間，照片點開看大圖。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
-          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。手機長按訊息會跳出選單（表情／回覆／更多），也可以點訊息旁的 ⋯，電腦版用右鍵點訊息。<br>
+          很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。手機長按訊息會跳出選單（表情／回覆／更多），電腦版用右鍵點訊息。<br>
           打開會自動到第一則未讀（「以下未讀」分隔線）；看舊訊息時新訊息進來不會捲走畫面，點右下角提示跳下去。<br>
           🔍 搜尋聊天記錄，↑↓ 跳到上一筆／下一筆。<br>
           手機返回鍵：先收摺選單／彈窗，全部收完再按才離開 App；底部選單往下滑、頭像選單往上滑也能收摺。點左上大頭像開選單（浮層覆蓋，不會壓縮聊天畫面），再點頭像或點選單外關閉。頂欄圖示有綠點代表有新東西（通知／警報／湯圓新回覆／今日未完成待辦），打開看過綠點就消失；待辦綠點要等今日待辦完成才消失。
@@ -1773,7 +1775,7 @@
       <details>
         <summary>👆 訊息選單</summary>
         <div class="body">
-          手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情（🆗✅❌也在裡面）點了會引用原訊息送出該表情；也可以點訊息旁的 ⋯，電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
+          手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情（🆗✅❌也在裡面）點了會引用原訊息送出該表情；電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
           回覆：選單選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。<br>
           選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂，照片訊息另有下載／分享／精選。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。原訊息被收回後，引用文會一起消失。
         </div>
@@ -1851,14 +1853,14 @@
         <summary>🖼 照片與精選相簿</summary>
         <div class="body">
           輸入區工具列按照片圖示，選「選擇照片」（可一次選多張）或「開啟相機」現拍；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換、向下滑關閉，泡泡下方可下載全部。<br>
-          照片自動壓縮並清除拍攝位置，保留 7 天過期。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。點照片訊息旁的 ⋯ 選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，上方分頁切換「全部／精選」；點開大圖可左右滑看上一張／下一張，也可按下方「‹ 上一張／下一張 ›」，向下滑關閉。
+          照片自動壓縮並清除拍攝位置，保留 7 天過期。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。長按照片訊息（電腦版右鍵）選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，上方分頁切換「全部／精選」；點開大圖可左右滑看上一張／下一張，也可按下方「‹ 上一張／下一張 ›」，向下滑關閉。
         </div>
       </details>
       <details>
         <summary>✅ 待辦清單與置頂</summary>
         <div class="body">
           頂欄待辦圖示（今日有未完成待辦時圖示有綠點，完成後消失）：分購物／待辦、可指定負責人、到期預設明日上午 10 點；清單上方可用負責人篩選；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，置頂當日有效、隔天自動取消，打勾完成。<br>
-          點訊息旁的 ⋯ 選「置頂訊息」，上方常駐顯示（最多 3 則，系統每日提醒只占一則、不顯示「系統提醒」字樣）；點置頂跳出小視窗看完整內容，可再跳到原訊息。置頂提醒每約 30 秒會輕輕抖一下提醒（背景或減少動態設定時不抖）。原訊息被收回或刪除，置頂會自動消失。<br>
+          長按訊息（電腦版右鍵）選「置頂訊息」，上方常駐顯示（最多 3 則，系統每日提醒只占一則、不顯示「系統提醒」字樣）；點置頂跳出小視窗看完整內容，可再跳到原訊息。置頂提醒每約 30 秒會輕輕抖一下提醒（背景或減少動態設定時不抖）。原訊息被收回或刪除，置頂會自動消失。<br>
           整個待辦選單可以上下滑動查看（滑到最頂再往下滑才會收摺面板）；選單開著時點選單外只會關閉選單，不會誤開其他選單；清單上方「排序」可切換加入順序／到期時間，已選的那個再點一次切換正序↑／倒序↓，會記住你的選擇。<br>
           待辦只有加入的人或負責人可以勾選完成、編輯和刪除（負責人是「全家」時全家人都可以）；點待辦旁「編輯」可改文字、分類、負責人和到期時間，按「儲存」同步全家。完成的項目會摺疊起來，點「已完成」展開看。
         </div>
@@ -1950,7 +1952,7 @@
       <details>
         <summary>📢 系統公告（停電／停水／地震）</summary>
         <div class="body">
-          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。
+          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。想找之前的公告，點頂欄搜尋、再點搜尋列左邊「📢 公告」只看系統公告（可再打關鍵字縮小範圍，上下箭頭逐則跳），再點一次取消篩選。
         </div>
       </details>
       <details>
@@ -1983,7 +1985,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v53</div>
+      <div class="versionTag">佳話 v54</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -4398,16 +4400,7 @@ function buildRow(m, grouped) {
   sideBottom.className = "sideBottom";
   sideBottom.appendChild(msgTime);
   sideMeta.append(sideBottom, rb); // v41 時間上、已讀下
-  if (!m.deleted) {
-    const moreBtn = document.createElement("button");
-    moreBtn.type = "button";
-    moreBtn.className = "moreBtn";
-    moreBtn.textContent = "⋯";
-    moreBtn.title = "訊息選單";
-    moreBtn.setAttribute("aria-label", "訊息選單");
-    moreBtn.onclick = (e) => { e.stopPropagation(); openMsgMenu(m, moreBtn); };
-    sideBottom.appendChild(moreBtn);
-  }
+  // v54 訊息列三點移除，選單改手機長按／電腦右鍵（見下方 body 事件）
   // 引用回覆區塊：點了跳轉到原訊息
   if (m.reply_to && !m.reply_deleted) {
     const q = document.createElement("div");
@@ -5419,25 +5412,28 @@ function gotoHit(idx) {
   if (row) { row.classList.add("current"); row.scrollIntoView({ block: "center", behavior: "smooth" }); }
   $("searchCount").textContent = (searchIdx + 1) + "/" + searchHits.length;
 }
+let searchAnnounceOnly = false; // v54 系統公告篩選（搜尋列「📢 公告」切換）
+const isAnnounceMsg = (m) => m.name === "系統提醒" && String(m.text || "").startsWith("📢");
 async function runSearch() {
   const q = $("searchInput").value.trim();
   clearSearchMarks();
   searchHits = []; searchIdx = -1;
-  if (!q) { $("searchCount").textContent = ""; return; }
+  if (!q && !searchAnnounceOnly) { $("searchCount").textContent = ""; return; }
   let msgs = null;
   try {
-    // 優先用後端搜尋 API，搜 KV 保留的全部 200 則
-    const r = await fetch(api + "/search?q=" + encodeURIComponent(q), { headers: authHeaders() });
+    // 優先用後端搜尋 API；只看公告且沒打字時以 📢 查，再以作者/開頭精確篩選
+    const r = await fetch(api + "/search?q=" + encodeURIComponent(q || "📢"), { headers: authHeaders() });
     if (r.ok) msgs = (await r.json()).messages;
   } catch (e) { /* 落到本機備援 */ }
   if (!msgs) { // 舊版後端沒有 /search：改搜已載入訊息
     const needle = q.toLowerCase();
-    msgs = allMessages.filter((m) => !m.deleted && (m.text.toLowerCase().includes(needle) || m.name.toLowerCase().includes(needle)));
+    msgs = allMessages.filter((m) => !m.deleted && (!needle || m.text.toLowerCase().includes(needle) || m.name.toLowerCase().includes(needle)));
   }
+  if (searchAnnounceOnly) msgs = msgs.filter(isAnnounceMsg);
   searchHits = msgs.map((m) => m.id);
   searchHits.forEach((id) => {
     const row = document.querySelector('#messages .row[data-id="' + CSS.escape(id) + '"]');
-    if (row) { row.classList.add("hit"); highlightBubble(row, q); }
+    if (row) { row.classList.add("hit"); if (q) highlightBubble(row, q); }
   });
   if (searchHits.length) gotoHit(searchHits.length - 1); // 先跳到最新一筆
   else $("searchCount").textContent = "0 筆";
@@ -5446,7 +5442,18 @@ $("searchBtn").onclick = () => {
   const bar = $("searchBar");
   bar.classList.toggle("hidden");
   if (!bar.classList.contains("hidden")) $("searchInput").focus();
-  else { clearSearchMarks(); $("searchInput").value = ""; $("searchCount").textContent = ""; }
+  else {
+    clearSearchMarks(); $("searchInput").value = ""; $("searchCount").textContent = "";
+    searchAnnounceOnly = false;
+    $("searchAnnounce").classList.remove("sel");
+    $("searchAnnounce").setAttribute("aria-pressed", "false");
+  }
+};
+$("searchAnnounce").onclick = () => {
+  searchAnnounceOnly = !searchAnnounceOnly;
+  $("searchAnnounce").classList.toggle("sel", searchAnnounceOnly);
+  $("searchAnnounce").setAttribute("aria-pressed", String(searchAnnounceOnly));
+  runSearch();
 };
 $("searchClose").onclick = () => $("searchBtn").click();
 $("searchInput").addEventListener("input", () => {
@@ -6392,7 +6399,7 @@ async function loadAlbum(tab) {
     const list = tab === "all" ? (d.photos || []) : (d.featured || []);
     if (tab === "featured") featuredIds = list.map((f) => f.photoId);
     grid.textContent = "";
-    if (!list.length) { grid.innerHTML = '<p class="hint">' + (tab === "all" ? "還沒有照片。" : "還沒有精選照片。點照片訊息旁的 ⋯ 選「精選照片」。") + '</p>'; return; }
+    if (!list.length) { grid.innerHTML = '<p class="hint">' + (tab === "all" ? "還沒有照片。" : "還沒有精選照片。長按照片訊息（電腦版右鍵）選「精選照片」。") + '</p>'; return; }
     const albumIds = list.map((f) => f.photoId); // v50 大圖左右滑看上下張（全部/精選各自清單）
     list.forEach((f, idx) => {
       const img = document.createElement("img");
@@ -6408,7 +6415,6 @@ function openAlbum(tab) {
   $("albumSheet").classList.remove("hidden");
   loadAlbum(tab || "all");
 }
-$("albumBtn").onclick = () => openAlbum("featured");
 $("photosBtn").onclick = () => openAlbum("all");
 $("albumTabAll").onclick = () => loadAlbum("all");
 $("albumTabFeatured").onclick = () => loadAlbum("featured");
