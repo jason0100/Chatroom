@@ -1550,10 +1550,6 @@
   .garageBtns button{min-width:0}
   #composer button{white-space:nowrap}
   .usageClearBtn{flex:none;padding:7px 12px!important;font-size:13px!important;background:var(--peach);color:#a33b2e;box-shadow:none;border:1.5px solid var(--line)}
-  .usageFileRow{display:flex;align-items:center;gap:8px;padding:9px 2px;border-top:1px solid var(--line)}
-  .usageFileRow .ufMain{flex:1;min-width:0}
-  .usageFileRow .ufLabel{font-weight:700;font-size:15px}
-  .usageFileRow .ufSub{font-size:12px;color:var(--muted);line-height:1.5}
   .alertCompany .alertPrefRow{margin:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg)}
 
   /* v40 齒輪懸浮小窗（我的通知/警報）：預設收摺，點齒輪開小窗不佔整頁 */
@@ -1592,6 +1588,82 @@
   #findSheet.sceneMode .findWrap{flex:none;overflow:hidden}
   #findSheet.sceneMode .sceneWrap{line-height:0}
   #findSheet.sceneMode .findResults{margin-top:6px}
+
+  /* ---------- v58 天氣 3D 圖形（純 CSS，無外部圖、零額度）---------- */
+  .w3d { position:relative; height:104px; margin:10px 0 4px; border-radius:16px; overflow:hidden;
+    background:linear-gradient(180deg,#bfe0f2 0%,#e8f3fa 62%,#fdf6e9 100%);
+    box-shadow:inset 0 -14px 24px rgba(90,130,160,.18), inset 0 1px 0 rgba(255,255,255,.8);
+    perspective:420px; }
+  html[data-theme="dark"] .w3d { background:linear-gradient(180deg,#22344a 0%,#31465e 62%,#4a4234 100%); }
+  .w3d .wSun { position:absolute; top:14px; right:34px; width:46px; height:46px; border-radius:50%;
+    background:radial-gradient(circle at 34% 30%,#fff6c9 0%,#ffd94d 46%,#f5a623 100%);
+    box-shadow:0 0 0 7px rgba(255,214,77,.28),0 0 26px 10px rgba(255,190,60,.45),inset -6px -8px 14px rgba(200,110,0,.35);
+    transform:translateZ(24px); }
+  .w3d .wCloud { position:absolute; left:26px; top:30px; width:118px; height:40px; border-radius:999px;
+    background:radial-gradient(ellipse 52px 30px at 30px 12px,#ffffff 60%,rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 64px 38px at 66px 6px,#ffffff 60%,rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 48px 28px at 98px 14px,#f4f8fb 60%,rgba(244,248,251,0) 72%),
+      linear-gradient(180deg,#ffffff,#dbe7ef);
+    box-shadow:0 10px 16px rgba(80,110,140,.28),inset 0 -8px 12px rgba(140,170,195,.45);
+    transform:rotateX(8deg) translateZ(12px); }
+  .w3d.grey .wCloud { background:radial-gradient(ellipse 52px 30px at 30px 12px,#eef1f4 60%,rgba(238,241,244,0) 72%),
+      radial-gradient(ellipse 64px 38px at 66px 6px,#e2e8ee 60%,rgba(226,232,238,0) 72%),
+      radial-gradient(ellipse 48px 28px at 98px 14px,#d3dce4 60%,rgba(211,220,228,0) 72%),
+      linear-gradient(180deg,#e8edf1,#bcc9d4);
+    box-shadow:0 10px 16px rgba(70,90,110,.32),inset 0 -8px 12px rgba(105,130,150,.5); }
+  .w3d .wRain { position:absolute; left:44px; top:74px; display:flex; gap:13px; transform:skewX(-14deg); }
+  .w3d .wRain i { width:4px; height:15px; border-radius:999px;
+    background:linear-gradient(180deg,rgba(90,160,220,0),#4a90d9);
+    box-shadow:1px 1px 2px rgba(60,110,170,.4); }
+  .w3d .wBolt { position:absolute; left:78px; top:66px; font-size:26px; filter:drop-shadow(0 3px 3px rgba(180,120,0,.55)); }
+  .w3d .wFog { position:absolute; left:20px; right:20px; top:74px; display:grid; gap:6px; }
+  .w3d .wFog i { height:6px; border-radius:999px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.92),transparent);
+    box-shadow:0 2px 5px rgba(120,140,160,.35); }
+  .w3d .wTemp { position:absolute; left:16px; bottom:10px; font-size:25px; font-weight:800; color:#33526b;
+    text-shadow:0 1px 0 rgba(255,255,255,.85),0 3px 8px rgba(70,110,150,.35); }
+  html[data-theme="dark"] .w3d .wTemp { color:#eaf2f8; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+  .w3d .wKind { position:absolute; right:16px; bottom:12px; font-size:14px; font-weight:700; color:#5a7186;
+    background:rgba(255,255,255,.72); padding:3px 11px; border-radius:999px; box-shadow:0 2px 6px rgba(80,110,140,.25); }
+  @media (prefers-reduced-motion: no-preference) {
+    .w3d .wCloud { animation:wFloat 4.5s ease-in-out infinite; }
+    @keyframes wFloat { 0%,100%{transform:rotateX(8deg) translateZ(12px) translateY(0)} 50%{transform:rotateX(8deg) translateZ(12px) translateY(-4px)} }
+  }
+  .weatherDay .wBar { flex:1; min-width:40px; height:8px; border-radius:999px; align-self:center;
+    background:linear-gradient(90deg,#5aa9e6,#ffd94d,#f0764a); box-shadow:inset 0 1px 3px rgba(0,0,0,.22); position:relative; }
+  /* ---------- v58 手札風 B 印章：所有選單一致（無紋理）----------
+     分頁＝底線式（未選淡線、選中朱紅粗線＋紅字），主分頁選中加小印章圈；
+     格狀/清單選單＝白卡＋朱紅底線強調，標題字距拉開。顏色走主題變數，深色/彩色模式自動跟隨。 */
+  .albumTabs,.notifyTabs,.pointsTabs { gap:6px; border-bottom:2px solid var(--line); padding-bottom:0; }
+  .albumTabs button,.notifyTabs button,.pointsTabs button { position:relative; border:0; border-radius:10px 10px 0 0;
+    background:transparent; color:var(--muted); padding:10px 4px 9px; font-weight:700;
+    border-bottom:3px solid transparent; margin-bottom:-2px; box-shadow:none; }
+  .albumTabs button.sel,.notifyTabs button.sel { background:transparent; color:var(--accent-dark);
+    border-bottom-color:var(--accent); font-weight:800; }
+  .albumTabs button.sel::after,.notifyTabs button.sel::after { content:""; position:absolute; top:3px; right:8px;
+    width:11px; height:11px; border:2px solid var(--accent); border-radius:50%; opacity:.85; transform:rotate(10deg); }
+  .pointsTabs button.sel-melody,.pointsTabs button.sel-kuromi,.pointsTabs button.sel-dino {
+    border-bottom:3px solid currentColor; border-radius:10px 10px 0 0; }
+  .todoFilter button,.todoSortRow button,.alertFilter button,.notifyDays button,
+  .foodChips button,.oppPick button,.levelPick button,#panelTabs button {
+    border:0; border-radius:8px 8px 0 0; background:transparent; color:var(--muted);
+    border-bottom:3px solid var(--line); box-shadow:none; font-weight:600; }
+  .todoFilter button.sel,.todoSortRow button.sel,.alertFilter button.sel,.notifyDays button.sel,
+  .foodChips button.sel,.oppPick button.sel,.levelPick button.sel,#panelTabs button.active {
+    background:transparent; color:var(--accent-dark); border-bottom-color:var(--accent); font-weight:800; }
+  .sheetOverlay .sheet>h2,#manual .sheet h2 { letter-spacing:.14em; }
+  .sheetOverlay .sheet>h2::after { content:""; display:inline-block; width:12px; height:12px; margin-left:9px;
+    border:2px solid var(--accent); border-radius:50%; vertical-align:-1px; opacity:.8; transform:rotate(10deg); }
+  #hubMenu button,.gamePick button,.garageBtns button { background:var(--card); border:1.5px solid var(--line);
+    border-bottom:3px solid var(--line); border-radius:12px; box-shadow:none; }
+  #hubMenu button:active,.gamePick button.sel,.garageBtns button:active {
+    background:var(--peach); border-color:var(--line); border-bottom-color:var(--accent); }
+  #menuPanel button,#personMenu button { border-radius:0; border-bottom:2px solid transparent; }
+  #menuPanel button:active,#personMenu button:active { background:transparent; color:var(--accent-dark);
+    border-bottom-color:var(--accent); }
+  #msgMenu .msgActions button { background:var(--card); border:1.5px solid var(--line);
+    border-bottom:3px solid var(--line); border-radius:12px; }
+  #msgMenu .msgActions button:active { background:var(--peach); border-bottom-color:var(--accent); }
+
 </style>
 </head>
 <body>
@@ -1678,7 +1750,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v57</div>
+    <div class="versionTag">佳話 v58</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1950,20 +2022,20 @@
       <details id="manualUsage" class="hidden">
         <summary>📊 用量（僅爸爸）</summary>
         <div class="body">
-          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線列最近一個月每日請求（左邊有次數刻度），點今天或任一節點看當天請求分類排行（單一路同步／HA／湯圓檢查／其他，寫次數和佔比，不是累計列數；v53 前的日期沒有分類資料會誠實標示）；打開先顯示上次快取、背景更新（跨台北早上 8 點額度週期不顯示舊數字，詳細彈窗會跟著更新）；歷史過去日期補雲端官方數字。「檔案佔用」看總量與各類大小、佔 1GB 百分比（舊檔案抽樣估算會標「估」），總量達 80% 自動刪最舊一般照片到 70%、精選不刪；檔案區只留照片、語音、警報截圖，車庫/截圖/捷徑指令與推播、湯圓、通知狀態都在資料庫，「資料庫讀寫列數」看同步一輪讀幾列與每日讀寫上限；每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：訊息、來電、遊戲、綠點合併單一路長輪詢（掛住等新訊息、有變化馬上回），遊戲進行中或通話中才每 1 秒檢查，背景暫停靠推播；家裡 HA 維持每 3 秒取指令（讀資料庫，不吃檔案讀取額度）。家人看不到這個項目。
+          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線列最近一個月每日請求（左邊有次數刻度），點今天或任一節點看當天請求分類排行（單一路同步／HA／湯圓檢查／其他，寫次數和佔比，不是累計列數；v53 前的日期沒有分類資料會誠實標示）；打開先顯示上次快取、背景更新（跨台北早上 8 點額度週期不顯示舊數字，詳細彈窗會跟著更新）；歷史過去日期補雲端官方數字。「檔案佔用」看總量與各類大小、佔 1GB 百分比（舊檔案抽樣估算會標「估」），總量達 80% 自動刪最舊一般照片到 70%、精選不刪；檔案區只留照片、語音、警報截圖，車庫/截圖/捷徑指令與推播、湯圓、通知狀態都在資料庫，「資料庫讀寫列數」看同步一輪讀幾列與每日讀寫上限；點「檔案佔用」卡片展開排行，每類右邊「清除」可清除該類全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原；用量頁下方不再重複列清單）。佳話會自動省額度：訊息、來電、遊戲、綠點合併單一路長輪詢（掛住等新訊息、有變化馬上回），遊戲進行中或通話中才每 1 秒檢查，背景暫停靠推播；家裡 HA 維持每 3 秒取指令（讀資料庫，不吃檔案讀取額度）。家人看不到這個項目。
         </div>
       </details>
       <div class="groupTitle">系統</div>
       <details>
         <summary>🌦 天氣大變化</summary>
         <div class="body">
-          台南天氣大變化時（變冷變熱 8 度以上、低溫、大雨、強風），聊天室會出現一張簡潔天氣卡，點開看逐日溫度、降雨和穿衣提醒。一天最多一張，不洗版。
+          台南天氣大變化時（變冷變熱 8 度以上、低溫、大雨、強風），聊天室會出現一張簡潔天氣卡，點開看 3D 天氣圖、逐日溫度帶、降雨和穿衣提醒，下方附資料來源連結（Open-Meteo 台南預報）；佈告欄天氣大卡也一樣有 3D 圖與來源。一天最多一張，不洗版。
         </div>
       </details>
       <details>
         <summary>📢 系統公告（停電／停水／地震）</summary>
         <div class="body">
-          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。想找之前的公告，開頂欄行事曆、切到「佈告欄」分頁：全家都可看，分全部／天氣／停水停電／地震／行程，最新在最上面，最新天氣是大卡，停水停電與地震附來源連結、實施日期標在月曆上，結束了會標「已結束」；過期行程不列（今日提醒有未完成待辦才留），連續日期同行程只顯示第一次。
+          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。想找之前的公告，開頂欄行事曆、切到「佈告欄」分頁：全家都可看，分全部／天氣／停水停電／地震／行程，最新在最上面，最新天氣是大卡，天氣、停水停電與地震都附來源連結、實施日期標在月曆上，結束了會標「已結束」；過期行程不列（今日提醒有未完成待辦才留），連續日期同行程只顯示第一次。佈告欄公告短按不會唸出來，長按約半秒才用語音唸（一般聊天訊息點了唸出來不變）。
         </div>
       </details>
       <details>
@@ -1996,7 +2068,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v57</div>
+      <div class="versionTag">佳話 v58</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2379,6 +2451,7 @@
   <div id="weatherSheet" class="sheetOverlay hidden" role="dialog" aria-label="天氣詳細">
     <div class="sheet">
       <h2 id="weatherTitle">🌦 天氣大變化</h2>
+      <div id="weather3d"></div>
       <p class="hint" id="weatherSummary"></p>
       <div class="weatherDays" id="weatherDays"></div>
       <p class="hint" id="weatherAdvice"></p>
@@ -4266,20 +4339,68 @@ function msgPreview(m) {
   return m.text;
 }
 
+const WEATHER_SOURCE_URL = "https://open-meteo.com/";
+function weatherKind(text) { // v58 天氣文字 → 3D 圖形種類
+  const t = String(text || "");
+  if (/雷/.test(t)) return "storm";
+  if (/雨/.test(t)) return "rain";
+  if (/霧/.test(t)) return "fog";
+  if (/陰/.test(t)) return "grey";
+  if (/多雲/.test(t)) return "cloudy";
+  return "sunny";
+}
+function buildWeather3d(detail, summary) { // v58 精美 3D 圖形（純 CSS 漸層立體，無外部圖）
+  const d = (detail || [])[0] || {};
+  const kind = weatherKind(d.text || summary);
+  const el = document.createElement("div");
+  el.className = "w3d" + (kind === "grey" || kind === "rain" || kind === "storm" ? " grey" : "");
+  el.setAttribute("role", "img");
+  el.setAttribute("aria-label", "天氣圖：" + (d.text || "天氣"));
+  if (kind !== "grey") { const sun = document.createElement("div"); sun.className = "wSun"; el.appendChild(sun); }
+  if (kind !== "sunny") { const cloud = document.createElement("div"); cloud.className = "wCloud"; el.appendChild(cloud); }
+  if (kind === "rain" || kind === "storm") {
+    const rain = document.createElement("div"); rain.className = "wRain";
+    for (let i = 0; i < 6; i++) rain.appendChild(document.createElement("i"));
+    el.appendChild(rain);
+  }
+  if (kind === "storm") { const bolt = document.createElement("div"); bolt.className = "wBolt"; bolt.textContent = "⚡"; el.appendChild(bolt); }
+  if (kind === "fog") {
+    const fog = document.createElement("div"); fog.className = "wFog";
+    for (let i = 0; i < 3; i++) fog.appendChild(document.createElement("i"));
+    el.appendChild(fog);
+  }
+  if (d.tmin !== undefined && d.tmax !== undefined) {
+    const temp = document.createElement("div"); temp.className = "wTemp";
+    temp.textContent = d.tmin + "–" + d.tmax + "°C"; el.appendChild(temp);
+  }
+  if (d.text) { const k = document.createElement("div"); k.className = "wKind"; k.textContent = d.text; el.appendChild(k); }
+  return el;
+}
 function openWeather(w) {
   $("weatherTitle").textContent = "🌦 " + (w.title || "天氣大變化");
+  const w3 = $("weather3d"); w3.textContent = ""; w3.appendChild(buildWeather3d(w.detail, w.summary));
   $("weatherSummary").textContent = w.summary || "";
   const box = $("weatherDays"); box.innerHTML = "";
-  for (const d of w.detail || []) {
+  const details = w.detail || [];
+  const lo = Math.min(...details.map((d) => d.tmin), 0), hi = Math.max(...details.map((d) => d.tmax), 1);
+  for (const d of details) {
     const row = document.createElement("div"); row.className = "weatherDay";
     const a = document.createElement("span"); a.textContent = d.date + " " + d.text;
+    const bar = document.createElement("span"); bar.className = "wBar"; // v58 溫度帶
+    bar.style.backgroundSize = Math.max(8, (d.tmax - d.tmin) / Math.max(1, hi - lo) * 100) + "% 100%";
+    bar.style.backgroundRepeat = "no-repeat";
+    bar.style.backgroundPosition = ((d.tmin - lo) / Math.max(1, hi - lo) * 100) + "% 0";
     const b = document.createElement("span");
     b.textContent = d.tmin + "–" + d.tmax + "°C" + (d.rainProb ? " · 雨 " + d.rainProb + "%" : "") +
       (d.gust >= 40 ? " · 陣風 " + d.gust : "");
-    row.append(a, b); box.appendChild(row);
+    row.append(a, bar, b); box.appendChild(row);
   }
   $("weatherAdvice").textContent = (w.advice || []).join("；");
-  $("weatherSource").textContent = w.source ? "來源：" + w.source : "";
+  const src = $("weatherSource"); src.textContent = "";
+  const link = document.createElement("a"); // v58 天氣來源連結
+  link.href = w.sourceUrl || WEATHER_SOURCE_URL; link.target = "_blank"; link.rel = "noopener noreferrer";
+  link.textContent = "來源：" + (w.source || "Open-Meteo（台南）");
+  src.appendChild(link);
   $("weatherSheet").classList.remove("hidden");
 }
 $("weatherClose").onclick = () => $("weatherSheet").classList.add("hidden");
@@ -6464,6 +6585,30 @@ function renderBulletin() {
       (x.cat === "weather" && i === 0 ? " weatherBig" : ""); // 最新天氣大卡
     const t = document.createElement("div"); t.className = "bTitle"; t.textContent = x.title || "公告";
     card.appendChild(t);
+    if (x.cat === "weather" && x.weather && Array.isArray(x.weather.detail) && x.weather.detail.length)
+      card.appendChild(buildWeather3d(x.weather.detail, x.body)); // v58 天氣大卡 3D 圖形
+    // v58 佈告欄短按不觸發語音（不穿透到底下訊息），長按約半秒才唸；一般訊息點唸不變
+    card.title = "長按唸出來";
+    card.addEventListener("click", (e) => { e.stopPropagation(); });
+    let bLpTimer = null, bLpX = 0, bLpY = 0;
+    const bLpCancel = () => { if (bLpTimer) { clearTimeout(bLpTimer); bLpTimer = null; } };
+    card.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a, button")) return; // 來源連結照常點
+      bLpCancel(); bLpX = e.clientX; bLpY = e.clientY;
+      bLpTimer = setTimeout(() => {
+        bLpTimer = null;
+        if (navigator.vibrate) navigator.vibrate(15);
+        const detailText = x.weather && Array.isArray(x.weather.detail)
+          ? x.weather.detail.map((d) => d.date + d.text + d.tmin + "到" + d.tmax + "度").join("，") : "";
+        speakText([x.title, x.body && x.body !== x.title ? x.body : "", detailText].filter(Boolean).join("。"));
+      }, 500);
+    });
+    card.addEventListener("pointermove", (e) => {
+      if (Math.abs(e.clientX - bLpX) > 12 || Math.abs(e.clientY - bLpY) > 12) bLpCancel();
+    });
+    card.addEventListener("pointerup", bLpCancel);
+    card.addEventListener("pointercancel", bLpCancel);
+    card.addEventListener("contextmenu", (e) => e.preventDefault());
     if (x.body && x.body !== x.title) {
       const b = document.createElement("div"); b.className = "bBody"; b.textContent = x.body; card.appendChild(b);
     }
@@ -6480,9 +6625,11 @@ function renderBulletin() {
     if (x.ended) { const e = document.createElement("span"); e.className = "bTag"; e.textContent = "已結束"; meta.appendChild(e); }
     if (x.eventDate) { const e = document.createElement("span"); e.className = "bTag";
       e.textContent = "實施 " + x.eventDate.slice(5).replace("-", "/"); meta.appendChild(e); }
-    if (x.sourceUrl) { const a = document.createElement("a"); a.className = "bSource";
-      a.href = x.sourceUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = x.sourceLabel || "來源"; meta.appendChild(a); }
+    const srcUrl = x.sourceUrl || (x.cat === "weather" ? WEATHER_SOURCE_URL : "");
+    if (srcUrl) { const a = document.createElement("a"); a.className = "bSource";
+      a.href = srcUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = x.sourceLabel || (x.cat === "weather" ? "來源：Open-Meteo（台南）" : "來源");
+      meta.appendChild(a); }
     const when = document.createElement("span");
     when.textContent = new Date(x.ts).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
     meta.appendChild(when); card.appendChild(meta);
@@ -7309,6 +7456,7 @@ function renderCalendar() {
       link.target = "_blank"; link.rel = "noopener noreferrer";
       link.textContent = " " + (a.sourceLabel || "來源"); title.appendChild(link); }
     row.style.borderLeft = "4px solid #e0a458"; row.style.paddingLeft = "8px";
+    row.addEventListener("click", (e) => e.stopPropagation()); // v58 公告列短按不觸發語音
     row.append(time, title); list.appendChild(row);
   }
   for (const t of selTodos) {
@@ -8420,7 +8568,15 @@ function openUsageDetail(item) {
     const rh = document.createElement("div"); rh.className = "rHead";
     const a = document.createElement("span"); a.textContent = (i + 1) + ". " + r.label;
     const b = document.createElement("span"); b.textContent = r.valueText;
-    rh.append(a, b); row.append(rh, usageBar(r.value / max)); rank.appendChild(row);
+    rh.append(a, b);
+    if (r.clearCat && r.clearCat.clearable && Number(r.clearCat.count) > 0) { // v58 清除鈕在卡片展開內（僅爸爸看得到用量頁，後端再驗證）
+      const btn = document.createElement("button"); btn.type = "button";
+      btn.className = "usageClearBtn"; btn.textContent = "清除";
+      btn.dataset.clearCat = r.clearCat.id; btn.dataset.clearLabel = r.clearCat.label;
+      btn.onclick = () => clearUsageCategory(r.clearCat, btn);
+      rh.appendChild(btn);
+    }
+    row.append(rh, usageBar(r.value / max)); rank.appendChild(row);
   });
   if (!item.ranking.length) {
     const p = document.createElement("p"); p.className = "hint"; p.textContent = item.emptyText || "目前沒有佔用紀錄。";
@@ -8499,10 +8655,10 @@ function renderUsage(d) {
       limit:Number(kv.limitBytes) || 1024 ** 3,
       usedText:usageFmtBytes(kv.totalBytesEstimate || 0), limitText:"1 GB",
       reset:"總量達 80%（約 819 MB）自動刪最舊一般照片到 70%（約 717 MB）；精選永不刪",
-      note:"檔案區只留聊天照片、精選、語音、警報與即時截圖；指令與狀態已搬資料庫。排行是各類檔案佔用大小與佔 1GB 百分比。警報截圖、語音、即時截圖 7 天自動刪；聊天照片容量淘汰。檔案讀取每日上限 10 萬次、寫入每日 1,000 次。" + (kv.truncated ? "檔案很多，只掃到前 1 萬個。" : ""),
+      note:"檔案區只留聊天照片、精選、語音、警報與即時截圖；指令與狀態已搬資料庫。點開排行看各類檔案佔用大小與佔 1GB 百分比，每類右邊「清除」可清該類全部檔案（跳確認、無法復原）。警報截圖、語音、即時截圖 7 天自動刪；聊天照片容量淘汰。檔案讀取每日上限 10 萬次、寫入每日 1,000 次。" + (kv.truncated ? "檔案很多，只掃到前 1 萬個。" : ""),
       ranking:(Array.isArray(kv.categories) ? [...kv.categories] : [])
         .sort((a, b) => (b.bytesEstimate || 0) - (a.bytesEstimate || 0))
-        .map((c) => ({ label: c.label, value: Number(c.bytesEstimate) || 0,
+        .map((c) => ({ label: c.label, value: Number(c.bytesEstimate) || 0, clearCat: c,
           valueText: usageFmtBytes(c.bytesEstimate || 0) + "・" +
             (((Number(c.bytesEstimate) || 0) / (Number(kv.limitBytes) || 1024 ** 3)) * 100).toFixed(2) + "%" +
             "・" + usageFmtCount(c.count || 0) + " 個" })) },
@@ -8587,37 +8743,7 @@ function renderUsage(d) {
     grid.appendChild(card);
   }
   body.appendChild(grid);
-  // v40 檔案各項數量+佔用+清除（僅爸爸，後端再驗證）
-  const cats = Array.isArray(kv.categories) ? kv.categories : [];
-  if (cats.length) {
-    const fh = document.createElement("h3");
-    fh.textContent = "檔案佔用（總計約 " + usageFmtBytes(kv.totalBytesEstimate || 0) + "・" +
-      (((Number(kv.totalBytesEstimate) || 0) / (Number(kv.limitBytes) || 1024 ** 3)) * 100).toFixed(1) +
-      "%／1GB，80% 淘汰線）";
-    fh.style.margin = "16px 0 2px"; body.appendChild(fh);
-    const fHint = document.createElement("p"); fHint.className = "hint";
-    fHint.textContent = "大小優先用檔案紀錄，舊檔案抽樣估算並標「估」。清除會同步清相關紀錄，避免破圖。車庫/截圖/捷徑指令已搬資料庫，不在檔案區。";
-    body.appendChild(fHint);
-    for (const c of cats) {
-      const row = document.createElement("div"); row.className = "usageFileRow";
-      const main = document.createElement("div"); main.className = "ufMain";
-      const lab = document.createElement("div"); lab.className = "ufLabel"; lab.textContent = c.label;
-      const sub = document.createElement("div"); sub.className = "ufSub";
-      sub.textContent = usageFmtBytes(c.bytesEstimate || 0) + "・" +
-        (((Number(c.bytesEstimate) || 0) / (Number(kv.limitBytes) || 1024 ** 3)) * 100).toFixed(2) + "%" +
-        "・" + usageFmtCount(c.count || 0) + " 個" +
-        (c.estimated ? "（估，抽樣 " + (c.sampled || 0) + " 個）" : "");
-      main.append(lab, sub); row.appendChild(main);
-      if (c.clearable && Number(c.count) > 0) {
-        const btn = document.createElement("button"); btn.type = "button";
-        btn.className = "usageClearBtn"; btn.textContent = "清除";
-        btn.dataset.clearCat = c.id; btn.dataset.clearLabel = c.label;
-        btn.onclick = () => clearUsageCategory(c, btn);
-        row.appendChild(btn);
-      }
-      body.appendChild(row);
-    }
-  }
+  // v58 用量下方檔案佔用清單移除（與卡片重複）；各類佔用與清除鈕在「檔案佔用」卡片點開的排行內
   const note = document.createElement("div"); note.className = "usageNote";
   note.textContent = "數字是佳話估計與量測，雲端後台為準。" + (d.date ? " 本週期 " + d.date + "（台北早上 8 點切換）" : "") + (d.ts ? "・更新 " + new Date(d.ts).toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" }) : "");
   if (usageDetailLabel && !$("usageDetailSheet").classList.contains("hidden")) {
