@@ -541,6 +541,9 @@
   .bulletinCard .bMeta { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
   .bulletinCard .bTag { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
   .bulletinCard.ended { opacity: .62; }
+  .bulletinCard .bSource { color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .calChip.announce { background: #f6dfc9; color: #8a4b16; font-weight: 700; }
+  #calTabs { margin: 4px 0 10px; }
   /* 家裡警報（爸爸媽媽可看，小孩隱藏） */
   .alertItem { display: flex; gap: 12px; align-items: center; padding: 10px 2px; border-top: 1px solid var(--line); }
   .alertItem img { width: 96px; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; flex: none; cursor: zoom-in; background: var(--peach); }
@@ -729,8 +732,8 @@
   #mentionBox button { background: var(--peach); color: var(--accent-dark); box-shadow: none; font-size: 15px; padding: 7px 14px; }
 
   /* v14：照片群組/待辦篩選/月曆待辦/檢視器工具列 */
-  .photoGrid { display: grid; grid-template-columns: repeat(4, 1fr); /* v54 四格 v56 放大到劃線寬 */ gap: 3px; width: min(80vw, 440px); }
-  .photoGrid.n2 { grid-template-columns: repeat(2, 1fr); width: min(68vw, 360px); }
+  .photoGrid { display: grid; grid-template-columns: repeat(4, 1fr); /* v57 內縮留邊，右邊不截掉 */ gap: 3px; width: min(74vw, 420px, calc(100vw - 92px)); max-width: 100%; box-sizing: border-box; }
+  .photoGrid.n2 { grid-template-columns: repeat(2, 1fr); width: min(64vw, 340px, calc(100vw - 92px)); }
   .photoGrid .photoCell { position: relative; aspect-ratio: 1; background: var(--peach); border-radius: 6px; overflow: hidden; }
   .photoGrid img { width: 100%; height: 100%; aspect-ratio: auto; max-height: none; object-fit: cover; border-radius: 6px; cursor: zoom-in; display: block; }
   .photoGrid .photoExpired { padding: 8px 4px; font-size: 11px; text-align: center; }
@@ -1415,7 +1418,7 @@
   #messages .row { max-width: 96%; }
   .msgLine { display: flex; align-items: flex-end; gap: 4px; max-width: 100%; }
   .row.me .msgLine { justify-content: flex-end; }
-  .msgLine .bubble { max-width: min(70vw, 520px); min-width: 0; }
+  .msgLine .bubble { max-width: min(78vw, 560px); min-width: 0; } /* v57 訊息泡泡加寬 */
   .msgLine .bubble.photoBubble, .msgLine .bubble.locBubble, .msgLine .bubble.gameBubble { max-width: 100%; }
   .sideMeta { display: flex; align-items: center; gap: 1px; flex: none; padding-bottom: 2px;
     font-size: 11px; color: var(--muted); white-space: nowrap; }
@@ -1423,7 +1426,7 @@
   .sideMeta .msgTime { margin: 0 1px; }
   .sideMeta .moreBtn { min-width: 22px; height: 22px; padding: 0 2px; font-size: 13px; }
   .row .meta.nameOnly { margin-bottom: 2px; }
-  @media (max-width: 420px) { .msgLine .bubble { max-width: 66vw; } .sideMeta .readBy { max-width: 72px; overflow: hidden; text-overflow: ellipsis; } }
+  @media (max-width: 420px) { .msgLine .bubble { max-width: 74vw; } .sideMeta .readBy { max-width: 72px; overflow: hidden; text-overflow: ellipsis; } }
   /* v38 通知未開：頭像泡泡 */
   #avatarMenuBtn { position: relative; overflow: visible; }
   #pushBubble { position: absolute; top: -7px; left: 30px; z-index: 3; pointer-events: auto;
@@ -1528,7 +1531,7 @@
   .sideMeta .sideBottom{display:flex;align-items:center;gap:1px;line-height:1}
   .sideMeta .msgTime{line-height:22px}
   .sideMeta .moreBtn{min-width:24px;width:24px;height:22px;padding:0!important;font-size:14px;line-height:1}
-  @media(max-width:420px){.msgLine .bubble{max-width:64vw}.sideMeta .readBy{max-width:84px}}
+  @media(max-width:420px){.msgLine .bubble{max-width:74vw}.sideMeta .readBy{max-width:84px}}
   /* 齒輪移左避開右上✕（警報/我的通知同規格）；sheet標題也留✕空間 */
   .sheetHead{padding-right:50px;box-sizing:border-box}
   .sheetHead .gearBtn{flex:none;width:38px;height:38px;padding:0!important;border-radius:50%}
@@ -1581,9 +1584,6 @@
   .todoForm #todoCancelEdit{grid-column:1/-1;background:var(--peach);color:var(--ink);box-shadow:none}
   .todoItem .todoBtns{display:flex;gap:6px;flex:none}
   .todoItem .todoBtns button{min-height:38px}
-  .usageHistList{display:grid;gap:2px;margin-top:8px}
-  .usageHistRow{display:flex;justify-content:space-between;gap:10px;width:100%;padding:8px 4px;background:none;color:var(--ink);box-shadow:none;border-top:1px solid var(--line);border-radius:0;text-align:left;font-size:14px}
-  .usageHistRow b{flex:none}
   @media(max-width:360px){.todoItem .todoBtns button{padding:6px 7px;font-size:12.5px}}
 
   /* v47 齒輪置中/找人物圖下不留白 */
@@ -1664,7 +1664,6 @@
     <button id="garageBtn" class="hidden" title="車庫" aria-label="車庫"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M7 21v-8.5h10V21"/><path d="M7 15.8h10M7 18.4h10"/></svg><span>車庫</span></button>
     <button id="hubLocBtn" title="位置" aria-label="位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>位置</span></button>
     <button id="photosBtn" title="照片" aria-label="照片"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>照片</span></button>
-    <button id="bulletinBtn" title="佈告欄" aria-label="佈告欄"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="13" rx="2.5"/><path d="M7 8.5h10M7 12h6.5M9 21l1.5-4M15 21l-1.5-4"/></svg><span>佈告欄</span></button>
     <button class="hidden" title="警報" aria-label="警報" id="alertBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>警報</span><span class="greenDot hidden" id="alertDot" aria-hidden="true"></span></button>
     <button class="hidden" title="我的通知" aria-label="我的通知" id="notifyBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span>我的通知</span><span class="greenDot hidden" id="notifyDot" aria-hidden="true"></span></button>
   </div>
@@ -1679,7 +1678,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v56</div>
+    <div class="versionTag">佳話 v57</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1855,7 +1854,7 @@
         <summary>⭐ 集點卡</summary>
         <div class="body">
           頂欄星星卡片圖示「集點卡」：子彤、筠棋、銘晨每人一張卡，集滿 10 顆星星就可以兌換獎勵。卡片上有達成次數、本輪開始日和進行天數、進度條，點星星或圖示會唸鼓勵的話。<br>
-          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，並推播通知得到星星的小孩（點通知直接開集點卡），點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。先點上方人名才秀出那張卡：子彤美樂蒂粉紅兜帽兔🎀🍓、筠棋庫洛米紫色小惡魔🌙、銘晨恐龍綠🦕，圖案滿版。頂欄右上四格選單裡有美食、集點、遊戲、位置、照片、佈告欄，爸爸媽媽還多車庫和警報，爸爸再多我的通知。集點卡開著時每 3 秒自動同步最新星星；點集點卡會唸現在幾點、還差幾點和鼓勵的話。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
+          爸爸媽媽點空的星星或按「給一顆星」要先驗證（有註冊指紋先指紋，網頁版跳密碼窗輸入爸媽密碼），誤給可按「取消一顆」（一樣要驗證），給星時星星會飛入閃爍＋清脆音效，並推播通知得到星星的小孩（點通知直接開集點卡），點星星也有音效（靜音設定關閉時不響）；集滿按「兌換獎勵」會跳出填禮物名稱（例如冰淇淋、貼紙書），填好按「確定兌換」才歸零開始新的一輪；集點卡下方「🎁 兌換紀錄」看得到每次換到的禮物、日期和是哪個小孩換的，全家都可看。小孩只能看，不能給星。先點上方人名才秀出那張卡：子彤美樂蒂粉紅兜帽兔🎀🍓、筠棋庫洛米紫色小惡魔🌙、銘晨恐龍綠🦕，圖案滿版。頂欄右上四格選單裡有美食、集點、遊戲、位置、照片，爸爸媽媽還多車庫和警報，爸爸再多我的通知；佈告欄在頂欄行事曆裡切分頁看。集點卡開著時自動同步最新星星；點集點卡會唸現在幾點、還差幾點和鼓勵的話。1 分鐘內連傳的照片會併成一組縮圖。今日提醒橫幅按 ✕ 只藏這次，重開佳話會再出現。
         </div>
       </details>
       <details>
@@ -1882,6 +1881,7 @@
           行事曆每天早上約 7:19 從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增；月曆上方顯示更新時間，旁邊小圓鈕 ↻ 可手動更新，連線中斷會自動安全重試、同一天推播只送一次。<br>
           連續多日的行程只在開始那天提醒一次（前一晚＋當天），進行中不會每天重複提醒；月曆格子裡還是看得到。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
+          行事曆上方有「行事曆／佈告欄」分頁：佈告欄看天氣、停水停電、地震、行程公告，停水停電與地震的實施日期會標在月曆格子（📢），點那天下方清單看公告與來源連結；過期行程不列，連續多天同行程只顯示第一次，天氣依日期排、過期不顯示。<br>
           台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
           警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點），點縮圖看大圖，可左右滑切換、向下滑關閉；只推播一次。
         </div>
@@ -1950,7 +1950,7 @@
       <details id="manualUsage" class="hidden">
         <summary>📊 用量（僅爸爸）</summary>
         <div class="body">
-          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線與下方清單列最近一個月每日請求，點今天或任一日期看當天請求分類排行（單一路同步／HA／湯圓檢查／其他，寫次數和佔比，不是累計列數；v53 前的日期沒有分類資料會誠實標示）；打開先顯示上次快取、背景更新（跨台北早上 8 點額度週期不顯示舊數字，詳細彈窗會跟著更新）；歷史過去日期補雲端官方數字。「檔案佔用」看總量與各類大小、佔 1GB 百分比（舊檔案抽樣估算會標「估」），總量達 80% 自動刪最舊一般照片到 70%、精選不刪；每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：訊息、來電、遊戲、綠點合併單一路長輪詢（掛住等新訊息、有變化馬上回），遊戲進行中或通話中才每 1 秒檢查，背景暫停靠推播；家裡 HA 維持每 3 秒取指令。家人看不到這個項目。
+          點左上頭像開選單，按「用量」看雲端使用量：每項長條圖顯示用了免費額度幾成，點卡片看哪些功能佔用排行和何時歸零；歷史曲線列最近一個月每日請求（左邊有次數刻度），點今天或任一節點看當天請求分類排行（單一路同步／HA／湯圓檢查／其他，寫次數和佔比，不是累計列數；v53 前的日期沒有分類資料會誠實標示）；打開先顯示上次快取、背景更新（跨台北早上 8 點額度週期不顯示舊數字，詳細彈窗會跟著更新）；歷史過去日期補雲端官方數字。「檔案佔用」看總量與各類大小、佔 1GB 百分比（舊檔案抽樣估算會標「估」），總量達 80% 自動刪最舊一般照片到 70%、精選不刪；檔案區只留照片、語音、警報截圖，車庫/截圖/捷徑指令與推播、湯圓、通知狀態都在資料庫，「資料庫讀寫列數」看同步一輪讀幾列與每日讀寫上限；每項右邊小按鈕可清除該項全部檔案（會跳確認，同步清相關紀錄避免破圖，無法復原）。佳話會自動省額度：訊息、來電、遊戲、綠點合併單一路長輪詢（掛住等新訊息、有變化馬上回），遊戲進行中或通話中才每 1 秒檢查，背景暫停靠推播；家裡 HA 維持每 3 秒取指令（讀資料庫，不吃檔案讀取額度）。家人看不到這個項目。
         </div>
       </details>
       <div class="groupTitle">系統</div>
@@ -1963,7 +1963,7 @@
       <details>
         <summary>📢 系統公告（停電／停水／地震）</summary>
         <div class="body">
-          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。想找之前的公告，開頂欄四格選單「佈告欄」：全家都可看，分全部／天氣／停水停電／地震／行程，最新在最上面，最新天氣是大卡，停水停電結束了會標「已結束」。
+          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。想找之前的公告，開頂欄行事曆、切到「佈告欄」分頁：全家都可看，分全部／天氣／停水停電／地震／行程，最新在最上面，最新天氣是大卡，停水停電與地震附來源連結、實施日期標在月曆上，結束了會標「已結束」；過期行程不列（今日提醒有未完成待辦才留），連續日期同行程只顯示第一次。
         </div>
       </details>
       <details>
@@ -1996,7 +1996,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v56</div>
+      <div class="versionTag">佳話 v57</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2065,23 +2065,14 @@
       <button id="albumClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
-  <div id="bulletinSheet" class="sheetOverlay hidden" role="dialog" aria-label="佈告欄">
-    <div class="sheet">
-      <h2>📋 佈告欄</h2>
-      <div class="albumTabs" id="bulletinTabs">
-        <button type="button" data-bcat="all" class="sel">全部</button>
-        <button type="button" data-bcat="weather">天氣</button>
-        <button type="button" data-bcat="utility">停水停電</button>
-        <button type="button" data-bcat="quake">地震</button>
-        <button type="button" data-bcat="schedule">行程</button>
-      </div>
-      <div id="bulletinList"><p class="hint">載入中…</p></div>
-      <button id="bulletinClose" style="width:100%;margin-top:12px">關閉</button>
-    </div>
-  </div>
-  <div id="calSheet" class="sheetOverlay hidden" role="dialog" aria-label="家庭行事曆">
+  <div id="calSheet" class="sheetOverlay hidden" role="dialog" aria-label="家庭行事曆與佈告欄">
     <div class="sheet">
       <h2>家庭行事曆</h2>
+      <div class="albumTabs" id="calTabs">
+        <button id="calTabCal" type="button" class="sel">📅 行事曆</button>
+        <button id="calTabBulletin" type="button">📋 佈告欄</button>
+      </div>
+      <div id="calPanel">
       <div class="calSyncRow"><p class="hint" id="calSyncHint"></p><button id="calRefreshBtn" type="button" aria-label="更新行事曆" title="更新">↻</button></div>
       <div class="calNav">
         <button id="calPrev" aria-label="上個月">‹</button>
@@ -2092,6 +2083,17 @@
       <div class="calWeek"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
       <div class="calGrid" id="calGrid"></div>
       <div id="calList" style="margin-top:12px"></div>
+      </div>
+      <div id="bulletinPanel" class="hidden">
+      <div class="albumTabs" id="bulletinTabs">
+        <button type="button" data-bcat="all" class="sel">全部</button>
+        <button type="button" data-bcat="weather">天氣</button>
+        <button type="button" data-bcat="utility">停水停電</button>
+        <button type="button" data-bcat="quake">地震</button>
+        <button type="button" data-bcat="schedule">行程</button>
+      </div>
+      <div id="bulletinList"><p class="hint">載入中…</p></div>
+      </div>
       <button id="calClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
@@ -2492,7 +2494,7 @@ function closeTopOverlay() {
   if (vis("incomingCall")) return true; // 來電中返回不掛斷也不離開，先擋下
   if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
   const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
-    ["spectateSheet","spectateClose"],["findSheet","findClose"],["diffSheet","diffClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["garageSheet","garageClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],["bulletinSheet","bulletinClose"],
+    ["spectateSheet","spectateClose"],["findSheet","findClose"],["diffSheet","diffClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["garageSheet","garageClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],["soloSheet","soloClose"],["pointsGiftSheet","pointsGiftCancel"],["pointsVerifySheet","pointsVerifyCancel"],["usageDetailSheet","usageDetailClose"],["weatherSheet","weatherClose"],["pushPromptSheet","pushPromptLater"],
     ["callSheet","callSheetClose"],["manual","manualClose"]];
   for (const [sheetId, closeId] of sheets) {
     if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
@@ -2509,7 +2511,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","bulletinSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet"]
+    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -2526,7 +2528,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","bulletinSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet"];
+    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -2571,7 +2573,7 @@ function addSwipeClose(el, dir, closeFn, scrollEl) {
 (function initSwipeClose() {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
     spectateSheet: "spectateClose", findSheet: "findClose", diffSheet: "diffClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", memberSheet: "memberClose",
-    callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose", usageSheet: "usageClose" };
+    callSheet: "callSheetClose", manual: "manualClose", notifySheet: "notifyClose", usageSheet: "usageClose", soloSheet: "soloClose", pointsGiftSheet: "pointsGiftCancel", pointsVerifySheet: "pointsVerifyCancel", usageDetailSheet: "usageDetailClose", weatherSheet: "weatherClose", pushPromptSheet: "pushPromptLater", };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = document.querySelector("#" + sheetId + " .sheet");
     // v22 待辦整個選單捲動：選單滑到頂才觸發下滑收摺
@@ -6362,7 +6364,7 @@ document.addEventListener("pointerdown", (e) => {
   let closed = false;
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
     spectateSheet: "spectateClose", findSheet: "findClose", diffSheet: "diffClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", garageConfirmSheet: "garageConfirmCancel", memberSheet: "memberClose",
-    callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel", notifySheet: "notifyClose", usageSheet: "usageClose" };
+    callSheet: "callSheetClose", manual: "manualClose", photoChoiceSheet: "photoChoiceCancel", notifySheet: "notifyClose", usageSheet: "usageClose", soloSheet: "soloClose", pointsGiftSheet: "pointsGiftCancel", pointsVerifySheet: "pointsVerifyCancel", usageDetailSheet: "usageDetailClose", weatherSheet: "weatherClose", pushPromptSheet: "pushPromptLater", };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
     if (sheet && !sheet.classList.contains("hidden") && t === sheet) { $(closeId).click(); closed = true; break; }
@@ -6400,7 +6402,7 @@ document.addEventListener("pointerdown", (e) => {
 document.addEventListener("click", (e) => {
   const sheetClose = { todoSheet: "todoClose", albumSheet: "albumClose", calSheet: "calClose",
     spectateSheet: "spectateClose", findSheet: "findClose", diffSheet: "diffClose", foodSheet: "foodClose", pointsSheet: "pointsClose", gameSheet: "gameCancel", alertSheet: "alertClose", garageSheet: "garageClose", garageConfirmSheet: "garageConfirmCancel", memberSheet: "memberClose", callSheet: "callSheetClose",
-    photoChoiceSheet: "photoChoiceCancel", usageSheet: "usageClose" };
+    photoChoiceSheet: "photoChoiceCancel", usageSheet: "usageClose", notifySheet: "notifyClose", manual: "manualClose", soloSheet: "soloClose", pointsGiftSheet: "pointsGiftCancel", pointsVerifySheet: "pointsVerifyCancel", usageDetailSheet: "usageDetailClose", weatherSheet: "weatherClose", pushPromptSheet: "pushPromptLater", };
   for (const [sheetId, closeId] of Object.entries(sheetClose)) {
     const sheet = $(sheetId);
     if (sheet && !sheet.classList.contains("hidden") && e.target === sheet) { $(closeId).click(); return; }
@@ -6449,7 +6451,7 @@ $("photosBtn").onclick = () => openAlbum("all");
 $("albumTabAll").onclick = () => loadAlbum("all");
 $("albumTabFeatured").onclick = () => loadAlbum("featured");
 $("albumClose").onclick = () => $("albumSheet").classList.add("hidden");
-// v56 佈告欄：全家可看、打開才讀（不增輪詢）、分頁篩選、最新在上
+// v57 佈告欄併入行事曆分頁：全家可看、打開才讀（不增輪詢）、分類篩選、最新在上、實施日期上月曆
 let bulletinItems = null, bulletinCat = "all";
 const BULLETIN_CATS = { weather: "🌦 天氣", utility: "💧 停水停電", quake: "🌏 地震", schedule: "📅 行程" };
 function renderBulletin() {
@@ -6476,24 +6478,42 @@ function renderBulletin() {
     const tag = document.createElement("span"); tag.className = "bTag";
     tag.textContent = BULLETIN_CATS[x.cat] || "公告"; meta.appendChild(tag);
     if (x.ended) { const e = document.createElement("span"); e.className = "bTag"; e.textContent = "已結束"; meta.appendChild(e); }
+    if (x.eventDate) { const e = document.createElement("span"); e.className = "bTag";
+      e.textContent = "實施 " + x.eventDate.slice(5).replace("-", "/"); meta.appendChild(e); }
+    if (x.sourceUrl) { const a = document.createElement("a"); a.className = "bSource";
+      a.href = x.sourceUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+      a.textContent = x.sourceLabel || "來源"; meta.appendChild(a); }
     const when = document.createElement("span");
     when.textContent = new Date(x.ts).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
     meta.appendChild(when); card.appendChild(meta);
     box.appendChild(card);
   });
 }
-async function openBulletin() {
-  $("menuPanel").classList.add("hidden"); $("hubMenu").classList.add("hidden");
-  $("bulletinSheet").classList.remove("hidden");
+async function loadBulletin() {
   if (!bulletinItems) $("bulletinList").innerHTML = '<p class="hint">載入中…</p>';
   try {
     const r = await fetch(api + "/bulletin", { headers: authHeaders() });
     if (r.ok) bulletinItems = (await r.json()).items || [];
   } catch (e) { /* 保留舊清單 */ }
   renderBulletin();
+  if (!$("calSheet").classList.contains("hidden")) renderCalendar(); // 公告實施日期上月曆
 }
-$("bulletinBtn").onclick = openBulletin;
-$("bulletinClose").onclick = () => $("bulletinSheet").classList.add("hidden");
+function switchCalTab(tab) { // v57 佈告欄併入行事曆分頁
+  const isB = tab === "bulletin";
+  $("calTabCal").classList.toggle("sel", !isB);
+  $("calTabBulletin").classList.toggle("sel", isB);
+  $("calPanel").classList.toggle("hidden", isB);
+  $("bulletinPanel").classList.toggle("hidden", !isB);
+  if (isB) loadBulletin();
+}
+function openCalendar(tab) {
+  $("menuPanel").classList.add("hidden"); $("hubMenu").classList.add("hidden");
+  $("calSheet").classList.remove("hidden");
+  switchCalTab(tab || "cal");
+  renderCalendar(); loadCalendar(true); loadBulletin();
+}
+$("calTabCal").onclick = () => switchCalTab("cal");
+$("calTabBulletin").onclick = () => switchCalTab("bulletin");
 $("bulletinTabs").querySelectorAll("button").forEach((b) => {
   b.onclick = () => { bulletinCat = b.dataset.bcat;
     $("bulletinTabs").querySelectorAll("button").forEach((x) => x.classList.toggle("sel", x === b));
@@ -7187,6 +7207,9 @@ function renderCalendar() {
     const evs = calEvents.filter((e) => e.start_ts < dayEnd && e.end_ts > dayStart)
       .sort((a, b) => (calEventDays(b).length - calEventDays(a).length) || (a.start_ts - b.start_ts));
     const dayTodos = todayTodos.filter((t) => t.dueAt >= dayStart && t.dueAt < dayEnd);
+    const dayKey = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    const dayAnns = (typeof bulletinItems !== "undefined" && bulletinItems ? bulletinItems : [])
+      .filter((x) => x.eventDate === dayKey); // v57 公告實施日期顯示月曆
     const cell = document.createElement("button");
     cell.className = "calCell" + (d.getMonth() !== calView.getMonth() ? " other" : "")
       + (dayStart === today.getTime() ? " today" : "")
@@ -7213,7 +7236,15 @@ function renderCalendar() {
       chip.onclick = (ev) => { ev.stopPropagation(); calSel = new Date(d); renderCalendar(); scrollCalList(); };
       cell.appendChild(chip);
     }
-    const todoSlots = Math.max(0, chipMax - Math.min(evs.length, chipMax));
+    const annSlots = Math.max(0, chipMax - Math.min(evs.length, chipMax));
+    for (const a of dayAnns.slice(0, annSlots)) {
+      const chip = document.createElement("span");
+      chip.className = "calChip announce";
+      chip.textContent = "📢 " + String(a.title || "公告").replace(/^[📢⚡💧🌏\s]+/, "");
+      chip.onclick = (ev) => { ev.stopPropagation(); calSel = new Date(d); renderCalendar(); scrollCalList(); };
+      cell.appendChild(chip);
+    }
+    const todoSlots = Math.max(0, annSlots - Math.min(dayAnns.length, annSlots));
     for (const t of dayTodos.slice(0, todoSlots)) {
       const chip = document.createElement("span");
       chip.className = "calChip todo";
@@ -7221,7 +7252,9 @@ function renderCalendar() {
       chip.onclick = (ev) => { ev.stopPropagation(); calSel = new Date(d); renderCalendar(); scrollCalList(); };
       cell.appendChild(chip);
     }
-    const hiddenCount = (evs.length - Math.min(evs.length, chipMax)) + (dayTodos.length - Math.min(dayTodos.length, todoSlots));
+    const hiddenCount = (evs.length - Math.min(evs.length, chipMax)) +
+      (dayAnns.length - Math.min(dayAnns.length, annSlots)) +
+      (dayTodos.length - Math.min(dayTodos.length, todoSlots));
     if (hiddenCount > 0) {
       const more = document.createElement("span"); more.className = "calMore";
       more.textContent = "+" + hiddenCount;
@@ -7239,7 +7272,10 @@ function renderCalendar() {
   const dayStart = calSel.getTime(), dayEnd = dayStart + 86400000;
   const evs = calEvents.filter((e) => e.start_ts < dayEnd && e.end_ts > dayStart);
   const selTodos = todayTodos.filter((t) => t.dueAt >= dayStart && t.dueAt < dayEnd);
-  if (!evs.length && !selTodos.length) {
+  const selKey = calSel.getFullYear() + "-" + String(calSel.getMonth() + 1).padStart(2, "0") + "-" + String(calSel.getDate()).padStart(2, "0");
+  const selAnns = (typeof bulletinItems !== "undefined" && bulletinItems ? bulletinItems : [])
+    .filter((x) => x.eventDate === selKey);
+  if (!evs.length && !selTodos.length && !selAnns.length) {
     const p = document.createElement("p"); p.className = "hint"; p.textContent = "這天沒有行程或待辦。";
     list.appendChild(p);
   }
@@ -7264,6 +7300,17 @@ function renderCalendar() {
     }
     list.appendChild(row);
   }
+  for (const a of selAnns) {
+    const row = document.createElement("div"); row.className = "calEvent";
+    const time = document.createElement("span"); time.className = "calTime"; time.textContent = "📢 公告";
+    const title = document.createElement("span"); title.className = "calTitle";
+    title.textContent = a.title || "公告";
+    if (a.sourceUrl) { const link = document.createElement("a"); link.href = a.sourceUrl;
+      link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = " " + (a.sourceLabel || "來源"); title.appendChild(link); }
+    row.style.borderLeft = "4px solid #e0a458"; row.style.paddingLeft = "8px";
+    row.append(time, title); list.appendChild(row);
+  }
   for (const t of selTodos) {
     const row = document.createElement("div"); row.className = "calEvent";
     const time = document.createElement("span"); time.className = "calTime"; time.textContent = "✓ " + fmtTime(t.dueAt);
@@ -7282,10 +7329,10 @@ function calMonthOffset() { // 目前檢視月份與本月差幾個月
 $("calPrev").onclick = () => { if (calMonthOffset() <= -6) return; calView = new Date(calView.getFullYear(), calView.getMonth() - 1, 1); renderCalendar(); loadCalendar(); };
 $("calNext").onclick = () => { if (calMonthOffset() >= 6) return; calView = new Date(calView.getFullYear(), calView.getMonth() + 1, 1); renderCalendar(); loadCalendar(); };
 $("calTodayBtn").onclick = () => { const t = new Date(); calView = new Date(t.getFullYear(), t.getMonth(), 1); calSel = new Date(t.getFullYear(), t.getMonth(), t.getDate()); renderCalendar(); loadCalendar(); };
-$("calBtn").onclick = () => { $("menuPanel").classList.add("hidden"); $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(true); };
-$("calRefreshBtn").onclick = async () => { const b = $("calRefreshBtn"); b.classList.add("spin"); await loadCalendar(true); b.classList.remove("spin"); };
+$("calBtn").onclick = () => openCalendar("cal");
+$("calRefreshBtn").onclick = async () => { const b = $("calRefreshBtn"); b.classList.add("spin"); bulletinItems = null; await Promise.all([loadCalendar(true), loadBulletin()]); b.classList.remove("spin"); };
 $("calClose").onclick = () => $("calSheet").classList.add("hidden");
-$("calBanner").onclick = () => { $("calSheet").classList.remove("hidden"); renderCalendar(); loadCalendar(true); };
+$("calBanner").onclick = () => openCalendar("cal");
 localStorage.removeItem("fc_cal_banner");
 $("calBannerClose").onclick = (e) => {
   e.stopPropagation();
@@ -8341,7 +8388,7 @@ const USAGE_TABLE_LABELS = { messages:"聊天訊息", tangyuan_msgs:"湯圓房�
   read_receipts:"已讀紀錄", pins:"置頂", featured:"精選相簿", food_checkins:"美食打卡",
   points_cards:"集點卡", points_redeems:"集點兌換", games:"井字遊戲", rps:"猜拳", memory_games:"記憶翻牌",
   find_games:"尋找人物", diff_games:"找不同", settings:"設定", notify_log:"通知紀錄", alert_prefs:"警報偏好",
-  trusted_devices:"信任裝置", webauthn_credentials:"指紋登入", webauthn_challenges:"指紋驗證" };
+  trusted_devices:"信任裝置", webauthn_credentials:"指紋登入", webauthn_challenges:"指紋驗證", ha_state:"HA 指令與狀態", preview_cache:"連結預覽快取" };
 const USAGE_KV_LABELS = { alert:"警報截圖", photo:"聊天照片", voice:"語音訊息", featured:"精選照片",
   snap:"即時截圖", preview:"連結預覽", tts:"語音合成快取" };
 function usageBar(ratio) {
@@ -8391,7 +8438,7 @@ $("usageDetailSheet").addEventListener("click", (e) => {
   if (e.target === $("usageDetailSheet")) $("usageDetailSheet").classList.add("hidden");
 });
 // v53 請求分類排行：後端依路由實計次數（非累計列數、非寫死估計）
-const USAGE_CAT_LABELS = { sync:"單一路同步（一般 3 秒、遊戲/通話 1 秒，含訊息/來電/遊戲/集點）",
+const USAGE_CAT_LABELS = { sync:"單一路同步（一般長輪詢等新訊息、遊戲/通話 1 秒，含訊息/來電/遊戲/集點）",
   ha:"家裡 HA 車庫/截圖/警報檢查（每 3 秒）", tangyuan:"湯圓未讀檢查/房間",
   shortcut:"手機捷徑指令", announce:"系統公告", other:"其他操作（傳訊息、開照片/警報/通知等）" };
 function usageCatRanking(byCat, total) {
@@ -8421,7 +8468,8 @@ function renderUsage(d) {
   const sample = d.rowsReadSample || {};
   const sampleLabels = { listNew:"抓新訊息", listDeleted:"抓收回訊息", pins:"置頂",
     tangyuanCount:"湯圓未讀檢查", callPoll:"來電訊號（併入同步）", badgesTodo:"待辦綠點",
-    badgesNotify:"通知綠點", badgesAlert:"警報綠點", badgesTangyuan:"湯圓綠點" };
+    badgesNotify:"通知綠點", badgesAlert:"警報綠點", badgesTangyuan:"湯圓綠點",
+    haCommands:"HA 指令檢查（車庫/截圖）", shortcut:"手機捷徑指令檢查" };
   const sampleRank = Object.entries(sample).filter(([, n]) => n !== null && n !== undefined)
     .sort((a, b) => b[1] - a[1])
     .map(([k, n]) => ({ label: sampleLabels[k] || "其他查詢", value: Number(n),
@@ -8441,16 +8489,17 @@ function renderUsage(d) {
     { label:"聊天訊息數量", icon:"storage", used:Number(d1.messages) || 0, limit:10000,
       usedText:usageFmtCount(d1.messages || 0) + " 則", limitText:"10,000 則",
       reset:"不歸零，超過 1 萬則自動刪最舊的", note:"", ranking:tableRank },
-    { label:"輪詢每次讀取列數", icon:"gauge", used:sampleTotal, limit:Number(d1.rowsReadLimitPerDay) || 5000000,
-      usedText:"一輪約 " + usageFmtCount(sampleTotal) + " 列",
-      limitText:"每日 " + usageFmtCount(d1.rowsReadLimitPerDay || 5000000) + " 列",
-      reset:dailyReset, note:"這是剛剛實際量測的一輪輪詢讀取列數；每日上限 500 萬列，寫入上限每日 10 萬列。",
+    { label:"資料庫讀寫列數", icon:"gauge", used:sampleTotal, limit:Number(d1.rowsReadLimitPerDay) || 5000000,
+      usedText:"同步一輪約 " + usageFmtCount(sampleTotal) + " 列",
+      limitText:"讀每日 " + usageFmtCount(d1.rowsReadLimitPerDay || 5000000) + " 列",
+      reset:dailyReset, note:"剛剛實際量測的一輪同步讀取列數；寫入上限每日 " +
+        usageFmtCount(d1.rowsWrittenLimitPerDay || 100000) + " 列。HA 車庫/截圖/捷徑指令、推播訂閱、湯圓未讀、通知轉發狀態都在資料庫，檔案區只留照片/語音/警報截圖。",
       ranking:sampleRank },
     { label:"檔案佔用", icon:"storage", used:Number(kv.totalBytesEstimate) || 0,
       limit:Number(kv.limitBytes) || 1024 ** 3,
       usedText:usageFmtBytes(kv.totalBytesEstimate || 0), limitText:"1 GB",
       reset:"總量達 80%（約 819 MB）自動刪最舊一般照片到 70%（約 717 MB）；精選永不刪",
-      note:"排行是各類檔案佔用大小與佔 1GB 百分比。警報截圖、語音、即時截圖 7 天自動刪；聊天照片容量淘汰。檔案讀取每日上限 10 萬次、寫入每日 1,000 次。" + (kv.truncated ? "檔案很多，只掃到前 1 萬個。" : ""),
+      note:"檔案區只留聊天照片、精選、語音、警報與即時截圖；指令與狀態已搬資料庫。排行是各類檔案佔用大小與佔 1GB 百分比。警報截圖、語音、即時截圖 7 天自動刪；聊天照片容量淘汰。檔案讀取每日上限 10 萬次、寫入每日 1,000 次。" + (kv.truncated ? "檔案很多，只掃到前 1 萬個。" : ""),
       ranking:(Array.isArray(kv.categories) ? [...kv.categories] : [])
         .sort((a, b) => (b.bytesEstimate || 0) - (a.bytesEstimate || 0))
         .map((c) => ({ label: c.label, value: Number(c.bytesEstimate) || 0,
@@ -8460,7 +8509,7 @@ function renderUsage(d) {
   ];
   for (const item of items) {
     item.remainText = item.label === "檔案佔用" ? usageFmtBytes(Math.max(0, item.limit - item.used))
-      : item.label === "輪詢每次讀取列數" ? usageFmtCount(item.limit) + " 列／日"
+      : item.label === "資料庫讀寫列數" ? usageFmtCount(item.limit) + " 列／日"
       : usageFmtCount(Math.max(0, item.limit - item.used)) +
         (item.label === "資料庫容量" ? "" : item.label === "今日請求次數" ? " 次" : " 則");
     if (item.label === "資料庫容量") item.remainText = usageFmtBytes(Math.max(0, item.limit - item.used));
@@ -8471,17 +8520,25 @@ function renderUsage(d) {
     const box = document.createElement("div"); box.className = "usageChart";
     const title = document.createElement("h3"); title.textContent = "歷史紀錄（近 30 天）";
     const hint = document.createElement("p"); hint.className = "hint";
-    hint.textContent = "曲線是每日請求次數，點日期看當天請求分類排行（次數＋佔比；v53 前的日期無分類資料會標示）。";
+    hint.textContent = "曲線是每日請求次數（左邊是次數刻度），點節點看當天請求分類排行（次數＋佔比；v53 前的日期無分類資料會標示）。";
     box.append(title, hint);
-    const W = 640, H = 228, padL = 44, padR = 16, padT = 16, padB = 62; // v51 x軸每節點標日期（斜排不擠）
-    const maxReq = Math.max(1, ...history.map((x) => Number(x.requests) || 0));
+    const W = 640, H = 228, padL = 64, padR = 16, padT = 16, padB = 62; // v57 Y軸刻度 + x軸每節點標日期（斜排不擠）
+    const rawMax = Math.max(1, ...history.map((x) => Number(x.requests) || 0));
+    const niceStep = Math.pow(10, Math.floor(Math.log10(rawMax / 4))) *
+      ([1, 2, 2.5, 5, 10].find((m) => m * Math.pow(10, Math.floor(Math.log10(rawMax / 4))) * 4 >= rawMax) || 10);
+    const maxReq = niceStep * 4;
     const xAt = (i) => history.length === 1 ? W / 2
       : padL + i * (W - padL - padR) / (history.length - 1);
     const yAt = (v) => padT + (1 - (Number(v) || 0) / maxReq) * (H - padT - padB);
     const pts = history.map((x, i) => xAt(i).toFixed(1) + "," + yAt(x.requests).toFixed(1)).join(" ");
     let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="用量歷史曲線">';
-    svg += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="currentColor" opacity=".25"/>';
-    svg += '<text x="4" y="' + (padT + 4) + '" font-size="13" fill="currentColor">' + usageFmtCount(maxReq) + '</text>';
+    for (let i = 0; i <= 4; i++) { // v57 Y 軸刻度（0 到上限四等分）+ 格線
+      const v = niceStep * i, y = yAt(v);
+      svg += '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y +
+        '" stroke="currentColor" opacity="' + (i === 0 ? ".35" : ".14") + '"/>';
+      svg += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" font-size="12" text-anchor="end" fill="currentColor">' +
+        usageFmtCount(v) + '</text>';
+    }
     if (history.length > 1) svg += '<polyline points="' + pts + '" fill="none" stroke="#b5502f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
     history.forEach((x, i) => {
       svg += '<circle data-hist="' + i + '" cx="' + xAt(i) + '" cy="' + yAt(x.requests) +
@@ -8510,16 +8567,7 @@ function renderUsage(d) {
       };
     });
     box.appendChild(chart);
-    const histList = document.createElement("div"); histList.className = "usageHistList";
-    [...history].reverse().forEach((x) => {
-      const row = document.createElement("button"); row.type = "button"; row.className = "usageHistRow";
-      const a = document.createElement("span"); a.textContent = x.date;
-      const b = document.createElement("b"); b.textContent = usageFmtCount(x.requests || 0) + " 次";
-      row.append(a, b);
-      row.onclick = () => { const c = chart.querySelector('circle[data-hist="' + history.indexOf(x) + '"]'); if (c) c.onclick(); };
-      histList.appendChild(row);
-    });
-    box.appendChild(histList);
+    // v57 用量歷史只留曲線（點節點看當天排行），日期清單移除
     body.appendChild(box);
   }
   const grid = document.createElement("div"); grid.className = "usageGrid";
@@ -8548,7 +8596,7 @@ function renderUsage(d) {
       "%／1GB，80% 淘汰線）";
     fh.style.margin = "16px 0 2px"; body.appendChild(fh);
     const fHint = document.createElement("p"); fHint.className = "hint";
-    fHint.textContent = "大小優先用檔案紀錄，舊檔案抽樣估算並標「估」。清除會同步清相關紀錄，避免破圖；車庫/截圖指令等系統鍵不清。";
+    fHint.textContent = "大小優先用檔案紀錄，舊檔案抽樣估算並標「估」。清除會同步清相關紀錄，避免破圖。車庫/截圖/捷徑指令已搬資料庫，不在檔案區。";
     body.appendChild(fHint);
     for (const c of cats) {
       const row = document.createElement("div"); row.className = "usageFileRow";
