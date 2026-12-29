@@ -1728,7 +1728,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v60</div>
+    <div class="versionTag">佳話 v62</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2020,7 +2020,7 @@
       <details>
         <summary>🔔 通知與登入</summary>
         <div class="body">
-          點左上頭像開選單，裡面開關背景推播和新訊息音效。通知沒開時頭像會冒「通知未開」泡泡，點泡泡一鍵開啟；開佳話也會彈窗提醒（按稍後當天不再彈）。iPhone 要先「加入主畫面」再從圖示開啟，推播才會動。<br>
+          點左上頭像開選單，裡面開關背景推播和新訊息音效。推播只保留 10 分鐘，過期不補送；同類通知合併成一則，已讀或正在看佳話就不推。自動開/關車庫（回家、離家沒人、22:00）會推播爸爸媽媽，手動操作不推。通知沒開時頭像會冒「通知未開」泡泡，點泡泡一鍵開啟；開佳話也會彈窗提醒（按稍後當天不再彈）。iPhone 要先「加入主畫面」再從圖示開啟，推播才會動。<br>
           指紋／臉部登入：登入頁下方「首次使用指紋登入」註冊一次，之後按指紋就進。<br>新家人加入：登入頁「新家人註冊」填名字、自設密碼、家庭邀請碼並選頭像（邀請碼由爸爸點左上頭像、在成員管理設定、用一次就失效，成員管理只有爸爸看得到）。<br>平板免密碼：爸爸在平板的成員管理啟用後，登入頁出現家人頭像，小孩點頭像直接進，爸爸媽媽仍要密碼。<br>
           爸爸、媽媽不會閒置登出，一直保持登入（手動登出照常）；小孩閒置 1 小時自動登出，操作會自動續期。登出後推播和來電通知照樣收到，登入頁恢復預設主題（全家福完整顯示不裁切）。背景粉／綠／藍／黃切換會明顯變色，深色模式也適用。<br>
           省電：佳話切到背景會暫停抓訊息（推播照常通知），回來自動補最新；來電在背景靠推播叫醒，點進來就接。
@@ -2047,7 +2047,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v60</div>
+      <div class="versionTag">佳話 v62</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -5739,7 +5739,10 @@ async function setupPush(interactive) {
     if (!reg) throw new Error("service worker 未註冊");
     // 公鑰向 Worker 取得（金鑰由 Worker 首次啟動自動產生存 D1，零設定）
     const cfgRes = await fetch(api + "/push-config", { headers: authHeaders() });
-    if (!cfgRes.ok) throw new Error("後端尚未支援推播（請更新 worker.js）");
+    if (!cfgRes.ok) {
+      const d = await cfgRes.json().catch(() => null);
+      throw new Error("取推播設定失敗（HTTP " + cfgRes.status + (d && d.error ? "：" + d.error : "") + "）");
+    }
     const vapidPublicKey = (await cfgRes.json()).vapidPublicKey;
     const appKey = urlBase64ToUint8Array(vapidPublicKey);
     let sub = await reg.pushManager.getSubscription();
@@ -5754,7 +5757,10 @@ async function setupPush(interactive) {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...bodyAuth(), subscription: sub.toJSON() }),
     });
-    if (!r.ok) throw new Error("訂閱存取失敗");
+    if (!r.ok) {
+      const d = await r.json().catch(() => null); // v61 顯示後端真正拒絕原因，不再只寫存取失敗
+      throw new Error("訂閱存取失敗（HTTP " + r.status + (d && d.error ? "：" + d.error : "") + "）");
+    }
     localStorage.setItem("fc_push_endpoint", sub.endpoint);
     pushSubscribed = true;
     if (interactive && !localStorage.getItem("fc_battery_hint")) {
