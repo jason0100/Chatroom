@@ -542,6 +542,10 @@
   .bulletinCard .bTag { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
   .bulletinCard.ended { opacity: .62; }
   .bulletinCard .bSource { color: var(--accent-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+  .bulletinCard .bPhotos { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .bulletinCard .bPhotos img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; }
+  .bulletinCard .bRemove { margin-left: auto; border: 1px solid var(--line); background: var(--card);
+    color: var(--accent-dark); border-radius: 999px; padding: 1px 10px; font-size: 12px; cursor: pointer; }
   .calChip.announce { background: #f6dfc9; color: #8a4b16; font-weight: 700; }
   #calTabs { margin: 4px 0 10px; }
   /* 家裡警報（爸爸媽媽可看，小孩隱藏） */
@@ -1724,7 +1728,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v59</div>
+    <div class="versionTag">佳話 v60</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1783,6 +1787,7 @@
       <button id="msgMenuRecall" class="danger">收回</button>
       <button id="msgMenuPin"><span>置頂</span></button>
       <button id="msgMenuFeature" class="hidden"><span>精選</span></button>
+      <button id="msgMenuBulletin" class="hidden"><span>放上佈告欄</span></button>
       <button id="msgMenuDownload" class="hidden"><span>下載圖片</span></button>
       <button id="msgMenuShare" class="hidden"><span>分享</span></button>
       <button id="msgMenuDownloadAll" class="hidden"><span>下載全部</span></button>
@@ -1831,7 +1836,7 @@
         <div class="body">
           手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情（🆗✅❌也在裡面）點了會引用原訊息送出該表情；電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
           回覆：選單選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。<br>
-          選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂，照片訊息另有下載／分享／精選。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。原訊息被收回後，引用文會一起消失。
+          選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂／放上佈告欄，照片訊息另有下載／分享／精選（多張可精選全部）。放上佈告欄的訊息會出現在行事曆「佈告欄」的「家人」分類，全家看得到、點了跳回原訊息，爸爸媽媽可以移除；原訊息收回時佈告一起消失。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。原訊息被收回後，引用文會一起消失。
         </div>
       </details>
       <details>
@@ -1907,7 +1912,7 @@
         <summary>🖼 照片與精選相簿</summary>
         <div class="body">
           輸入區工具列按照片圖示，選「選擇照片」（可一次選多張）或「開啟相機」現拍；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換、向下滑關閉，泡泡下方可下載全部。<br>
-          照片自動壓縮並清除拍攝位置，不再 7 天過期：全部檔案總量到 1GB 的 80% 時，自動刪最舊的一般照片到 70%（訊息會顯示「照片已淘汰」），精選照片永遠不刪；警報截圖和語音仍保留 7 天。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。長按照片訊息（電腦版右鍵）選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選照片」永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，上方分頁切換「全部／精選」；點開大圖可左右滑看上一張／下一張，也可按下方「‹ 上一張／下一張 ›」，向下滑關閉。
+          照片自動壓縮並清除拍攝位置，不再 7 天過期：全部檔案總量到 1GB 的 80% 時，自動刪最舊的一般照片到 70%（訊息會顯示「照片已淘汰」），精選照片永遠不刪；警報截圖和語音仍保留 7 天。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。長按照片訊息（電腦版右鍵）選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選」（多張照片選「精選全部」）永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，上方分頁切換「全部／精選」；點開大圖可左右滑看上一張／下一張，也可按下方「‹ 上一張／下一張 ›」，向下滑關閉。
         </div>
       </details>
       <details>
@@ -1927,7 +1932,7 @@
           行事曆每天早上約 7:19 從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增；月曆上方顯示更新時間，旁邊小圓鈕 ↻ 可手動更新，連線中斷會自動安全重試、同一天推播只送一次。<br>
           連續多日的行程只在開始那天提醒一次（前一晚＋當天），進行中不會每天重複提醒；月曆格子裡還是看得到。<br>
           待辦到期日也會列進月曆格子（綠色虛線 ✓），下方清單看負責人。<br>
-          行事曆上方有「行事曆／佈告欄」分頁：佈告欄看天氣、停水停電、地震、行程公告，停水停電與地震的實施日期會標在月曆格子（📢），點那天下方清單看公告與來源連結；過期行程不列，連續多天同行程只顯示第一次，天氣依日期排、過期不顯示。<br>
+          行事曆上方有「行事曆／佈告欄」分頁：佈告欄看天氣、停水停電、地震、行程公告與家人放上的訊息（「家人」分類，點了跳回原訊息、爸媽可移除），停水停電與地震的實施日期會標在月曆格子（📢），點那天下方清單看公告與來源連結；過期行程不列，連續多天同行程只顯示第一次，天氣依日期排、過期不顯示。<br>
           台灣節日（春節、元宵、清明、端午、中秋、國慶、聖誕等）會以紅色小字標在日期格子，下方清單也會顯示節日名。<br>
           警報與即時截圖歷史（爸爸媽媽可看）合併顯示、最新在最上面，可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點），點縮圖看大圖，可左右滑切換、向下滑關閉；只推播一次。
         </div>
@@ -1974,7 +1979,7 @@
       <details id="manualTangyuan" class="hidden">
         <summary>🍡 湯圓房間（僅爸爸）</summary>
         <div class="body">
-          輸入區工具列最左邊的湯圓圖示（只有爸爸、且只在電腦寬螢幕看得到；手機不顯示、點推播也不會進湯圓頁）點下去進爸爸專屬房間；湯圓有新回覆時圖示會出現綠點，進去看過就消失。湯圓頁上方有湯圓頭像和標題，點左上角「‹ 家人」或按返回鍵回家人頁。家人看不到湯圓圖示和內容。<br>
+          輸入區工具列最左邊的湯圓圖示（只有爸爸、且只在有滑鼠的電腦看得到，視窗再窄也顯示；手機不顯示、點推播也不會進湯圓頁）點下去進爸爸專屬房間；湯圓有新回覆時圖示會出現綠點，進去看過就消失。湯圓頁上方有湯圓頭像和標題，點左上角「‹ 家人」或按返回鍵回家人頁。家人看不到湯圓圖示和內容。<br>
           在湯圓房間打字送出，湯圓會回覆在同一個房間並推播通知你；傳出後顯示「湯圓思考中…」，回覆到了自動出現。<br>
           引用回覆：點湯圓頁訊息旁的「引用」按鈕（長按不再觸發引用），輸入區上方會出現引用條，可以按 ✕ 取消；送出後訊息會顯示引用的內容，湯圓也看得到你引用哪一句。<br>
           湯圓不是即時回覆，可能要等一下；重要的事也可以直接在 Muse 裡跟湯圓說。
@@ -2009,7 +2014,7 @@
       <details>
         <summary>📢 系統公告（停電／停水／地震）</summary>
         <div class="body">
-          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。想找之前的公告，開頂欄行事曆、切到「佈告欄」分頁：全家都可看，分全部／天氣／停水停電／地震／行程，最新在最上面，最新天氣是大卡，天氣、停水停電與地震都附來源連結、實施日期標在月曆上，結束了會標「已結束」；過期行程不列（今日提醒有未完成待辦才留），連續日期同行程只顯示第一次。佈告欄公告短按不會唸出來，長按約半秒才用語音唸（一般聊天訊息點了唸出來不變）。
+          家裡有停電、停水、地震等重要消息時，系統會以「系統提醒」名義在聊天室發一則 📢 公告，並推播通知全家（小孩也會收到）。同一則公告只會發一次，不會重複洗版；看到公告點開佳話就能看全文。想找之前的公告，開頂欄行事曆、切到「佈告欄」分頁：全家都可看，分全部／天氣／停水停電／地震／行程／家人，最新在最上面，家人分類是長按聊天訊息選「放上佈告欄」放的，點卡跳回原訊息、爸爸媽媽可按「移除」，最新天氣是大卡，天氣、停水停電與地震都附來源連結、實施日期標在月曆上，結束了會標「已結束」；過期行程不列（今日提醒有未完成待辦才留），連續日期同行程只顯示第一次。佈告欄公告短按不會唸出來，長按約半秒才用語音唸（一般聊天訊息點了唸出來不變）。
         </div>
       </details>
       <details>
@@ -2042,7 +2047,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v59</div>
+      <div class="versionTag">佳話 v60</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2137,6 +2142,7 @@
         <button type="button" data-bcat="utility">停水停電</button>
         <button type="button" data-bcat="quake">地震</button>
         <button type="button" data-bcat="schedule">行程</button>
+        <button type="button" data-bcat="family">家人</button>
       </div>
       <div id="bulletinList"><p class="hint">載入中…</p></div>
       </div>
@@ -2746,7 +2752,9 @@ function markBadgeSeen(kind, ts) {
   applyBadges();
 }
 function setGreenDot(id, on) { const el = $(id); if (el) el.classList.toggle("hidden", !on); }
-function isTangyuanDesktop() { return window.innerWidth > 640; } // v23 湯圓頁僅電腦（寬>640）
+// v60 湯圓頁僅電腦：用滑鼠偵測（pointer:fine+hover）不用寬度，電腦窄視窗也顯示、手機不顯示
+const tangyuanPointerMq = window.matchMedia ? window.matchMedia("(pointer: fine) and (hover: hover)") : null;
+function isTangyuanDesktop() { return !!(tangyuanPointerMq && tangyuanPointerMq.matches); }
 function updateTangyuanEntry() {
   const btn = $("tangyuanPlusBtn");
   if (btn) btn.classList.toggle("hidden", name !== "爸爸" || !isTangyuanDesktop());
@@ -2756,6 +2764,8 @@ function updateTangyuanEntry() {
   applyBadges();
 }
 window.addEventListener("resize", updateTangyuanEntry);
+if (tangyuanPointerMq && tangyuanPointerMq.addEventListener)
+  tangyuanPointerMq.addEventListener("change", updateTangyuanEntry); // 接/拔滑鼠即時更新，變手機條件回家人頁
 function applyBadges() {
   const b = badgeState;
   setGreenDot("notifyDot", name === "爸爸" && b.notifyLatest && b.notifyLatest > badgeSeen("notify"));
@@ -4913,11 +4923,16 @@ function openMsgMenu(m, anchor) {
   $("msgMenuPin").querySelector("span").textContent =
     pinnedIds.includes(m.id) ? "取消置頂" : "置頂";
   const pids = photoIdsOf(m.text);
-  $("msgMenuFeature").classList.toggle("hidden", !(pids.length === 1 && m.text.startsWith(PHOTO_PREFIX)));
-  if (pids.length === 1) {
+  // v60 照片（含多張）可精選；文字/照片可放上佈告欄（系統/遊戲/語音/貼圖/位置不放）
+  $("msgMenuFeature").classList.toggle("hidden", !pids.length);
+  if (pids.length) {
+    const allFeat = pids.every((pid) => featuredIds.includes(pid));
     $("msgMenuFeature").querySelector("span").textContent =
-      featuredIds.includes(pids[0]) ? "取消精選" : "精選";
+      allFeat ? "取消精選" : (pids.length > 1 ? "精選全部" : "精選");
   }
+  const canBulletin = !m.deleted && (pids.length > 0 ||
+    (m.text && !m.text.startsWith("::") && !["系統提醒", "佳話提醒"].includes(m.name)));
+  $("msgMenuBulletin").classList.toggle("hidden", !canBulletin);
   $("msgMenuDownload").classList.toggle("hidden", !pids.length);
   $("msgMenuShare").classList.toggle("hidden", !pids.length);
   $("msgMenuDownloadAll").classList.toggle("hidden", pids.length <= 1);
@@ -5430,7 +5445,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // v48 單一路同步：訊息/置頂/綠點/來電/遊戲/湯圓/截圖車庫狀態一次請求
-let syncBusy = false, syncQueued = false, syncAbort = null; // v59 截圖可中斷長輪詢
+let syncBusy = false, syncQueued = false, syncAbort = null, syncUrgent = false; // v59 截圖/v60 湯圓切換可中斷長輪詢
 let snapWaitReq = null, garageWaitReq = false;
 const syncWaiters = [];
 function waitSyncTick() { return new Promise((res) => syncWaiters.push(res)); }
@@ -5452,7 +5467,7 @@ async function syncOnce() {
         points: !$("pointsSheet").classList.contains("hidden"),
         snap: snapWaitReq, garage: garageWaitReq,
         // v56 長輪詢：一般模式掛 25 秒等變化；遊戲/通話/集點/截圖車庫等待維持短輪詢
-        waitMs: (syncDelay() === 3000 && lastTs > 0 && !snapWaitReq && !garageWaitReq &&
+        waitMs: (syncDelay() === 3000 && lastTs > 0 && !snapWaitReq && !garageWaitReq && !syncUrgent &&
           $("pointsSheet").classList.contains("hidden")) ? 25000 : 0 }) });
     if (r.status === 401 && sessionToken) { expireToLogin("閒置超過 1 小時，已自動登出，請重新登入"); return false; }
     if (!r.ok) return false;
@@ -5473,6 +5488,7 @@ async function syncOnce() {
     if (data.games) for (const k of ["game", "rps", "memory", "find", "diff"]) applyGameSync(k, data.games[k]);
     if (data.points && !$("pointsSheet").classList.contains("hidden")) renderPoints(data.points); // v49 集點併3秒同步
     if (data.tangyuan) {
+      syncUrgent = false; // v60 湯圓訊息已載入，恢復長輪詢
       data.tangyuan.forEach(tangyuanRender);
       if (badgeState.tangyuanLatest) markBadgeSeen("tangyuan", badgeState.tangyuanLatest);
     }
@@ -5492,10 +5508,12 @@ function syncDelay() {
   // v59 等截圖/車庫狀態改 1 秒短輪詢（原長輪詢會卡偵測最差約 28 秒），等完自動恢復長輪詢
   return (inCall || gameSyncDelay() === 1000 || snapWaitReq || garageWaitReq) ? 1000 : 3000;
 }
-function interruptSyncForSnapshot() { // v59 中斷掛著的長輪詢，立刻送帶 snap 的短同步
+function interruptSyncNow() { // v59/v60 中斷掛著的長輪詢，立刻短同步（截圖/切湯圓房間）
+  syncUrgent = true;
   if (syncAbort) { try { syncAbort.abort(); } catch (e) {} }
   if (pollLoopOn) schedulePoll(30);
 }
+function interruptSyncForSnapshot() { interruptSyncNow(); }
 function resetPollFast() { if (pollLoopOn) schedulePoll(300); }
 function schedulePoll(delay) {
   if (pollTimer) clearTimeout(pollTimer);
@@ -5506,7 +5524,7 @@ function schedulePoll(delay) {
     const ok = await syncOnce().catch(() => false);
     if (!pollLoopOn) return;
     if (syncDelay() === 1000) schedulePoll();
-    else schedulePoll(Date.now() - t0 < 1500 && ok === false && !snapWaitReq && !garageWaitReq ? 3000 : 50); // v59 等截圖不罰等 3 秒
+    else schedulePoll(Date.now() - t0 < 1500 && ok === false && !snapWaitReq && !garageWaitReq && !syncUrgent ? 3000 : 50); // v59/v60 等截圖/湯圓載入不罰等 3 秒
   }, delay == null ? (syncDelay() === 1000 ? 1000 : 50) : delay);
 }
 function startPollLoop() { pollLoopOn = true; schedulePoll(300); }
@@ -6596,7 +6614,7 @@ $("albumTabFeatured").onclick = () => loadAlbum("featured");
 $("albumClose").onclick = () => $("albumSheet").classList.add("hidden");
 // v57 佈告欄併入行事曆分頁：全家可看、打開才讀（不增輪詢）、分類篩選、最新在上、實施日期上月曆
 let bulletinItems = null, bulletinCat = "all";
-const BULLETIN_CATS = { weather: "🌦 天氣", utility: "💧 停水停電", quake: "🌏 地震", schedule: "📅 行程" };
+const BULLETIN_CATS = { weather: "🌦 天氣", utility: "💧 停水停電", quake: "🌏 地震", schedule: "📅 行程", family: "🏠 家人" }; // v60 家人手動佈告
 function renderBulletin() {
   const box = $("bulletinList"); box.textContent = "";
   const list = (bulletinItems || []).filter((x) => bulletinCat === "all" || x.cat === bulletinCat);
@@ -6604,7 +6622,7 @@ function renderBulletin() {
   list.forEach((x, i) => {
     const card = document.createElement("div");
     card.className = "bulletinCard" + (x.ended ? " ended" : "") +
-      (x.cat === "weather" && i === 0 ? " weatherBig" : ""); // 最新天氣大卡
+      (x.cat === "weather" && list.findIndex((y) => y.cat === "weather") === i ? " weatherBig" : ""); // 最新天氣大卡
     const t = document.createElement("div"); t.className = "bTitle"; t.textContent = x.title || "公告";
     card.appendChild(t);
     if (x.cat === "weather" && x.weather && Array.isArray(x.weather.detail) && x.weather.detail.length)
@@ -6618,7 +6636,7 @@ function renderBulletin() {
       if (e.target.closest("a, button")) return; // 來源連結照常點
       bLpCancel(); bLpX = e.clientX; bLpY = e.clientY;
       bLpTimer = setTimeout(() => {
-        bLpTimer = null;
+        bLpTimer = null; card.dataset.lp = "1"; // v60 長按已唸，隨後 click 不跳轉
         if (navigator.vibrate) navigator.vibrate(15);
         const detailText = x.weather && Array.isArray(x.weather.detail)
           ? x.weather.detail.map((d) => d.date + d.text + d.tmin + "到" + d.tmax + "度").join("，") : "";
@@ -6633,6 +6651,21 @@ function renderBulletin() {
     card.addEventListener("contextmenu", (e) => e.preventDefault());
     if (x.body && x.body !== x.title) {
       const b = document.createElement("div"); b.className = "bBody"; b.textContent = x.body; card.appendChild(b);
+    }
+    if (x.cat === "family" && Array.isArray(x.photoIds) && x.photoIds.length) { // v60 家人照片佈告
+      const ph = document.createElement("div"); ph.className = "bPhotos";
+      for (const pid of x.photoIds.slice(0, 8)) {
+        const img = document.createElement("img"); img.alt = "佈告欄照片"; img.loading = "lazy";
+        ph.appendChild(img); loadPhoto(pid, img, ph);
+      }
+      card.appendChild(ph);
+    }
+    if (x.cat === "family" && x.msgId) { // v60 點卡跳回原訊息（短按跳轉、長按唸，見上方）
+      card.style.cursor = "pointer"; card.title = "點一下跳到原訊息，長按唸出來";
+      card.addEventListener("click", () => {
+        if (card.dataset.lp) { delete card.dataset.lp; return; }
+        $("calSheet").classList.add("hidden"); jumpToMessage(x.msgId);
+      });
     }
     if (x.weather && Array.isArray(x.weather.detail)) {
       const b = document.createElement("div"); b.className = "bBody";
@@ -6654,7 +6687,24 @@ function renderBulletin() {
       meta.appendChild(a); }
     const when = document.createElement("span");
     when.textContent = new Date(x.ts).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
-    meta.appendChild(when); card.appendChild(meta);
+    meta.appendChild(when);
+    if (x.cat === "family" && (name === "爸爸" || name === "媽媽")) { // v60 爸媽可移除（後端驗證）
+      const rm = document.createElement("button"); rm.type = "button"; rm.className = "bRemove";
+      rm.textContent = "移除";
+      rm.onclick = async (e) => {
+        e.stopPropagation();
+        if (!confirm("把這則從佈告欄移除？原訊息不會被刪。")) return;
+        const r = await fetch(api + "/bulletin/post", { method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...bodyAuth(), msgId: x.msgId, on: false }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) { alert(d.error || "移除失敗"); return; }
+        bulletinItems = (bulletinItems || []).filter((y) => y.msgId !== x.msgId);
+        renderBulletin();
+      };
+      meta.appendChild(rm);
+    }
+    card.appendChild(meta);
     box.appendChild(card);
   });
 }
@@ -6703,17 +6753,30 @@ $("msgMenuPin").onclick = async () => {
 $("msgMenuDownload").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) downloadPhotos(photoIdsOf(m.text).slice(0, 1)); };
 $("msgMenuShare").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) sharePhotos(photoIdsOf(m.text)); };
 $("msgMenuDownloadAll").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) downloadPhotos(photoIdsOf(m.text)); };
-$("msgMenuFeature").onclick = async () => {
+$("msgMenuFeature").onclick = async () => { // v60 多張照片整組精選/取消
   const m = menuMsg; closeMsgMenu();
   if (!m || !isPhoto(m.text)) return;
-  const pid = photoIdsOf(m.text)[0];
-  const on = !featuredIds.includes(pid);
-  const r = await fetch(api + "/photo/feature", { method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...bodyAuth(), photoId: pid, msgId: m.id, on }) });
-  const d = await r.json().catch(() => ({}));
-  if (!r.ok) alert(d.error || "精選失敗");
+  const pids = photoIdsOf(m.text);
+  const on = !pids.every((pid) => featuredIds.includes(pid));
+  for (const pid of pids) {
+    const r = await fetch(api + "/photo/feature", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), photoId: pid, msgId: m.id, on }) });
+    if (!r.ok) { const d = await r.json().catch(() => ({})); alert(d.error || "精選失敗"); break; }
+  }
   refreshFeaturedIds();
+  showCopyToast(on ? "已設為精選 ⭐" : "已取消精選");
+};
+$("msgMenuBulletin").onclick = async () => { // v60 放上佈告欄（全家可放，爸媽可移除）
+  const m = menuMsg; closeMsgMenu();
+  if (!m) return;
+  const r = await fetch(api + "/bulletin/post", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), msgId: m.id, on: true }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { alert(d.error || "放上佈告欄失敗"); return; }
+  bulletinItems = null; // 下次開佈告欄重讀
+  showCopyToast(d.already ? "已在佈告欄 📋" : "已放上佈告欄 📋");
 };
 // 置頂列
 let hasSystemPinToday = false; // v22 有系統今日提醒置頂時，今日橫幅不重複顯示
@@ -8845,7 +8908,7 @@ function switchRoom(room) {
   else delete document.documentElement.dataset.room;
   if (room === "tangyuan") { armBackGuard();
     markBadgeSeen("tangyuan", Math.max(badgeState.tangyuanLatest || 0, tangyuanLastTs || 0)); // 看過綠點消失
-    tangyuanPoll(); /* 切換不自動焦點、不彈鍵盤；返回鍵先回家人頁 */ }
+    interruptSyncNow(); tangyuanPoll(); /* v60 中斷長輪詢立刻載入（修摘要空白）；不自動焦點、不彈鍵盤 */ }
   else if (name) { poll(); refreshPins(); updateToBottom(); }
 }
 $("tangyuanPlusBtn").onclick = () => { if (name === "爸爸" && isTangyuanDesktop()) switchRoom("tangyuan"); };
@@ -9318,7 +9381,7 @@ function enterChat(data) {
   $("usageBtn").classList.toggle("hidden", name !== "爸爸"); $("usageBtn").style.display = name === "爸爸" ? "" : "none"; // v49 用量僅爸爸，強制顯示防被藏
   $("manualUsage").classList.toggle("hidden", name !== "爸爸");
   applyHubVisibility(); // v50 警報/車庫/我的通知顯示（開選單也會重套）
-  updateTangyuanEntry(); // v23 湯圓入口僅爸爸+電腦寬>640
+  updateTangyuanEntry(); // v60 湯圓入口僅爸爸+有滑鼠電腦
   if (name !== "爸爸" || !isTangyuanDesktop()) switchRoom("family");
   loadCalendar();
   $("manualAlert").classList.toggle("hidden", !canSeeAlerts());
