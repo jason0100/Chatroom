@@ -1,6 +1,6 @@
 // 佳話 service worker（最小版，讓 Chrome/Edge 可安裝為應用程式）
 // 只快取聊天頁本身的外殼檔案；聊天 API（workers.dev）完全不快取，永遠走網路。
-const CACHE = "jia-hua-v60";
+const CACHE = "jia-hua-v62";
 const SHELL = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./xmas-top.webp", "./xmas-bottom.webp"];
 
 self.addEventListener("install", (e) => {
@@ -43,12 +43,15 @@ self.addEventListener("push", (e) => {
     data = { title: "佳話", body: e.data ? e.data.text() : "有新訊息" };
   }
   const title = data.title || "佳話";
+  // v62：超過 10 分鐘的舊推播靜默合併（不響不震），同 tag 只留最新一則
+  const stale = data.ts && Date.now() - Number(data.ts) > 10 * 60 * 1000;
   e.waitUntil(self.registration.showNotification(title, {
     body: data.body || "有新訊息",
     icon: "icon-192.png",
     badge: "icon-192.png",
     tag: data.tag || "family-chat",
-    renotify: true,
+    renotify: !stale,
+    silent: !!stale,
     data: { url: data.url || "./" },
   }));
 });
