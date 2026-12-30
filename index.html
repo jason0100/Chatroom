@@ -1470,6 +1470,43 @@
   #composer.hasText #micBtn{display:none}
   #text{border-radius:22px!important}
   @media(min-width:700px){#composer.toolsCollapsed #toolRow{display:flex}#expandTools{display:none!important}}
+  /* v66 輸入列：摺疊時表情移到輸入框最右（JS 搬 DOM），樣式維持圓鈕 */
+  #composer.toolsCollapsed #inputRow > #stickerBtn{flex:0 0 38px;width:38px;min-width:38px;height:40px;padding:0}
+  /* v66 訊息反應彙總（泡泡下方小膠囊，點了看誰按的） */
+  .reactionBar{display:flex;flex-wrap:wrap;gap:4px;margin:3px 2px 0}
+  .row.me .reactionBar{justify-content:flex-end}
+  .reactionBar button{padding:2px 9px;font-size:13px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);box-shadow:none;color:var(--ink);line-height:1.5}
+  .reactionBar button.mine{border-color:var(--accent);background:var(--peach);font-weight:700}
+  #msgMenu .msgReactions button.sel{outline:2.5px solid var(--accent);background:var(--card)}
+  /* v66 誰按的/已讀時間小彈窗 */
+  #whoSheet{position:fixed;inset:0;z-index:58;background:rgba(55,51,44,.35);display:flex;align-items:center;justify-content:center}
+  #whoSheet .whoCard{background:var(--card);color:var(--ink);border-radius:16px;padding:16px 20px;width:min(86vw,320px);box-shadow:0 12px 36px rgba(55,51,44,.28);font-size:15px;line-height:1.9}
+  #whoSheet .whoTitle{font-weight:800;font-size:16px;margin-bottom:4px}
+  /* v66 語音播放進度條 */
+  .voiceProgress{height:22px;display:flex;align-items:center;cursor:pointer;margin-top:2px}
+  .voiceProgress .vpTrack{position:relative;flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+  .voiceProgress .vpFill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);border-radius:3px}
+  /* v66 快速收回（送出 5 秒內） */
+  .quickRecall{padding:2px 10px;font-size:12px;border-radius:999px;background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);box-shadow:none;white-space:nowrap}
+  /* v66 相簿月份分組標題 */
+  .albumMonthTitle{grid-column:1/-1;font-weight:800;font-size:15px;margin:10px 0 0;color:var(--ink)}
+  .albumMonthTitle:first-child{margin-top:0}
+  /* v66 貼圖搜尋 */
+  #stickerSearchRow{padding:8px 12px 2px}
+  #stickerSearch{width:100%;box-sizing:border-box;padding:9px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:15px;outline:none}
+  #stickerSearch:focus{border-color:var(--accent)}
+  .stickerNoHit{grid-column:1/-1;text-align:center;color:var(--muted);padding:14px 0;font-size:14px}
+  /* v66 群組投票卡 */
+  .pollCard{min-width:min(72vw,300px)}
+  .pollCard .pollQ{font-weight:800;font-size:16px;margin-bottom:8px}
+  .pollOpt{position:relative;display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 12px;margin:5px 0;border-radius:12px;background:var(--card);border:1.5px solid var(--line);box-shadow:none;color:var(--ink);font-size:15px;overflow:hidden}
+  .pollOpt .pollFill{position:absolute;left:0;top:0;bottom:0;background:var(--peach);z-index:0}
+  .pollOpt .pollLabel{position:relative;z-index:1;flex:1;min-width:0}
+  .pollOpt .pollNum{position:relative;z-index:1;font-size:13px;color:var(--muted);white-space:nowrap}
+  .pollOpt.mine{border-color:var(--accent);font-weight:700}
+  .pollMeta{font-size:12px;color:var(--muted);margin-top:6px}
+  .pollOptInput{width:100%;box-sizing:border-box;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;margin-bottom:8px}
+  .readBy{cursor:pointer}
   /* 減少換列 */
   @media(max-width:520px){header .title{display:none}}
   #menuPanel{display:grid;grid-template-columns:1fr 1fr;min-width:min(92vw,360px)}
@@ -1713,6 +1750,7 @@
     <button id="hubGameBtn" title="遊戲" aria-label="遊戲"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 8h9.6a4.8 4.8 0 0 1 4.7 5.9l-.7 2.6a2.6 2.6 0 0 1-4.4 1.4L14.6 16H9.4l-1.8 1.9a2.6 2.6 0 0 1-4.4-1.4l-.7-2.6A4.8 4.8 0 0 1 7.2 8Z"/><path d="M7.5 11v3M6 12.5h3"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="18" cy="13.6" r=".9" fill="currentColor" stroke="none"/></svg><span>遊戲</span></button>
     <button id="garageBtn" class="hidden" title="車庫" aria-label="車庫"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M7 21v-8.5h10V21"/><path d="M7 15.8h10M7 18.4h10"/></svg><span>車庫</span></button>
     <button id="hubLocBtn" title="位置" aria-label="位置"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>位置</span></button>
+    <button id="pollBtn" title="投票" aria-label="投票"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>投票</span></button>
     <button id="photosBtn" title="照片" aria-label="照片"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>照片</span></button>
     <button class="hidden" title="警報" aria-label="警報" id="alertBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6v5c0 4.6 3 7.8 7 9.5 4-1.7 7-4.9 7-9.5V6Z"/><path d="M2.5 12S5.5 7.8 12 7.8 21.5 12 21.5 12 18.5 16.2 12 16.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.6"/></svg><span>警報</span><span class="greenDot hidden" id="alertDot" aria-hidden="true"></span></button>
     <button class="hidden" title="我的通知" aria-label="我的通知" id="notifyBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15Z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor" stroke="none"/></svg><span>我的通知</span><span class="greenDot hidden" id="notifyDot" aria-hidden="true"></span></button>
@@ -1728,7 +1766,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v65</div>
+    <div class="versionTag">佳話 v66</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1767,6 +1805,7 @@
       <button id="tabSticker" class="active">😊 貼圖</button>
       <button id="tabFx">✨ 特效</button>
     </div>
+    <div id="stickerSearchRow"><input id="stickerSearch" placeholder="🔍 搜尋貼圖（例如：愛心、上班、難過）" maxlength="20" autocomplete="off" enterkeyhint="search"></div>
     <div id="panel"></div>
     <div id="fxPanel" class="hidden"></div>
   </div>
@@ -1775,13 +1814,13 @@
   <div id="msgMenu" class="hidden" role="menu" aria-label="訊息選單">
     <div class="sheet">
       <div class="preview" id="msgMenuPreview"></div>
-      <div class="msgReactions" role="group" aria-label="用表情回覆">
+      <div class="msgReactions" role="group" aria-label="用表情回應（再點一次取消）">
         <button type="button" data-react="🆗" aria-label="用OK回覆">🆗</button>
         <button type="button" data-react="✅" aria-label="用打勾回覆">✅</button>
         <button type="button" data-react="❌" aria-label="用打叉回覆">❌</button>
         <button type="button" data-react="❤️" aria-label="用愛心回覆">❤️</button>
         <button type="button" data-react="👍" aria-label="用讚回覆">👍</button>
-        <button type="button" data-react="😂" aria-label="用笑到哭回覆">😂</button>
+        <button type="button" data-react="😆" aria-label="用大笑回覆">😆</button>
         <button type="button" data-react="😮" aria-label="用驚訝回覆">😮</button>
         <button type="button" data-react="😢" aria-label="用難過回覆">😢</button>
         <button type="button" data-react="🙏" aria-label="用拜託謝謝回覆">🙏</button>
@@ -1819,7 +1858,7 @@
         <summary>💬 基本操作</summary>
         <div class="body">
           打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
-          😊 貼圖分「常用／上班苦水／心情」三類，常用最前面是 🆗OK／✅打勾／❌打叉，點貼圖會唸出誰傳了什麼圖案。訊息旁邊同列顯示已讀和時間，照片點開看大圖。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
+          😊 貼圖分「常用／上班苦水／心情」三類，常用最前面是 🆗OK／✅打勾／❌打叉，點貼圖會唸出誰傳了什麼圖案；貼圖面板上方可以搜尋，打「愛心」「上班」「難過」就只顯示相關貼圖。訊息旁邊同列顯示已讀和時間，點「已讀」可以看到誰幾點讀的，照片點開看大圖。自己剛送出的訊息 5 秒內旁邊會出現「↩ 收回」按鈕，點了馬上收回不用確認（超過 5 秒就長按訊息選「收回」）。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
           很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。手機長按訊息會跳出選單（表情／回覆／更多），電腦版用右鍵點訊息。<br>
@@ -1831,7 +1870,7 @@
       <details>
         <summary>🧒 小孩語音</summary>
         <div class="body">
-          按 🎤 錄音、按送出，家人點 ▶ 就能聽，下方會自動辨識成文字（第一次要允許麥克風）。<br>
+          按 🎤 錄音、按送出，家人點 ▶ 就能聽，播放時有進度條和時間，點進度條可以跳到那個位置聽；下方會自動辨識成文字（第一次要允許麥克風），辨識出來是亂碼或聽不清楚時就不顯示文字，語音本身照常能聽。<br>
           語音檔只保留 7 天自動刪除，辨識文字會留著。<br>
           點任何一則文字訊息就會用手機語音唸出來，再點一次停止；點貼圖會唸「○○傳了××貼圖」。
         </div>
@@ -1839,9 +1878,17 @@
       <details>
         <summary>👆 訊息選單</summary>
         <div class="body">
-          手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情（🆗✅❌也在裡面）點了會引用原訊息送出該表情；電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
+          手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情（🆗✅❌❤️👍😆😮😢🙏）點了會掛在訊息下方（像 LINE 的反應，不會多一則訊息），同一個表情再點一次取消、點別的直接換；訊息下方會顯示 ❤️2 這種彙總，點彙總看誰按的。電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
           回覆：選單選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。<br>
           選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂／放上佈告欄，照片訊息另有下載／分享／精選（多張可精選全部）。放上佈告欄的訊息會出現在行事曆「佈告欄」的「家人」分類，全家看得到、點了跳回原訊息，爸爸媽媽可以移除；原訊息收回時佈告一起消失。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。原訊息被收回後，引用文會一起消失。
+        </div>
+      </details>
+      <details>
+        <summary>📊 群組投票</summary>
+        <div class="body">
+          頂欄四格選單按「投票」，寫題目和選項（至少 2 個、最多 6 個），按「送出投票」聊天室就會出現一張投票卡。<br>
+          全家點選項就可以投票，每人一票、點別的選項直接改票；卡片即時顯示每個選項幾票、佔幾 %，自己投的選項會打勾。想看誰投了哪個，長按選項（電腦版滑鼠停在選項上）會顯示名字。<br>
+          投票的人長按投票卡選「收回」，投票就一起消失。
         </div>
       </details>
       <details>
@@ -1917,7 +1964,7 @@
         <summary>🖼 照片與精選相簿</summary>
         <div class="body">
           輸入區工具列按照片圖示，選「選擇照片」（可一次選多張）或「開啟相機」現拍；多張會像 LINE 一樣小縮圖排在一起，點縮圖看大圖、可左右滑切換、向下滑關閉，泡泡下方可下載全部。<br>
-          照片自動壓縮並清除拍攝位置，不再 7 天過期：全部檔案總量到 1GB 的 80% 時，自動刪最舊的一般照片到 70%（訊息會顯示「照片已淘汰」），精選照片永遠不刪；警報截圖和語音仍保留 7 天。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。長按照片訊息（電腦版右鍵）選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選」（多張照片選「精選全部」）永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，上方分頁切換「全部／精選」；點開大圖可左右滑看上一張／下一張，也可按下方「‹ 上一張／下一張 ›」，向下滑關閉。
+          照片自動壓縮並清除拍攝位置，不再 7 天過期：全部檔案總量到 1GB 的 80% 時，自動刪最舊的一般照片到 70%（訊息會顯示「照片已過期」），精選照片永遠不刪；警報截圖和語音仍保留 7 天。電腦版也可以直接在輸入框按 Ctrl+V 貼上圖片（可多張），輸入列上方會出現縮圖預覽，點縮圖右上角 ✕ 取消單張，按「送出」一起傳（自動縮到最長邊 1280px 以內、不變形）；貼圖時也可以同時打字一起送。長按照片訊息（電腦版右鍵）選「下載圖片／分享圖片」可存到手機或轉傳 LINE；選「精選」（多張照片選「精選全部」）永久保留（上限 300 張）。頂欄四格選單「照片」可看聊天室全部照片，依月份分組（本月在最上面，接著上月、再往前依年月），上方分頁切換「全部／精選」，已淘汰的照片相簿不顯示（訊息列會留「照片已過期」小字）；點開大圖可左右滑看上一張／下一張，也可按下方「‹ 上一張／下一張 ›」，向下滑關閉。
         </div>
       </details>
       <details>
@@ -1959,7 +2006,7 @@
           點左上頭像開選單，裡面可以切換：顏色模式（米白／深色／跟隨系統／櫻花粉／抹茶綠／天空藍／柚子黃／美樂蒂粉／庫洛米紫／恐龍綠）、背景色、字體大小；顏色模式與背景會同步，選米白就是米白，不會被兒童布景蓋成粉色。<br>
           小孩登入會自動套用自己的布景：子彤美樂蒂粉、筠棋庫洛米紫、銘晨恐龍綠；不喜歡可以點左上頭像、在選單「背景」一直按切換到喜歡的（也能切回自己的布景），選擇會記住、每個人分開存，下次登入優先用你選的。<br>
           設定存在這台裝置，每個人可以不一樣。<br>
-          平安夜與聖誕節（12/24–12/25）佳話會自動換上聖誕佈景＋飄雪，平常是正常版面；「聖誕飄雪」開關只在這兩天出現在頭像選單。輸入區照 LINE 一列：打字時工具收進左邊「›」、輸入框放大，有字時語音換送出。
+          平安夜與聖誕節（12/24–12/25）佳話會自動換上聖誕佈景＋飄雪，平常是正常版面；「聖誕飄雪」開關只在這兩天出現在頭像選單。輸入區照 LINE 一列：手機鍵盤跳出來時左邊工具收成「›」、輸入框變寬、表情移到輸入框最右邊，點「›」展開工具而且鍵盤不會收起來；有字時語音換送出。電腦版不摺疊，工具一直都在。
         </div>
       </details>
       <details id="manualAlert" class="hidden">
@@ -2052,7 +2099,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v65</div>
+      <div class="versionTag">佳話 v66</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2111,6 +2158,17 @@
       <div class="todoSortRow" id="todoSortRow"></div>
       <div id="todoList"></div>
       <button id="todoClose" style="width:100%;margin-top:12px">關閉</button>
+    </div>
+  </div>
+  <div id="pollSheet" class="sheetOverlay hidden" role="dialog" aria-label="建立投票">
+    <div class="sheet">
+      <h2>📊 建立投票</h2>
+      <p class="hint">寫題目和選項，送出後全家都能在聊天室點選項投票，每人一票、可以改。</p>
+      <input id="pollQuestion" placeholder="投票題目（例如：晚餐吃什麼？）" maxlength="100" autocomplete="off" style="width:100%;box-sizing:border-box;padding:11px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;margin-bottom:10px">
+      <div id="pollOptions"></div>
+      <button id="pollAddOption" type="button" class="secondary2" style="width:100%;margin:2px 0 10px">＋ 加一個選項（最多 6 個）</button>
+      <button id="pollCreate" type="button" style="width:100%">送出投票</button>
+      <button id="pollClose" type="button" class="secondary2" style="width:100%;margin-top:8px">取消</button>
     </div>
   </div>
   <div id="albumSheet" class="sheetOverlay hidden" role="dialog" aria-label="照片">
@@ -2553,7 +2611,7 @@ function closeTopOverlay() {
   if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
   const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
     ["spectateSheet","spectateClose"],["findSheet","findClose"],["diffSheet","diffClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["garageSheet","garageClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],["soloSheet","soloClose"],["pointsGiftSheet","pointsGiftCancel"],["pointsVerifySheet","pointsVerifyCancel"],["usageDetailSheet","usageDetailClose"],["weatherSheet","weatherClose"],["pushPromptSheet","pushPromptLater"],
-    ["callSheet","callSheetClose"],["manual","manualClose"]];
+    ["callSheet","callSheetClose"],["manual","manualClose"],["pollSheet","pollClose"]];
   for (const [sheetId, closeId] of sheets) {
     if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
   }
@@ -2569,7 +2627,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet"]
+    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet","pollSheet"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -2586,7 +2644,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet"];
+    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet","pollSheet"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -2819,6 +2877,9 @@ if (window.visualViewport) {
 let initialLoad = true; // 登入載入歷史訊息不響鈴
 let members = []; // 家人名單（後端給，@標註選單用）
 let readMap = {}; // 已讀位置：名字 -> lastReadTs
+let readTimeMap = {}; // v66 已讀時間：名字 -> updatedAt（點已讀看誰幾點）
+let reactionMap = {}; // v66 訊息反應：msgId -> [{name, emoji, ts}]
+let pollMap = {}; // v66 投票：pollId -> {id, question, options, votes, ...}
 let replyToMsg = null; // 目前引用回覆的訊息
 let presence = []; // 家人活躍狀態（後端 presence：state/lastActiveAt/sessionValid）
 let presenceNow = 0; // 後端回傳當下的時間（算「幾分鐘前」用，避免裝置時鐘誤差）
@@ -2861,6 +2922,8 @@ function missedCallText(m) { return "📵 未接視訊：" + m.name + " 撥給 "
 function isWeather(text) { return String(text || "").startsWith(WEATHER_PREFIX); }
 function weatherData(text) { try { return JSON.parse(String(text).slice(WEATHER_PREFIX.length)); } catch (e) { return null; } }
 function isVoice(text) { return String(text || "").startsWith(VOICE_PREFIX); }
+const POLL_PREFIX = "::poll::"; // v66 群組投票訊息卡
+function isPoll(text) { return String(text || "").startsWith(POLL_PREFIX); }
 function isPhoto(text) { const t = String(text || ""); return t.startsWith(PHOTO_PREFIX) || t.startsWith(PHOTOS_PREFIX); }
 function photoIdsOf(text) {
   const t = String(text || "");
@@ -4318,6 +4381,8 @@ function msgPreview(m) {
   if (isMemory(m.text)) return "🃏 記憶翻牌";
   if (isFind(m.text)) return "🔍 尋找人物";
   if (isDiff(m.text)) return "🖼️ 找不同";
+  if (isPoll(m.text)) { const pl = pollMap[m.text.slice(POLL_PREFIX.length)];
+    return "📊 投票" + (pl ? "：" + pl.question : ""); }
   return m.text;
 }
 
@@ -4553,6 +4618,107 @@ function appendFoldableText(parent, text, rich) {
   parent.append(short, full, btn);
 }
 
+// v66 小彈窗：看誰按了反應／誰幾點已讀（點外面關閉）
+function showWhoSheet(title, lines) {
+  document.querySelectorAll("#whoSheet").forEach((x) => x.remove());
+  const wrap = document.createElement("div");
+  wrap.id = "whoSheet";
+  const card = document.createElement("div");
+  card.className = "whoCard";
+  const t = document.createElement("div");
+  t.className = "whoTitle";
+  t.textContent = title;
+  card.appendChild(t);
+  for (const line of lines) {
+    const d = document.createElement("div");
+    d.textContent = line;
+    card.appendChild(d);
+  }
+  wrap.appendChild(card);
+  wrap.onclick = () => wrap.remove();
+  document.body.appendChild(wrap);
+}
+// v66 反應彙總繪製：❤️2 👍1，自己按的反白；點彙總看誰按的
+function paintReactionBar(bar, msgId) {
+  const list = reactionMap[msgId] || [];
+  bar.textContent = "";
+  if (!list.length) { bar.classList.add("hidden"); return; }
+  bar.classList.remove("hidden");
+  const byEmoji = new Map();
+  for (const r of list) {
+    if (!byEmoji.has(r.emoji)) byEmoji.set(r.emoji, []);
+    byEmoji.get(r.emoji).push(r.name);
+  }
+  for (const [emoji, names] of byEmoji) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = emoji + " " + names.length;
+    if (names.includes(name)) b.className = "mine";
+    b.setAttribute("aria-label", emoji + " " + names.join("、"));
+    b.onclick = (e) => {
+      e.stopPropagation();
+      showWhoSheet(emoji + " 誰按的", list.map((r) => r.emoji + " " + r.name));
+    };
+    bar.appendChild(b);
+  }
+}
+function paintAllReactionBars() {
+  document.querySelectorAll("#messages .reactionBar").forEach((bar) =>
+    paintReactionBar(bar, bar.dataset.msg));
+}
+// v66 投票卡繪製：題目＋選項（百分比條＋票數），點選項投票/改票，自己投的打勾
+function paintPollCard(body, pollId) {
+  const poll = pollMap[pollId];
+  body.textContent = "";
+  if (!poll) { body.textContent = "📊 投票載入中…"; return; }
+  const q = document.createElement("div");
+  q.className = "pollQ";
+  q.textContent = "📊 " + poll.question;
+  body.appendChild(q);
+  const total = (poll.votes || []).length;
+  const myVote = (poll.votes || []).find((v) => v.name === name);
+  (poll.options || []).forEach((opt, i) => {
+    const voters = (poll.votes || []).filter((v) => v.choice === i);
+    const pct = total ? Math.round(voters.length / total * 100) : 0;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pollOpt" + (myVote && myVote.choice === i ? " mine" : "");
+    const fill = document.createElement("span");
+    fill.className = "pollFill";
+    fill.style.width = pct + "%";
+    const label = document.createElement("span");
+    label.className = "pollLabel";
+    label.textContent = (myVote && myVote.choice === i ? "✓ " : "") + opt;
+    const num = document.createElement("span");
+    num.className = "pollNum";
+    num.textContent = voters.length + " 票・" + pct + "%";
+    b.append(fill, label, num);
+    b.setAttribute("aria-label", "投給「" + opt + "」，目前 " + voters.length + " 票" +
+      (voters.length ? "（" + voters.map((v) => v.name).join("、") + "）" : ""));
+    b.onclick = (e) => { e.stopPropagation(); votePoll(pollId, i); };
+    body.appendChild(b);
+  });
+  const meta = document.createElement("div");
+  meta.className = "pollMeta";
+  meta.textContent = total ? "共 " + total + " 票・點選項可以改票" : "還沒有人投票，點選項投第一票";
+  body.appendChild(meta);
+}
+function paintAllPollCards() {
+  document.querySelectorAll("#messages .pollCard").forEach((body) =>
+    paintPollCard(body, body.dataset.poll));
+}
+async function votePoll(pollId, choice) {
+  try {
+    const r = await fetch(api + "/poll/vote", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), pollId, choice }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.polls) { applyMeta(d); return; }
+    alert(d.error || "投票失敗，檢查網路再試");
+  } catch (e) { alert("投票失敗，檢查網路"); }
+}
+
 function buildRow(m, grouped) {
   const row = document.createElement("div");
   row.className = "row" + (m.name === name ? " me" : "") + (grouped ? " grouped" : "");
@@ -4589,6 +4755,7 @@ function buildRow(m, grouped) {
         : isLocation(m.reply_text || "") ? "📍 位置"
         : isMissedCall(m.reply_text || "") ? "📵 未接視訊"
         : isVoice(m.reply_text || "") ? "🎙 語音訊息"
+        : isPoll(m.reply_text || "") ? "📊 投票"
         : isPhoto(m.reply_text || "") ? (photoIdsOf(m.reply_text).length > 1 ? "🖼 " + photoIdsOf(m.reply_text).length + " 張照片" : "🖼 照片")
         : (m.reply_text || "")));
     q.onclick = () => jumpToMessage(m.reply_to);
@@ -4627,22 +4794,53 @@ function buildRow(m, grouped) {
     if (voiceExpired) { playBtn.disabled = true; playBtn.style.opacity = ".4"; }
     body.appendChild(playBtn);
     body.appendChild(label);
+    // v66 播放進度條：載入後顯示，點進度條跳到那個位置
+    const vpBar = document.createElement("div");
+    vpBar.className = "voiceProgress hidden";
+    vpBar.setAttribute("aria-label", "語音播放進度，點了跳到那個位置");
+    const vpTrack = document.createElement("div");
+    vpTrack.className = "vpTrack";
+    const vpFill = document.createElement("div");
+    vpFill.className = "vpFill";
+    vpTrack.appendChild(vpFill);
+    vpBar.appendChild(vpTrack);
+    body.appendChild(vpBar);
     let audio = null, objectUrl = null;
+    const vpDur = () => (audio && isFinite(audio.duration) && audio.duration > 0) ? audio.duration : vp.duration;
+    const vpPaint = () => {
+      const d = vpDur();
+      vpFill.style.width = (d > 0 && audio ? Math.min(100, audio.currentTime / d * 100) : 0) + "%";
+      label.textContent = "🎙 " + Math.floor(audio ? audio.currentTime : 0) + " / " + Math.round(d) + " 秒";
+    };
+    const vpLoad = async () => {
+      const r = await fetch(api + "/voice?id=" + encodeURIComponent(vp.id), { headers: authHeaders() });
+      if (!r.ok) throw new Error("expired");
+      objectUrl = URL.createObjectURL(await r.blob());
+      audio = new Audio(objectUrl);
+      audio.onended = () => { playBtn.textContent = "▶"; vpPaint(); };
+      audio.ontimeupdate = vpPaint;
+      audio.onloadedmetadata = vpPaint;
+      vpBar.classList.remove("hidden"); // v66 載入後顯示進度條
+      vpPaint();
+    };
+    vpBar.onclick = async (e) => {
+      e.stopPropagation();
+      const rect = vpTrack.getBoundingClientRect();
+      const ratio = rect.width > 0 ? Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) : 0;
+      try {
+        if (!audio) await vpLoad();
+        audio.currentTime = ratio * vpDur(); // v66 點進度條跳播
+        vpPaint();
+        if (audio.paused) { audio.play(); playBtn.textContent = "⏸"; }
+      } catch (err) { label.textContent = "🎙 語音已過期（只保留 7 天）"; }
+    };
     playBtn.onclick = async (e) => {
       e.stopPropagation();
-      if (audio && !audio.paused) { audio.pause(); playBtn.textContent = "▶"; return; }
+      if (audio && !audio.paused) { audio.pause(); playBtn.textContent = "▶"; vpPaint(); return; }
       if (!audio) {
         playBtn.textContent = "…";
-        try {
-          const r = await fetch(api + "/voice?id=" + encodeURIComponent(vp.id), { headers: authHeaders() });
-          if (!r.ok) throw new Error("expired");
-          objectUrl = URL.createObjectURL(await r.blob());
-          audio = new Audio(objectUrl);
-          audio.onended = () => { playBtn.textContent = "▶"; label.textContent = "🎙 " + vp.duration + " 秒"; };
-          audio.ontimeupdate = () => {
-            label.textContent = "🎙 " + Math.floor(audio.currentTime) + " / " + vp.duration + " 秒";
-          };
-        } catch (err) {
+        try { await vpLoad(); }
+        catch (err) {
           playBtn.textContent = "▶";
           label.textContent = "🎙 語音已過期（只保留 7 天）";
           return;
@@ -4656,7 +4854,8 @@ function buildRow(m, grouped) {
       tr.className = "transcript";
       appendFoldableText(tr, m.transcript, false); // 長辨識文字摺疊
       body.appendChild(tr);
-    } else {
+    } else if (Date.now() - m.ts < 3 * 60 * 1000) {
+      // v66 超過 3 分鐘還沒辨識文字＝辨識失敗或亂碼被擋，不再永遠顯示「辨識文字中…」
       const tr = document.createElement("div");
       tr.className = "transcript pending";
       tr.textContent = "辨識文字中…";
@@ -4692,6 +4891,10 @@ function buildRow(m, grouped) {
     body.dataset.diff = did;
     paintDiffBubble(body, did);
     if (!diffStates.has(did)) fetchDiff(did).then(() => paintDiffBubble(body, did));
+  } else if (isPoll(m.text)) {
+    body.className = "bubble pollCard";
+    body.dataset.poll = m.text.slice(POLL_PREFIX.length);
+    paintPollCard(body, body.dataset.poll);
   } else if (isPhoto(m.text)) {
     body.className = "bubble photoBubble";
     const pids = photoIdsOf(m.text);
@@ -4824,7 +5027,10 @@ function buildRow(m, grouped) {
     };
     // 長按放開後攔下後續 click（照片大圖/連結/按鈕都不觸發），只留選單
     body.addEventListener("click", (e) => {
-      if (Date.now() < suppressBubbleClickUntil) { e.preventDefault(); e.stopPropagation(); }
+      // v66 button 不攔（長按在 button 上本來就不開選單；選單關閉後馬上點投票/播放不被吃）
+      if (Date.now() < suppressBubbleClickUntil && !e.target.closest("button, .voiceProgress")) {
+        e.preventDefault(); e.stopPropagation();
+      }
     }, true);
     let lpTimer = null, lpX = 0, lpY = 0;
     const lpCancel = () => { if (lpTimer) { clearTimeout(lpTimer); lpTimer = null; } };
@@ -4860,8 +5066,27 @@ function buildRow(m, grouped) {
   msgLine.className = "msgLine";
   if (m.name === name) msgLine.append(sideMeta, body); else msgLine.append(body, sideMeta);
   row.appendChild(msgLine);
+  // v66 反應彙總（泡泡下方；沒反應就不顯示，點了看誰按的）
+  if (!m.deleted) {
+    const rbar = document.createElement("div");
+    rbar.className = "reactionBar";
+    rbar.dataset.msg = m.id;
+    row.appendChild(rbar);
+    paintReactionBar(rbar, m.id);
+  }
+  // v66 送出 5 秒快速收回：自己剛送的訊息旁出現「收回」鈕，免確認、5 秒後消失
+  if (!m.deleted && m.name === name && Date.now() - m.ts < 5000) {
+    const qb = document.createElement("button");
+    qb.type = "button";
+    qb.className = "quickRecall";
+    qb.textContent = "↩ 收回";
+    qb.setAttribute("aria-label", "快速收回剛送出的訊息");
+    qb.onclick = (e) => { e.stopPropagation(); recallMessage(m, { quick: true }); };
+    sideBottom.appendChild(qb);
+    setTimeout(() => qb.remove(), Math.max(0, 5000 - (Date.now() - m.ts)));
+  }
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
-  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text) && !isDiff(m.text) && !isWeather(m.text)) {
+  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text) && !isDiff(m.text) && !isWeather(m.text) && !isPoll(m.text)) {
     const url = firstUrl(m.text);
     if (url) row.appendChild(linkPreviewCard(url));
   }
@@ -4916,6 +5141,9 @@ let suppressBubbleClickUntil = 0;
 function openMsgMenu(m, anchor) {
   menuMsg = m;
   $("msgMenuPreview").textContent = m.name + "：" + msgPreview(m);
+  const myReact = (reactionMap[m.id] || []).find((r) => r.name === name); // v66 已選反應反白
+  document.querySelectorAll("#msgMenu [data-react]").forEach((b) =>
+    b.classList.toggle("sel", !!myReact && myReact.emoji === b.dataset.react));
   $("msgMenuCopy").classList.toggle("hidden", !copyTextOf(m));
   $("msgMenuRecall").classList.toggle("hidden", m.name !== name);
   $("msgMenuPin").querySelector("span").textContent =
@@ -4957,16 +5185,20 @@ document.addEventListener("contextmenu", (e) => {
 $("msgMenu").addEventListener("click", (e) => { if (e.target === $("msgMenu")) closeMsgMenu(); });
 $("msgMenuCancel").onclick = closeMsgMenu;
 $("msgMenuReply").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) startReply(m); };
-// v34 表情列：引用原訊息送出該表情（像 LINE 長按表情回覆）
+// v66 表情列：真反應切換（點了掛在訊息下方彙總，同表情再點取消、換表情直接換；不再送引用貼圖訊息）
 document.querySelectorAll("#msgMenu [data-react]").forEach((b) => {
   b.onclick = async () => {
     const m = menuMsg; closeMsgMenu();
     if (!m) return;
-    replyToMsg = m;
-    if (!(await post(STICKER_PREFIX + b.dataset.react))) {
-      if (replyToMsg === m) cancelReply();
-      alert("表情送出失敗，檢查網路再試。");
-    }
+    try {
+      const r = await fetch(api + "/reaction", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...bodyAuth(), msgId: m.id, emoji: b.dataset.react }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.reactions) { applyMeta(d); return; }
+      alert(d.error || "表情送出失敗，檢查網路再試。");
+    } catch (e) { alert("表情送出失敗，檢查網路再試。"); }
   };
 });
 $("msgMenuSpeak").onclick = () => {
@@ -5032,6 +5264,8 @@ function speakMessage(m, el) {
     : isRps(m.text) ? rpsAnnounce(rpsStates.get(m.text.slice(RPS_PREFIX.length)))
     : isMemory(m.text) ? memAnnounce(memStates.get(m.text.slice(MEM_PREFIX.length)))
     : isFind(m.text) ? findAnnounce(findStates.get(m.text.slice(FIND_PREFIX.length)))
+    : isPoll(m.text) ? (() => { const pl = pollMap[m.text.slice(POLL_PREFIX.length)];
+        return pl ? "投票：" + pl.question + "，點選項就可以投票" : "一則投票"; })()
     : (m.name === name ? "" : m.name + "說：") + clean;
   speakingId = m.id;
   document.querySelectorAll(".speaking").forEach((x) => x.classList.remove("speaking"));
@@ -5049,6 +5283,15 @@ function updateReadMarks() {
     if (!m || !el) return;
     const readers = Object.keys(readMap).filter((n) => n !== m.name && readMap[n] >= m.ts);
     el.textContent = readers.length ? "已讀：" + readers.join("、") : "";
+    // v66 點已讀顯示誰幾點讀（HH:mm；舊紀錄沒時間就只顯示名字）
+    el.title = readers.length ? "點我看已讀時間" : "";
+    el.onclick = readers.length ? (e) => {
+      e.stopPropagation();
+      const hhmm = (ts) => { const d = new Date(ts);
+        return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+      showWhoSheet("👀 已讀時間", readers.map((n) =>
+        n + (readTimeMap[n] ? "　" + hhmm(readTimeMap[n]) + " 已讀" : "　已讀")));
+    } : null;
   });
 }
 // 登入定位：有未讀到「以下未讀」分隔線，沒有未讀到底部
@@ -5307,8 +5550,26 @@ function applyMeta(data) {
   if (data.presence) { presence = data.presence; presenceNow = data.now || Date.now(); renderPresence(); }
   if (data.reads) {
     readMap = {};
-    data.reads.forEach((r) => { readMap[r.name] = r.lastReadTs; });
+    readTimeMap = {};
+    data.reads.forEach((r) => { readMap[r.name] = r.lastReadTs;
+      if (r.updatedAt) readTimeMap[r.name] = r.updatedAt; }); // v66 已讀時間
     updateReadMarks();
+  }
+  if (data.reactions) { // v66 反應（只重繪彙總列，不重建訊息、不打斷播放/捲動）
+    const next = {};
+    for (const r of data.reactions) (next[r.msgId] = next[r.msgId] || []).push(r);
+    if (JSON.stringify(next) !== JSON.stringify(reactionMap)) {
+      reactionMap = next;
+      paintAllReactionBars();
+    }
+  }
+  if (data.polls) { // v66 投票（只重繪投票卡）
+    const next = {};
+    for (const pl of data.polls) next[pl.id] = pl;
+    if (JSON.stringify(next) !== JSON.stringify(pollMap)) {
+      pollMap = next;
+      paintAllPollCards();
+    }
   }
 }
 // 回報已讀：頁面看得到時，把已讀位置推到最新一則
@@ -5386,8 +5647,8 @@ function cancelReply() {
 $("replyCancel").onclick = cancelReply;
 
 // 收回自己送的訊息（不限時）
-async function recallMessage(m) {
-  if (!confirm("收回這則訊息？家人畫面會顯示「訊息已收回」。")) return;
+async function recallMessage(m, opts) {
+  if (!(opts && opts.quick) && !confirm("收回這則訊息？家人畫面會顯示「訊息已收回」。")) return; // v66 5 秒內快速收回免確認
   try {
     const r = await fetch(api + "/recall", {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -6197,9 +6458,10 @@ async function loadPhoto(pid, img, body, expired) {
     img.src = url;
   } catch (e) {
     img.remove();
+    if (expired === "hide") return; // v66 相簿模式：已淘汰直接不顯示
     const div = document.createElement("div");
     div.className = "photoExpired";
-    div.textContent = body.dataset.expiredText || "🖼 照片已淘汰（容量滿刪最舊，精選照片永久保留）";
+    div.textContent = body.dataset.expiredText || "🖼 照片已過期"; // v66 訊息列保留小字
     body.appendChild(div);
   }
 }
@@ -6597,11 +6859,29 @@ async function loadAlbum(tab) {
     grid.textContent = "";
     if (!list.length) { grid.innerHTML = '<p class="hint">' + (tab === "all" ? "還沒有照片。" : "還沒有精選照片。長按照片訊息（電腦版右鍵）選「精選照片」。") + '</p>'; return; }
     const albumIds = list.map((f) => f.photoId); // v50 大圖左右滑看上下張（全部/精選各自清單）
+    // v66 依月份分組：本月照片區在最上面，接著上月、再往前 yyyy年M月
+    const nowD = new Date();
+    const monthLabel = (ts) => {
+      const d = new Date(ts);
+      const diff = (nowD.getFullYear() - d.getFullYear()) * 12 + (nowD.getMonth() - d.getMonth());
+      if (diff <= 0) return "本月";
+      if (diff === 1) return "上月";
+      return d.getFullYear() + "年" + (d.getMonth() + 1) + "月";
+    };
+    let lastLabel = "";
     list.forEach((f, idx) => {
+      const label = monthLabel(f.ts || 0);
+      if (label !== lastLabel) {
+        lastLabel = label;
+        const head = document.createElement("div");
+        head.className = "albumMonthTitle";
+        head.textContent = label;
+        grid.appendChild(head);
+      }
       const img = document.createElement("img");
       img.alt = "照片"; img.loading = "lazy";
       grid.appendChild(img);
-      loadPhoto(f.photoId, img, grid, false);
+      loadPhoto(f.photoId, img, grid, "hide"); // v66 相簿已淘汰不顯示（訊息列才留已過期小字）
       img.onclick = () => { if (img.src) openPhotoViewer(albumIds, idx); };
     });
   } catch (e) { grid.textContent = "載入失敗"; }
@@ -6615,6 +6895,53 @@ $("photosBtn").onclick = () => openAlbum("all");
 $("albumTabAll").onclick = () => loadAlbum("all");
 $("albumTabFeatured").onclick = () => loadAlbum("featured");
 $("albumClose").onclick = () => $("albumSheet").classList.add("hidden");
+// v66 建立投票：hub 四格選單「投票」入口，題目＋2-6 選項，小孩看得懂的大字輸入
+function pollOptionInputs() { return [...$("pollOptions").querySelectorAll(".pollOptInput")]; }
+function addPollOption(value) {
+  if (pollOptionInputs().length >= 6) return;
+  const inp = document.createElement("input");
+  inp.className = "pollOptInput";
+  inp.placeholder = "選項 " + (pollOptionInputs().length + 1);
+  inp.maxLength = 40;
+  inp.autocomplete = "off";
+  inp.value = value || "";
+  $("pollOptions").appendChild(inp);
+  $("pollAddOption").classList.toggle("hidden", pollOptionInputs().length >= 6);
+}
+$("pollBtn").onclick = () => {
+  $("hubMenu").classList.add("hidden");
+  $("pollQuestion").value = "";
+  $("pollOptions").textContent = "";
+  addPollOption(); addPollOption();
+  $("pollSheet").classList.remove("hidden");
+  armBackGuard();
+};
+$("pollAddOption").onclick = () => { addPollOption(); const ins = pollOptionInputs(); ins[ins.length - 1].focus(); };
+$("pollClose").onclick = () => $("pollSheet").classList.add("hidden");
+$("pollCreate").onclick = async () => {
+  const question = $("pollQuestion").value.trim();
+  const options = pollOptionInputs().map((i) => i.value.trim()).filter(Boolean);
+  if (!question) { alert("先寫投票題目"); $("pollQuestion").focus(); return; }
+  if (options.length < 2) { alert("至少要有 2 個選項"); return; }
+  $("pollCreate").disabled = true;
+  try {
+    const r = await fetch(api + "/poll", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), question, options,
+        pushEndpoint: localStorage.getItem("fc_push_endpoint") || undefined }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.message) {
+      $("pollSheet").classList.add("hidden");
+      if (d.polls) applyMeta(d);
+      ingest(d.message);
+      resetPollFast();
+      return;
+    }
+    alert(d.error || "投票送出失敗，檢查網路再試");
+  } catch (e) { alert("投票送出失敗，檢查網路"); }
+  finally { $("pollCreate").disabled = false; }
+};
 // v57 佈告欄併入行事曆分頁：全家可看、打開才讀（不增輪詢）、分類篩選、最新在上、實施日期上月曆
 let bulletinItems = null, bulletinCat = "all";
 const BULLETIN_CATS = { weather: "🌦 天氣", utility: "💧 停水停電", quake: "🌏 地震", schedule: "📅 行程", family: "🏠 家人" }; // v60 家人手動佈告
@@ -9370,6 +9697,7 @@ function switchPanelTab(fx) {
   $("tabFx").classList.toggle("active", fx);
   $("panel").classList.toggle("hidden", fx);
   $("fxPanel").classList.toggle("hidden", !fx);
+  $("stickerSearchRow").classList.toggle("hidden", fx); // v66 搜尋只在貼圖分頁
 }
 $("tabSticker").onclick = () => switchPanelTab(false);
 $("tabFx").onclick = () => switchPanelTab(true);
@@ -9409,16 +9737,40 @@ for (const group of STICKER_GROUPS) { // v19 分隔線分類標題
   const head = document.createElement("div");
   head.className = "fxCat";
   head.textContent = group.title;
+  head.dataset.group = group.title;
   $("panel").appendChild(head);
   for (const e of group.items) {
     const b = document.createElement("button");
     b.textContent = e;
     b.title = "送出貼圖 " + e + (stickerName(e) ? "（" + stickerName(e) + "）" : "");
     b.setAttribute("aria-label", b.title);
+    b.dataset.group = group.title; // v66 搜尋：依名稱/分類關鍵字過濾
+    b.dataset.kw = (e + " " + stickerName(e) + " " + group.title).toLowerCase();
     b.onclick = () => sendSticker(e);
     $("panel").appendChild(b);
   }
 }
+// v66 貼圖搜尋：打名稱或分類（愛心/上班/難過…）即時過濾，清空恢復全部
+$("stickerSearch").addEventListener("input", () => {
+  const q = $("stickerSearch").value.trim().toLowerCase();
+  const panel = $("panel");
+  panel.querySelectorAll(".stickerNoHit").forEach((x) => x.remove());
+  let anyHit = false;
+  const groupHit = {};
+  panel.querySelectorAll("button[data-kw]").forEach((b) => {
+    const hit = !q || b.dataset.kw.includes(q);
+    b.classList.toggle("hidden", !hit);
+    if (hit) { anyHit = true; groupHit[b.dataset.group] = true; }
+  });
+  panel.querySelectorAll(".fxCat").forEach((h) =>
+    h.classList.toggle("hidden", !!q && !groupHit[h.dataset.group]));
+  if (q && !anyHit) {
+    const d = document.createElement("div");
+    d.className = "stickerNoHit";
+    d.textContent = "找不到「" + $("stickerSearch").value.trim() + "」的貼圖，換個詞試試";
+    panel.appendChild(d);
+  }
+});
 $("photoBtn").onclick = () => { $("photoChoiceSheet").classList.remove("hidden"); armBackGuard(); };
 $("photoPickBtn").onclick = () => { $("photoChoiceSheet").classList.add("hidden"); $("photoInput").click(); };
 $("photoCameraBtn").onclick = () => { $("photoChoiceSheet").classList.add("hidden"); $("cameraInput").click(); };
@@ -9821,15 +10173,36 @@ $("logoutBtn").onclick = async () => {
 // ---------- v39 輸入一列收摺/減少換列/警報齒輪SSID ----------
 (function(){
   const comp=$("composer"), txt=$("text");
+  // v66 輸入列照 LINE：手機鍵盤跳出（focus＋觸控裝置）左邊工具收成「›」、輸入框變寬、
+  // 表情移到輸入框最右、placeholder 拿掉；點「›」展開且保焦點（鍵盤不收）；桌機不摺疊
+  const stickerBtn=$("stickerBtn"), toolRow=$("toolRow"), photoBtn=$("photoBtn");
+  const origPlaceholder=txt.placeholder;
+  let toolsPinned=false; // 點「›」展開後釘住，直到收鍵盤（blur）才恢復自動摺疊
+  const isTouch=()=> (window.matchMedia && matchMedia("(pointer: coarse)").matches) || "ontouchstart" in window;
+  function collapseTools(){
+    comp.classList.add("toolsCollapsed");
+    if (stickerBtn.parentNode!==txt.parentNode) txt.parentNode.insertBefore(stickerBtn, $("send")); // 表情移輸入框最右（送出鈕左邊）
+    txt.placeholder="";
+  }
+  function expandToolsRow(){
+    comp.classList.remove("toolsCollapsed");
+    if (stickerBtn.parentNode!==toolRow) toolRow.insertBefore(stickerBtn, photoBtn); // 表情回工具列原位
+    txt.placeholder=origPlaceholder;
+  }
   function syncComposer(){
     comp.classList.toggle("hasText", !!txt.value.trim());
-    if (document.activeElement===txt || txt.value.trim()) comp.classList.add("toolsCollapsed");
-    else comp.classList.remove("toolsCollapsed");
+    if (!isTouch()) { expandToolsRow(); return; } // 桌機不摺疊
+    if (document.activeElement===txt && !toolsPinned) collapseTools();
+    else if (document.activeElement!==txt) expandToolsRow();
   }
   txt.addEventListener("input",syncComposer);
   txt.addEventListener("focus",syncComposer);
-  txt.addEventListener("blur",()=>setTimeout(syncComposer,120));
-  $("expandTools").onclick=()=>{ comp.classList.remove("toolsCollapsed"); };
+  txt.addEventListener("blur",()=>setTimeout(()=>{ toolsPinned=false; syncComposer(); },120));
+  const expandBtn=$("expandTools");
+  // 保焦點：按下「›」不搶走輸入框焦點，鍵盤不收（pointerdown/mousedown preventDefault，click 照常觸發）
+  expandBtn.addEventListener("pointerdown",(e)=>e.preventDefault());
+  expandBtn.addEventListener("mousedown",(e)=>e.preventDefault());
+  expandBtn.onclick=()=>{ toolsPinned=true; expandToolsRow(); };
   // 通知篩選+搜尋同列
   const tabs=document.querySelector(".notifyTabs"), search=$("notifySearch");
   if(tabs&&search){ const row=document.createElement("div"); row.className="notifyTopRow";
