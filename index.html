@@ -1728,7 +1728,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v62</div>
+    <div class="versionTag">佳話 v64</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1751,8 +1751,13 @@
     <div id="tangyuanMsgs"></div>
     <div id="tangyuanWaiting" class="hidden">湯圓思考中…</div>
     <div id="tangyuanQuoteBar" class="hidden"><span id="tangyuanQuoteText"></span><button id="tangyuanQuoteCancel" type="button">✕ 取消引用</button></div>
+    <div id="tangyuanPastePreview" class="hidden" aria-label="已選的圖片">
+      <div id="tangyuanPasteThumbs"></div><span id="tangyuanPasteHint"></span>
+    </div>
     <div id="tangyuanComposer">
-      <textarea id="tangyuanText" rows="1" placeholder="傳給湯圓…" maxlength="1000" autocomplete="off"></textarea>
+      <button id="tangyuanPhotoBtn" title="傳圖片給湯圓" aria-label="傳圖片"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-5-5-9 9"/></svg></button>
+      <input id="tangyuanPhotoInput" type="file" accept="image/*" multiple class="hidden">
+      <textarea id="tangyuanText" rows="1" placeholder="傳給湯圓…（可貼上圖片）" maxlength="1000" autocomplete="off"></textarea>
       <button id="tangyuanSend">送出</button>
     </div>
   </div>
@@ -1979,8 +1984,8 @@
       <details id="manualTangyuan" class="hidden">
         <summary>🍡 湯圓房間（僅爸爸）</summary>
         <div class="body">
-          輸入區工具列最左邊的湯圓圖示（只有爸爸、且只在有滑鼠的電腦看得到，視窗再窄也顯示；手機不顯示、點推播也不會進湯圓頁）點下去進爸爸專屬房間；湯圓有新回覆時圖示會出現綠點，進去看過就消失。湯圓頁上方有湯圓頭像和標題，點左上角「‹ 家人」或按返回鍵回家人頁。家人看不到湯圓圖示和內容。<br>
-          在湯圓房間打字送出，湯圓會回覆在同一個房間並推播通知你；傳出後顯示「湯圓思考中…」，回覆到了自動出現。<br>
+          輸入區工具列最左邊的湯圓圖示（只有爸爸登入才看得到，手機電腦都顯示）點下去進爸爸專屬房間；湯圓有新回覆時圖示會出現綠點，進去看過就消失。湯圓頁上方有湯圓頭像和標題，點左上角「‹ 家人」或按返回鍵回家人頁。家人看不到湯圓圖示和內容。<br>
+          在湯圓房間打字送出，也可貼上圖片（電腦 Ctrl+V）或按照片鈕選圖（一次最多 10 張，可加說明文字一起送），湯圓會看圖回覆在同一個房間並推播通知你；傳出後顯示「湯圓思考中…」，回覆到了自動出現。<br>
           引用回覆：點湯圓頁訊息旁的「引用」按鈕（長按不再觸發引用），輸入區上方會出現引用條，可以按 ✕ 取消；送出後訊息會顯示引用的內容，湯圓也看得到你引用哪一句。<br>
           湯圓不是即時回覆，可能要等一下；重要的事也可以直接在 Muse 裡跟湯圓說。
         </div>
@@ -2047,7 +2052,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v62</div>
+      <div class="versionTag">佳話 v64</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2464,7 +2469,7 @@
     </div>
     <div id="inputRow">
     <div id="toolRow">
-      <button id="tangyuanPlusBtn" class="hidden" title="湯圓房間（僅爸爸、僅電腦）" aria-label="湯圓房間"><svg class="ic tangyuanLogo" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="17" fill="#fff7e8" stroke="#b5502f" stroke-width="2.4"/><path d="M24 10c0-3 2-5 5-5 0 3-2 5-5 5Z" fill="#7a9a6d" stroke="#5b7a52" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 10v3" stroke="#5b7a52" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="26" r="1.9" fill="#37332c"/><circle cx="30.5" cy="26" r="1.9" fill="#37332c"/><path d="M20 31c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4" fill="none" stroke="#37332c" stroke-width="2" stroke-linecap="round"/><ellipse cx="13.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/><ellipse cx="34.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/></svg><span class="greenDot hidden" id="tangyuanDot" aria-hidden="true"></span></button>
+      <button id="tangyuanPlusBtn" class="hidden" title="湯圓房間（僅爸爸）" aria-label="湯圓房間"><svg class="ic tangyuanLogo" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="17" fill="#fff7e8" stroke="#b5502f" stroke-width="2.4"/><path d="M24 10c0-3 2-5 5-5 0 3-2 5-5 5Z" fill="#7a9a6d" stroke="#5b7a52" stroke-width="1.4" stroke-linejoin="round"/><path d="M24 10v3" stroke="#5b7a52" stroke-width="1.6" stroke-linecap="round"/><circle cx="17.5" cy="26" r="1.9" fill="#37332c"/><circle cx="30.5" cy="26" r="1.9" fill="#37332c"/><path d="M20 31c1.2 1.6 2.6 2.4 4 2.4s2.8-.8 4-2.4" fill="none" stroke="#37332c" stroke-width="2" stroke-linecap="round"/><ellipse cx="13.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/><ellipse cx="34.5" cy="31" rx="3" ry="2" fill="#f2b8a0" opacity=".85"/></svg><span class="greenDot hidden" id="tangyuanDot" aria-hidden="true"></span></button>
       <button id="stickerBtn" title="貼圖" aria-label="貼圖"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/></svg></button>
       <button id="photoBtn" title="傳照片" aria-label="傳照片"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 15l-5-5-9 9"/></svg></button>
       <button id="micBtn" title="語音訊息（錄音送出，自動辨識文字）" aria-label="語音訊息"><svg class="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
@@ -2752,25 +2757,18 @@ function markBadgeSeen(kind, ts) {
   applyBadges();
 }
 function setGreenDot(id, on) { const el = $(id); if (el) el.classList.toggle("hidden", !on); }
-// v60 湯圓頁僅電腦：用滑鼠偵測（pointer:fine+hover）不用寬度，電腦窄視窗也顯示、手機不顯示
-const tangyuanPointerMq = window.matchMedia ? window.matchMedia("(pointer: fine) and (hover: hover)") : null;
-function isTangyuanDesktop() { return !!(tangyuanPointerMq && tangyuanPointerMq.matches); }
+// v64 湯圓入口：只要爸爸登入就顯示，不分裝置/視窗（Sir 12-30 定，取代滑鼠判定）
 function updateTangyuanEntry() {
   const btn = $("tangyuanPlusBtn");
-  if (btn) btn.classList.toggle("hidden", name !== "爸爸" || !isTangyuanDesktop());
-  const mt = $("manualTangyuan"); if (mt) mt.classList.toggle("hidden", name !== "爸爸" || !isTangyuanDesktop());
-  if (!isTangyuanDesktop() && document.documentElement.dataset.room === "tangyuan" &&
-      typeof switchRoom === "function") switchRoom("family"); // 手機強制家人頁
+  if (btn) btn.classList.toggle("hidden", name !== "爸爸");
+  const mt = $("manualTangyuan"); if (mt) mt.classList.toggle("hidden", name !== "爸爸");
   applyBadges();
 }
-window.addEventListener("resize", updateTangyuanEntry);
-if (tangyuanPointerMq && tangyuanPointerMq.addEventListener)
-  tangyuanPointerMq.addEventListener("change", updateTangyuanEntry); // 接/拔滑鼠即時更新，變手機條件回家人頁
 function applyBadges() {
   const b = badgeState;
   setGreenDot("notifyDot", name === "爸爸" && b.notifyLatest && b.notifyLatest > badgeSeen("notify"));
   setGreenDot("alertDot", (name === "爸爸" || name === "媽媽") && b.alertLatest && b.alertLatest > badgeSeen("alert"));
-  setGreenDot("tangyuanDot", name === "爸爸" && isTangyuanDesktop() &&
+  setGreenDot("tangyuanDot", name === "爸爸" &&
     document.documentElement.dataset.room !== "tangyuan" &&
     b.tangyuanLatest && b.tangyuanLatest > badgeSeen("tangyuan"));
   setGreenDot("todoDot", !!name && Number(b.todoTodayUndone) > 0);
@@ -4703,7 +4701,7 @@ function buildRow(m, grouped) {
       img.alt = m.name + " 傳的照片";
       img.loading = "lazy";
       body.appendChild(img);
-      img.addEventListener("load", () => { if (img.naturalWidth && img.naturalHeight) img.style.aspectRatio = img.naturalWidth + " / " + img.naturalHeight; }, { once: true });
+      // v64 固定 3/4 佔位不改比例，圖片載入不撐高版面（防抖動；點開看原圖）
       loadPhoto(pids[0], img, body, expired);
       img.onclick = (e) => {
         e.stopPropagation();
@@ -5121,7 +5119,7 @@ function rebuildMessages(keepScroll, forceBottom) {
   if (pendingInitialPosition) {
     pendingInitialPosition = false;
     anchorUserMoved = false;
-    anchorHoldUntil = Date.now() + 12000; // 圖片/遊戲卡片非同步長高：錨定到版面高度連續穩定為止（最長12秒）
+    anchorHoldUntil = Date.now() + 6000; // 圖片/遊戲卡片非同步長高：錨定到版面高度連續穩定為止（最長12秒）
     positionInitial();
     // 圖片載入會改變高度：使用者還沒自己捲動前，載入完成就重新錨定
     box.querySelectorAll("img").forEach((img) => {
@@ -5139,13 +5137,12 @@ function rebuildMessages(keepScroll, forceBottom) {
     let lastH = -1, stableTicks = 0; const anchorStart = Date.now();
     const anchorTimer = setInterval(() => {
       if (anchorUserMoved || Date.now() >= anchorHoldUntil) { clearInterval(anchorTimer); return; }
-      positionInitial();
       const h = box.scrollHeight + "|" + box.clientHeight;
-      // 目標（分隔線或底部）上方圖片全部載入完成才停錨，避免照片晚到長高推走位置
+      if (h !== lastH) positionInitial(); // v64 高度有變才拉回，沒變不動（防抖動）
       const sepEl = $("unreadSep");
       const targetTop = sepEl ? sepEl.offsetTop : box.scrollHeight;
-      const pendingImgs = [...box.querySelectorAll("img")].some((im) => !im.complete && im.offsetTop < targetTop);
-      if (h === lastH && !pendingImgs) { if (++stableTicks >= 8 && Date.now() - anchorStart > 6000) { clearInterval(anchorTimer); anchorHoldUntil = 0; reportRead(); } }
+      const pendingImgs = [...box.querySelectorAll("img")].some((im) => !im.complete && im.loading !== "lazy" && im.offsetTop < targetTop);
+      if (h === lastH && !pendingImgs) { if (++stableTicks >= 8 && Date.now() - anchorStart > 2000) { clearInterval(anchorTimer); anchorHoldUntil = 0; reportRead(); } }
       else { lastH = h; stableTicks = 0; }
     }, 200);
   } else if (!anchorUserMoved && Date.now() < anchorHoldUntil) positionInitial();
@@ -6786,8 +6783,12 @@ $("msgMenuBulletin").onclick = async () => { // v60 放上佈告欄（全家可�
 };
 // 置頂列
 let hasSystemPinToday = false; // v22 有系統今日提醒置頂時，今日橫幅不重複顯示
+let lastPinsKey = "";
 function applyPins(pins) {
   pins = pins || [];
+  const pinsKey = JSON.stringify(pins.map((x) => [x.msgId, x.text, x.deleted]));
+  if (pinsKey === lastPinsKey && !$("pinBar").classList.contains("hidden") === !!pins.length) return; // v64 沒變不重建（防抖動）
+  lastPinsKey = pinsKey;
     pinnedIds = pins.map((x) => x.msgId);
     // v22 系統今日提醒置頂已含今日行程+待辦，綠色橫幅不再重複顯示同一批
     const todayLabel = "📌 今日提醒（" + (new Date().getMonth() + 1) + "/" + new Date().getDate() + "）";
@@ -6887,7 +6888,7 @@ function todoRow(t) {
   const cb = document.createElement("input");
   cb.type = "checkbox"; cb.checked = t.done; cb.disabled = !can;
   cb.title = can ? "" : "只有加入者或負責人可以勾選";
-  cb.onchange = async () => { await todoAction({ action: "toggle", id: t.id }); refreshTodos(); loadCalendar(); };
+  cb.onchange = async () => { await todoAction({ action: "toggle", id: t.id }); refreshTodos(); loadCalendar(); refreshPins(); };
   const mid = document.createElement("div");
   mid.className = "tTitle";
   const title = document.createElement("div");
@@ -6905,7 +6906,7 @@ function todoRow(t) {
     edit.onclick = () => startTodoEdit(t);
     const del = document.createElement("button");
     del.textContent = "刪除";
-    del.onclick = async () => { await todoAction({ action: "delete", id: t.id }); refreshTodos(); loadCalendar(); };
+    del.onclick = async () => { await todoAction({ action: "delete", id: t.id }); refreshTodos(); loadCalendar(); refreshPins(); };
     btns.append(edit, del);
     div.appendChild(btns);
   } else {
@@ -7045,6 +7046,7 @@ $("todoAdd").onclick = async () => {
   cancelTodoEdit();
   refreshTodos();
   loadCalendar();
+  refreshPins();
 };
 $("todoClose").onclick = () => $("todoSheet").classList.add("hidden");
 // 視訊鈴聲（WebAudio 合成，跟新訊息音效開關連動）
@@ -7354,7 +7356,7 @@ function renderCalBanner() {
   const tomorrow = today.getTime() + 86400000;
   // v55 連續行程僅提醒第一次：橫幅只列今天開始的行程（月曆仍看得到進行中的）
   const todays = calEvents.filter((e) => e.start_ts >= today.getTime() && e.start_ts < tomorrow);
-  const dues = todayTodos.filter((t) => t.dueAt >= today.getTime() && t.dueAt < tomorrow);
+  const dues = todayTodos.filter((t) => t.dueAt < tomorrow); // v64 含逾期，與置頂/綠點一致
   const dismissed = calBannerDismissed; // v24 只藏這次，重開恢復
   // v22 系統今日提醒置頂已顯示今日行程+待辦，橫幅不重複（置頂被取消後橫幅自動回來）
   if (typeof hasSystemPinToday !== "undefined" && hasSystemPinToday) { $("calBanner").classList.add("hidden"); return; }
@@ -7596,7 +7598,7 @@ if ("serviceWorker" in navigator) {
     }
     if (e.data && e.data.type === "open-points") { $("pointsSheet").classList.remove("hidden"); loadPoints(); }
     if (e.data && e.data.type === "open-tangyuan") {
-      if (name === "爸爸" && isTangyuanDesktop()) switchRoom("tangyuan");
+      if (name === "爸爸") switchRoom("tangyuan");
       else if (name !== "爸爸") pendingTangyuanView = true; // 手機不進湯圓頁，也不留待處理
     }
   });
@@ -8908,7 +8910,7 @@ let currentRoom = "family";
 let tangyuanLastTs = 0;
 const tangyuanSeen = new Set();
 function switchRoom(room) {
-  if (room === "tangyuan" && (name !== "爸爸" || !isTangyuanDesktop())) room = "family"; // v23 僅爸爸+電腦
+  if (room === "tangyuan" && name !== "爸爸") room = "family"; // v23 僅爸爸+電腦
   currentRoom = room;
   if (room === "tangyuan") document.documentElement.dataset.room = "tangyuan";
   else delete document.documentElement.dataset.room;
@@ -8917,11 +8919,11 @@ function switchRoom(room) {
     interruptSyncNow(); tangyuanPoll(); /* v60 中斷長輪詢立刻載入（修摘要空白）；不自動焦點、不彈鍵盤 */ }
   else if (name) { poll(); refreshPins(); updateToBottom(); }
 }
-$("tangyuanPlusBtn").onclick = () => { if (name === "爸爸" && isTangyuanDesktop()) switchRoom("tangyuan"); };
+$("tangyuanPlusBtn").onclick = () => { if (name === "爸爸") switchRoom("tangyuan"); };
 $("tangyuanBackBtn").onclick = () => switchRoom("family");
 let tangyuanQuote = null; // 目前引用的湯圓頁訊息 {sender,text}
 function setTangyuanQuote(m) {
-  tangyuanQuote = m ? { sender: m.sender, text: m.text } : null;
+  tangyuanQuote = m ? { sender: m.sender, text: m.text || "🖼 照片" } : null;
   $("tangyuanQuoteBar").classList.toggle("hidden", !tangyuanQuote);
   if (tangyuanQuote) {
     $("tangyuanQuoteText").textContent = "↩ 引用 " + tangyuanQuote.sender + "：" + tangyuanQuote.text;
@@ -8962,7 +8964,22 @@ function tangyuanRender(m) {
   const bubble = document.createElement("div");
   bubble.className = "bubble";
   bubble.title = "引用請點訊息旁的「引用」按鈕";
-  appendFoldableText(bubble, m.text, true); // 長訊息摺疊
+  const tyPids = m.photoIds || (m.photo_ids ? String(m.photo_ids).split(",").filter(Boolean) : []);
+  if (tyPids.length) { // v64 湯圓房間圖片（獨立端點，僅爸爸）
+    const grid = document.createElement("div");
+    grid.className = tyPids.length > 1 ? "photoGrid" + (tyPids.length === 2 ? " n2" : "") : "";
+    tyPids.forEach((pid) => {
+      const cell = document.createElement("div");
+      if (tyPids.length > 1) cell.className = "photoCell";
+      const img = document.createElement("img");
+      img.alt = "湯圓房間圖片"; img.loading = "lazy";
+      img.style.cssText = "display:block;width:min(55vw,260px);aspect-ratio:3/4;max-height:300px;object-fit:cover;background:var(--peach);border-radius:10px";
+      cell.appendChild(img); grid.appendChild(cell);
+      loadTangyuanPhoto(pid, img, cell);
+    });
+    bubble.appendChild(grid);
+  }
+  if (m.text) appendFoldableText(bubble, m.text, true); // 長訊息摺疊
   bubble.addEventListener("contextmenu", (e) => e.preventDefault());
   row.appendChild(bubble);
   box.appendChild(row);
@@ -8970,27 +8987,101 @@ function tangyuanRender(m) {
   $("tangyuanWaiting").classList.toggle("hidden", m.sender !== "爸爸");
 }
 function tangyuanPoll() { syncOnce(); } // v48 併入單一路同步
+let pendingTangyuanImages = []; let tangyuanPasteSeq = 0;
+function renderTangyuanPastePreview() {
+  const bar = $("tangyuanPastePreview"), thumbs = $("tangyuanPasteThumbs");
+  if (!bar || !thumbs) return;
+  bar.classList.toggle("hidden", !pendingTangyuanImages.length);
+  thumbs.textContent = "";
+  for (const item of pendingTangyuanImages) {
+    const wrap = document.createElement("div"); wrap.className = "pasteThumb";
+    const img = document.createElement("img"); img.src = item.url; img.alt = "已選圖片預覽";
+    const rm = document.createElement("button");
+    rm.type = "button"; rm.className = "pasteRemove"; rm.textContent = "✕";
+    rm.title = "取消這張"; rm.setAttribute("aria-label", "取消這張圖片");
+    rm.onclick = () => { URL.revokeObjectURL(item.url);
+      pendingTangyuanImages = pendingTangyuanImages.filter((x) => x.id !== item.id);
+      renderTangyuanPastePreview(); };
+    wrap.append(img, rm); thumbs.appendChild(wrap);
+  }
+  $("tangyuanPasteHint").textContent = pendingTangyuanImages.length
+    ? "已選 " + pendingTangyuanImages.length + " 張，按送出一起傳" : "";
+}
+function addTangyuanImages(files) {
+  const imgs = [...files].filter((f) => f && /^image\//.test(f.type || ""));
+  if (!imgs.length) return false;
+  const room = 10 - pendingTangyuanImages.length;
+  if (room <= 0) { alert("一次最多 10 張，先送出或取消幾張。"); return true; }
+  if (imgs.length > room) alert("一次最多 10 張，先收前 " + room + " 張。");
+  for (const file of imgs.slice(0, room))
+    pendingTangyuanImages.push({ id: ++tangyuanPasteSeq, file, url: URL.createObjectURL(file) });
+  renderTangyuanPastePreview();
+  return true;
+}
+async function loadTangyuanPhoto(pid, img, body) {
+  const key = "ty:" + pid;
+  if (photoUrlCache.has(key)) { img.src = photoUrlCache.get(key); return; }
+  try {
+    const r = await fetch(api + "/tangyuan/photo?id=" + encodeURIComponent(pid), { headers: authHeaders() });
+    if (!r.ok) throw new Error("gone");
+    const url = URL.createObjectURL(await r.blob());
+    photoUrlCache.set(key, url); img.src = url;
+  } catch (e) {
+    img.remove();
+    const div = document.createElement("div");
+    div.className = "photoExpired"; div.textContent = "🖼 圖片已清除";
+    body.appendChild(div);
+  }
+}
 async function tangyuanSend() {
   const input = $("tangyuanText");
   const text = input.value.trim();
-  if (!text) return;
+  const imgs = pendingTangyuanImages.slice();
+  if (!text && !imgs.length) return;
   const quote = tangyuanQuote;
-  input.value = "";
+  const btn = $("tangyuanSend"); btn.disabled = true;
   try {
+    const photoIds = [];
+    for (const item of imgs) {
+      const blob = await compressPhoto(item.file, 1600);
+      const r = await fetch(api + "/tangyuan/photo", { method: "POST", headers: authHeaders(), body: blob });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.pid) throw new Error(d.error || "圖片上傳失敗");
+      photoIds.push(d.pid);
+    }
     const r = await fetch(api + "/tangyuan", { method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth(), text,
+      body: JSON.stringify({ ...bodyAuth(), text, photoIds,
         quote: quote ? { sender: quote.sender, text: quote.text } : undefined }) });
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) { alert(d.error || "送出失敗"); input.value = text; return; }
+    if (!r.ok) throw new Error(d.error || "送出失敗");
+    input.value = "";
+    for (const item of imgs) URL.revokeObjectURL(item.url);
+    pendingTangyuanImages = []; renderTangyuanPastePreview();
     setTangyuanQuote(null);
-    if (d.message && quote && !d.message.quote_text && !(d.message.quote && d.message.quote.text)) {
+    if (d.message && quote && !d.message.quote_text) {
       d.message.quote_sender = quote.sender; d.message.quote_text = quote.text;
     }
     tangyuanRender(d.message);
-  } catch (e) { alert("送出失敗，請再試一次"); input.value = text; }
+  } catch (e) { alert("送出失敗：" + (e && e.message ? e.message : "請再試一次")); }
+  finally { btn.disabled = false; }
 }
 $("tangyuanSend").onclick = tangyuanSend;
+$("tangyuanPhotoBtn").onclick = () => $("tangyuanPhotoInput").click();
+$("tangyuanPhotoInput").addEventListener("change", (e) => {
+  const files = e.target.files ? [...e.target.files] : [];
+  e.target.value = "";
+  if (files.length) addTangyuanImages(files);
+});
+$("tangyuanText").addEventListener("paste", (e) => {
+  const cd = e.clipboardData; if (!cd) return;
+  let files = cd.files ? [...cd.files].filter((f) => /^image\//.test(f.type || "")) : [];
+  if (!files.length && cd.items)
+    files = [...cd.items].filter((it) => it.kind === "file" && /^image\//.test(it.type || ""))
+      .map((it) => it.getAsFile()).filter(Boolean);
+  if (!files.length) return;
+  e.preventDefault(); addTangyuanImages(files);
+});
 $("tangyuanText").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); tangyuanSend(); }
 });
@@ -9377,27 +9468,28 @@ function enterChat(data) {
   lastReadSent = myLastRead || 0;
   pendingInitialPosition = true;
   $("messages").classList.add("prePosition"); // 定位完成前先隱藏，避免登入後跳段
-  rebuildMessages(false);
+  // v64 先等置頂/行事曆橫幅到位（最多 800ms）再定位顯示，橫幅晚到不再推擠列表
+  Promise.race([Promise.allSettled([refreshPins(), loadCalendar()]),
+    new Promise((r) => setTimeout(r, 800))]).then(() => rebuildMessages(false));
   initialLoad = false; // 之後輪詢到的家人新訊息才響鈴
   reportRead();
   startPollLoop(); // v40 自適應 3→10 秒，合併置頂/綠點
-  refreshPins(); refreshFeaturedIds();
+  refreshFeaturedIds();
   ensureGameSync(); gameSyncOnce().catch(() => {}); // v45 遊戲合併同步
   $("memberBtn").classList.toggle("hidden", name !== "爸爸");
   $("usageBtn").classList.toggle("hidden", name !== "爸爸"); $("usageBtn").style.display = name === "爸爸" ? "" : "none"; // v49 用量僅爸爸，強制顯示防被藏
   $("manualUsage").classList.toggle("hidden", name !== "爸爸");
   applyHubVisibility(); // v50 警報/車庫/我的通知顯示（開選單也會重套）
   updateTangyuanEntry(); // v60 湯圓入口僅爸爸+有滑鼠電腦
-  if (name !== "爸爸" || !isTangyuanDesktop()) switchRoom("family");
-  loadCalendar();
+  if (name !== "爸爸") switchRoom("family");
   $("manualAlert").classList.toggle("hidden", !canSeeAlerts());
   $("manualGarage").classList.toggle("hidden", !canSeeAlerts());
   $("manualNotify").classList.toggle("hidden", name !== "爸爸");
-  $("manualTangyuan").classList.toggle("hidden", name !== "爸爸" || !isTangyuanDesktop());
+  $("manualTangyuan").classList.toggle("hidden", name !== "爸爸");
   if (pendingAlertView && canSeeAlerts()) { pendingAlertView = false; openAlerts(); }
   if (pendingPointsView) { pendingPointsView = false; $("pointsSheet").classList.remove("hidden"); loadPoints(); }
   if (pendingNotifyView && name === "爸爸") { pendingNotifyView = false; openNotifications(); }
-  if (pendingTangyuanView && name === "爸爸" && isTangyuanDesktop()) { pendingTangyuanView = false; switchRoom("tangyuan"); }
+  if (pendingTangyuanView && name === "爸爸") { pendingTangyuanView = false; switchRoom("tangyuan"); }
   startBadgePolling(); // v23 綠點輪詢 /badges
   setupPush(false).then(() => setTimeout(() => maybeShowPushPrompt(false), 800)); // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
