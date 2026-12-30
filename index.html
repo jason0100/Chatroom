@@ -1728,7 +1728,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v64</div>
+    <div class="versionTag">佳話 v65</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2052,7 +2052,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v64</div>
+      <div class="versionTag">佳話 v65</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -4012,7 +4012,7 @@ function applyGameSync(kind, list) {
     }
   }
 }
-function gameSyncOnce() { syncOnce(); } // v48 併入單一路同步
+function gameSyncOnce() { return syncOnce(); } // v65 修 return，v48 併入單一路同步；無 return 時 .catch 爆錯中斷 enterChat
 function ensureGameSync() { /* v48 不再獨立輪詢 */ }
 // ----- 美食打卡 -----
 let foodLat = null, foodLng = null, foodRating = 5, foodPhotoFile = null, foodNearbyToken = 0;
@@ -9449,6 +9449,7 @@ function showSkeleton() {
 }
 function enterChat(data) {
   name = data.name || "家人"; localStorage.setItem("fc_name", name);
+  updateTangyuanEntry(); // v65 保險：入口顯示提前，後段出錯也不藏按鈕
   applyBg(); // 登入自動套用個人布景（小孩預設／自己選過的優先）
   $("who").textContent = name;
   if (typeof FAMILY_AVATARS !== "undefined" && FAMILY_AVATARS[name]) $("headImg").src = FAMILY_AVATARS[name];
@@ -9480,7 +9481,7 @@ function enterChat(data) {
   $("usageBtn").classList.toggle("hidden", name !== "爸爸"); $("usageBtn").style.display = name === "爸爸" ? "" : "none"; // v49 用量僅爸爸，強制顯示防被藏
   $("manualUsage").classList.toggle("hidden", name !== "爸爸");
   applyHubVisibility(); // v50 警報/車庫/我的通知顯示（開選單也會重套）
-  updateTangyuanEntry(); // v60 湯圓入口僅爸爸+有滑鼠電腦
+  updateTangyuanEntry(); // v64 湯圓入口僅爸爸，不分裝置
   if (name !== "爸爸") switchRoom("family");
   $("manualAlert").classList.toggle("hidden", !canSeeAlerts());
   $("manualGarage").classList.toggle("hidden", !canSeeAlerts());
