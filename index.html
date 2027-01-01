@@ -1774,7 +1774,7 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人目前在哪</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v70</div>
+    <div class="versionTag">佳話 v71</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2030,7 +2030,8 @@
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
           📍 自訂地點：管家認得家裡／公司等 Wi-Fi 只回報地點名（不傳 Wi-Fi 名稱），爸爸媽媽在選單「家人目前在哪」看得到，小孩看不到別人的<br>
           📱 爸爸在成員管理看「裝置綁定清單」：哪台綁誰、最後上線，可解除綁定；來電只推綁定那個人的裝置<br>
-          👧 平板共用：小孩在選單「切換小孩」點頭像換人，不用密碼、保持登入
+          👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
+          📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽
         </div>
       </details>
       <div class="groupTitle">個人化</div>
@@ -2133,7 +2134,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v70</div>
+      <div class="versionTag">佳話 v71</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -6364,6 +6365,7 @@ async function acceptInvite() {
 }
 async function handleSignal(sig) {
   if (sig.type === "invite") {
+    if (call && sig.callId === call.id) return; // v71 管家接聽已自動接通，同步再送邀請不當忙線拒接
     if (Date.now() - sig.ts > 45000) return; // 過期邀請不重播（避免重開頁面一直跳來電）
     if (call) { await sendSignal(sig.from, "reject", { reason: "busy" }, sig.callId); return; }
     incomingInvite = { callId: sig.callId, from: sig.from, mode: (sig.payload && sig.payload.mode) || "two" };
@@ -7640,7 +7642,7 @@ function updateSwitchKidEntry() {
   $("switchKidBtn").classList.toggle("hidden",
     !(localStorage.getItem("fc_trust_token") && kids.includes(name)));
 }
-$("switchKidBtn").onclick = () => {
+function openSwitchKid() {
   $("menuPanel").classList.add("hidden");
   $("switchKidErr").textContent = "";
   const box = $("switchKidUsers"); box.textContent = "";
@@ -7679,7 +7681,17 @@ $("switchKidBtn").onclick = () => {
   }
   $("switchKidSheet").classList.remove("hidden");
 };
+$("switchKidBtn").onclick = openSwitchKid;
 $("switchKidClose").onclick = () => $("switchKidSheet").classList.add("hidden");
+// v71 共用平板長按頭像切換小孩（小孩＋信任裝置才啟用，短按照舊開選單）
+(function(){ let t=null, fired=false;
+  const btn=$("avatarMenuBtn");
+  btn.addEventListener("pointerdown",()=>{ fired=false;
+    if(!(["子彤","筠棋","銘晨"].includes(name)&&localStorage.getItem("fc_trust_token"))) return;
+    t=setTimeout(()=>{ fired=true; openSwitchKid(); },600); });
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>btn.addEventListener(ev,()=>{ if(t)clearTimeout(t); }));
+  btn.addEventListener("click",(e)=>{ if(fired){ e.stopImmediatePropagation(); e.preventDefault(); fired=false; } },true);
+})();
 
 
 // 家人頭像（全家福擷取）/ 平板免密碼選小孩 / 預設頭像
@@ -10365,6 +10377,34 @@ $("logoutBtn").onclick = async () => {
 
 // 自動登入：閒置未滿 1 小時，開聊天室/點推播進來直接進聊天室；閒置滿 1 小時停在登入頁
 (async () => {
+  // v71 小圓管家一次性憑證：接聽（callTicket）自動登入＋自動接通；平板開啟（loginTicket）自動登入綁定身分
+  const qs = new URLSearchParams(location.search);
+  const ticket = qs.get("callTicket") || qs.get("loginTicket") || "";
+  if (ticket) {
+    history.replaceState(null, "", location.pathname); // 憑證立刻從網址移除，不留紀錄
+    $("err").textContent = "自動登入中…"; showSkeleton();
+    try {
+      const r = await fetch(api + "/companion/call-login", { method: "POST",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ticket }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || !d.token) throw new Error(d.error || "憑證失效");
+      saveSession(d.token, d.expiresAt); password = "";
+      if (d.trustToken) localStorage.setItem("fc_trust_token", d.trustToken);
+      const data = await fetchInitialList();
+      if (!data) throw new Error("載入失敗");
+      $("err").textContent = ""; enterChat(data); markActivity(); renewSession();
+      if (d.callId && d.caller) { // 管家已按接聽：直接接通，不再問不再按
+        incomingInvite = { callId: d.callId, from: d.caller, mode: d.mode || "two" };
+        acceptInvite();
+      }
+      return;
+    } catch (e) {
+      clearSession();
+      $("messages").classList.add("hidden"); $("login").classList.remove("hidden");
+      $("err").textContent = "自動登入憑證已失效，請重新登入或回小圓管家再按一次";
+      return;
+    }
+  }
   if (!loadSession()) return;
   $("err").textContent = "自動登入中…";
   showSkeleton();
