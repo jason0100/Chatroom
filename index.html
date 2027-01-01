@@ -489,9 +489,19 @@
   .devRow .devMain { flex: 1; min-width: 0; }
   .devRow .devSub { font-size: 12px; color: var(--muted); }
   .devRow button { flex: none; }
-  .devActions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .devActions button { padding: 6px 10px; font-size: 13px; }
+  .devActions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+  .devActions button { padding: 9px 4px; font-size: 13px; width: 100%; box-sizing: border-box; }
   .devPhoto { max-width: 160px; max-height: 160px; border-radius: 10px; display: block; margin-top: 6px; }
+  .devCard { border: 1px solid var(--line); border-radius: 14px; padding: 10px; margin: 8px 0; background: var(--card); }
+  .devCard .revokeBtn { font-size: 11px; padding: 3px 8px; opacity: .65; margin-top: 8px; }
+  .photoWall { margin-top: 8px; }
+  .photoWall details { margin: 4px 0; }
+  .photoWall summary { font-size: 13px; font-weight: 700; cursor: pointer; padding: 4px 0; }
+  .photoWallGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 5px; }
+  .photoWallGrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--peach); cursor: zoom-in; display: block; }
+  .photoWall .dlAllBtn { font-size: 12px; padding: 5px 10px; margin-top: 5px; }
+  #incomingAvatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; margin: 6px auto 10px; border: 3px solid var(--line); }
+  #callNoticeHangup { margin-top: 8px; padding: 13px 34px; font-size: 16px; background: #c0392b; color: #fff; border-radius: 999px; }
   #switchKidUsers { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
   #switchKidUsers .quickUser.current img { border-color: var(--accent); }
   #presetAvatars { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
@@ -1712,7 +1722,7 @@
         </span>
       </label>
       <button id="enter">進入聊天室</button>
-      <div id="trustHint" class="hidden" style="font-size:13px;color:var(--muted);text-align:center;margin-top:8px">平板免密碼選小孩：爸爸登入後點左上頭像開選單、到成員管理「啟用這台裝置」，登出後登入頁就會出現家人頭像。</div>
+      <div id="trustHint" class="hidden" style="font-size:13px;color:var(--muted);text-align:center;margin-top:8px">平板免密碼選小孩：爸爸登入後點左上頭像開選單、到家人頁「啟用這台裝置」，登出後登入頁就會出現家人頭像。</div>
       <details id="registerBox" class="hidden advanced">
         <summary>首次使用指紋登入（點開註冊）</summary>
         <div class="regInner">
@@ -1771,13 +1781,13 @@
     <button id="bgBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m5 17 4.5-4 3 2.5L16 12l3 3"/></svg><span>背景：米白</span></button>
     <button id="snowBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M12 3l-2.2 2.4M12 3l2.2 2.4M12 21l-2.2-2.4M12 21l2.2-2.4"/></svg><span>聖誕飄雪：開</span></button>
     <button id="fontBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6M12 4.5V20M9.5 20h5"/></svg><span>字體大小：標準</span></button>
-    <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>成員管理</span></button>
+    <button id="memberBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.2 3-5 6-5s5.2 1.8 6 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6M18.5 15.3c1.4.8 2.3 2.3 2.7 4.7"/></svg><span>家人</span></button>
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
-    <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人目前在哪</span></button>
+    <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v77</div>
+    <div class="versionTag">佳話 v78</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2027,21 +2037,23 @@
             <path d="M252 30c-6-9-24-4-24 7 0 10 13 16 24 25 11-9 24-15 24-25 0-11-18-16-24-7z" fill="none" stroke="currentColor" stroke-width="2.5"/>
             <path d="M292 34c5 5 5 13 0 18M300 28c8 9 8 23 0 32" fill="none" stroke="currentColor" stroke-width="2.5"/>
           </svg>
-          📱 裝小圓管家 → 爸爸在成員管理選身分、點「安裝小圓管家」直接下載 → 裝好自動綁身分（或輸入綁定碼）→ 訊息/來電叫得醒<br>
+          📱 裝小圓管家 → 爸爸在家人頁選身分、點「安裝小圓管家」直接下載 → 裝好自動綁身分（或輸入綁定碼）→ 訊息/來電叫得醒<br>
           🔔 通知是佳話全家圖；來電全螢幕響鈴，戴藍牙耳機走耳機、手機不吵<br>
           🎵 鈴聲：小圓管家 → 來電鈴聲 → 選鈴聲/試聽<br>
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
-          📍 選單「家人目前在哪」（爸媽）：地圖看全家＋🔋電量＋⏱今日使用；🔔找手機 🆘遺失 🔒鎖定 📸拍照 🖥截圖 → 回這裡<br>
+          📍 選單「家人」（爸媽合併一頁）：地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下；📍靜默定位（不響鈴）🔔找手機 🆘遺失 🔒鎖定 📸拍照 → 回這裡<br>
+          📸 照片牆：拍照/SOS拍照/關機拍照多張保存 7 天，依日期分組（今天展開、其他摺疊），一鍵下載逐張存，點開放大可左右滑、點一下或下滑關閉。截圖功能已移除<br>
           🪫 電量≤20%沒充電 → 推爸媽（6 小時一次）<br>
-          🆘 管家按求助 → 全家推播＋聊天室地圖連結<br>
-          ⏱ 小孩今日上限：裝置清單設定，超限管家鎖畫面<br>
-          🆘 遺失電話：爸爸在成員管理填，顯示在遺失手機上<br>
+          🆘 管家按求助 → 全家全螢幕警報＋聊天室顯示最近地址/地圖連結，拍照與一分鐘錄音回傳後到家人頁一鍵下載（保留 7 天）<br>
+          ⏻ 關機前會先拍照＋定位回傳才關機；遺失模式鎖定回不了首頁，只有爸爸能解除，撥打號碼鎖定不能改<br>
+          ⏱ 使用上限（分鐘，0=不限），超過跳休息畫面只能SOS/開佳話；爸媽在家人頁設定，設定後立刻推到小孩裝置生效/解除<br>
+          🆘 遺失電話：爸爸在家人頁填，顯示在遺失手機上<br>
           🔒 遠端鎖定：鎖住後要用手機主人自己的密碼／指紋解鎖，爸爸也不能遠端解開<br>
-          ⚙️ 管理在管家：功能開放等設定在小圓管家爸爸頁勾選；佳話成員管理留綁定碼、安裝、遺失電話、裝置清單<br>
+          ⚙️ 管理在管家：功能開放等設定在小圓管家爸爸頁勾選；佳話家人頁合併成員管理、家人在哪、裝置清單。解除綁定只有爸爸，小孩無法解綁<br>
           🔕 去重：佳話開著只響佳話；綁管家後手機不再跳 Chrome 通知（爸爸桌機保留）<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽<br>
-          ⬆️ 自動更新：開佳話會自動偵測管家版本，沒裝或舊版跳提示點「立即安裝」直接下載；同版不吵。開小圓管家也會提示更新<br>
+          ⬆️ 自動更新：開佳話會自動偵測管家版本，最新版不跳提示，沒裝或舊版才跳（跟登入身分和提示次數無關），提示附綁定碼、不用爸爸密碼，已綁定舊版會先確認再下載。開小圓管家也會提示更新<br>
           📲 裝管家：爸爸選身分點「安裝小圓管家」直接下載到這台手機，裝好點「自動綁定」或輸入綁定碼（60 分鐘一次失效）；沒登入爸爸帳號下載不了<br>
           🏠 家裡捷徑：小圓管家首頁車庫／桌機／掃地機／燈／排風扇，長按放桌面；爸爸在小圓管家爸爸頁「功能開放」勾選給媽媽/小孩<br>
           🔑 鑰匙自動帶入：爸爸手機綁好小圓管家後，轉發與在不在公司的鑰匙會自動帶入加密存好，不用手填；媽媽/小孩拿不到。回家開車庫接管家地點，不用鑰匙
@@ -2121,7 +2133,7 @@
         <summary>🔔 通知與登入</summary>
         <div class="body">
           點左上頭像開選單，裡面開關背景推播和新訊息音效。推播只保留 10 分鐘，過期不補送；同類通知合併成一則，已讀或正在看佳話就不推。自動開/關車庫（回家、離家沒人、22:00）會推播爸爸媽媽，手動操作不推。通知沒開時頭像會冒「通知未開」泡泡，點泡泡一鍵開啟；開佳話也會彈窗提醒（按稍後當天不再彈）。iPhone 要先「加入主畫面」再從圖示開啟，推播才會動。<br>
-          指紋／臉部登入：登入頁下方「首次使用指紋登入」註冊一次，之後按指紋就進。<br>新家人加入：登入頁「新家人註冊」填名字、自設密碼、家庭邀請碼並選頭像（邀請碼由爸爸點左上頭像、在成員管理設定、用一次就失效，成員管理只有爸爸看得到）。<br>平板免密碼：爸爸在平板的成員管理啟用後，登入頁出現家人頭像，小孩點頭像直接進，爸爸媽媽仍要密碼。<br>
+          指紋／臉部登入：登入頁下方「首次使用指紋登入」註冊一次，之後按指紋就進。<br>新家人加入：登入頁「新家人註冊」填名字、自設密碼、家庭邀請碼並選頭像（邀請碼由爸爸點左上頭像、在家人頁設定、用一次就失效，成員管理只有爸爸看得到，媽媽看地圖與裝置）。<br>平板免密碼：爸爸在平板的家人頁啟用後，登入頁出現家人頭像，小孩點頭像直接進，爸爸媽媽仍要密碼。<br>
           爸爸、媽媽不會閒置登出，一直保持登入（手動登出照常）；小孩閒置 1 小時自動登出，操作會自動續期。登出後推播和來電通知照樣收到，登入頁恢復預設主題（全家福完整顯示不裁切）。背景粉／綠／藍／黃切換會明顯變色，深色模式也適用。<br>
           省電：佳話切到背景會暫停抓訊息（推播照常通知），回來自動補最新；來電在背景靠推播叫醒，點進來就接。
         </div>
@@ -2147,7 +2159,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v77</div>
+      <div class="versionTag">佳話 v78</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2166,6 +2178,7 @@
   </div>
   <div id="incomingCall" class="hidden" role="dialog" aria-label="來電">
     <div class="sheet">
+      <img id="incomingAvatar" class="hidden" alt="來電者頭像">
       <h2 id="incomingTitle">視訊邀請</h2>
       <p class="hint" id="incomingDesc"></p>
       <div class="btns">
@@ -2181,7 +2194,8 @@
     <div id="callCenterNotice" class="hidden">
       <div class="bigIcon" id="callNoticeIcon">📵</div>
       <div class="bigText" id="callNoticeText">連線中斷</div>
-      <div class="subText" id="callNoticeSub">嘗試重新連線中…</div>
+      <div class="subText" id="callNoticeSub">連線已中斷</div>
+      <button id="callNoticeHangup">掛斷</button>
     </div>
     <div id="callControls">
       <button id="muteBtn" title="靜音" aria-label="靜音"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
@@ -2490,41 +2504,37 @@
       </div>
     </div>
   </div>
-  <div id="memberSheet" class="sheetOverlay hidden" role="dialog" aria-label="成員管理">
+  <div id="memberSheet" class="sheetOverlay hidden" role="dialog" aria-label="家人">
     <div class="sheet">
-      <h2>成員管理</h2>
-      <div id="memberList"></div>
-      <div class="todoForm" style="margin-top:14px">
-        <label>家庭邀請碼（新家人註冊要用，只有爸爸能設定）
-          <input id="inviteCode" placeholder="至少 4 個字" style="width:100%;box-sizing:border-box"></label>
-        <button id="inviteSet">設定邀請碼</button>
-        <button id="trustBtn" class="secondary">啟用這台裝置免密碼選小孩（平板用）</button>
-        <label style="margin-top:10px;display:block">小圓管家綁定碼（家人手機裝小圓管家後綁身分，10 分鐘一次失效）
-          <select id="companionPerson" style="width:100%;box-sizing:border-box">
-            <option value="爸爸">爸爸</option><option value="媽媽">媽媽</option>
-            <option value="子彤">子彤</option><option value="筠棋">筠棋</option><option value="銘晨">銘晨</option>
-          </select></label>
-        <button id="companionCodeBtn" class="secondary">產生綁定碼</button>
-        <button id="companionInstallBtn" class="secondary">安裝小圓管家（選好身分點了直接下載）</button>
-        <div id="companionInstallOut" style="text-align:center"></div>
-        <div id="companionCodeOut" style="font-size:22px;font-weight:700;text-align:center;letter-spacing:.3em"></div>
-        <label style="margin-top:14px;display:block">遺失模式聯絡電話（顯示在遺失手機上，僅爸爸填）
-          <input id="companionLostPhone" type="tel" placeholder="爸媽電話" style="width:100%;box-sizing:border-box"></label>
-        <button id="companionLostPhoneBtn" class="secondary">儲存電話</button>
-        <p class="hint" style="margin-top:14px">功能開放等管理在小圓管家爸爸頁；新版會自動送到後端，家人開管家更新就好。</p>
-        <label style="margin-top:14px;display:block">裝置清單（找手機／遺失／鎖定／拍照／截圖／使用上限）</label>
-        <div id="companionDevices">載入中…</div>
+      <h2>家人</h2>
+      <p class="hint">爸媽專用：地圖看全家位置（點地圖開 Google Maps），下面是裝置卡片。定位顯示最近地址，地址來源會標示；查不到地址只顯示座標。</p>
+      <div id="familyPlaceMap"></div>
+      <label style="display:block;font-weight:700">裝置（靜默定位／找手機／遺失／鎖定／拍照／使用上限）</label>
+      <div id="companionDevices">載入中…</div>
+      <div id="dadMemberAdmin">
+        <h3 style="margin:18px 0 4px">成員管理（僅爸爸）</h3>
+        <div id="memberList"></div>
+        <div class="todoForm" style="margin-top:14px">
+          <label>家庭邀請碼（新家人註冊要用，只有爸爸能設定）
+            <input id="inviteCode" placeholder="至少 4 個字" style="width:100%;box-sizing:border-box"></label>
+          <button id="inviteSet">設定邀請碼</button>
+          <button id="trustBtn" class="secondary">啟用這台裝置免密碼選小孩（平板用）</button>
+          <label style="margin-top:10px;display:block">小圓管家綁定碼（家人手機裝小圓管家後綁身分，10 分鐘一次失效）
+            <select id="companionPerson" style="width:100%;box-sizing:border-box">
+              <option value="爸爸">爸爸</option><option value="媽媽">媽媽</option>
+              <option value="子彤">子彤</option><option value="筠棋">筠棋</option><option value="銘晨">銘晨</option>
+            </select></label>
+          <button id="companionCodeBtn" class="secondary">產生綁定碼</button>
+          <button id="companionInstallBtn" class="secondary">安裝小圓管家（選好身分點了直接下載）</button>
+          <div id="companionInstallOut" style="text-align:center"></div>
+          <div id="companionCodeOut" style="font-size:22px;font-weight:700;text-align:center;letter-spacing:.3em"></div>
+          <label style="margin-top:14px;display:block">遺失模式聯絡電話（顯示在遺失手機上，僅爸爸填；解除遺失也只有爸爸）
+            <input id="companionLostPhone" type="tel" placeholder="爸媽電話" style="width:100%;box-sizing:border-box"></label>
+          <button id="companionLostPhoneBtn" class="secondary">儲存電話</button>
+          <p class="hint" style="margin-top:14px">功能開放等管理在小圓管家爸爸頁；新版會自動送到後端，家人開管家更新就好。解除裝置綁定只有爸爸可以，小孩/媽媽不行。</p>
+        </div>
       </div>
       <button id="memberClose" style="width:100%;margin-top:12px">關閉</button>
-    </div>
-  </div>
-  <div id="familyPlaceSheet" class="sheetOverlay hidden" role="dialog" aria-label="家人目前在哪">
-    <div class="sheet">
-      <h2>家人目前在哪</h2>
-      <p class="hint">爸媽專用：地圖＋電量＋今日使用。定位只留最新。</p>
-      <div id="familyPlaceMap"></div>
-      <div id="familyPlaceList">載入中…</div>
-      <button id="familyPlaceClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
   </div>
   <div id="switchKidSheet" class="sheetOverlay hidden" role="dialog" aria-label="切換小孩">
@@ -2692,7 +2702,7 @@ function closeTopOverlay() {
   if (vis("callScreen")) return true; // 視訊中返回不離開，避免誤觸斷線
   const sheets = [["todoSheet","todoClose"],["albumSheet","albumClose"],["calSheet","calClose"],
     ["spectateSheet","spectateClose"],["findSheet","findClose"],["diffSheet","diffClose"],["foodSheet","foodClose"],["pointsSheet","pointsClose"],["gameSheet","gameCancel"],["alertSheet","alertClose"],["garageSheet","garageClose"],["memberSheet","memberClose"],["photoChoiceSheet","photoChoiceCancel"],["notifySheet","notifyClose"],["usageSheet","usageClose"],["soloSheet","soloClose"],["pointsGiftSheet","pointsGiftCancel"],["pointsVerifySheet","pointsVerifyCancel"],["usageDetailSheet","usageDetailClose"],["weatherSheet","weatherClose"],["pushPromptSheet","pushPromptLater"],
-    ["callSheet","callSheetClose"],["manual","manualClose"],["pollSheet","pollClose"],["familyPlaceSheet","familyPlaceClose"],["switchKidSheet","switchKidClose"]];
+    ["callSheet","callSheetClose"],["manual","manualClose"],["pollSheet","pollClose"],["switchKidSheet","switchKidClose"]];
   for (const [sheetId, closeId] of sheets) {
     if (vis(sheetId)) { $(sheetId).classList.add("hidden"); return true; } // 直接隱藏，避免合成 click 連帶關掉下層選單
   }
@@ -2708,7 +2718,7 @@ function closeTopOverlay() {
 function anyOverlayOpen() {
   const vis = (id) => { const el = $(id); return el && !el.classList.contains("hidden"); };
   return ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet","photoChoiceSheet",
-    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","familyPlaceSheet","switchKidSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet","pollSheet"]
+    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","switchKidSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","pushPromptSheet","pollSheet"]
     .some(vis) || $("panelWrap").classList.contains("open");
 }
 // 有選單開著時塞一個 history 守衛：返回先收摺；全部收完再返回才真的離開
@@ -2725,7 +2735,7 @@ window.addEventListener("popstate", () => {
 });
 (function watchOverlays() {
   const ids = ["pinPop","calPop","photoViewer","incomingCall","callScreen","todoSheet","albumSheet","calSheet",
-    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","familyPlaceSheet","switchKidSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet","pollSheet"];
+    "spectateSheet","findSheet","diffSheet","foodSheet","pointsSheet","pointsGiftSheet","gameSheet","alertSheet","garageSheet","garageConfirmSheet","memberSheet","switchKidSheet","notifySheet","usageSheet","usageDetailSheet","soloSheet","pointsVerifySheet","weatherSheet","callSheet","manual","msgMenu","searchBar","menuPanel","hubMenu","mentionBox","panelWrap","pushPromptSheet","pollSheet"];
   const mo = new MutationObserver(() => { if (anyOverlayOpen()) armBackGuard(); });
   for (const id of ids) { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["class"] }); }
 })();
@@ -6260,12 +6270,18 @@ async function cameraState() {
 let call = null; // {id, peer, mode, publish, pc, localStream, remoteName, pendingIce:[]}
 let lastSignalId = 0;
 let incomingInvite = null;
-async function sendSignal(to, type, payload, callId) {
-  await fetch(api + "/call/signal", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...bodyAuth(), to, type, payload: payload || {}, callId,
-      pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }),
-  }).catch(() => {});
+async function sendSignal(to, type, payload, callId, timeoutMs) {
+  try {
+    const ctrl = timeoutMs ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    const r = await fetch(api + "/call/signal", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      signal: ctrl ? ctrl.signal : undefined,
+      body: JSON.stringify({ ...bodyAuth(), to, type, payload: payload || {}, callId,
+        pushEndpoint: localStorage.getItem("fc_push_endpoint") || "" }),
+    }).finally(() => { if (timer) clearTimeout(timer); });
+    return !!(r && r.ok);
+  } catch (e) { return false; }
 }
 function callStatusText(t) { $("callStatus").textContent = t; }
 function callNotice(icon, text, sub) {
@@ -6299,11 +6315,26 @@ function makePeer() {
     callStatusText("📹 與 " + call.remoteName + " 通話中");
   };
   pc.onconnectionstatechange = () => {
-    if (!call) return;
-    if (pc.connectionState === "connected") { callNotice(null); callStatusText("📹 與 " + call.remoteName + " 通話中"); }
+    if (!call || call.pc !== pc) return;
+    if (pc.connectionState === "connected") {
+      clearCallDisconnectTimers(); callNotice(null);
+      callStatusText("📹 與 " + call.remoteName + " 通話中");
+    }
     if (["failed", "disconnected"].includes(pc.connectionState)) {
-      callStatusText("連線中斷，嘗試重連…");
-      callNotice("📵", "連線中斷", "嘗試重新連線中，請稍等…");
+      // v78 寬限 4 秒：先顯示連線中斷（有掛斷鈕），仍未恢復優先顯示對方已掛斷，
+      // 逾 20 秒自動結束。不承諾自動重連。
+      callStatusText("連線中斷");
+      callNotice("📵", "連線中斷", "連線已中斷，可按掛斷結束");
+      if (!call.disconnectTimer) {
+        call.disconnectTimer = setTimeout(() => {
+          if (!call || call.pc !== pc) return;
+          callStatusText("對方已掛斷");
+          callNotice("📵", "對方已掛斷", "連線已中斷，可按掛斷結束");
+        }, 4000);
+        call.disconnectEndTimer = setTimeout(() => {
+          if (call && call.pc === pc) endCall(false);
+        }, 20000);
+      }
     }
   };
   return pc;
@@ -6325,23 +6356,46 @@ async function setupCallMedia(publish) {
   $("muteBtn").style.display = publish ? "" : "none";
   $("camBtn").style.display = publish ? "" : "none";
 }
+function clearCallDisconnectTimers() {
+  if (!call) return;
+  if (call.disconnectTimer) { clearTimeout(call.disconnectTimer); call.disconnectTimer = null; }
+  if (call.disconnectEndTimer) { clearTimeout(call.disconnectEndTimer); call.disconnectEndTimer = null; }
+}
 function showCallScreen(status) {
   $("callScreen").classList.remove("hidden");
   callStatusText(status);
 }
-function endCall(notify) {
+let endingCall = false;
+async function endCall(notify) {
   stopRingtone();
   if (!call) { $("callScreen").classList.add("hidden"); return; }
-  if (notify) sendSignal(call.remoteName, "hangup", {}, call.id);
-  if (call.localStream) call.localStream.getTracks().forEach((t) => t.stop());
-  if (call.pc) call.pc.close();
-  $("remoteVideo").srcObject = null;
-  $("localVideo").srcObject = null;
-  callNotice(null);
-  $("callScreen").classList.add("hidden");
-  call = null;
-  incomingInvite = null;
-  $("incomingCall").classList.add("hidden");
+  if (endingCall) return;
+  endingCall = true;
+  const ending = call;
+  clearCallDisconnectTimers();
+  try {
+    if (notify) {
+      // v78 先等 hangup 送出（失敗重試一次，總等待上限 800ms）才關 pc，
+      // 避免對方沒收到掛斷、畫面還停在通話中
+      const deadline = Date.now() + 800;
+      let sent = await sendSignal(ending.remoteName, "hangup", {}, ending.id,
+        Math.max(100, deadline - Date.now()));
+      if (!sent && Date.now() < deadline)
+        sent = await sendSignal(ending.remoteName, "hangup", {}, ending.id,
+          Math.max(100, deadline - Date.now()));
+    }
+  } finally {
+    if (ending.localStream) ending.localStream.getTracks().forEach((t) => t.stop());
+    if (ending.pc) { try { ending.pc.close(); } catch (e) {} }
+    $("remoteVideo").srcObject = null;
+    $("localVideo").srcObject = null;
+    callNotice(null);
+    $("callScreen").classList.add("hidden");
+    if (call === ending) call = null;
+    incomingInvite = null;
+    $("incomingCall").classList.add("hidden");
+    endingCall = false;
+  }
 }
 // mode: two=雙向, view=我看對方, share=我分享給對方看
 async function startCall(remoteName, mode) {
@@ -6399,6 +6453,10 @@ async function handleSignal(sig) {
       : incomingInvite.mode === "share" ? sig.from + " 現場分享給你看（你不用開鏡頭）"
       : sig.from + " 邀請你面對面視訊";
     $("incomingDesc").textContent = modeText;
+    const av = $("incomingAvatar"); // v78 來電大頭照（既有家人頭像來源）
+    if (typeof FAMILY_AVATARS !== "undefined" && FAMILY_AVATARS[sig.from]) {
+      av.src = FAMILY_AVATARS[sig.from]; av.classList.remove("hidden");
+    } else av.classList.add("hidden");
     $("incomingCall").classList.remove("hidden");
     if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
     return;
@@ -6435,7 +6493,9 @@ async function handleSignal(sig) {
     alert(call.remoteName + " 拒絕或無法接聽。");
     endCall(false);
   } else if (sig.type === "hangup") {
-    endCall(false);
+    callStatusText("對方已掛斷");
+    callNotice("📵", "對方已掛斷", "");
+    setTimeout(() => endCall(false), 1200);
   }
 }
 function pollSignals() { syncOnce(); } // v48
@@ -6447,6 +6507,7 @@ $("rejectCall").onclick = async () => {
   $("incomingCall").classList.add("hidden");
 };
 $("hangupBtn").onclick = () => endCall(true);
+$("callNoticeHangup").onclick = () => endCall(true); // 斷線畫面也有掛斷鈕
 $("muteBtn").onclick = () => {
   if (!call || !call.localStream) return;
   const track = call.localStream.getAudioTracks()[0];
@@ -7526,10 +7587,18 @@ $("regBtn").onclick = async () => {
     enterChat(data);
   } catch (e) { $("err").textContent = e.message || "註冊失敗"; }
 };
-$("memberBtn").onclick = async () => {
+let familyPageTimer = null;
+async function openFamilyPage() {
   $("menuPanel").classList.add("hidden");
   $("memberSheet").classList.remove("hidden");
-  loadCompanionDevices(); // v69 裝置綁定清單（v74 功能開放搬到小圓管家爸爸頁）
+  $("dadMemberAdmin").classList.toggle("hidden", name !== "爸爸");
+  loadCompanionDevices(); // v78 合併家人頁：地圖上＋裝置卡片下，30 秒自動更新回報/失敗原因
+  if (familyPageTimer) clearInterval(familyPageTimer);
+  familyPageTimer = setInterval(() => {
+    if ($("memberSheet").classList.contains("hidden")) { clearInterval(familyPageTimer); familyPageTimer = null; return; }
+    loadCompanionDevices(true);
+  }, 30000);
+  if (name !== "爸爸") return;
   const list = $("memberList");
   list.textContent = "載入中…";
   try {
@@ -7551,7 +7620,7 @@ $("memberBtn").onclick = async () => {
           await fetch(api + "/members", { method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ ...bodyAuth(), action: "delete", name: n }) });
-          $("memberBtn").click();
+          openFamilyPage();
         };
         div.appendChild(del);
       }
@@ -7564,7 +7633,8 @@ $("memberBtn").onclick = async () => {
       list.appendChild(hint);
     }
   } catch (e) { list.textContent = "載入失敗"; }
-};
+}
+$("memberBtn").onclick = openFamilyPage;
 $("inviteSet").onclick = async () => {
   const code = $("inviteCode").value.trim();
   if (!code) return;
@@ -7575,7 +7645,8 @@ $("inviteSet").onclick = async () => {
   alert(r.ok ? "邀請碼已設定（用一次就失效），告訴新家人這組邀請碼就能註冊。" : (d.error || "設定失敗"));
   if (r.ok) $("inviteCode").value = "";
 };
-$("memberClose").onclick = () => $("memberSheet").classList.add("hidden");
+$("memberClose").onclick = () => { $("memberSheet").classList.add("hidden");
+  if (familyPageTimer) { clearInterval(familyPageTimer); familyPageTimer = null; } };
 $("companionCodeBtn").onclick = async () => {
   const person = $("companionPerson").value;
   const r = await fetch(api + "/companion/bind-code", { method: "POST",
@@ -7622,8 +7693,8 @@ function fmtLastSeen(ts) {
   return (d.toDateString() === now.toDateString() ? "今天 " : (d.getMonth() + 1) + "/" + d.getDate() + " ") + hm;
 }
 async function companionDeviceCommand(dev, action, btn) {
-  const labels = { find: "找手機（響鈴）", lost: "遺失模式", lock: "遠端鎖定", photo: "拍照", screenshot: "遠端截圖" };
-  if (action !== "find" && !confirm("對「" + dev.person + "」的裝置執行" + labels[action] + "？")) return;
+  const labels = { locate: "靜默定位（不響鈴）", find: "找手機（響鈴）", lost: "遺失模式", "lost-off": "解除遺失", lock: "遠端鎖定", photo: "拍照" };
+  if (!["find", "locate"].includes(action) && !confirm("對「" + dev.person + "」的裝置執行" + labels[action] + "？")) return;
   btn.disabled = true;
   const r = await fetch(api + "/companion/device-command", { method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -7631,16 +7702,128 @@ async function companionDeviceCommand(dev, action, btn) {
   const d = r ? await r.json().catch(() => ({})) : {};
   btn.disabled = false;
   alert(r && r.ok ? labels[action] + "指令已送出，等裝置回報" : (d.error || "送出失敗，裝置可能離線"));
+  if (r && r.ok) setTimeout(() => loadCompanionDevices(true), 4000);
+}
+const devMediaUrlCache = new Map();
+async function fetchDevMediaBlob(dev, item, download) {
+  const params = download ? (item.downloadParams || item.urlParams) : item.urlParams;
+  const r = await fetch(api + (item.url || "/companion/device-photo"), { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), ...(params || { deviceId: dev.deviceId }) }) });
+  if (!r.ok) throw new Error("載入失敗");
+  return r.blob();
+}
+async function devMediaObjectUrl(dev, item) {
+  const key = dev.deviceId + ":" + (item.mediaId || item.ts);
+  if (devMediaUrlCache.has(key)) return devMediaUrlCache.get(key);
+  const u = URL.createObjectURL(await fetchDevMediaBlob(dev, item, false));
+  devMediaUrlCache.set(key, u);
+  return u;
+}
+function renderPhotoWall(main, dev) {
+  const photos = (dev.photos || []).slice().sort((a, b) => b.ts - a.ts);
+  const audios = (dev.audios || []).slice().sort((a, b) => b.ts - a.ts);
+  if (!photos.length && !audios.length) return;
+  const wall = document.createElement("div"); wall.className = "photoWall";
+  if (photos.length) {
+    const head = document.createElement("div"); head.className = "devSub";
+    head.textContent = "📸 照片牆（保留 7 天，共 " + photos.length + " 張）";
+    const dlAll = document.createElement("button");
+    dlAll.className = "secondary dlAllBtn"; dlAll.textContent = "⬇ 一鍵下載全部照片";
+    dlAll.onclick = async () => {
+      dlAll.disabled = true;
+      let failed = 0;
+      for (const item of photos) { // 逐張下載連結（瀏覽器逐張存）
+        try {
+          const u = URL.createObjectURL(await fetchDevMediaBlob(dev, item, true));
+          const a = document.createElement("a"); a.href = u;
+          a.download = "jiahua-" + item.kind + "-" + item.ts + ".jpg";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 4000);
+          await new Promise((res) => setTimeout(res, 350));
+        } catch (e) { failed++; }
+      }
+      dlAll.disabled = false;
+      if (failed) alert(failed + " 張下載失敗（可能已過 7 天）");
+    };
+    wall.append(head, dlAll);
+    const groups = new Map();
+    for (const item of photos) {
+      const d = new Date(item.ts);
+      const key = d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate();
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    }
+    const todayKey = (() => { const d = new Date();
+      return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); })();
+    for (const [key, items] of groups) {
+      const det = document.createElement("details");
+      if (key === todayKey) det.open = true; // 當日展開、其他摺疊
+      const sum = document.createElement("summary");
+      sum.textContent = (key === todayKey ? "今天 " : "") + key + "（" + items.length + " 張）";
+      det.appendChild(sum);
+      const grid = document.createElement("div"); grid.className = "photoWallGrid";
+      let loaded = false;
+      const loadGroup = () => { if (loaded) return; loaded = true;
+      items.forEach((item) => {
+        const img = document.createElement("img");
+        img.alt = item.kind === "sos-photo" ? "SOS拍照" : item.kind === "shutdown" ? "關機拍照" : "裝置照片";
+        img.loading = "lazy";
+        img.title = fmtLastSeen(item.ts);
+        devMediaObjectUrl(dev, item).then((u) => { img.src = u; }).catch(() => img.remove());
+        img.onclick = () => { // 點開放大、左右滑、點一下或下滑關閉（共用大圖檢視器）
+          const idx = photos.indexOf(item);
+          openAlertViewer(photos.map((x) => ({
+            label: fmtLastSeen(x.ts), getUrl: () => devMediaObjectUrl(dev, x).catch(() => ""),
+          })), idx);
+        };
+        grid.appendChild(img);
+      }); };
+      if (det.open) loadGroup(); else det.addEventListener("toggle", () => { if (det.open) loadGroup(); });
+      det.appendChild(grid);
+      wall.appendChild(det);
+    }
+  }
+  for (const item of audios) {
+    const row = document.createElement("div"); row.className = "devSub";
+    row.style.cssText = "display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap";
+    const lab = document.createElement("span");
+    lab.textContent = "🎙 SOS錄音 " + fmtLastSeen(item.ts) + "（保留 7 天）";
+    const play = document.createElement("button"); play.className = "secondary"; play.textContent = "▶ 播放";
+    play.onclick = async () => {
+      try {
+        const u = await devMediaObjectUrl(dev, item);
+        let au = row.querySelector("audio");
+        if (!au) { au = document.createElement("audio"); au.controls = true; row.appendChild(au); }
+        au.src = u; au.play();
+      } catch (e) { alert("錄音載入失敗（可能已過 7 天）"); }
+    };
+    const dl = document.createElement("button"); dl.className = "secondary"; dl.textContent = "⬇ 下載錄音";
+    dl.onclick = async () => {
+      try {
+        const u = URL.createObjectURL(await fetchDevMediaBlob(dev, item, true));
+        const a = document.createElement("a"); a.href = u;
+        a.download = "jiahua-sos-audio-" + item.ts + ".m4a";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 4000);
+      } catch (e) { alert("錄音下載失敗（可能已過 7 天）"); }
+    };
+    row.append(lab, play, dl);
+    wall.appendChild(row);
+  }
+  main.appendChild(wall);
 }
 function renderCompanionDevices(box, devices, canRevoke, reload) {
   box.textContent = "";
   if (!devices.length) { box.textContent = "還沒有裝置綁定。"; return; }
   for (const dev of devices) {
-    const row = document.createElement("div"); row.className = "devRow";
+    const row = document.createElement("div"); row.className = "devCard";
     const main = document.createElement("div"); main.className = "devMain";
     const t = document.createElement("div");
+    t.style.fontWeight = "700";
     t.textContent = "📱 " + (dev.deviceName || "小圓管家裝置") + " → " + dev.person +
-      (dev.label && dev.label !== dev.person ? "（" + dev.label + "）" : "");
+      (dev.label && dev.label !== dev.person ? "（" + dev.label + "）" : "") +
+      (dev.lostMode ? "・🆘遺失模式中" : "");
     const sub = document.createElement("div"); sub.className = "devSub";
     sub.textContent = "最後上線 " + fmtLastSeen(dev.lastSeen) +
       (dev.place ? "・在" + dev.place : "・外面") + (dev.hasFcm ? "" : "・通知未接通") +
@@ -7654,32 +7837,30 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
       const a = document.createElement("a");
       a.href = "https://www.google.com/maps?q=" + dev.reportLat + "," + dev.reportLng;
       a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "📍 定位地圖";
+      a.textContent = "📍 " + (dev.reportAddress || (dev.reportLat.toFixed(5) + ", " + dev.reportLng.toFixed(5)));
       loc.appendChild(a);
-      loc.appendChild(document.createTextNode("・" + fmtLastSeen(dev.reportLocTs) +
+      loc.appendChild(document.createTextNode(
+        (dev.reportAddress && dev.addressSource ? "（來源：" + dev.addressSource + "）" : "") +
+        "・" + fmtLastSeen(dev.reportLocTs) +
         (dev.reportAccuracy ? "・誤差約 " + Math.round(dev.reportAccuracy) + "m" : "")));
       main.appendChild(loc);
+    }
+    if (dev.sosAddress) {
+      const sos = document.createElement("div"); sos.className = "devSub";
+      sos.textContent = "🆘 最近求助地址：" + dev.sosAddress;
+      main.appendChild(sos);
     }
     if (dev.reportStatus) {
       const st = document.createElement("div"); st.className = "devSub";
       st.textContent = "回報：" + dev.reportStatus + (dev.reportStatusTs ? "・" + fmtLastSeen(dev.reportStatusTs) : "");
       main.appendChild(st);
     }
-    if (dev.reportPhotoTs) {
-      const img = document.createElement("img"); img.className = "devPhoto"; img.alt = "找手機照片";
-      main.appendChild(img);
-      fetch(api + "/companion/device-photo", { method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...bodyAuth(), deviceId: dev.deviceId }) })
-        .then((r) => r.ok ? r.blob() : null)
-        .then((b) => { if (b) img.src = URL.createObjectURL(b); else img.remove(); })
-        .catch(() => img.remove());
-      const pt = document.createElement("div"); pt.className = "devSub";
-      pt.textContent = (dev.reportStatus === "screenshot" ? "🖥 截圖 " : "📸 ") + fmtLastSeen(dev.reportPhotoTs);
-      main.appendChild(pt);
-    }
+    renderPhotoWall(main, dev);
     const acts = document.createElement("div"); acts.className = "devActions";
-    for (const [action, label] of [["find", "🔔 找手機"], ["lost", "🆘 遺失模式"], ["lock", "🔒 遠端鎖定"], ["photo", "📸 拍照"], ["screenshot", "🖥 截圖"]]) {
+    const actionList = [["locate", "📍 靜默定位"], ["find", "🔔 找手機"],
+      dev.lostMode && canRevoke ? ["lost-off", "✅ 解除遺失"] : ["lost", "🆘 遺失模式"],
+      ["lock", "🔒 遠端鎖定"], ["photo", "📸 拍照"]];
+    for (const [action, label] of actionList) {
       const b = document.createElement("button"); b.className = "secondary"; b.textContent = label;
       b.onclick = () => companionDeviceCommand(dev, action, b);
       acts.appendChild(b);
@@ -7687,12 +7868,14 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
     main.appendChild(acts);
     if (["子彤", "筠棋", "銘晨"].includes(dev.person)) {
       const lim = document.createElement("div"); lim.className = "devSub";
-      lim.style.cssText = "display:flex;gap:6px;align-items:center;margin-top:6px";
-      const lab = document.createElement("span"); lab.textContent = "⏱ 每日上限";
+      lim.style.cssText = "display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap";
+      const lab = document.createElement("span");
+      lab.textContent = "⏱ 使用上限（分鐘，0=不限），超過跳休息畫面只能SOS/開佳話";
+      lab.style.cssText = "flex:1 1 100%";
       const inp = document.createElement("input");
       inp.type = "number"; inp.min = "0"; inp.max = "1440"; inp.inputMode = "numeric";
       inp.placeholder = "分鐘（0=不限）"; inp.value = dev.limitMin || "";
-      inp.style.cssText = "width:110px";
+      inp.style.cssText = "width:130px";
       const setBtn = document.createElement("button");
       setBtn.className = "secondary"; setBtn.textContent = "設定";
       setBtn.onclick = async () => {
@@ -7702,14 +7885,14 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
           body: JSON.stringify({ ...bodyAuth(), person: dev.person,
             limitMin: Number(inp.value) || 0 }) }).catch(() => null);
         const d = r ? await r.json().catch(() => ({})) : {};
-        if (r && r.ok) { alert(dev.person + (d.limitMin ? " 每日上限 " + d.limitMin + " 分鐘" : " 已取消上限")); reload(); }
+        if (r && r.ok) { alert(dev.person + (d.limitMin ? " 使用上限 " + d.limitMin + " 分鐘，已推到裝置" : " 已取消上限，已推到裝置")); reload(); }
         else { setBtn.disabled = false; alert(d.error || "設定失敗"); }
       };
       lim.append(lab, inp, setBtn); main.appendChild(lim);
     }
     row.appendChild(main);
-    if (canRevoke) {
-      const btn = document.createElement("button"); btn.className = "secondary";
+    if (canRevoke) { // 解除綁定縮小、僅爸爸（小孩/媽媽不顯示，後端也擋）
+      const btn = document.createElement("button"); btn.className = "secondary revokeBtn";
       btn.textContent = "解除綁定";
       btn.onclick = async () => {
         if (!confirm("解除這台裝置與「" + dev.person + "」的綁定？之後來電/通知不再推到這台。")) return;
@@ -7732,15 +7915,20 @@ async function fetchCompanionDevices() {
   if (!r.ok) throw new Error(d.error || "載入失敗");
   return d;
 }
-async function loadCompanionDevices() {
+async function loadCompanionDevices(quiet) {
   const box = $("companionDevices");
   if (!box) return;
-  box.textContent = "載入中…";
+  if (!quiet) box.textContent = "載入中…";
   try {
     const d = await fetchCompanionDevices();
-    if ($("companionLostPhone") && d.lostPhone != null) $("companionLostPhone").value = d.lostPhone;
-    renderCompanionDevices(box, d.devices || [], name === "爸爸", loadCompanionDevices);
-  } catch (e) { box.textContent = "載入失敗，請關閉再開一次"; }
+    if ($("companionLostPhone") && d.lostPhone != null && name === "爸爸")
+      $("companionLostPhone").value = d.lostPhone;
+    const order = ["爸爸", "媽媽", "子彤", "筠棋", "銘晨"];
+    const devs = (d.devices || []).slice().sort((a, b) =>
+      order.indexOf(a.person) - order.indexOf(b.person));
+    renderFamilyMap(devs); // 地圖上
+    renderCompanionDevices(box, devs, name === "爸爸", () => loadCompanionDevices(true)); // 裝置卡片下
+  } catch (e) { if (!quiet) box.textContent = "載入失敗，請關閉再開一次"; }
 }
 $("companionLostPhoneBtn").onclick = async () => {
   const phone = $("companionLostPhone").value.trim();
@@ -7751,7 +7939,8 @@ $("companionLostPhoneBtn").onclick = async () => {
   alert(r && r.ok ? (phone ? "遺失電話已儲存" : "遺失電話已清除") : (d.error || "儲存失敗"));
 };
 function updateFamilyPlaceEntry() {
-  $("familyPlaceBtn").classList.toggle("hidden", !isParent());
+  $("familyPlaceBtn").classList.add("hidden"); // v78 已合併進「家人」頁，不再分開
+  $("memberBtn").classList.toggle("hidden", !isParent());
 }
 // v77 家人位置地圖：OSM tile 拼圖（同位置訊息做法，免金鑰無 CDN），標每人＋電量
 function renderFamilyMap(devs) {
@@ -7760,7 +7949,7 @@ function renderFamilyMap(devs) {
   const pts = devs.filter((d) => d.reportLat != null && d.reportLng != null);
   if (!pts.length) {
     const h = document.createElement("p"); h.className = "hint";
-    h.textContent = "🗺️ 還沒有定位，按下方「找手機」定位回來後顯示地圖。";
+    h.textContent = "🗺️ 還沒有定位，按下方「靜默定位」或「找手機」定位回來後顯示地圖。";
     box.appendChild(h); return;
   }
   const W = Math.min(box.clientWidth || 320, 560), H = 220, tile = 256;
@@ -7779,7 +7968,10 @@ function renderFamilyMap(devs) {
   const cLng = pts.reduce((a, d) => a + d.reportLng, 0) / pts.length;
   const [cX, cY] = world(cLat, cLng, z);
   const wrap = document.createElement("div");
-  wrap.style.cssText = "position:relative;height:" + H + "px;overflow:hidden;border-radius:12px;margin-bottom:10px;background:#e8e4da";
+  wrap.style.cssText = "position:relative;height:" + H + "px;overflow:hidden;border-radius:12px;margin-bottom:10px;background:#e8e4da;cursor:pointer";
+  wrap.title = "點地圖開 Google Maps";
+  wrap.onclick = (e) => { if (e.target.closest("a")) return; // 標籤本身連到該人位置
+    window.open("https://www.google.com/maps?q=" + cLat + "," + cLng, "_blank", "noopener"); };
   const n = Math.pow(2, z);
   const cx = Math.floor(cX / tile), cy = Math.floor(cY / tile);
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
@@ -7812,20 +8004,7 @@ function renderFamilyMap(devs) {
   wrap.appendChild(attr);
   box.appendChild(wrap);
 }
-$("familyPlaceBtn").onclick = async () => {
-  $("menuPanel").classList.add("hidden");
-  $("familyPlaceSheet").classList.remove("hidden");
-  const box = $("familyPlaceList"); box.textContent = "載入中…";
-  try {
-    const d = await fetchCompanionDevices();
-    const order = ["爸爸", "媽媽", "子彤", "筠棋", "銘晨"];
-    const devs = (d.devices || []).slice().sort((a, b) =>
-      order.indexOf(a.person) - order.indexOf(b.person));
-    renderFamilyMap(devs);
-    renderCompanionDevices(box, devs, false, () => $("familyPlaceBtn").click());
-  } catch (e) { box.textContent = "載入失敗，請關閉再開一次"; }
-};
-$("familyPlaceClose").onclick = () => $("familyPlaceSheet").classList.add("hidden");
+$("familyPlaceBtn").onclick = openFamilyPage; // v78 合併家人頁
 // 平板信任裝置：小孩之間直接切換（免密碼、保持登入；切換失敗維持原登入不掉線）
 function updateSwitchKidEntry() {
   const kids = ["子彤", "筠棋", "銘晨"];
@@ -8321,6 +8500,7 @@ let pendingAlertView = new URLSearchParams(location.search).get("view") === "ale
 let pendingNotifyView = new URLSearchParams(location.search).get("view") === "notifications";
 let pendingTangyuanView = new URLSearchParams(location.search).get("view") === "tangyuan";
 let pendingPointsView = new URLSearchParams(location.search).get("view") === "points";
+let pendingFamilyView = new URLSearchParams(location.search).get("view") === "family";
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("message", (e) => {
     if (e.data && e.data.type === "open-alerts") {
@@ -10236,7 +10416,7 @@ function enterChat(data) {
   startPollLoop(); // v40 自適應 3→10 秒，合併置頂/綠點
   refreshFeaturedIds();
   ensureGameSync(); gameSyncOnce().catch(() => {}); // v45 遊戲合併同步
-  $("memberBtn").classList.toggle("hidden", name !== "爸爸");
+  $("memberBtn").classList.toggle("hidden", !isParent()); // v78 家人頁爸媽可看，成員管理段僅爸爸
   updateFamilyPlaceEntry(); updateSwitchKidEntry(); // v69 爸媽看地點／信任裝置切換小孩
   $("usageBtn").classList.toggle("hidden", name !== "爸爸"); $("usageBtn").style.display = name === "爸爸" ? "" : "none"; // v49 用量僅爸爸，強制顯示防被藏
   $("manualUsage").classList.toggle("hidden", name !== "爸爸");
@@ -10251,13 +10431,15 @@ function enterChat(data) {
   if (pendingPointsView) { pendingPointsView = false; $("pointsSheet").classList.remove("hidden"); loadPoints(); }
   if (pendingNotifyView && name === "爸爸") { pendingNotifyView = false; openNotifications(); }
   if (pendingTangyuanView && name === "爸爸") { pendingTangyuanView = false; switchRoom("tangyuan"); }
+  if (pendingFamilyView && isParent()) { pendingFamilyView = false; openFamilyPage(); }
   startBadgePolling(); // v23 綠點輪詢 /badges
   setupPush(false).then(() => setTimeout(() => maybeShowPushPrompt(false), 800));
   setTimeout(() => checkGuanjiaVersion(), 1500); // v75 開佳話偵測管家版本 // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
 }
 
-// v75 開佳話自動偵測管家版本：Android 才查；沒綁定/舊版提示直下，同版不吵、同一新版只提示一次
+// v75 開佳話自動偵測管家版本；v78 最新版不跳、舊版/沒裝才跳（與登入身分和次數無關，
+// 不再 localStorage 只提示一次）。提示附綁定碼、不用爸爸密碼；已綁定舊版先確認再下載。
 async function checkGuanjiaVersion() {
   try {
     if (!/Android/i.test(navigator.userAgent)) return;
@@ -10266,12 +10448,12 @@ async function checkGuanjiaVersion() {
       body: JSON.stringify({ ...bodyAuth() }) }).catch(() => null);
     if (!r || !r.ok) return;
     const d = await r.json().catch(() => ({}));
-    if (d.status !== "not-bound" && d.status !== "old") return;
-    if (localStorage.getItem("fc_guanjia_prompted") === String(d.latestVersionCode)) return;
-    localStorage.setItem("fc_guanjia_prompted", String(d.latestVersionCode));
+    if (d.status !== "not-bound" && d.status !== "old") return; // current/no-apk 不跳
+    const codeText = d.code ? "綁定碼：" + d.code + "（裝好點自動綁定，或輸入這組碼；不用爸爸密碼）" : "";
     const msg = d.status === "not-bound"
-      ? "這台還沒裝小圓管家，裝了來電才會全螢幕響鈴。要現在下載安裝嗎？"
-      : "小圓管家有新版 v" + d.latestVersionName + "，要現在下載更新嗎？（綁定設定保留）";
+      ? "這台還沒裝小圓管家，裝了來電才會全螢幕響鈴。要現在下載安裝嗎？" + (codeText ? "\n" + codeText : "")
+      : "小圓管家有新版 v" + d.latestVersionName + "，這台已綁定，更新後綁定設定保留。要現在下載更新嗎？" +
+        (codeText ? "\n" + codeText : "");
     if (!confirm(msg)) return;
     const a = document.createElement("a");
     a.href = d.apkUrl; a.download = "xiaoyuan-guanjia.apk";
