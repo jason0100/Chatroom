@@ -1777,7 +1777,7 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人目前在哪</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v76</div>
+    <div class="versionTag">佳話 v77</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2031,7 +2031,10 @@
           🔔 通知是佳話全家圖；來電全螢幕響鈴，戴藍牙耳機走耳機、手機不吵<br>
           🎵 鈴聲：小圓管家 → 來電鈴聲 → 選鈴聲/試聽<br>
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
-          📍 選單「家人目前在哪」（爸媽）：地點名＋🔔找手機 🆘遺失 🔒鎖定 📸拍照 → 定位地圖／照片回這裡<br>
+          📍 選單「家人目前在哪」（爸媽）：地圖看全家＋🔋電量＋⏱今日使用；🔔找手機 🆘遺失 🔒鎖定 📸拍照 🖥截圖 → 回這裡<br>
+          🪫 電量≤20%沒充電 → 推爸媽（6 小時一次）<br>
+          🆘 管家按求助 → 全家推播＋聊天室地圖連結<br>
+          ⏱ 小孩今日上限：裝置清單設定，超限管家鎖畫面<br>
           🆘 遺失電話：爸爸在成員管理填，顯示在遺失手機上<br>
           🔒 遠端鎖定：鎖住後要用手機主人自己的密碼／指紋解鎖，爸爸也不能遠端解開<br>
           ⚙️ 管理在管家：功能開放等設定在小圓管家爸爸頁勾選；佳話成員管理留綁定碼、安裝、遺失電話、裝置清單<br>
@@ -2144,7 +2147,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v76</div>
+      <div class="versionTag">佳話 v77</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2509,7 +2512,7 @@
           <input id="companionLostPhone" type="tel" placeholder="爸媽電話" style="width:100%;box-sizing:border-box"></label>
         <button id="companionLostPhoneBtn" class="secondary">儲存電話</button>
         <p class="hint" style="margin-top:14px">功能開放等管理在小圓管家爸爸頁；新版會自動送到後端，家人開管家更新就好。</p>
-        <label style="margin-top:14px;display:block">裝置清單（找手機／遺失／鎖定／拍照）</label>
+        <label style="margin-top:14px;display:block">裝置清單（找手機／遺失／鎖定／拍照／截圖／使用上限）</label>
         <div id="companionDevices">載入中…</div>
       </div>
       <button id="memberClose" style="width:100%;margin-top:12px">關閉</button>
@@ -2518,7 +2521,8 @@
   <div id="familyPlaceSheet" class="sheetOverlay hidden" role="dialog" aria-label="家人目前在哪">
     <div class="sheet">
       <h2>家人目前在哪</h2>
-      <p class="hint">爸媽專用：找手機、遺失、鎖定、拍照。定位只留最新。</p>
+      <p class="hint">爸媽專用：地圖＋電量＋今日使用。定位只留最新。</p>
+      <div id="familyPlaceMap"></div>
       <div id="familyPlaceList">載入中…</div>
       <button id="familyPlaceClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
@@ -7618,7 +7622,7 @@ function fmtLastSeen(ts) {
   return (d.toDateString() === now.toDateString() ? "今天 " : (d.getMonth() + 1) + "/" + d.getDate() + " ") + hm;
 }
 async function companionDeviceCommand(dev, action, btn) {
-  const labels = { find: "找手機（響鈴）", lost: "遺失模式", lock: "遠端鎖定", photo: "拍照" };
+  const labels = { find: "找手機（響鈴）", lost: "遺失模式", lock: "遠端鎖定", photo: "拍照", screenshot: "遠端截圖" };
   if (action !== "find" && !confirm("對「" + dev.person + "」的裝置執行" + labels[action] + "？")) return;
   btn.disabled = true;
   const r = await fetch(api + "/companion/device-command", { method: "POST",
@@ -7639,7 +7643,11 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
       (dev.label && dev.label !== dev.person ? "（" + dev.label + "）" : "");
     const sub = document.createElement("div"); sub.className = "devSub";
     sub.textContent = "最後上線 " + fmtLastSeen(dev.lastSeen) +
-      (dev.place ? "・在" + dev.place : "・外面") + (dev.hasFcm ? "" : "・通知未接通");
+      (dev.place ? "・在" + dev.place : "・外面") + (dev.hasFcm ? "" : "・通知未接通") +
+      (dev.battery != null ? "・🔋" + dev.battery + "%" + (dev.charging ? "⚡充電中" : "") : "") +
+      (dev.usageTodayMin != null ? "・⏱今日 " + dev.usageTodayMin + " 分" +
+        (dev.limitMin ? "／上限 " + dev.limitMin + " 分" : "") : "") +
+      (dev.statusTs ? "・更新 " + fmtLastSeen(dev.statusTs) : "");
     main.appendChild(t); main.appendChild(sub);
     if (dev.reportLocTs && dev.reportLat != null && dev.reportLng != null) {
       const loc = document.createElement("div"); loc.className = "devSub";
@@ -7667,16 +7675,38 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
         .then((b) => { if (b) img.src = URL.createObjectURL(b); else img.remove(); })
         .catch(() => img.remove());
       const pt = document.createElement("div"); pt.className = "devSub";
-      pt.textContent = "📸 " + fmtLastSeen(dev.reportPhotoTs);
+      pt.textContent = (dev.reportStatus === "screenshot" ? "🖥 截圖 " : "📸 ") + fmtLastSeen(dev.reportPhotoTs);
       main.appendChild(pt);
     }
     const acts = document.createElement("div"); acts.className = "devActions";
-    for (const [action, label] of [["find", "🔔 找手機"], ["lost", "🆘 遺失模式"], ["lock", "🔒 遠端鎖定"], ["photo", "📸 拍照"]]) {
+    for (const [action, label] of [["find", "🔔 找手機"], ["lost", "🆘 遺失模式"], ["lock", "🔒 遠端鎖定"], ["photo", "📸 拍照"], ["screenshot", "🖥 截圖"]]) {
       const b = document.createElement("button"); b.className = "secondary"; b.textContent = label;
       b.onclick = () => companionDeviceCommand(dev, action, b);
       acts.appendChild(b);
     }
     main.appendChild(acts);
+    if (["子彤", "筠棋", "銘晨"].includes(dev.person)) {
+      const lim = document.createElement("div"); lim.className = "devSub";
+      lim.style.cssText = "display:flex;gap:6px;align-items:center;margin-top:6px";
+      const lab = document.createElement("span"); lab.textContent = "⏱ 每日上限";
+      const inp = document.createElement("input");
+      inp.type = "number"; inp.min = "0"; inp.max = "1440"; inp.inputMode = "numeric";
+      inp.placeholder = "分鐘（0=不限）"; inp.value = dev.limitMin || "";
+      inp.style.cssText = "width:110px";
+      const setBtn = document.createElement("button");
+      setBtn.className = "secondary"; setBtn.textContent = "設定";
+      setBtn.onclick = async () => {
+        setBtn.disabled = true;
+        const r = await fetch(api + "/companion/usage-limit", { method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...bodyAuth(), person: dev.person,
+            limitMin: Number(inp.value) || 0 }) }).catch(() => null);
+        const d = r ? await r.json().catch(() => ({})) : {};
+        if (r && r.ok) { alert(dev.person + (d.limitMin ? " 每日上限 " + d.limitMin + " 分鐘" : " 已取消上限")); reload(); }
+        else { setBtn.disabled = false; alert(d.error || "設定失敗"); }
+      };
+      lim.append(lab, inp, setBtn); main.appendChild(lim);
+    }
     row.appendChild(main);
     if (canRevoke) {
       const btn = document.createElement("button"); btn.className = "secondary";
@@ -7723,6 +7753,65 @@ $("companionLostPhoneBtn").onclick = async () => {
 function updateFamilyPlaceEntry() {
   $("familyPlaceBtn").classList.toggle("hidden", !isParent());
 }
+// v77 家人位置地圖：OSM tile 拼圖（同位置訊息做法，免金鑰無 CDN），標每人＋電量
+function renderFamilyMap(devs) {
+  const box = $("familyPlaceMap"); if (!box) return;
+  box.textContent = "";
+  const pts = devs.filter((d) => d.reportLat != null && d.reportLng != null);
+  if (!pts.length) {
+    const h = document.createElement("p"); h.className = "hint";
+    h.textContent = "🗺️ 還沒有定位，按下方「找手機」定位回來後顯示地圖。";
+    box.appendChild(h); return;
+  }
+  const W = Math.min(box.clientWidth || 320, 560), H = 220, tile = 256;
+  const world = (lat, lng, z) => { const n = Math.pow(2, z);
+    const latRad = lat * Math.PI / 180;
+    return [(lng + 180) / 360 * n * tile,
+      (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n * tile]; };
+  let z = 8;
+  for (let cand = 16; cand >= 8; cand--) {
+    const xs = pts.map((d) => world(d.reportLat, d.reportLng, cand));
+    const spanX = Math.max(...xs.map((p) => p[0])) - Math.min(...xs.map((p) => p[0]));
+    const spanY = Math.max(...xs.map((p) => p[1])) - Math.min(...xs.map((p) => p[1]));
+    if (spanX <= W - 70 && spanY <= H - 60) { z = cand; break; }
+  }
+  const cLat = pts.reduce((a, d) => a + d.reportLat, 0) / pts.length;
+  const cLng = pts.reduce((a, d) => a + d.reportLng, 0) / pts.length;
+  const [cX, cY] = world(cLat, cLng, z);
+  const wrap = document.createElement("div");
+  wrap.style.cssText = "position:relative;height:" + H + "px;overflow:hidden;border-radius:12px;margin-bottom:10px;background:#e8e4da";
+  const n = Math.pow(2, z);
+  const cx = Math.floor(cX / tile), cy = Math.floor(cY / tile);
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const tx = ((cx + dx) % n + n) % n, ty = cy + dy;
+    if (ty < 0 || ty >= n) continue;
+    const im = document.createElement("img");
+    im.alt = ""; im.loading = "lazy"; im.draggable = false;
+    im.style.cssText = "position:absolute;width:256px;height:256px;left:" +
+      (W / 2 - (cX - cx * tile) + dx * tile) + "px;top:" +
+      (H / 2 - (cY - cy * tile) + dy * tile) + "px";
+    im.onerror = () => im.remove();
+    im.src = "https://tile.openstreetmap.org/" + z + "/" + tx + "/" + ty + ".png";
+    wrap.appendChild(im);
+  }
+  for (const d of pts) {
+    const [x, y] = world(d.reportLat, d.reportLng, z);
+    const pin = document.createElement("a");
+    pin.href = "https://www.google.com/maps?q=" + d.reportLat + "," + d.reportLng;
+    pin.target = "_blank"; pin.rel = "noopener";
+    pin.style.cssText = "position:absolute;transform:translate(-50%,-100%);background:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;color:#333;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap;left:" +
+      (W / 2 + (x - cX)) + "px;top:" + (H / 2 + (y - cY)) + "px";
+    pin.textContent = "📍" + d.person +
+      (d.battery != null ? " 🔋" + d.battery + "%" + (d.charging ? "⚡" : "") : "") +
+      (d.reportLocTs ? "・" + fmtLastSeen(d.reportLocTs) : "");
+    wrap.appendChild(pin);
+  }
+  const attr = document.createElement("div");
+  attr.style.cssText = "position:absolute;right:4px;bottom:2px;font-size:10px;color:#555;background:rgba(255,255,255,.75);padding:0 4px;border-radius:4px";
+  attr.textContent = "地圖 © OpenStreetMap 貢獻者";
+  wrap.appendChild(attr);
+  box.appendChild(wrap);
+}
 $("familyPlaceBtn").onclick = async () => {
   $("menuPanel").classList.add("hidden");
   $("familyPlaceSheet").classList.remove("hidden");
@@ -7732,6 +7821,7 @@ $("familyPlaceBtn").onclick = async () => {
     const order = ["爸爸", "媽媽", "子彤", "筠棋", "銘晨"];
     const devs = (d.devices || []).slice().sort((a, b) =>
       order.indexOf(a.person) - order.indexOf(b.person));
+    renderFamilyMap(devs);
     renderCompanionDevices(box, devs, false, () => $("familyPlaceBtn").click());
   } catch (e) { box.textContent = "載入失敗，請關閉再開一次"; }
 };
