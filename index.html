@@ -1777,7 +1777,7 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人目前在哪</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v74</div>
+    <div class="versionTag">佳話 v75</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2038,7 +2038,7 @@
           🔕 去重：佳話開著只響佳話；綁管家後手機不再跳 Chrome 通知（爸爸桌機保留）<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽<br>
-          ⬆️ 自動更新：新版會自動送到後端，家人開小圓管家有新版會提示 → 點更新下載 → 按系統安裝（綁定設定保留）<br>
+          ⬆️ 自動更新：開佳話會自動偵測管家版本，沒裝或舊版跳提示點「立即安裝」直接下載；同版不吵。開小圓管家也會提示更新<br>
           📲 裝管家：爸爸選身分點「安裝小圓管家」直接下載到這台手機，裝好點「自動綁定」或輸入綁定碼（60 分鐘一次失效）；沒登入爸爸帳號下載不了<br>
           🏠 家裡捷徑：小圓管家首頁車庫／桌機／掃地機／燈／排風扇，長按放桌面；爸爸在小圓管家爸爸頁「功能開放」勾選給媽媽/小孩
         </div>
@@ -2143,7 +2143,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v74</div>
+      <div class="versionTag">佳話 v75</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -10161,8 +10161,32 @@ function enterChat(data) {
   if (pendingNotifyView && name === "爸爸") { pendingNotifyView = false; openNotifications(); }
   if (pendingTangyuanView && name === "爸爸") { pendingTangyuanView = false; switchRoom("tangyuan"); }
   startBadgePolling(); // v23 綠點輪詢 /badges
-  setupPush(false).then(() => setTimeout(() => maybeShowPushPrompt(false), 800)); // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
+  setupPush(false).then(() => setTimeout(() => maybeShowPushPrompt(false), 800));
+  setTimeout(() => checkGuanjiaVersion(), 1500); // v75 開佳話偵測管家版本 // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
+}
+
+// v75 開佳話自動偵測管家版本：Android 才查；沒綁定/舊版提示直下，同版不吵、同一新版只提示一次
+async function checkGuanjiaVersion() {
+  try {
+    if (!/Android/i.test(navigator.userAgent)) return;
+    const r = await fetch(api + "/companion/my-version-status", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth() }) }).catch(() => null);
+    if (!r || !r.ok) return;
+    const d = await r.json().catch(() => ({}));
+    if (d.status !== "not-bound" && d.status !== "old") return;
+    if (localStorage.getItem("fc_guanjia_prompted") === String(d.latestVersionCode)) return;
+    localStorage.setItem("fc_guanjia_prompted", String(d.latestVersionCode));
+    const msg = d.status === "not-bound"
+      ? "這台還沒裝小圓管家，裝了來電才會全螢幕響鈴。要現在下載安裝嗎？"
+      : "小圓管家有新版 v" + d.latestVersionName + "，要現在下載更新嗎？（綁定設定保留）";
+    if (!confirm(msg)) return;
+    const a = document.createElement("a");
+    a.href = d.apkUrl; a.download = "xiaoyuan-guanjia.apk";
+    document.body.appendChild(a); a.click(); a.remove();
+    alert("下載好點開安裝，裝好後點自動綁定或輸入綁定碼：" + d.code);
+  } catch (e) { /* 偵測失敗不吵 */ }
 }
 async function fetchInitialList() {
   const r = await fetch(api + "/list?since=0", { headers: authHeaders() }).catch(() => null);
