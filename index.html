@@ -489,6 +489,9 @@
   .devRow .devMain { flex: 1; min-width: 0; }
   .devRow .devSub { font-size: 12px; color: var(--muted); }
   .devRow button { flex: none; }
+  .devActions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .devActions button { padding: 6px 10px; font-size: 13px; }
+  .devPhoto { max-width: 160px; max-height: 160px; border-radius: 10px; display: block; margin-top: 6px; }
   #switchKidUsers { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
   #switchKidUsers .quickUser.current img { border-color: var(--accent); }
   #presetAvatars { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; }
@@ -1774,7 +1777,7 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人目前在哪</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v71</div>
+    <div class="versionTag">佳話 v72</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2028,8 +2031,9 @@
           🔔 通知是佳話全家圖；來電全螢幕響鈴，戴藍牙耳機走耳機、手機不吵<br>
           🎵 鈴聲：小圓管家 → 來電鈴聲 → 選鈴聲/試聽<br>
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
-          📍 自訂地點：管家認得家裡／公司等 Wi-Fi 只回報地點名（不傳 Wi-Fi 名稱），爸爸媽媽在選單「家人目前在哪」看得到，小孩看不到別人的<br>
-          📱 爸爸在成員管理看「裝置綁定清單」：哪台綁誰、最後上線，可解除綁定；來電只推綁定那個人的裝置<br>
+          📍 選單「家人目前在哪」（爸媽）：地點名＋🔔找手機 🆘遺失 🔒鎖定 📸拍照 → 定位地圖／照片回這裡<br>
+          🆘 遺失電話：爸爸在成員管理填，顯示在遺失手機上<br>
+          🔕 去重：佳話開著只響佳話；綁管家後手機不再跳 Chrome 通知（爸爸桌機保留）<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽
         </div>
@@ -2134,7 +2138,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v71</div>
+      <div class="versionTag">佳話 v72</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2493,7 +2497,10 @@
           </select></label>
         <button id="companionCodeBtn" class="secondary">產生綁定碼</button>
         <div id="companionCodeOut" style="font-size:22px;font-weight:700;text-align:center;letter-spacing:.3em"></div>
-        <label style="margin-top:14px;display:block">裝置綁定清單（哪台綁誰、最後上線；解除後該裝置不再收來電/通知）</label>
+        <label style="margin-top:14px;display:block">遺失模式聯絡電話（顯示在遺失手機上，僅爸爸填）
+          <input id="companionLostPhone" type="tel" placeholder="爸媽電話" style="width:100%;box-sizing:border-box"></label>
+        <button id="companionLostPhoneBtn" class="secondary">儲存電話</button>
+        <label style="margin-top:14px;display:block">裝置清單（找手機／遺失／鎖定／拍照）</label>
         <div id="companionDevices">載入中…</div>
       </div>
       <button id="memberClose" style="width:100%;margin-top:12px">關閉</button>
@@ -2502,7 +2509,7 @@
   <div id="familyPlaceSheet" class="sheetOverlay hidden" role="dialog" aria-label="家人目前在哪">
     <div class="sheet">
       <h2>家人目前在哪</h2>
-      <p class="hint">小圓管家依自訂地點回報，只顯示地點名（家裡／公司…），沒在自訂地點顯示「外面」。只有爸爸媽媽看得到。</p>
+      <p class="hint">爸媽專用：找手機、遺失、鎖定、拍照。定位只留最新。</p>
       <div id="familyPlaceList">載入中…</div>
       <button id="familyPlaceClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
@@ -5780,7 +5787,7 @@ async function syncOnce() {
     const r = await fetch(api + "/sync", { method: "POST",
       signal: syncAbort ? syncAbort.signal : undefined,
       headers: { "Content-Type": "application/json", ...authHeaders() },
-      body: JSON.stringify({ ...bodyAuth(), since: lastTs, act: lastActivityAt || 0,
+      body: JSON.stringify({ ...bodyAuth(), since: lastTs, act: lastActivityAt || 0, fg: !document.hidden,
         signalSince: lastSignalId, games: gameSyncIds(),
         tangyuanSince: (typeof currentRoom !== "undefined" && currentRoom === "tangyuan") ? tangyuanLastTs : null,
         points: !$("pointsSheet").classList.contains("hidden"),
@@ -6037,6 +6044,11 @@ $("pushPromptEnable").onclick = async () => {
   updatePushBtn();
 };
 $("pushPromptSheet").addEventListener("click", (e) => { if (e.target === $("pushPromptSheet")) $("pushPromptLater").click(); });
+function pushDeviceKind() {
+  const ua = navigator.userAgent || "";
+  return (/Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+    (navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 820)) ? "mobile" : "desktop";
+}
 async function setupPush(interactive) {
   updatePushBtn();
   if (!pushOn) return;
@@ -6074,7 +6086,7 @@ async function setupPush(interactive) {
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appKey });
     const r = await fetch(api + "/subscribe", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth(), subscription: sub.toJSON() }),
+      body: JSON.stringify({ ...bodyAuth(), subscription: sub.toJSON(), deviceKind: pushDeviceKind() }),
     });
     if (!r.ok) {
       const d = await r.json().catch(() => null); // v61 顯示後端真正拒絕原因，不再只寫存取失敗
@@ -6135,7 +6147,7 @@ async function refreshPushOnOpen() {
     localStorage.setItem("fc_push_endpoint", sub.endpoint);
     await fetch(api + "/resubscribe", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ oldEndpoint: sub.endpoint, subscription: sub.toJSON() }),
+      body: JSON.stringify({ oldEndpoint: sub.endpoint, subscription: sub.toJSON(), deviceKind: pushDeviceKind() }),
     }).catch(() => {});
   } catch (e) { /* 續訂失敗不擋聊天，登入後還會再訂一次 */ }
 }
@@ -7568,28 +7580,68 @@ function fmtLastSeen(ts) {
   const hm = d.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", hour12: false });
   return (d.toDateString() === now.toDateString() ? "今天 " : (d.getMonth() + 1) + "/" + d.getDate() + " ") + hm;
 }
-async function loadCompanionDevices() {
-  const box = $("companionDevices");
-  if (!box) return;
-  box.textContent = "載入中…";
-  try {
-    const r = await fetch(api + "/companion/devices", { method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth() }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error || "載入失敗");
-    box.textContent = "";
-    if (!(d.devices || []).length) { box.textContent = "還沒有裝置綁定。產生綁定碼後在小圓管家輸入。"; return; }
-    for (const dev of d.devices) {
-      const row = document.createElement("div"); row.className = "devRow";
-      const main = document.createElement("div"); main.className = "devMain";
-      const t = document.createElement("div");
-      t.textContent = "📱 " + (dev.deviceName || "小圓管家裝置") + " → " + dev.person +
-        (dev.label && dev.label !== dev.person ? "（" + dev.label + "）" : "");
-      const sub = document.createElement("div"); sub.className = "devSub";
-      sub.textContent = "最後上線 " + fmtLastSeen(dev.lastSeen) +
-        (dev.place ? "・在" + dev.place : "・外面") + (dev.hasFcm ? "" : "・通知未接通");
-      main.appendChild(t); main.appendChild(sub); row.appendChild(main);
+async function companionDeviceCommand(dev, action, btn) {
+  const labels = { find: "找手機（響鈴）", lost: "遺失模式", lock: "遠端鎖定", photo: "拍照" };
+  if (action !== "find" && !confirm("對「" + dev.person + "」的裝置執行" + labels[action] + "？")) return;
+  btn.disabled = true;
+  const r = await fetch(api + "/companion/device-command", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), deviceId: dev.deviceId, action }) }).catch(() => null);
+  const d = r ? await r.json().catch(() => ({})) : {};
+  btn.disabled = false;
+  alert(r && r.ok ? labels[action] + "指令已送出，等裝置回報" : (d.error || "送出失敗，裝置可能離線"));
+}
+function renderCompanionDevices(box, devices, canRevoke, reload) {
+  box.textContent = "";
+  if (!devices.length) { box.textContent = "還沒有裝置綁定。"; return; }
+  for (const dev of devices) {
+    const row = document.createElement("div"); row.className = "devRow";
+    const main = document.createElement("div"); main.className = "devMain";
+    const t = document.createElement("div");
+    t.textContent = "📱 " + (dev.deviceName || "小圓管家裝置") + " → " + dev.person +
+      (dev.label && dev.label !== dev.person ? "（" + dev.label + "）" : "");
+    const sub = document.createElement("div"); sub.className = "devSub";
+    sub.textContent = "最後上線 " + fmtLastSeen(dev.lastSeen) +
+      (dev.place ? "・在" + dev.place : "・外面") + (dev.hasFcm ? "" : "・通知未接通");
+    main.appendChild(t); main.appendChild(sub);
+    if (dev.reportLocTs && dev.reportLat != null && dev.reportLng != null) {
+      const loc = document.createElement("div"); loc.className = "devSub";
+      const a = document.createElement("a");
+      a.href = "https://www.google.com/maps?q=" + dev.reportLat + "," + dev.reportLng;
+      a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "📍 定位地圖";
+      loc.appendChild(a);
+      loc.appendChild(document.createTextNode("・" + fmtLastSeen(dev.reportLocTs) +
+        (dev.reportAccuracy ? "・誤差約 " + Math.round(dev.reportAccuracy) + "m" : "")));
+      main.appendChild(loc);
+    }
+    if (dev.reportStatus) {
+      const st = document.createElement("div"); st.className = "devSub";
+      st.textContent = "回報：" + dev.reportStatus + (dev.reportStatusTs ? "・" + fmtLastSeen(dev.reportStatusTs) : "");
+      main.appendChild(st);
+    }
+    if (dev.reportPhotoTs) {
+      const img = document.createElement("img"); img.className = "devPhoto"; img.alt = "找手機照片";
+      main.appendChild(img);
+      fetch(api + "/companion/device-photo", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...bodyAuth(), deviceId: dev.deviceId }) })
+        .then((r) => r.ok ? r.blob() : null)
+        .then((b) => { if (b) img.src = URL.createObjectURL(b); else img.remove(); })
+        .catch(() => img.remove());
+      const pt = document.createElement("div"); pt.className = "devSub";
+      pt.textContent = "📸 " + fmtLastSeen(dev.reportPhotoTs);
+      main.appendChild(pt);
+    }
+    const acts = document.createElement("div"); acts.className = "devActions";
+    for (const [action, label] of [["find", "🔔 找手機"], ["lost", "🆘 遺失模式"], ["lock", "🔒 遠端鎖定"], ["photo", "📸 拍照"]]) {
+      const b = document.createElement("button"); b.className = "secondary"; b.textContent = label;
+      b.onclick = () => companionDeviceCommand(dev, action, b);
+      acts.appendChild(b);
+    }
+    main.appendChild(acts);
+    row.appendChild(main);
+    if (canRevoke) {
       const btn = document.createElement("button"); btn.className = "secondary";
       btn.textContent = "解除綁定";
       btn.onclick = async () => {
@@ -7598,13 +7650,39 @@ async function loadCompanionDevices() {
         const rr = await fetch(api + "/companion/revoke", { method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...bodyAuth(), deviceId: dev.deviceId }) }).catch(() => null);
-        if (rr && rr.ok) loadCompanionDevices();
-        else { btn.disabled = false; alert("解除失敗，請再試一次"); }
+        if (rr && rr.ok) reload(); else { btn.disabled = false; alert("解除失敗，請再試一次"); }
       };
-      row.appendChild(btn); box.appendChild(row);
+      row.appendChild(btn);
     }
+    box.appendChild(row);
+  }
+}
+async function fetchCompanionDevices() {
+  const r = await fetch(api + "/companion/devices", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth() }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "載入失敗");
+  return d;
+}
+async function loadCompanionDevices() {
+  const box = $("companionDevices");
+  if (!box) return;
+  box.textContent = "載入中…";
+  try {
+    const d = await fetchCompanionDevices();
+    if ($("companionLostPhone") && d.lostPhone != null) $("companionLostPhone").value = d.lostPhone;
+    renderCompanionDevices(box, d.devices || [], name === "爸爸", loadCompanionDevices);
   } catch (e) { box.textContent = "載入失敗，請關閉再開一次"; }
 }
+$("companionLostPhoneBtn").onclick = async () => {
+  const phone = $("companionLostPhone").value.trim();
+  const r = await fetch(api + "/companion/lost-phone", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), phone }) }).catch(() => null);
+  const d = r ? await r.json().catch(() => ({})) : {};
+  alert(r && r.ok ? (phone ? "遺失電話已儲存" : "遺失電話已清除") : (d.error || "儲存失敗"));
+};
 function updateFamilyPlaceEntry() {
   $("familyPlaceBtn").classList.toggle("hidden", !isParent());
 }
@@ -7613,26 +7691,11 @@ $("familyPlaceBtn").onclick = async () => {
   $("familyPlaceSheet").classList.remove("hidden");
   const box = $("familyPlaceList"); box.textContent = "載入中…";
   try {
-    const r = await fetch(api + "/companion/locations", { method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...bodyAuth() }) });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(d.error || "載入失敗");
-    box.textContent = "";
+    const d = await fetchCompanionDevices();
     const order = ["爸爸", "媽媽", "子彤", "筠棋", "銘晨"];
-    const locs = (d.locations || []).slice().sort((a, b) =>
+    const devs = (d.devices || []).slice().sort((a, b) =>
       order.indexOf(a.person) - order.indexOf(b.person));
-    if (!locs.length) { box.textContent = "還沒有家人綁定小圓管家，沒有地點資料。"; return; }
-    for (const x of locs) {
-      const row = document.createElement("div"); row.className = "devRow";
-      const main = document.createElement("div"); main.className = "devMain";
-      const t = document.createElement("div");
-      t.textContent = (x.place ? "📍 " : "🚶 ") + x.person + "：" + (x.place || "外面");
-      const sub = document.createElement("div"); sub.className = "devSub";
-      sub.textContent = x.placeTs ? "更新 " + fmtLastSeen(x.placeTs) : "還沒回報過地點";
-      main.appendChild(t); main.appendChild(sub); row.appendChild(main);
-      box.appendChild(row);
-    }
+    renderCompanionDevices(box, devs, false, () => $("familyPlaceBtn").click());
   } catch (e) { box.textContent = "載入失敗，請關閉再開一次"; }
 };
 $("familyPlaceClose").onclick = () => $("familyPlaceSheet").classList.add("hidden");
