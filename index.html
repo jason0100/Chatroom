@@ -1766,7 +1766,7 @@
     <button id="usageBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>用量</span></button>
     <button id="manualBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z"/><path d="M5 18V4.5M19 18v3H6.5"/></svg><span>說明書</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v67</div>
+    <div class="versionTag">佳話 v68</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1999,6 +1999,29 @@
           📵 未接視訊：撥出後對方沒接（響完或你先掛斷），聊天室會留一則「未接視訊」訊息，並推播通知被撥的人；對方按拒絕不算未接、不會留。
         </div>
       </details>
+      <details>
+        <summary>🧑‍🤝‍🧑 小圓管家（手機 App）</summary>
+        <div class="body">
+          <svg viewBox="0 0 320 92" style="width:100%;max-width:340px;display:block;margin:4px auto" role="img" aria-label="小圓管家示意圖">
+            <rect x="6" y="18" width="52" height="62" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="32" cy="42" r="11" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M20 68c3-7 21-7 24 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M66 49h22M82 41l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="98" y="14" width="86" height="34" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M141 24l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1z" fill="currentColor"/>
+            <rect x="98" y="56" width="86" height="24" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="116" cy="68" r="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M130 68h42" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M192 49h22M208 41l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M252 30c-6-9-24-4-24 7 0 10 13 16 24 25 11-9 24-15 24-25 0-11-18-16-24-7z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path d="M292 34c5 5 5 13 0 18M300 28c8 9 8 23 0 32" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          </svg>
+          📱 裝小圓管家 → 爸爸在成員管理產生綁定碼 → 家人選身分輸入 → 訊息/來電叫得醒<br>
+          🔔 通知是佳話全家圖；來電全螢幕響鈴，戴藍牙耳機走耳機、手機不吵<br>
+          🎵 鈴聲：小圓管家 → 來電鈴聲 → 選鈴聲/試聽<br>
+          🔋 家人手機各開一次：通知、全螢幕、電池不受限制
+        </div>
+      </details>
       <div class="groupTitle">個人化</div>
       <details>
         <summary>🎨 外觀設定</summary>
@@ -2099,7 +2122,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v67</div>
+      <div class="versionTag">佳話 v68</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2451,6 +2474,13 @@
           <input id="inviteCode" placeholder="至少 4 個字" style="width:100%;box-sizing:border-box"></label>
         <button id="inviteSet">設定邀請碼</button>
         <button id="trustBtn" class="secondary">啟用這台裝置免密碼選小孩（平板用）</button>
+        <label style="margin-top:10px;display:block">小圓管家綁定碼（家人手機裝小圓管家後綁身分，10 分鐘一次失效）
+          <select id="companionPerson" style="width:100%;box-sizing:border-box">
+            <option value="爸爸">爸爸</option><option value="媽媽">媽媽</option>
+            <option value="子彤">子彤</option><option value="筠棋">筠棋</option><option value="銘晨">銘晨</option>
+          </select></label>
+        <button id="companionCodeBtn" class="secondary">產生綁定碼</button>
+        <div id="companionCodeOut" style="font-size:22px;font-weight:700;text-align:center;letter-spacing:.3em"></div>
       </div>
       <button id="memberClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
@@ -7488,6 +7518,15 @@ $("inviteSet").onclick = async () => {
   if (r.ok) $("inviteCode").value = "";
 };
 $("memberClose").onclick = () => $("memberSheet").classList.add("hidden");
+$("companionCodeBtn").onclick = async () => {
+  const person = $("companionPerson").value;
+  const r = await fetch(api + "/companion/bind-code", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), person }) });
+  const d = await r.json().catch(() => ({}));
+  $("companionCodeOut").textContent = r.ok ? d.code : "";
+  alert(r.ok ? person + " 的綁定碼：" + d.code + "（10 分鐘內在小圓管家輸入）" : (d.error || "產生失敗"));
+};
 
 
 // 家人頭像（全家福擷取）/ 平板免密碼選小孩 / 預設頭像
