@@ -514,6 +514,15 @@
   #guanjiaBanner .guanjiaBannerText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #guanjiaBannerUpdate { flex: none; padding: 4px 14px; border-radius: 999px; font-weight: 700; }
   #guanjiaBannerClose { flex: none; background: none; box-shadow: none; color: var(--muted); padding: 2px 6px; font-size: 16px; }
+  /* v83 佳話新版橫幅（切回佳話查到新版才跳；同管家橫幅一列式） */
+  #jiahuaUpdateBanner { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 14px;
+    background: var(--peach); border-bottom: 1px solid var(--line); font-size: 14px; }
+  #jiahuaUpdateBanner .jiahuaUpdateText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #jiahuaUpdateBtn { flex: none; padding: 4px 14px; border-radius: 999px; font-weight: 700; }
+  #jiahuaUpdateClose { flex: none; background: none; box-shadow: none; color: var(--muted); padding: 2px 6px; font-size: 16px; }
+  /* v83 行事曆圖示顯示當天日期（取代固定圖示）：上格月份、下格日期 */
+  #calBtn .calBtnMon { font-size: 5.6px; font-weight: 700; fill: currentColor; stroke: none; text-anchor: middle; }
+  #calBtn .calBtnDay { font-size: 10px; font-weight: 800; fill: currentColor; stroke: none; text-anchor: middle; }
   #guanjiaPending { margin: 6px 0; font-size: 14px; }
   #guanjiaPending .pendingItem { padding: 2px 0; }
   .familyAvatarBtn { width: 42px; height: 42px; padding: 0; border-radius: 50%; overflow: hidden;
@@ -536,6 +545,22 @@
   .photoWallGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 5px; }
   .photoWallGrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--peach); cursor: zoom-in; display: block; }
   .photoWall .dlAllBtn { font-size: 12px; padding: 5px 10px; margin-top: 5px; }
+  /* v83 追加：家人頁錄音拍照結果清單（依日期分組、爸媽限定） */
+  #mediaResults { margin-top: 14px; }
+  #mediaResults .mrHead { font-weight: 700; }
+  #mediaResults details { margin: 4px 0; }
+  #mediaResults summary { font-size: 13px; font-weight: 700; cursor: pointer; padding: 4px 0; }
+  .mrRow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 0;
+    border-top: 1px solid var(--line); font-size: 13px; }
+  .mrRow img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px;
+    background: var(--peach); cursor: zoom-in; flex: none; }
+  .mrRow .mrIcon { width: 52px; height: 52px; flex: none; display: flex; align-items: center;
+    justify-content: center; font-size: 24px; background: var(--peach); border-radius: 8px; }
+  .mrRow .mrMeta { flex: 1 1 130px; min-width: 0; }
+  .mrRow .mrBtns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mrRow .mrBtns button { padding: 7px 12px; font-size: 13px; }
+  .mrRow .mrDel { color: var(--danger, #c0392b); }
+  .mrRow audio { flex: 1 1 100%; }
   #incomingAvatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; margin: 6px auto 10px; border: 3px solid var(--line); }
   #callNoticeHangup { margin-top: 8px; padding: 13px 34px; font-size: 16px; background: #c0392b; color: #fff; border-radius: 999px; }
   #switchKidUsers { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
@@ -561,6 +586,15 @@
   #pinBar .pinItem .pinText { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #pinBar .pinItem button { padding: 2px 8px; font-size: 12px; background: transparent; color: var(--muted); }
   .photoBubble { padding: 4px !important; }
+  /* v83 SOS 拍照/錄音檔案泡泡：照片直接顯示、錄音播放列、下載鈕 */
+  .sosMediaBubble { min-width: 200px; }
+  .sosMediaBubble .sosTitle { font-weight: 700; margin-bottom: 4px; }
+  .sosMediaBubble .sosAddr { font-size: 13px; color: var(--muted); margin-bottom: 6px; word-break: break-word; }
+  .sosMediaBubble img { display: block; width: min(55vw, 260px); max-height: 300px; object-fit: cover; background: var(--peach); border-radius: 10px; cursor: zoom-in; }
+  .sosMediaBubble audio { display: block; width: min(70vw, 300px); margin-top: 6px; }
+  .sosMediaBtns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .sosMediaBtns button, .sosMediaBtns a { padding: 8px 14px; font-size: 14px; border-radius: 999px; text-decoration: none; }
+  .sosMediaNote { font-size: 13px; color: var(--muted); margin-top: 4px; }
   .photoBubble img { display: block; width: min(55vw, 260px); aspect-ratio: 3 / 4; max-height: 300px; object-fit: cover; background: var(--peach); border-radius: 10px; cursor: zoom-in; }
   .photoExpired { padding: 18px 14px; color: var(--muted); font-size: 14px; }
   #photoViewer { position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.92);
@@ -837,7 +871,7 @@
   #snowCanvas.on { display: block; }
   #app { z-index: 3; }
   #composer, #panelWrap, #tangyuanComposer { position: relative; z-index: 5; }
-  header, #presenceBar, #pinBar, #calBanner, #guanjiaBanner, #searchBar { position: relative; z-index: 4; }
+  header, #presenceBar, #pinBar, #calBanner, #guanjiaBanner, #jiahuaUpdateBanner, #searchBar { position: relative; z-index: 4; }
   #messages, #tangyuanView { position: relative; z-index: 3; }
   .bubble { background: color-mix(in srgb, var(--card) 92%, transparent); }
   /* ---------- v19 湯圓房間（僅爸爸，無頂部分頁，工具列湯圓 logo 進入） ---------- */
@@ -917,7 +951,7 @@
   .todoItem .noPerm { font-size: 12px; color: var(--muted); flex: none; }
 
   html[data-room="tangyuan"] #presenceBar, html[data-room="tangyuan"] #calBanner,
-  html[data-room="tangyuan"] #guanjiaBanner,
+  html[data-room="tangyuan"] #guanjiaBanner, html[data-room="tangyuan"] #jiahuaUpdateBanner,
   html[data-room="tangyuan"] #pinBar, html[data-room="tangyuan"] #searchBar,
   html[data-room="tangyuan"] #messages, html[data-room="tangyuan"] #toBottom,
   html[data-room="tangyuan"] #panelWrap, html[data-room="tangyuan"] #composer { display: none !important; }
@@ -1808,7 +1842,7 @@
     <span class="who" id="who"></span>
     <nav id="topActions" aria-label="頂欄功能">
       <button class="iconBtn" id="todoBtn" title="待辦" aria-label="待辦"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 3.5 3.5L13 10.5"/><path d="m4 19 3.5 3.5L13 17"/><path d="M16 6h5M16 12.5h5M16 19h5"/></svg><span class="greenDot hidden" id="todoDot" aria-hidden="true"></span></button>
-      <button class="iconBtn" id="calBtn" title="行事曆" aria-label="行事曆"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.2" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.8" cy="14" r="1" fill="currentColor"/></svg></button>
+      <button class="iconBtn" id="calBtn" title="行事曆" aria-label="行事曆"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><text class="calBtnMon" id="calBtnMon" x="12" y="9.2"></text><text class="calBtnDay" id="calBtnDay" x="12" y="18.6"></text></svg></button>
       <button class="iconBtn" id="hubBtn" title="更多" aria-label="更多" aria-expanded="false" aria-haspopup="true"><svg class="ic" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button>
       <button class="iconBtn" id="searchBtn" title="搜尋" aria-label="搜尋"><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4.5 4.5"/></svg></button>
     </nav>
@@ -1837,12 +1871,13 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v82</div>
+    <div class="versionTag">佳話 v83</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
   <div id="calBanner" class="hidden"><span class="calIcon today" id="calBannerIcon"><b id="calBannerMon"></b><span id="calBannerDay"></span></span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
   <div id="guanjiaBanner" class="hidden"><span class="guanjiaBannerText" id="guanjiaBannerText"></span><button id="guanjiaBannerUpdate">更新</button><button id="guanjiaBannerClose" aria-label="關閉提示">✕</button></div>
+  <div id="jiahuaUpdateBanner" class="hidden"><span class="jiahuaUpdateText" id="jiahuaUpdateText"></span><button id="jiahuaUpdateBtn">更新</button><button id="jiahuaUpdateClose" aria-label="關閉提示">✕</button></div>
   <div id="pinBar" class="hidden" aria-label="置頂訊息"></div>
   <div id="searchBar" class="hidden">
     <input id="searchInput" placeholder="搜尋" maxlength="100" autocomplete="off">
@@ -2051,7 +2086,7 @@
       <details>
         <summary>📅 家庭行事曆</summary>
         <div class="body">
-          頂欄行事曆圖示看月曆，事件直接寫在日期格子裡，不同事件不同顏色；多日行程會跨格子連成橫條。<br>
+          頂欄行事曆圖示看月曆，圖示上直接顯示今天幾月幾日（跨午夜、切回佳話會自動換成當天日期，不再是固定圖案）；事件直接寫在日期格子裡，不同事件不同顏色；多日行程會跨格子連成橫條。<br>
           點日期或格子裡的事件，下方清單會顯示那天的全部行程與待辦（不跳小視窗）；格子裡放不下的字直接截掉（不用省略號），全文看下方清單；格子塞不下會顯示 +N。<br>
           行事曆每天早上約 7:19 從 Google「我們的行事曆」同步進來（前後半年，月曆可往前後各翻 6 個月），佳話內只能看、不能新增；月曆上方顯示更新時間，旁邊小圓鈕 ↻ 可手動更新，連線中斷會自動安全重試、同一天推播只送一次。<br>
           連續多日的行程只在開始那天提醒一次（前一晚＋當天），進行中不會每天重複提醒；月曆格子裡還是看得到。<br>
@@ -2094,8 +2129,9 @@
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
           📍 選單「家人」（爸媽合併一頁）：標題旁大頭照靠左排列，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機響鈴＋同時拍照、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。爸爸在家人頁上方看得到「管家未更新」名單（誰的哪台還沒更新到最新版，都更新會顯示已全更新）一人可以綁多台（手機＋平板），每台各自解綁、解一台不影響其他台，來電和訊息多台都會響；只有同台重複綁定才會清掉舊筆。地點顯示四種：在家／在公司／外面／未知（Wi-Fi 關或判不出來是未知，不會假裝在外面）。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
           📸 照片牆：拍照/找手機拍照/SOS拍照/關機拍照多張保存 7 天（找手機會響鈴並同時拍照回傳到照片牆），依日期分組（今天展開、其他摺疊），一鍵下載逐張存，點開放大可左右滑、點一下或下滑關閉。截圖功能已移除<br>
+          📸🎙 錄音拍照結果清單：家人頁裝置下方（爸媽限定），全家裝置的拍照/SOS拍照/找手機拍照/關機拍照/SOS錄音合併依日期列出（今天展開、其他摺疊，保留 7 天）；錄音按播放、照片按查看放大、都可下載或刪除（刪除救不回來，聊天室的檔案泡泡也會取不到）<br>
           🪫 電量≤20%沒充電 → 推爸媽（6 小時一次）<br>
-          🆘 管家按求助 → 全家全螢幕警報＋聊天室顯示最近地址/地圖連結，拍照與一分鐘錄音回傳後到家人頁一鍵下載（保留 7 天）<br>
+          🆘 管家按求助 → 全家全螢幕聲光警報（大聲響＋閃光＋震動，確認才停）＋聊天室顯示最近地址/地圖連結，拍照與一分鐘錄音回來會直接貼在聊天室，照片點開看、錄音按播放、都有下載鈕（爸媽登入才可看/下載，保留 7 天；家人頁照片牆也看得到）<br>
           ⏻ 關機前會先拍照＋定位回傳才關機；遺失模式鎖定回不了首頁，只有爸爸能解除，撥打號碼鎖定不能改<br>
           ⏱ 使用上限（分鐘，0=不限），超過跳休息畫面，只能按 SOS 求助；爸媽在家人頁設定，設定後立刻推到小孩裝置生效/解除<br>
           🆘 遺失電話：爸爸在家人頁填，顯示在遺失手機上<br>
@@ -2103,10 +2139,10 @@
           🛡 防刪（裝置管理員）：開著時不能直接刪小圓管家，要先停用防刪才能刪；一停用就會通知爸爸（推播＋聊天室訊息），家人頁裝置卡也會顯示「防刪：開/關」，關了標紅。不是完全刪不掉，是刪之前爸爸會知道<br>
           🧭 小圓管家三分頁：首頁（守護狀態＋家裡捷徑兩欄＋SOS，右上 ↻ 重新看一次）／自動化／設定（這支手機、權限檢查、通知與鈴聲、地點 Wi-Fi、更新、進階摺疊）；看家人位置在佳話家人頁，管家不再放定位按鈕<br>
           ⚙️ 管理在管家：功能開放等設定在小圓管家設定 → 進階勾選；佳話家人頁合併成員管理、家人在哪、裝置清單。解除綁定只有爸爸在佳話網頁家人頁可以（含爸爸自己的裝置），小孩/媽媽/管家 App 都不能自己解綁<br>
-          🔕 管家優先推播：有綁定小圓管家且管家通知送成功，就不再送網頁推播（一般訊息連爸爸桌機也不重複跳）；管家送失敗才改走網頁推播保底，不漏通知。來電例外：爸爸桌機仍會響（公司要接），手機只響管家。佳話開著只響佳話<br>
+          🔕 管家優先推播：有綁定小圓管家且管家通知送成功，就不再送網頁推播（一般訊息連爸爸桌機也不重複跳）；管家送失敗才改走網頁推播保底，不漏通知。來電例外：爸爸桌機仍會響（公司要接），手機只響管家。佳話開著只響佳話；掛斷後再撥第二通照樣跳管家全螢幕，不會只剩網頁通知<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽<br>
-          ⬆️ 自動更新：爸爸上傳管家新版後，後端立刻自動推播還沒更新的綁定裝置（管家通知優先、送不到才網頁推播；已是最新版不推），沒更新每天再提醒一次（最多一天一次，不用一直開佳話）。開佳話、或切回佳話時也會檢查版本：舊版/沒裝跳短提示＋上方橫幅可點更新，最新版不跳不吵；同一版關掉提示後這次開啟不再跳、橫幅還在，下次開再提醒。綁定裝置超過 6 小時沒回報也會提示「沒回報，可能沒裝或被刪」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼。開小圓管家也會提示更新。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
+          ⬆️ 自動更新：爸爸上傳管家新版後，後端立刻自動推播還沒更新的綁定裝置（管家通知優先、送不到才網頁推播；已是最新版不推），沒更新每天再提醒一次（最多一天一次，不用一直開佳話）。開佳話、或切回佳話時也會檢查版本：舊版/沒裝跳短提示＋上方橫幅可點更新，最新版不跳不吵；同一版關掉提示後這次開啟不再跳、橫幅還在，下次開再提醒。綁定裝置超過 6 小時沒回報也會提示「沒回報，可能沒裝或被刪」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼。開小圓管家也會提示更新。佳話本身有新版時，切回佳話（從其他 App 切回來）會自動檢查、跳出「佳話有新版」橫幅，點「更新」重新載入就是新版；已經是最新版不跳，同一版關掉橫幅這次開啟不再吵，下次切回再提醒。佳話改版也會推播通知全家：有綁小圓管家的走管家通知、沒綁的走佳話網頁推播（管家送不到才改網頁推播，不會兩邊都響），通知裡會寫佳話和管家的版本，點通知開佳話更新。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
           📲 裝管家：爸爸選身分點「安裝小圓管家」直接下載到這台手機，裝好點「自動綁定」或輸入綁定碼（60 分鐘一次失效）；沒登入爸爸帳號下載不了<br>
           🏠 家裡捷徑：小圓管家首頁兩欄車庫／桌機／掃地機／燈／排風扇，長按放桌面；爸爸在小圓管家設定 → 進階「功能開放」勾選給媽媽/小孩<br>
           🔑 鑰匙自動帶入：爸爸手機綁好小圓管家後，轉發與在不在公司的鑰匙會自動帶入加密存好，不用手填；媽媽/小孩拿不到。回家開車庫接管家地點，不用鑰匙
@@ -2213,7 +2249,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v82</div>
+      <div class="versionTag">佳話 v83</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2299,7 +2335,7 @@
     <div class="sheet">
       <h2>家庭行事曆</h2>
       <div class="albumTabs" id="calTabs">
-        <button id="calTabCal" type="button" class="sel">📅 行事曆</button>
+        <button id="calTabCal" type="button" class="sel"><span id="calTabDate"></span> 行事曆</button>
         <button id="calTabBulletin" type="button">📋 佈告欄</button>
       </div>
       <div id="calPanel">
@@ -2569,6 +2605,7 @@
       <div id="familyPlaceMap"></div>
       <label style="display:block;font-weight:700">裝置（點卡片展開詳情，功能在選單裡）</label>
       <div id="companionDevices">載入中…</div>
+      <div id="mediaResults" aria-label="錄音拍照結果清單"></div>
       <div id="dadMemberAdmin">
         <h3 style="margin:18px 0 4px">成員管理（僅爸爸）</h3>
         <details class="adminSection"><summary>👥 成員與邀請碼</summary>
@@ -2751,6 +2788,7 @@ const LOCATION_PREFIX = "::location::"; // 位置訊息：::location::緯度,經
 const VOICE_PREFIX = "::voice::";
 const PHOTO_PREFIX = "::photo::";
 const PHOTOS_PREFIX = "::photos::"; // 同批多張：::photos::id1,id2,... // 照片：KV 容量淘汰制，精選永久保留 // 語音訊息：::voice::語音id:秒數（音檔存 KV，7 天自動刪除）
+const SOSMEDIA_PREFIX = "::sosmedia::"; // v83 SOS拍照/錄音/關機拍照檔案泡泡：::sosmedia::{kind,label,who,mediaId,deviceId,address,lat,lng,ts}（取檔爸媽登入、保留 7 天）
 let api = localStorage.getItem("fc_api") || DEFAULT_API;
 let name = "";
 let password = "";
@@ -3036,6 +3074,62 @@ let pushSubscribed = false;
 const swReady = ("serviceWorker" in navigator)
   ? navigator.serviceWorker.register("sw.js").catch(() => null)
   : Promise.resolve(null);
+const JIAHUA_VERSION = 83; // v83 本機佳話版本（切回查新版比對用，改版同步 +1）
+// v83 行事曆圖示顯示當天日期：頂欄圖示上格月份、下格日期，分頁標今天 M/D；
+// 開佳話、切回佳話、跨午夜（每分鐘本機檢查、零請求）自動換，不再是固定圖案。
+function renderCalBtnDate(now) {
+  const d = now || new Date();
+  const mon = (d.getMonth() + 1) + "月", day = String(d.getDate());
+  const monEl = $("calBtnMon"), dayEl = $("calBtnDay"), btn = $("calBtn"), tab = $("calTabDate");
+  if (monEl && monEl.textContent !== mon) monEl.textContent = mon;
+  if (dayEl && dayEl.textContent !== day) dayEl.textContent = day;
+  if (tab) tab.textContent = (d.getMonth() + 1) + "/" + d.getDate();
+  if (btn) { const label = "行事曆（今天 " + mon + day + "日）";
+    btn.title = label; btn.setAttribute("aria-label", label); }
+}
+renderCalBtnDate();
+setInterval(() => renderCalBtnDate(), 60000); // 跨午夜換日期（本機、零請求）
+// v83 切回佳話自動查佳話新版：抓線上 sw.js（小檔、no-store）比快取版本，
+// 有新版跳橫幅、點更新先叫 service worker 查更新再重新載入；最新版不跳。
+// 節流 30 秒（切來切去不重抓）；同一版關掉橫幅這次開啟不再吵，下次切回再提醒。
+// 查不到（離線/抓失敗）不吵、不擋聊天。
+let jiahuaUpdateChecking = false, jiahuaUpdateLastCheckAt = 0;
+let jiahuaUpdateDismissedVer = 0, jiahuaUpdateFoundVer = 0;
+async function checkJiahuaUpdate() {
+  if (jiahuaUpdateChecking || document.hidden) return;
+  if (Date.now() - jiahuaUpdateLastCheckAt < 30000) return;
+  jiahuaUpdateLastCheckAt = Date.now();
+  jiahuaUpdateChecking = true;
+  try {
+    const reg = await swReady.catch(() => null);
+    if (reg && reg.update) reg.update().catch(() => {}); // 順手叫 SW 查新版外殼
+    const r = await fetch("./sw.js?vercheck=" + Date.now(), { cache: "no-store" })
+      .catch(() => null);
+    if (!r || !r.ok) return;
+    const m = (await r.text()).match(/jia-hua-v(\d+)/);
+    const latest = m ? Number(m[1]) : 0;
+    if (!(latest > JIAHUA_VERSION)) return; // 已是最新版不跳
+    jiahuaUpdateFoundVer = latest;
+    if (latest === jiahuaUpdateDismissedVer) return; // 同一版這次開啟關過不再吵
+    $("jiahuaUpdateText").textContent = "⬆️ 佳話有新版 v" + latest + "（目前 v" + JIAHUA_VERSION + "）";
+    $("jiahuaUpdateBanner").classList.remove("hidden");
+  } catch (e) { /* 查新版失敗不吵 */ }
+  finally { jiahuaUpdateChecking = false; }
+}
+$("jiahuaUpdateBtn").onclick = async () => {
+  const reg = await swReady.catch(() => null);
+  if (reg && reg.update) await reg.update().catch(() => {});
+  location.reload(); // 重新載入拿新版（導覽網路優先，不吃舊快取）
+};
+$("jiahuaUpdateClose").onclick = () => {
+  jiahuaUpdateDismissedVer = jiahuaUpdateFoundVer;
+  $("jiahuaUpdateBanner").classList.add("hidden");
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  renderCalBtnDate(); // 切回先換當天日期
+  checkJiahuaUpdate(); // v83 切回佳話自動查佳話新版、跳更新橫幅
+});
 // 鍵盤彈出時把 app 高度貼齊可視範圍，頂欄功能與輸入區同時留在畫面內
 function fitAppToViewport() {
   const vv = window.visualViewport;
@@ -3101,6 +3195,11 @@ function isVoice(text) { return String(text || "").startsWith(VOICE_PREFIX); }
 const POLL_PREFIX = "::poll::"; // v66 群組投票訊息卡
 function isPoll(text) { return String(text || "").startsWith(POLL_PREFIX); }
 function isPhoto(text) { const t = String(text || ""); return t.startsWith(PHOTO_PREFIX) || t.startsWith(PHOTOS_PREFIX); }
+function isSosMedia(text) { return String(text || "").startsWith(SOSMEDIA_PREFIX); }
+function sosMediaData(text) { try { return JSON.parse(String(text).slice(SOSMEDIA_PREFIX.length)); } catch (e) { return null; } }
+function sosMediaLabel(m) { const d = sosMediaData(m.text) || {};
+  return (d.kind === "sos-audio" ? "🎙 " : d.kind === "shutdown" ? "⏻ " : "📸 ") +
+    (d.who || m.name) + "的" + (d.label || "SOS檔案") + "回來了"; }
 function photoIdsOf(text) {
   const t = String(text || "");
   if (t.startsWith(PHOTOS_PREFIX)) return t.slice(PHOTOS_PREFIX.length).split(",").filter(Boolean);
@@ -4552,6 +4651,7 @@ function msgPreview(m) {
   if (isMissedCall(m.text)) return missedCallText(m);
   if (isVoice(m.text)) return "🎙 語音訊息" + (m.transcript ? "：" + m.transcript : "");
   if (isPhoto(m.text)) { const n = photoIdsOf(m.text).length; return n > 1 ? "🖼 " + n + " 張照片" : "🖼 照片"; }
+  if (isSosMedia(m.text)) return sosMediaLabel(m);
   if (isGame(m.text)) return "🎮 井字遊戲";
   if (isRps(m.text)) return "✊ 猜拳對戰";
   if (isMemory(m.text)) return "🃏 記憶翻牌";
@@ -4933,6 +5033,7 @@ function buildRow(m, grouped) {
         : isMissedCall(m.reply_text || "") ? "📵 未接視訊"
         : isVoice(m.reply_text || "") ? "🎙 語音訊息"
         : isPoll(m.reply_text || "") ? "📊 投票"
+        : isSosMedia(m.reply_text || "") ? sosMediaLabel({ text: m.reply_text, name: m.reply_name })
         : isPhoto(m.reply_text || "") ? (photoIdsOf(m.reply_text).length > 1 ? "🖼 " + photoIdsOf(m.reply_text).length + " 張照片" : "🖼 照片")
         : (m.reply_text || "")));
     q.onclick = () => jumpToMessage(m.reply_to);
@@ -5147,6 +5248,96 @@ function buildRow(m, grouped) {
       dl.onclick = (e) => { e.stopPropagation(); downloadPhotos(pids); };
       body.appendChild(dl);
     }
+  } else if (isSosMedia(m.text)) {
+    // v83 SOS 拍照/錄音直接檔案泡泡：照片直接顯示（點開放大）、錄音按播放、都有下載鈕。
+    // 取檔走既有 /companion/device-photo|device-media（爸媽登入才可取，小孩只看標題）。
+    const d = sosMediaData(m.text) || {};
+    const isAudio = d.kind === "sos-audio";
+    body.className = "bubble sosMediaBubble";
+    const title = document.createElement("div"); title.className = "sosTitle";
+    title.textContent = sosMediaLabel(m) + "（保留 7 天）";
+    body.appendChild(title);
+    if (d.address) {
+      const ad = document.createElement("div"); ad.className = "sosAddr";
+      ad.textContent = "最近地址：" + d.address;
+      body.appendChild(ad);
+    }
+    const btns = document.createElement("div"); btns.className = "sosMediaBtns";
+    if (d.lat != null && d.lng != null) {
+      const mapA = document.createElement("a");
+      mapA.className = "secondary";
+      mapA.href = "https://www.google.com/maps?q=" + encodeURIComponent(d.lat + "," + d.lng);
+      mapA.target = "_blank"; mapA.rel = "noopener noreferrer";
+      mapA.textContent = "📍 開啟地圖";
+      btns.appendChild(mapA);
+    }
+    body.appendChild(btns);
+    if (!isParent()) {
+      const note = document.createElement("div"); note.className = "sosMediaNote";
+      note.textContent = isAudio ? "爸爸媽媽登入才能播放/下載錄音" : "爸爸媽媽登入才能看/下載照片";
+      body.appendChild(note);
+    } else {
+      const fetchFile = async (download) => {
+        const r = await fetch(api + (isAudio ? "/companion/device-media" : "/companion/device-photo"), {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...bodyAuth(), deviceId: d.deviceId, mediaId: d.mediaId,
+            photoId: d.mediaId, ...(download ? { download: true } : {}) }) });
+        if (!r.ok) throw new Error("load failed");
+        return r.blob();
+      };
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button"; dlBtn.className = "secondary";
+      dlBtn.textContent = isAudio ? "⬇ 下載錄音" : "⬇ 下載照片";
+      dlBtn.onclick = async (e) => {
+        e.stopPropagation(); dlBtn.disabled = true;
+        try {
+          const blob = await fetchFile(true);
+          const ext = isAudio ? (blob.type.includes("mpeg") ? "mp3" : "m4a")
+            : (blob.type.includes("png") ? "png" : "jpg");
+          const u = URL.createObjectURL(blob);
+          const a = document.createElement("a"); a.href = u;
+          a.download = "jiahua-" + (d.kind || "sos") + "-" + (d.ts || m.ts) + "." + ext;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 4000);
+        } catch (err) { alert("下載失敗（可能已過 7 天）"); }
+        dlBtn.disabled = false;
+      };
+      btns.appendChild(dlBtn);
+      if (isAudio) {
+        const playBtn = document.createElement("button");
+        playBtn.type = "button"; playBtn.className = "secondary";
+        playBtn.textContent = "▶ 播放錄音";
+        playBtn.onclick = async (e) => {
+          e.stopPropagation(); playBtn.disabled = true;
+          try {
+            const u = URL.createObjectURL(await fetchFile(false));
+            let au = body.querySelector("audio");
+            if (!au) { au = document.createElement("audio"); au.controls = true; body.appendChild(au); }
+            au.src = u; await au.play();
+            playBtn.textContent = "▶ 重新播放";
+          } catch (err) { alert("錄音載入失敗（可能已過 7 天）"); }
+          playBtn.disabled = false;
+        };
+        btns.insertBefore(playBtn, dlBtn);
+      } else {
+        const img = document.createElement("img");
+        img.alt = (d.label || "SOS拍照");
+        img.loading = "lazy";
+        body.insertBefore(img, btns);
+        const note = document.createElement("div"); note.className = "sosMediaNote";
+        note.textContent = "照片載入中…";
+        body.insertBefore(note, btns);
+        let objUrl = "";
+        fetchFile(false).then((blob) => {
+          objUrl = URL.createObjectURL(blob);
+          img.src = objUrl; note.remove();
+        }).catch(() => { img.remove(); note.textContent = "照片載入失敗（可能已過 7 天），可按下載再試"; });
+        img.onclick = (e) => {
+          e.stopPropagation();
+          if (objUrl) openAlertViewer([{ label: sosMediaLabel(m), getUrl: () => Promise.resolve(objUrl) }], 0);
+        };
+      }
+    }
   } else if (isLocation(m.text)) {
     body.className = "bubble locBubble";
     const coords = m.text.slice(LOCATION_PREFIX.length);
@@ -5222,7 +5413,20 @@ function buildRow(m, grouped) {
     body.appendChild(attr);
   } else {
     body.className = "bubble";
-    appendFoldableText(body, m.text, true); // 網址超連結 + @標註高亮，長訊息摺疊
+    // v83 舊 SOS 訊息尾巴的家人頁網址在聊天室點了沒用：去掉網址，改按鈕直接開家人頁看檔案
+    const legacySos = /到家人頁一鍵下載[^：]*：https?:\/\/\S+/.test(m.text);
+    appendFoldableText(body, legacySos
+      ? m.text.replace(/(，到家人頁一鍵下載[^：]*：https?:\/\/\S+| 📸拍照\/🎙錄音回傳後到家人頁一鍵下載[^：]*：https?:\/\/\S+)/, "（檔案在家人頁，保留 7 天）")
+      : m.text, true); // 網址超連結 + @標註高亮，長訊息摺疊
+    if (legacySos && isParent()) {
+      const btns = document.createElement("div"); btns.className = "sosMediaBtns";
+      const openBtn = document.createElement("button");
+      openBtn.type = "button"; openBtn.className = "secondary";
+      openBtn.textContent = "📸🎙 開家人頁看/播放/下載";
+      openBtn.onclick = (e) => { e.stopPropagation(); openFamilyPage(); };
+      btns.appendChild(openBtn);
+      body.appendChild(btns);
+    }
     if ((m.mentions || []).includes(name)) body.classList.add("meMention");
   }
   // 點文字唸出來給小孩聽（再點一次停止；點連結/地圖不唸）
@@ -5298,7 +5502,7 @@ function buildRow(m, grouped) {
     setTimeout(() => qb.remove(), Math.max(0, 5000 - (Date.now() - m.ts)));
   }
   // 連結預覽卡（第一個網址；後端抓標題/縮圖，抓不到就不顯示）
-  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text) && !isDiff(m.text) && !isWeather(m.text) && !isPoll(m.text)) {
+  if (!m.deleted && !isSticker(m.text) && !isLocation(m.text) && !isVoice(m.text) && !isPhoto(m.text) && !isSosMedia(m.text) && !isGame(m.text) && !isRps(m.text) && !isMemory(m.text) && !isFind(m.text) && !isDiff(m.text) && !isWeather(m.text) && !isPoll(m.text)) {
     const url = firstUrl(m.text);
     if (url) row.appendChild(linkPreviewCard(url));
   }
@@ -5427,6 +5631,7 @@ function copyTextOf(m) {
     return "📍 " + m.name + " 的位置 " + c + " https://www.google.com/maps?q=" + encodeURIComponent(c);
   }
   if (isVoice(m.text)) return m.transcript || "";
+  if (isSosMedia(m.text)) return sosMediaLabel(m);
   if (isPhoto(m.text) || isGame(m.text) || isRps(m.text) || isMemory(m.text)) return "";
   return m.text || "";
 }
@@ -5472,6 +5677,7 @@ function speakMessage(m, el) {
     : isMissedCall(m.text) ? missedCallText(m).replace("📵 ", "")
     : isLocation(m.text) ? m.name + "分享了位置"
     : isVoice(m.text) ? (m.transcript ? (m.name === name ? "" : m.name + "說：") + m.transcript : m.name + "傳了一則語音訊息")
+    : isSosMedia(m.text) ? sosMediaLabel(m).replace(/^[📸🎙⏻] /, "") + "，點播放或下載按鈕"
     : isPhoto(m.text) ? m.name + "傳了" + (photoIdsOf(m.text).length > 1 ? photoIdsOf(m.text).length + "張照片" : "一張照片")
     : isGame(m.text) ? gameAnnounce(gameStates.get(m.text.slice(GAME_PREFIX.length)))
     : isRps(m.text) ? rpsAnnounce(rpsStates.get(m.text.slice(RPS_PREFIX.length)))
@@ -7936,6 +8142,134 @@ function renderPhotoWall(main, dev) {
   }
   main.appendChild(wall);
 }
+
+// v83 追加：家人頁錄音拍照結果清單（全家裝置合併、依日期分組、爸媽限定；
+// 錄音可播放、拍照可查看、都可下載/刪除，保留 7 天）
+function mediaDateKey(ts) { const d = new Date(ts);
+  return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); }
+async function deleteDevMedia(dev, item, btn, reload) {
+  if (!confirm("刪除這筆" + (item.label || (item.isAudio ? "錄音" : "拍照")) +
+      "（" + (item.person || dev.person) + "・" + fmtLastSeen(item.ts) + "）？刪了救不回來。")) return;
+  btn.disabled = true;
+  const r = await fetch(api + "/companion/device-media-delete", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), deviceId: dev.deviceId,
+      mediaId: item.mediaId || item.id }) }).catch(() => null);
+  const d = r ? await r.json().catch(() => ({})) : {};
+  if (r && r.ok) {
+    const key = dev.deviceId + ":" + (item.mediaId || item.ts);
+    if (devMediaUrlCache.has(key)) { URL.revokeObjectURL(devMediaUrlCache.get(key));
+      devMediaUrlCache.delete(key); }
+    reload();
+  } else { btn.disabled = false; alert(d.error || "刪除失敗，請再試一次"); }
+}
+async function downloadDevMedia(dev, item) {
+  const u = URL.createObjectURL(await fetchDevMediaBlob(dev, item, true));
+  const a = document.createElement("a"); a.href = u;
+  a.download = "jiahua-" + item.kind + "-" + item.ts + (item.isAudio ? ".m4a" : ".jpg");
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+function renderMediaResults(devs, mediaResults, reload) {
+  const box = $("mediaResults"); if (!box) return;
+  box.textContent = "";
+  if (!isParent()) { box.classList.add("hidden"); return; } // 爸媽限定（後端也擋）
+  box.classList.remove("hidden");
+  const devById = new Map(devs.map((d) => [d.deviceId, d]));
+  // 後端 mediaResults 優先；舊後端沒給就從裝置 photos/audios 合併（相容）
+  let items = Array.isArray(mediaResults) ? mediaResults.slice() : [];
+  if (!items.length) for (const dev of devs)
+    for (const m of [...(dev.photos || []), ...(dev.audios || [])])
+      items.push({ ...m, deviceId: dev.deviceId, person: m.person || dev.person,
+        deviceName: dev.deviceName || "",
+        isAudio: m.isAudio != null ? m.isAudio : m.kind === "sos-audio" });
+  items = items.filter((m) => devById.has(m.deviceId)).sort((a, b) => b.ts - a.ts);
+  const head = document.createElement("div"); head.className = "mrHead";
+  head.textContent = "📸🎙 錄音拍照結果（保留 7 天，共 " + items.length + " 筆）";
+  box.appendChild(head);
+  if (!items.length) {
+    const p = document.createElement("p"); p.className = "hint";
+    p.textContent = "還沒有錄音/拍照結果。拍照、找手機拍照、SOS 拍照/錄音回來會列在這裡。";
+    box.appendChild(p); return;
+  }
+  const photosAll = items.filter((m) => !m.isAudio);
+  const groups = new Map();
+  for (const item of items) {
+    const key = mediaDateKey(item.ts);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+  const todayKey = mediaDateKey(Date.now());
+  for (const [key, dayItems] of groups) {
+    const det = document.createElement("details");
+    if (key === todayKey) det.open = true; // 今天展開、其他日期摺疊
+    const sum = document.createElement("summary");
+    sum.textContent = (key === todayKey ? "今天 " : "") + key + "（" + dayItems.length + " 筆）";
+    det.appendChild(sum);
+    const list = document.createElement("div");
+    let rendered = false;
+    const renderDay = () => { if (rendered) return; rendered = true;
+      for (const item of dayItems) {
+        const dev = devById.get(item.deviceId);
+        const row = document.createElement("div"); row.className = "mrRow";
+        if (item.isAudio) {
+          const ic = document.createElement("div"); ic.className = "mrIcon"; ic.textContent = "🎙";
+          row.appendChild(ic);
+        } else {
+          const img = document.createElement("img");
+          img.alt = item.label || "拍照"; img.loading = "lazy"; img.title = fmtLastSeen(item.ts);
+          devMediaObjectUrl(dev, item).then((u) => { img.src = u; }).catch(() => img.remove());
+          img.onclick = () => openAlertViewer(photosAll.map((x) => ({
+            label: (x.person || "") + " " + (x.label || "拍照") + " " + fmtLastSeen(x.ts),
+            getUrl: () => devMediaObjectUrl(devById.get(x.deviceId), x).catch(() => ""),
+          })), photosAll.indexOf(item));
+          row.appendChild(img);
+        }
+        const meta = document.createElement("div"); meta.className = "mrMeta";
+        meta.textContent = (item.person || dev.person) + "・" + (item.label || (item.isAudio ? "錄音" : "拍照")) +
+          "・" + fmtLastSeen(item.ts) +
+          (item.deviceName ? "・" + item.deviceName : "") +
+          (item.address ? "・📍" + item.address : "");
+        row.appendChild(meta);
+        const btns = document.createElement("div"); btns.className = "mrBtns";
+        const mainBtn = document.createElement("button"); mainBtn.className = "secondary";
+        mainBtn.textContent = item.isAudio ? "▶ 播放" : "👀 查看";
+        mainBtn.onclick = async () => {
+          if (!item.isAudio) {
+            openAlertViewer(photosAll.map((x) => ({
+              label: (x.person || "") + " " + (x.label || "拍照") + " " + fmtLastSeen(x.ts),
+              getUrl: () => devMediaObjectUrl(devById.get(x.deviceId), x).catch(() => ""),
+            })), photosAll.indexOf(item));
+            return;
+          }
+          try {
+            const u = await devMediaObjectUrl(dev, item);
+            let au = row.querySelector("audio");
+            if (!au) { au = document.createElement("audio"); au.controls = true; row.appendChild(au); }
+            if (au.src !== u) au.src = u;
+            if (au.paused) { au.play(); mainBtn.textContent = "⏸ 暫停"; }
+            else { au.pause(); mainBtn.textContent = "▶ 播放"; }
+            au.onended = () => { mainBtn.textContent = "▶ 播放"; };
+          } catch (e) { alert("錄音載入失敗（可能已過 7 天）"); }
+        };
+        const dl = document.createElement("button"); dl.className = "secondary";
+        dl.textContent = "⬇ 下載";
+        dl.onclick = async () => { dl.disabled = true;
+          try { await downloadDevMedia(dev, item); }
+          catch (e) { alert("下載失敗（可能已過 7 天）"); }
+          dl.disabled = false; };
+        const del = document.createElement("button"); del.className = "secondary mrDel";
+        del.textContent = "🗑 刪除";
+        del.onclick = () => deleteDevMedia(dev, item, del, reload);
+        btns.append(mainBtn, dl, del);
+        row.appendChild(btns);
+        list.appendChild(row);
+      } };
+    if (det.open) renderDay(); else det.addEventListener("toggle", () => { if (det.open) renderDay(); });
+    det.appendChild(list);
+    box.appendChild(det);
+  }
+}
 const expandedDeviceIds = new Set(); // v79 摺疊狀態跨 30 秒自動更新保留，不會自己收起來
 // v81 地點四狀態顯示：在家／在公司／外面／未知（自訂地點名照顯示）
 function placeStateLabel(dev) {
@@ -8174,6 +8508,7 @@ async function loadCompanionDevices(quiet) {
     renderFamilyAvatars(devs); // v79 標題旁大頭照快捷（v82 靠左排列）
     renderFamilyMap(devs, familyFocusPerson || ""); // 地圖上（有選人就維持置中）
     renderCompanionDevices(box, devs, name === "爸爸", () => loadCompanionDevices(true)); // 裝置卡片下
+    renderMediaResults(devs, d.mediaResults, () => loadCompanionDevices(true)); // v83 錄音拍照結果清單（爸媽限定）
   } catch (e) { if (!quiet) box.textContent = "載入失敗，請關閉再開一次"; }
 }
 $("companionLostPhoneBtn").onclick = async () => {
