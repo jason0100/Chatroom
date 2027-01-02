@@ -545,22 +545,26 @@
   .photoWallGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 5px; }
   .photoWallGrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--peach); cursor: zoom-in; display: block; }
   .photoWall .dlAllBtn { font-size: 12px; padding: 5px 10px; margin-top: 5px; }
-  /* v83 追加：家人頁錄音拍照結果清單（依日期分組、爸媽限定） */
+  /* v84 家人頁錄音拍照清單精簡：一次事件一卡、照片小圖、錄音播放、刪除在右上角 */
   #mediaResults { margin-top: 14px; }
   #mediaResults .mrHead { font-weight: 700; }
   #mediaResults details { margin: 4px 0; }
   #mediaResults summary { font-size: 13px; font-weight: 700; cursor: pointer; padding: 4px 0; }
-  .mrRow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 0;
-    border-top: 1px solid var(--line); font-size: 13px; }
-  .mrRow img { width: 52px; height: 52px; object-fit: cover; border-radius: 8px;
-    background: var(--peach); cursor: zoom-in; flex: none; }
-  .mrRow .mrIcon { width: 52px; height: 52px; flex: none; display: flex; align-items: center;
-    justify-content: center; font-size: 24px; background: var(--peach); border-radius: 8px; }
-  .mrRow .mrMeta { flex: 1 1 130px; min-width: 0; }
-  .mrRow .mrBtns { display: flex; gap: 6px; flex-wrap: wrap; }
-  .mrRow .mrBtns button { padding: 7px 12px; font-size: 13px; }
-  .mrRow .mrDel { color: var(--danger, #c0392b); }
-  .mrRow audio { flex: 1 1 100%; }
+  .mrCard { position: relative; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card); padding: 9px 46px 10px 12px; margin: 8px 0; }
+  .mrCard .mrTitle { font-weight: 700; font-size: 14px; }
+  .mrCard .mrSub { font-size: 12px; color: var(--muted); margin-top: 2px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mrCard .mrThumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .mrCard .mrThumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px;
+    background: var(--peach); cursor: zoom-in; display: block; }
+  .mrCard .mrAudios { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .mrCard .mrPlay { padding: 7px 14px; font-size: 13px; border-radius: 999px; }
+  .mrCard .mrDl { padding: 7px 10px; font-size: 13px; border-radius: 999px; }
+  .mrCard .mrDelCorner { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px;
+    padding: 0; border-radius: 50%; background: var(--peach); box-shadow: none;
+    color: var(--danger, #c0392b); font-size: 15px; line-height: 1; }
+  .mrCard audio { display: block; width: 100%; margin-top: 8px; }
   #incomingAvatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; margin: 6px auto 10px; border: 3px solid var(--line); }
   #callNoticeHangup { margin-top: 8px; padding: 13px 34px; font-size: 16px; background: #c0392b; color: #fff; border-radius: 999px; }
   #switchKidUsers { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
@@ -1871,7 +1875,7 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v83</div>
+    <div class="versionTag">佳話 v84</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2127,9 +2131,9 @@
           🔔 通知是佳話全家圖；來電全螢幕響鈴，戴藍牙耳機走耳機、手機不吵<br>
           🎵 鈴聲：小圓管家 → 設定 → 通知與鈴聲 → 換鈴聲/聽聽看<br>
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
-          📍 選單「家人」（爸媽合併一頁）：標題旁大頭照靠左排列，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機響鈴＋同時拍照、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。爸爸在家人頁上方看得到「管家未更新」名單（誰的哪台還沒更新到最新版，都更新會顯示已全更新）一人可以綁多台（手機＋平板），每台各自解綁、解一台不影響其他台，來電和訊息多台都會響；只有同台重複綁定才會清掉舊筆。地點顯示四種：在家／在公司／外面／未知（Wi-Fi 關或判不出來是未知，不會假裝在外面）。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
+          📍 選單「家人」（爸媽合併一頁）：標題旁大頭照靠左排列，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機響鈴＋同時拍照、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。爸爸在家人頁上方看得到「管家未更新」名單（誰的哪台還沒更新到最新版，都更新會顯示已全更新）一人可以綁多台（手機＋平板），每台各自解綁、解一台不影響其他台，來電和訊息多台都會響；只有同台重複綁定才會清掉舊筆。地點顯示四種：在家／在公司／外面／未知（Wi-Fi 關或判不出來是未知，不會假裝在外面）。爸爸在小圓管家設的家裡／公司 Wi-Fi 與自訂地點會自動同步到全家裝置，不用每台重填；某台掃不到 Wi-Fi 時，裝置卡會顯示掃描失敗原因（例如權限沒開、系統限流），掃描恢復後自動消失。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
           📸 照片牆：拍照/找手機拍照/SOS拍照/關機拍照多張保存 7 天（找手機會響鈴並同時拍照回傳到照片牆），依日期分組（今天展開、其他摺疊），一鍵下載逐張存，點開放大可左右滑、點一下或下滑關閉。截圖功能已移除<br>
-          📸🎙 錄音拍照結果清單：家人頁裝置下方（爸媽限定），全家裝置的拍照/SOS拍照/找手機拍照/關機拍照/SOS錄音合併依日期列出（今天展開、其他摺疊，保留 7 天）；錄音按播放、照片按查看放大、都可下載或刪除（刪除救不回來，聊天室的檔案泡泡也會取不到）<br>
+          📸🎙 錄音拍照清單：家人頁裝置下方（爸媽限定），依日期列出（今天展開、其他摺疊，保留 7 天）；一次事件一張卡（同一次 SOS 的照片＋錄音、前後鏡頭照片合在同一卡），照片小圖點開放大下載、錄音按播放（旁邊 ⬇ 下載），刪除在卡片右上角 🗑、刪整次（刪除救不回來，聊天室的檔案泡泡也會取不到）<br>
           🪫 電量≤20%沒充電 → 推爸媽（6 小時一次）<br>
           🆘 管家按求助 → 全家全螢幕聲光警報（大聲響＋閃光＋震動，確認才停）＋聊天室顯示最近地址/地圖連結，拍照與一分鐘錄音回來會直接貼在聊天室，照片點開看、錄音按播放、都有下載鈕（爸媽登入才可看/下載，保留 7 天；家人頁照片牆也看得到）<br>
           ⏻ 關機前會先拍照＋定位回傳才關機；遺失模式鎖定回不了首頁，只有爸爸能解除，撥打號碼鎖定不能改<br>
@@ -2142,7 +2146,7 @@
           🔕 管家優先推播：有綁定小圓管家且管家通知送成功，就不再送網頁推播（一般訊息連爸爸桌機也不重複跳）；管家送失敗才改走網頁推播保底，不漏通知。來電例外：爸爸桌機仍會響（公司要接），手機只響管家。佳話開著只響佳話；掛斷後再撥第二通照樣跳管家全螢幕，不會只剩網頁通知<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽<br>
-          ⬆️ 自動更新：爸爸上傳管家新版後，後端立刻自動推播還沒更新的綁定裝置（管家通知優先、送不到才網頁推播；已是最新版不推），沒更新每天再提醒一次（最多一天一次，不用一直開佳話）。開佳話、或切回佳話時也會檢查版本：舊版/沒裝跳短提示＋上方橫幅可點更新，最新版不跳不吵；同一版關掉提示後這次開啟不再跳、橫幅還在，下次開再提醒。綁定裝置超過 6 小時沒回報也會提示「沒回報，可能沒裝或被刪」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼。開小圓管家也會提示更新。佳話本身有新版時，切回佳話（從其他 App 切回來）會自動檢查、跳出「佳話有新版」橫幅，點「更新」重新載入就是新版；已經是最新版不跳，同一版關掉橫幅這次開啟不再吵，下次切回再提醒。佳話改版也會推播通知全家：有綁小圓管家的走管家通知、沒綁的走佳話網頁推播（管家送不到才改網頁推播，不會兩邊都響），通知裡會寫佳話和管家的版本，點通知開佳話更新。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
+          ⬆️ 自動更新：爸爸上傳管家新版後，後端立刻自動推播還沒更新的綁定裝置（管家通知優先、送不到才網頁推播；已是最新版不推），沒更新每天再提醒一次（最多一天一次，不用一直開佳話）。開佳話、或切回佳話時也會檢查版本：提示會分清「佳話（網頁）」和「小圓管家（手機 App）」，管家舊版/沒裝才跳彈窗＋上方橫幅可點更新，最新版不跳不吵；同一版關掉彈窗後這次開啟不再跳、橫幅還在，下次開再提醒。管家版本未回報（超過 6 小時沒回報、或還沒回報版本號）不彈窗，只留上方橫幅寫「版本未回報」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼。開小圓管家也會提示更新。佳話本身有新版時，切回佳話（從其他 App 切回來）會自動檢查、跳出「佳話（網頁）有新版」橫幅，點「更新」重新載入就是新版；已經是最新版不跳，同一版關掉橫幅這次開啟不再吵，下次切回再提醒。佳話改版也會推播通知全家：有綁小圓管家的走管家通知、沒綁的走佳話網頁推播（管家送不到才改網頁推播，不會兩邊都響），通知裡會寫佳話和管家的版本，點通知開佳話更新。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
           📲 裝管家：爸爸選身分點「安裝小圓管家」直接下載到這台手機，裝好點「自動綁定」或輸入綁定碼（60 分鐘一次失效）；沒登入爸爸帳號下載不了<br>
           🏠 家裡捷徑：小圓管家首頁兩欄車庫／桌機／掃地機／燈／排風扇，長按放桌面；爸爸在小圓管家設定 → 進階「功能開放」勾選給媽媽/小孩<br>
           🔑 鑰匙自動帶入：爸爸手機綁好小圓管家後，轉發與在不在公司的鑰匙會自動帶入加密存好，不用手填；媽媽/小孩拿不到。回家開車庫接管家地點，不用鑰匙
@@ -2249,7 +2253,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v83</div>
+      <div class="versionTag">佳話 v84</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -3074,7 +3078,7 @@ let pushSubscribed = false;
 const swReady = ("serviceWorker" in navigator)
   ? navigator.serviceWorker.register("sw.js").catch(() => null)
   : Promise.resolve(null);
-const JIAHUA_VERSION = 83; // v83 本機佳話版本（切回查新版比對用，改版同步 +1）
+const JIAHUA_VERSION = 84; // v84 本機佳話版本（切回查新版比對用，改版同步 +1）
 // v83 行事曆圖示顯示當天日期：頂欄圖示上格月份、下格日期，分頁標今天 M/D；
 // 開佳話、切回佳話、跨午夜（每分鐘本機檢查、零請求）自動換，不再是固定圖案。
 function renderCalBtnDate(now) {
@@ -3111,7 +3115,7 @@ async function checkJiahuaUpdate() {
     if (!(latest > JIAHUA_VERSION)) return; // 已是最新版不跳
     jiahuaUpdateFoundVer = latest;
     if (latest === jiahuaUpdateDismissedVer) return; // 同一版這次開啟關過不再吵
-    $("jiahuaUpdateText").textContent = "⬆️ 佳話有新版 v" + latest + "（目前 v" + JIAHUA_VERSION + "）";
+    $("jiahuaUpdateText").textContent = "⬆️ 佳話（網頁）有新版 v" + latest + "（目前 v" + JIAHUA_VERSION + "）"; // v84 分清佳話網頁／管家 App
     $("jiahuaUpdateBanner").classList.remove("hidden");
   } catch (e) { /* 查新版失敗不吵 */ }
   finally { jiahuaUpdateChecking = false; }
@@ -8143,25 +8147,56 @@ function renderPhotoWall(main, dev) {
   main.appendChild(wall);
 }
 
-// v83 追加：家人頁錄音拍照結果清單（全家裝置合併、依日期分組、爸媽限定；
-// 錄音可播放、拍照可查看、都可下載/刪除，保留 7 天）
+// v84 家人頁錄音拍照清單精簡（全家裝置合併、依日期分組、爸媽限定、保留 7 天）：
+// 一次事件一卡——後端沒有事件編號，前端以「同裝置＋同類別＋時間相近」合併：
+// SOS 照片＋錄音（錄音約一分鐘後回來）3 分鐘內算同一次，前後鏡頭照片 1 分鐘內算同一次。
+// 卡內只有照片小圖（點開放大）、錄音播放、刪除在右上角（刪整次）。
 function mediaDateKey(ts) { const d = new Date(ts);
   return d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate(); }
-async function deleteDevMedia(dev, item, btn, reload) {
-  if (!confirm("刪除這筆" + (item.label || (item.isAudio ? "錄音" : "拍照")) +
-      "（" + (item.person || dev.person) + "・" + fmtLastSeen(item.ts) + "）？刪了救不回來。")) return;
+function mediaEventFamily(item) {
+  const k = String(item.kind || "");
+  if (k.startsWith("sos-")) return "sos";
+  return k || (item.isAudio ? "audio" : "photo");
+}
+const MEDIA_EVENT_LABEL = { sos: "🆘 SOS", photo: "📸 拍照", "find-photo": "🔔 找手機拍照",
+  shutdown: "⏻ 關機拍照", audio: "🎙 錄音" };
+function mediaEventGroups(items) {
+  const sorted = items.slice().sort((a, b) => b.ts - a.ts); // 新到舊，卡片時間取最新一筆
+  const groups = [];
+  for (const item of sorted) {
+    const fam = mediaEventFamily(item);
+    const win = fam === "sos" ? 180000 : 60000;
+    const g = groups.find((x) => x.deviceId === item.deviceId && x.family === fam &&
+      x.ts - item.ts >= 0 && x.ts - item.ts <= win);
+    if (g) { g.items.push(item);
+      if (!g.address && item.address) g.address = item.address; }
+    else groups.push({ deviceId: item.deviceId, family: fam,
+      label: MEDIA_EVENT_LABEL[fam] || (item.isAudio ? "🎙 錄音" : "📸 拍照"),
+      person: item.person || "", deviceName: item.deviceName || "",
+      address: item.address || "", ts: item.ts, items: [item] });
+  }
+  for (const g of groups) g.items.sort((a, b) => a.ts - b.ts); // 卡內照發生順序
+  return groups;
+}
+async function deleteMediaEvent(dev, ev, btn, reload) {
+  if (!confirm("刪除這次" + ev.label.replace(/^\S+\s/, "") + "（" +
+      (ev.person || dev.person) + "・" + fmtLastSeen(ev.ts) + "，共 " +
+      ev.items.length + " 個檔案）？刪了救不回來。")) return;
   btn.disabled = true;
-  const r = await fetch(api + "/companion/device-media-delete", { method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ ...bodyAuth(), deviceId: dev.deviceId,
-      mediaId: item.mediaId || item.id }) }).catch(() => null);
-  const d = r ? await r.json().catch(() => ({})) : {};
-  if (r && r.ok) {
-    const key = dev.deviceId + ":" + (item.mediaId || item.ts);
-    if (devMediaUrlCache.has(key)) { URL.revokeObjectURL(devMediaUrlCache.get(key));
-      devMediaUrlCache.delete(key); }
-    reload();
-  } else { btn.disabled = false; alert(d.error || "刪除失敗，請再試一次"); }
+  let ok = 0, failed = 0;
+  for (const item of ev.items) {
+    const r = await fetch(api + "/companion/device-media-delete", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), deviceId: dev.deviceId,
+        mediaId: item.mediaId || item.id }) }).catch(() => null);
+    if (r && r.ok) { ok++;
+      const key = dev.deviceId + ":" + (item.mediaId || item.ts);
+      if (devMediaUrlCache.has(key)) { URL.revokeObjectURL(devMediaUrlCache.get(key));
+        devMediaUrlCache.delete(key); }
+    } else failed++;
+  }
+  if (failed) alert("有 " + failed + " 個檔案刪除失敗，請再試一次");
+  if (ok) reload(); else btn.disabled = false;
 }
 async function downloadDevMedia(dev, item) {
   const u = URL.createObjectURL(await fetchDevMediaBlob(dev, item, true));
@@ -8184,86 +8219,110 @@ function renderMediaResults(devs, mediaResults, reload) {
         deviceName: dev.deviceName || "",
         isAudio: m.isAudio != null ? m.isAudio : m.kind === "sos-audio" });
   items = items.filter((m) => devById.has(m.deviceId)).sort((a, b) => b.ts - a.ts);
+  const events = mediaEventGroups(items); // 一次事件一卡
   const head = document.createElement("div"); head.className = "mrHead";
-  head.textContent = "📸🎙 錄音拍照結果（保留 7 天，共 " + items.length + " 筆）";
+  head.textContent = "📸🎙 錄音拍照（保留 7 天，共 " + events.length + " 次）";
   box.appendChild(head);
-  if (!items.length) {
+  if (!events.length) {
     const p = document.createElement("p"); p.className = "hint";
-    p.textContent = "還沒有錄音/拍照結果。拍照、找手機拍照、SOS 拍照/錄音回來會列在這裡。";
+    p.textContent = "還沒有錄音/拍照結果。";
     box.appendChild(p); return;
   }
   const photosAll = items.filter((m) => !m.isAudio);
-  const groups = new Map();
-  for (const item of items) {
-    const key = mediaDateKey(item.ts);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(item);
+  const openPhoto = (item) => openAlertViewer(photosAll.map((x) => ({
+    label: (x.person || "") + " " + (x.label || "拍照") + " " + fmtLastSeen(x.ts),
+    getUrl: () => devMediaObjectUrl(devById.get(x.deviceId), x).catch(() => ""),
+  })), photosAll.indexOf(item));
+  const byDay = new Map();
+  for (const ev of events) {
+    const key = mediaDateKey(ev.ts);
+    if (!byDay.has(key)) byDay.set(key, []);
+    byDay.get(key).push(ev);
   }
   const todayKey = mediaDateKey(Date.now());
-  for (const [key, dayItems] of groups) {
+  for (const [key, dayEvents] of byDay) {
     const det = document.createElement("details");
     if (key === todayKey) det.open = true; // 今天展開、其他日期摺疊
     const sum = document.createElement("summary");
-    sum.textContent = (key === todayKey ? "今天 " : "") + key + "（" + dayItems.length + " 筆）";
+    sum.textContent = (key === todayKey ? "今天 " : "") + key + "（" + dayEvents.length + " 次）";
     det.appendChild(sum);
     const list = document.createElement("div");
     let rendered = false;
     const renderDay = () => { if (rendered) return; rendered = true;
-      for (const item of dayItems) {
-        const dev = devById.get(item.deviceId);
-        const row = document.createElement("div"); row.className = "mrRow";
-        if (item.isAudio) {
-          const ic = document.createElement("div"); ic.className = "mrIcon"; ic.textContent = "🎙";
-          row.appendChild(ic);
-        } else {
-          const img = document.createElement("img");
-          img.alt = item.label || "拍照"; img.loading = "lazy"; img.title = fmtLastSeen(item.ts);
-          devMediaObjectUrl(dev, item).then((u) => { img.src = u; }).catch(() => img.remove());
-          img.onclick = () => openAlertViewer(photosAll.map((x) => ({
-            label: (x.person || "") + " " + (x.label || "拍照") + " " + fmtLastSeen(x.ts),
-            getUrl: () => devMediaObjectUrl(devById.get(x.deviceId), x).catch(() => ""),
-          })), photosAll.indexOf(item));
-          row.appendChild(img);
-        }
-        const meta = document.createElement("div"); meta.className = "mrMeta";
-        meta.textContent = (item.person || dev.person) + "・" + (item.label || (item.isAudio ? "錄音" : "拍照")) +
-          "・" + fmtLastSeen(item.ts) +
-          (item.deviceName ? "・" + item.deviceName : "") +
-          (item.address ? "・📍" + item.address : "");
-        row.appendChild(meta);
-        const btns = document.createElement("div"); btns.className = "mrBtns";
-        const mainBtn = document.createElement("button"); mainBtn.className = "secondary";
-        mainBtn.textContent = item.isAudio ? "▶ 播放" : "👀 查看";
-        mainBtn.onclick = async () => {
-          if (!item.isAudio) {
-            openAlertViewer(photosAll.map((x) => ({
-              label: (x.person || "") + " " + (x.label || "拍照") + " " + fmtLastSeen(x.ts),
-              getUrl: () => devMediaObjectUrl(devById.get(x.deviceId), x).catch(() => ""),
-            })), photosAll.indexOf(item));
-            return;
+      for (const ev of dayEvents) {
+        const dev = devById.get(ev.deviceId);
+        const card = document.createElement("div"); card.className = "mrCard";
+        const del = document.createElement("button");
+        del.type = "button"; del.className = "mrDelCorner"; del.textContent = "🗑";
+        del.title = "刪除這次"; del.setAttribute("aria-label", "刪除這次" + ev.label);
+        del.onclick = () => deleteMediaEvent(dev, ev, del, reload);
+        card.appendChild(del);
+        const hm = new Date(ev.ts).toLocaleTimeString("zh-TW",
+          { hour: "2-digit", minute: "2-digit", hour12: false });
+        const title = document.createElement("div"); title.className = "mrTitle";
+        title.textContent = (ev.person || dev.person) + "・" + ev.label + "・" + hm;
+        card.appendChild(title);
+        const subText = [ev.deviceName, ev.address ? "📍" + ev.address : ""]
+          .filter(Boolean).join("・");
+        if (subText) { const sub = document.createElement("div");
+          sub.className = "mrSub"; sub.textContent = subText; sub.title = subText;
+          card.appendChild(sub); }
+        const photos = ev.items.filter((m) => !m.isAudio);
+        if (photos.length) {
+          const thumbs = document.createElement("div"); thumbs.className = "mrThumbs";
+          for (const item of photos) {
+            const img = document.createElement("img");
+            img.alt = item.label || "拍照"; img.loading = "lazy";
+            img.title = fmtLastSeen(item.ts) + "（點開放大）";
+            devMediaObjectUrl(dev, item).then((u) => { img.src = u; })
+              .catch(() => img.remove());
+            img.onclick = () => openPhoto(item);
+            thumbs.appendChild(img);
           }
-          try {
-            const u = await devMediaObjectUrl(dev, item);
-            let au = row.querySelector("audio");
-            if (!au) { au = document.createElement("audio"); au.controls = true; row.appendChild(au); }
-            if (au.src !== u) au.src = u;
-            if (au.paused) { au.play(); mainBtn.textContent = "⏸ 暫停"; }
-            else { au.pause(); mainBtn.textContent = "▶ 播放"; }
-            au.onended = () => { mainBtn.textContent = "▶ 播放"; };
-          } catch (e) { alert("錄音載入失敗（可能已過 7 天）"); }
-        };
-        const dl = document.createElement("button"); dl.className = "secondary";
-        dl.textContent = "⬇ 下載";
-        dl.onclick = async () => { dl.disabled = true;
-          try { await downloadDevMedia(dev, item); }
-          catch (e) { alert("下載失敗（可能已過 7 天）"); }
-          dl.disabled = false; };
-        const del = document.createElement("button"); del.className = "secondary mrDel";
-        del.textContent = "🗑 刪除";
-        del.onclick = () => deleteDevMedia(dev, item, del, reload);
-        btns.append(mainBtn, dl, del);
-        row.appendChild(btns);
-        list.appendChild(row);
+          card.appendChild(thumbs);
+        }
+        const audios = ev.items.filter((m) => m.isAudio);
+        if (audios.length) {
+          const row = document.createElement("div"); row.className = "mrAudios";
+          for (const item of audios) {
+            const play = document.createElement("button");
+            play.type = "button"; play.className = "secondary mrPlay";
+            play.textContent = "▶ 錄音" + (audios.length > 1
+              ? " " + new Date(item.ts).toLocaleTimeString("zh-TW",
+                  { hour: "2-digit", minute: "2-digit", hour12: false }) : "");
+            play.onclick = async () => {
+              try {
+                const u = await devMediaObjectUrl(dev, item);
+                let au = card.querySelector("audio");
+                if (!au) { au = document.createElement("audio");
+                  au.controls = true; card.appendChild(au); }
+                const sameSrc = au.src === u;
+                if (!sameSrc) au.src = u;
+                if (!sameSrc || au.paused) {
+                  card.querySelectorAll(".mrPlay").forEach((b) => {
+                    b.textContent = b.textContent.replace("⏸", "▶"); });
+                  box.querySelectorAll("audio").forEach((x) => { if (x !== au) x.pause(); });
+                  au.play(); play.textContent = play.textContent.replace("▶", "⏸");
+                } else { au.pause();
+                  play.textContent = play.textContent.replace("⏸", "▶"); }
+                au.onended = () => {
+                  play.textContent = play.textContent.replace("⏸", "▶"); };
+                au.onpause = () => {
+                  play.textContent = play.textContent.replace("⏸", "▶"); };
+              } catch (e) { alert("錄音載入失敗（可能已過 7 天）"); }
+            };
+            const dl = document.createElement("button");
+            dl.type = "button"; dl.className = "secondary mrDl"; dl.textContent = "⬇";
+            dl.title = "下載錄音"; dl.setAttribute("aria-label", "下載錄音");
+            dl.onclick = async () => { dl.disabled = true;
+              try { await downloadDevMedia(dev, item); }
+              catch (e) { alert("下載失敗（可能已過 7 天）"); }
+              dl.disabled = false; };
+            row.append(play, dl);
+          }
+          card.appendChild(row);
+        }
+        list.appendChild(card);
       } };
     if (det.open) renderDay(); else det.addEventListener("toggle", () => { if (det.open) renderDay(); });
     det.appendChild(list);
@@ -8302,7 +8361,8 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
         (dev.limitMin ? "／上限 " + dev.limitMin + " 分" : "") : "") +
       (dev.statusTs ? "・更新 " + fmtLastSeen(dev.statusTs) : "") +
       (dev.appVersionName ? "・管家 v" + dev.appVersionName : "・管家版本未回報") +
-      (dev.needsUpdate ? "・⬆️待更新" + (dev.latestVersionName ? " v" + dev.latestVersionName : "") : "");
+      (dev.needsUpdate ? "・⬆️待更新" + (dev.latestVersionName ? " v" + dev.latestVersionName : "") : "") +
+      (dev.placeScanError ? "・⚠️地點掃描：" + dev.placeScanError : ""); // v84 掃描失敗原因摺疊卡也看得到
     const head = document.createElement("button");
     head.type = "button"; head.className = "devHead";
     head.setAttribute("aria-expanded", expanded ? "true" : "false");
@@ -8323,6 +8383,14 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
       else if (dev.isAdmin === false) { span.className = "devAdmin off"; span.textContent = "⚠️ 防刪：關（可以直接刪管家）"; }
       else { span.className = "devAdmin"; span.textContent = "🛡 防刪：還沒回報"; }
       adm.appendChild(span); detail.appendChild(adm);
+    }
+    if (dev.placeScanError) { // v84 地點掃描失敗：原因＋時間（掃描成功後端自動清除）
+      const se = document.createElement("div"); se.className = "devSub";
+      const sspan = document.createElement("span");
+      sspan.className = "devAdmin off";
+      sspan.textContent = "⚠️ 地點掃描失敗：" + dev.placeScanError +
+        (dev.placeScanTs ? "（" + fmtLastSeen(dev.placeScanTs) + "）" : "");
+      se.appendChild(sspan); detail.appendChild(se);
     }
     if (dev.reportLocTs && dev.reportLat != null && dev.reportLng != null) {
       const loc = document.createElement("div"); loc.className = "devSub";
@@ -8508,7 +8576,7 @@ async function loadCompanionDevices(quiet) {
     renderFamilyAvatars(devs); // v79 標題旁大頭照快捷（v82 靠左排列）
     renderFamilyMap(devs, familyFocusPerson || ""); // 地圖上（有選人就維持置中）
     renderCompanionDevices(box, devs, name === "爸爸", () => loadCompanionDevices(true)); // 裝置卡片下
-    renderMediaResults(devs, d.mediaResults, () => loadCompanionDevices(true)); // v83 錄音拍照結果清單（爸媽限定）
+    renderMediaResults(devs, d.mediaResults, () => loadCompanionDevices(true)); // v84 錄音拍照清單一次事件一卡（爸媽限定）
   } catch (e) { if (!quiet) box.textContent = "載入失敗，請關閉再開一次"; }
 }
 $("companionLostPhoneBtn").onclick = async () => {
@@ -11060,10 +11128,10 @@ function enterChat(data) {
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
 }
 
-// v82 開佳話／切回佳話（visibilitychange）查管家版本：
-// 舊版/沒裝/沒回報 → 上方橫幅＋短彈窗（點更新直接下載）；最新版不跳、橫幅收起。
+// v84 開佳話／切回佳話（visibilitychange）查管家版本，文字分清佳話（網頁）／小圓管家（手機 App）：
+// 管家舊版/沒裝 → 上方橫幅＋短彈窗（點更新直接下載）；最新版不跳、橫幅收起。
+// 版本未回報（stale 逾 6 小時沒回報、或還沒回報版本號）不彈窗，只留橫幅寫「版本未回報」。
 // 同一版彈窗這次開啟只跳一次（關掉不再吵，橫幅還在）；有更新的版上傳、切回佳話會再跳。
-// stale = 綁定裝置逾 6 小時沒回報（刪 App 後端無法即時知道，只能靠沒回報發現）。
 let guanjiaPopupKey = ""; // 這次開啟已跳過的 status+最新版
 let guanjiaBannerDismissedKey = "";
 let guanjiaChecking = false;
@@ -11088,7 +11156,17 @@ function downloadGuanjia(d) {
   const a = document.createElement("a");
   a.href = d.apkUrl; a.download = "xiaoyuan-guanjia.apk";
   document.body.appendChild(a); a.click(); a.remove();
-  if (d.code) alert("下載好點開安裝。綁定碼：" + d.code);
+  if (d.code) alert("下載好點開安裝小圓管家（手機 App）。綁定碼：" + d.code);
+}
+// v84 版本未回報：逾 6 小時沒回報（stale），或有綁定但還沒回報版本號（myVersionCode=0）——
+// 這種不彈窗（可能其實是最新版、只是沒回報），只留橫幅。
+function guanjiaVersionUnreported(d) {
+  if (!d) return false;
+  if (d.status === "stale") return true;
+  if (d.status === "old" && !(Number(d.myVersionCode) > 0)) return true;
+  const pend = d.pendingDevices || [];
+  return d.status === "current" && pend.length > 0 &&
+    pend.every((x) => !(Number(x.appVersionCode) > 0));
 }
 function renderGuanjiaBanner(d, isAndroid) {
   const bar = $("guanjiaBanner"); if (!bar) return;
@@ -11098,9 +11176,9 @@ function renderGuanjiaBanner(d, isAndroid) {
      (isAndroid && d.status === "not-bound"));
   if (!show) { bar.classList.add("hidden"); return; }
   $("guanjiaBannerText").textContent = d.status === "not-bound"
-    ? "⬆️ 還沒裝小圓管家"
-    : d.status === "stale" ? "⬆️ 小圓管家沒回報，可能沒裝或被刪"
-    : "⬆️ 小圓管家 v" + d.latestVersionName + " 待更新" +
+    ? "⬆️ 還沒裝小圓管家（手機 App）"
+    : guanjiaVersionUnreported(d) ? "⬆️ 小圓管家（手機 App）版本未回報"
+    : "⬆️ 小圓管家（手機 App）v" + d.latestVersionName + " 待更新" +
       ((d.pendingCount || 0) > 1 ? "（" + d.pendingCount + " 台）" : "");
   const btn = $("guanjiaBannerUpdate");
   btn.textContent = d.status === "not-bound" ? "安裝" : "更新";
@@ -11129,16 +11207,15 @@ async function checkGuanjiaVersion() {
     guanjiaLastStatus = d;
     renderGuanjiaBanner(d, isAndroid); // 最新版自動收起橫幅
     if (!isAndroid) return; // 安裝/更新彈窗只在 Android 手機跳
-    if (d.status !== "not-bound" && d.status !== "old" && d.status !== "stale") return; // current/no-apk 不跳
+    if (guanjiaVersionUnreported(d)) return; // v84 版本未回報不彈窗，只留上方橫幅
+    if (d.status !== "not-bound" && d.status !== "old") return; // current/no-apk 不跳
     const key = d.status + ":" + (d.latestVersionCode || 0);
     if (key === guanjiaPopupKey) return; // 同一版這次開啟跳過就不再吵（橫幅還在）
     guanjiaPopupKey = key;
     const codeText = d.code ? "\n綁定碼：" + d.code : "";
     const msg = d.status === "not-bound"
-      ? "還沒裝小圓管家，現在安裝？" + codeText
-      : d.status === "stale"
-        ? "小圓管家沒回報，重新安裝？" + codeText
-        : "小圓管家有新版 v" + d.latestVersionName + "，現在更新？" + codeText;
+      ? "還沒裝小圓管家（手機 App），現在安裝？\n佳話網頁照常能用，這是裝手機上的管家。" + codeText
+      : "小圓管家（手機 App）有新版 v" + d.latestVersionName + "，現在更新？\n這是更新手機上的管家，不是佳話網頁。" + codeText;
     if (confirm(msg)) downloadGuanjia(d);
   } catch (e) { /* 偵測失敗不吵 */ }
   finally { guanjiaChecking = false; }
