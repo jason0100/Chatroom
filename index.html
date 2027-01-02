@@ -1879,7 +1879,7 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v85</div>
+    <div class="versionTag">佳話 v86</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -2145,12 +2145,12 @@
           🆘 遺失電話：爸爸在家人頁填，顯示在遺失手機上<br>
           🔒 遠端鎖定：鎖住後要用手機主人自己的密碼／指紋解鎖，爸爸也不能遠端解開<br>
           🛡 防刪（裝置管理員）：開著時不能直接刪小圓管家，要先停用防刪才能刪；一停用就會通知爸爸（推播＋聊天室訊息），家人頁裝置卡也會顯示「防刪：開/關」，關了標紅。不是完全刪不掉，是刪之前爸爸會知道<br>
-          🏠 小圓管家首頁我家儀表板：一屏看誰在家、室溫／濕度／PM2.5／車庫四個數字、異常紅字（門窗開著、煙霧、濾芯、離線，點紅字跳處理）、三欄小卡、攝影機五台（車道／車庫／廚房／2F／3F，只爸媽顯示操控，小孩不顯示也不可控）、底部常用開關（常用的自動排前面）；打開首頁才抓家裡資料、不常駐，夜間自動變暗；查不到的顯示未接／離線，不會假裝有數字。濾芯換好按「已換」就不吵。媽媽找自己手機：佳話家人頁自己裝置卡按「🔔 找我的手機」。🧭 小圓管家三分頁：首頁（我家儀表板＋守護狀態＋家裡捷徑＋SOS，右上 ↻ 重新看一次）／自動化／設定（這支手機、權限檢查、通知與鈴聲、地點 Wi-Fi、更新、進階摺疊）；看家人位置在佳話家人頁，管家不再放定位按鈕<br>
+          🏠 小圓管家首頁我家儀表板：一屏看誰在家、室溫／濕度／PM2.5／車庫四個數字、異常紅字（門窗開著、煙霧、濾芯、離線，點紅字跳處理）、三欄小卡、攝影機五台（車道／車庫／廚房／2F／3F，只爸媽顯示操控，小孩不顯示也不可控；點攝影機看即時畫面，每約 2 秒更新、120 秒自動停，HA 未接顯示未接）、底部常用開關（常用的自動排前面）；打開首頁才抓家裡資料、不常駐，夜間自動變暗；查不到的顯示未接／離線，不會假裝有數字。濾芯換好按「已換」就不吵。媽媽找自己手機：佳話家人頁自己裝置卡按「🔔 找我的手機」。🧭 小圓管家三分頁：首頁（我家儀表板＋守護狀態＋家裡捷徑＋SOS，右上 ↻ 重新看一次）／自動化／設定（這支手機、權限檢查、通知與鈴聲、地點 Wi-Fi、更新、進階摺疊）；看家人位置在佳話家人頁，管家不再放定位按鈕<br>
           ⚙️ 日常家人管理在小圓管家首頁「家人管理」（找手機／定位／拍照／遺失／解綁／照片）；佳話網頁家人頁是爸爸緊急入口（找手機、遺失、解綁、看位置、照片錄音），同一份資料兩個入口。媽媽找自己手機：管家家人管理或佳話自己裝置卡「🔔 找我的手機」都可以。小孩不能解綁、不能看儀表板（我家只爸媽）<br>
           🔕 管家優先推播：有綁定小圓管家且管家通知送成功，就不再送網頁推播（一般訊息連爸爸桌機也不重複跳）；管家送失敗才改走網頁推播保底，不漏通知。來電例外：爸爸桌機仍會響（公司要接），手機只響管家。佳話開著只響佳話；掛斷後再撥第二通照樣跳管家全螢幕，不會只剩網頁通知<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽<br>
-          ⬆️ 自動更新：爸爸上傳管家新版後，後端立刻自動推播還沒更新的綁定裝置（管家通知優先、送不到才網頁推播；已是最新版不推），沒更新每天再提醒一次（最多一天一次，不用一直開佳話）。開佳話、或切回佳話時也會檢查版本：提示會分清「佳話（網頁）」和「小圓管家（手機 App）」，管家舊版/沒裝才跳彈窗＋上方橫幅可點更新，最新版不跳不吵；同一版關掉彈窗後這次開啟不再跳、橫幅還在，下次開再提醒。管家版本未回報（超過 6 小時沒回報、或還沒回報版本號）不彈窗，只留上方橫幅寫「版本未回報」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼。開小圓管家也會提示更新。佳話本身有新版時，切回佳話（從其他 App 切回來）會自動檢查、跳出「佳話（網頁）有新版」橫幅，點「更新」重新載入就是新版；已經是最新版不跳，同一版關掉橫幅這次開啟不再吵，下次切回再提醒。佳話改版也會推播通知全家：有綁小圓管家的走管家通知、沒綁的走佳話網頁推播（管家送不到才改網頁推播，不會兩邊都響），通知裡會寫佳話和管家的版本，點通知開佳話更新。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
+          ⬆️ 自動更新：爸爸上傳管家新版後，後端立刻自動推播還沒更新的綁定裝置（管家通知優先、送不到才網頁推播；已是最新版不推），沒更新每天再提醒一次（最多一天一次，不用一直開佳話）。開佳話、或切回佳話時也會檢查版本：提示會分清「佳話（網頁）」和「小圓管家（手機 App）」，管家舊版/沒裝才跳彈窗＋上方橫幅可點更新，最新版不跳不吵；同一版關掉彈窗後這次開啟不再跳、橫幅還在，下次開再提醒。管家版本未回報（超過 6 小時沒回報、或還沒回報版本號）不彈窗，只留上方橫幅寫「版本未回報」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼。開小圓管家也會提示更新。佳話本身有新版時，切回佳話（從其他 App 切回來）會自動檢查、跳出「佳話（網頁）有新版」橫幅，點「更新」重新載入就是新版；已經是最新版不跳，同一版關掉橫幅這次開啟不再吵，下次切回再提醒。佳話改版也會推播通知全家：有綁小圓管家的走管家通知、沒綁的走佳話網頁推播（管家送不到才改網頁推播，不會兩邊都響），通知裡會寫佳話和管家的版本，點通知開佳話更新。改版通知有回執：管家顯示通知、或佳話顯示新版橫幅／已經更新到新版，後端就知道你收到了、不再補送；沒回執超過 30 分鐘會換另一邊補送一次（管家沒跳就改網頁、網頁沒跳就改管家），最多補 2 次，不會一直吵。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
           📲 裝管家：爸爸選身分點「安裝小圓管家」直接下載到這台手機，裝好點「自動綁定」或輸入綁定碼（60 分鐘一次失效）；沒登入爸爸帳號下載不了<br>
           🏠 家裡捷徑：小圓管家首頁兩欄車庫／桌機／掃地機／燈／排風扇，長按放桌面；爸爸在小圓管家設定 → 進階「功能開放」勾選給媽媽/小孩<br>
           🔑 鑰匙自動帶入：爸爸手機綁好小圓管家後，轉發與在不在公司的鑰匙會自動帶入加密存好，不用手填；媽媽/小孩拿不到。回家開車庫接管家地點，不用鑰匙
@@ -2173,7 +2173,7 @@
           頂欄四格選單「警報」看紀錄（爸爸媽媽可看，小孩看不到）；有新警報圖示會出現綠點，打開看過就消失，點截圖放大（大圖左右滑切換、向下滑關閉）；打開預設看今天，上方可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點）。截圖和紀錄保留 7 天自動刪除。<br>
           警報推播每人自己開關（預設爸爸開、媽媽關）：點警報頁右上齒輪，在設定裡切換「警報推播通知」，關掉仍可進來查看紀錄。警報頁上方會顯示目前判定（在公司／不在公司／逾 12 小時保險／尚未回報）與最後變化時間，查得到為什麼抓或不抓圖。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
-          警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（通常幾秒、慢時約 30 秒，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
+          警報頁上方「即時截圖」：按一下，攝影機拍一張現在的畫面回來（通常幾秒、慢時約 30 秒）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。按「📹 即時畫面」可以連續看選的那台（爸爸媽媽限定、小孩看不到）：每約 2 秒更新一張、120 秒自動停，再按一次或關掉警報頁就停；只有看的時候家裡才傳畫面。管家首頁我家儀表板點攝影機也可以看即時畫面。家裡 HA 還沒接即時畫面前會顯示等不到／未接，不會假裝有畫面。
         </div>
       </details>
       <details id="manualGarage" class="hidden">
@@ -2257,7 +2257,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v85</div>
+      <div class="versionTag">佳話 v86</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2563,7 +2563,8 @@
           <select id="snapCamera" class="hidden" aria-label="選擇攝影機"></select>
           <button id="snapBtn"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h1.2l1.6-2.2a1 1 0 0 1 .8-.4h5.8a1 1 0 0 1 .8.4L17.3 7h1.2A1.5 1.5 0 0 1 20 8.5v8A1.5 1.5 0 0 1 18.5 18h-13A1.5 1.5 0 0 1 4 16.5Z"/><circle cx="12" cy="12.2" r="3.4"/><circle cx="17.6" cy="9.6" r=".4" fill="currentColor"/></svg><span>即時截圖</span></button>
         </div>
-        <div id="snapStatus">按「即時截圖」，家裡攝影機會拍一張現在的畫面（通常幾秒、慢時約 30 秒）。</div>
+        <button id="snapLiveBtn" type="button" style="margin-top:8px">📹 即時畫面</button>
+        <div id="snapStatus">按「即時截圖」拍一張，或按「即時畫面」連續看（爸媽限定，每約 2 秒更新、120 秒自動停）。</div>
         <img id="snapImg" class="hidden" alt="車道即時截圖">
       </div>
       <div id="snapHist"></div>
@@ -3082,7 +3083,7 @@ let pushSubscribed = false;
 const swReady = ("serviceWorker" in navigator)
   ? navigator.serviceWorker.register("sw.js").catch(() => null)
   : Promise.resolve(null);
-const JIAHUA_VERSION = 85; // v84 本機佳話版本（切回查新版比對用，改版同步 +1）
+const JIAHUA_VERSION = 86; // v86 本機佳話版本（切回查新版比對用，改版同步 +1）
 // v83 行事曆圖示顯示當天日期：頂欄圖示上格月份、下格日期，分頁標今天 M/D；
 // 開佳話、切回佳話、跨午夜（每分鐘本機檢查、零請求）自動換，不再是固定圖案。
 function renderCalBtnDate(now) {
@@ -3101,6 +3102,22 @@ setInterval(() => renderCalBtnDate(), 60000); // 跨午夜換日期（本機、�
 // 有新版跳橫幅、點更新先叫 service worker 查更新再重新載入；最新版不跳。
 // 節流 30 秒（切來切去不重抓）；同一版關掉橫幅這次開啟不再吵，下次切回再提醒。
 // 查不到（離線/抓失敗）不吵、不擋聊天。
+// v86 改版回執：佳話顯示新版橫幅、或已在新版登入，就回報後端 ack，
+// 後端就不會再換通道補送改版推播（同人同版只回一次，本機記住）。
+const releaseAckSent = new Set();
+function ackReleaseWeb(version) {
+  const ver = Number(version) || JIAHUA_VERSION;
+  if (!name || !sessionToken) return; // 未登入等登入後 enterChat 再回
+  const key = "fc_release_ack_" + name + "_v" + ver;
+  if (releaseAckSent.has(key)) return;
+  try { if (localStorage.getItem(key)) { releaseAckSent.add(key); return; } } catch (e) {}
+  releaseAckSent.add(key);
+  fetch(api + "/companion/release-ack", { method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...bodyAuth(), releaseVersion: ver, channel: "web" }) })
+    .then((r) => { if (r && r.ok) try { localStorage.setItem(key, "1"); } catch (e) {} })
+    .catch(() => { releaseAckSent.delete(key); }); // 失敗下次切回再試
+}
 let jiahuaUpdateChecking = false, jiahuaUpdateLastCheckAt = 0;
 let jiahuaUpdateDismissedVer = 0, jiahuaUpdateFoundVer = 0;
 async function checkJiahuaUpdate() {
@@ -3121,6 +3138,7 @@ async function checkJiahuaUpdate() {
     if (latest === jiahuaUpdateDismissedVer) return; // 同一版這次開啟關過不再吵
     $("jiahuaUpdateText").textContent = "⬆️ 佳話（網頁）有新版 v" + latest + "（目前 v" + JIAHUA_VERSION + "）"; // v84 分清佳話網頁／管家 App
     $("jiahuaUpdateBanner").classList.remove("hidden");
+    ackReleaseWeb(latest); // v86 橫幅已顯示=收到改版通知，回執停補送
   } catch (e) { /* 查新版失敗不吵 */ }
   finally { jiahuaUpdateChecking = false; }
 }
@@ -9443,12 +9461,13 @@ let snapPollToken = 0;
   }
   if (SNAP_CAMERAS.length > 1) sel.classList.remove("hidden");
   sel.onchange = () => {
+    if (typeof stopSnapLive === "function") stopSnapLive(); // v86 換台先停即時畫面
     snapCamera = sel.value;
     snapPollToken++; $("snapBtn").disabled = false;
     const cam = SNAP_CAMERAS.find((c) => c.id === snapCamera);
     $("snapTitle").textContent = (cam ? cam.name : "") + "即時畫面";
     $("snapImg").classList.add("hidden");
-    $("snapStatus").textContent = "按「即時截圖」，家裡攝影機會拍一張現在的畫面（通常幾秒、慢時約 30 秒）。";
+    $("snapStatus").textContent = "按「即時截圖」拍一張，或按「即時畫面」連續看（每約 2 秒更新、120 秒自動停）。";
     loadLatestSnapshot();
   };
 })();
@@ -9505,8 +9524,71 @@ async function requestSnapshot() {
   }
 }
 $("snapBtn").onclick = requestSnapshot;
+// v86 攝影機即時畫面（爸媽限定，警報頁本身爸媽才開得了）：
+// 按開始 -> 後端排觀看請求給 HA -> 每 2 秒抓最新幀顯示；再按/關警報頁/
+// 換攝影機/滿 120 秒自動停並通知後端清佇列。HA 未接顯示未接，不造假。
+let snapLiveTimer = null, snapLiveCamera = "", snapLiveUrl = "", snapLiveUntil = 0;
+function snapLiveSetBtn(on) {
+  const b = $("snapLiveBtn"); if (b) b.textContent = on ? "⏹ 停止即時畫面" : "📹 即時畫面";
+}
+async function stopSnapLive(reason) {
+  if (snapLiveTimer) { clearInterval(snapLiveTimer); snapLiveTimer = null; }
+  const cam = snapLiveCamera; snapLiveCamera = ""; snapLiveUntil = 0;
+  snapLiveSetBtn(false);
+  if (cam) {
+    fetch(api + "/companion/home-camera-live", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), camera: cam, action: "stop" }) })
+      .catch(() => {});
+    if (reason) $("snapStatus").textContent = reason;
+  }
+}
+async function pollSnapLiveFrame() {
+  const cam = snapLiveCamera; if (!cam) return;
+  if (Date.now() >= snapLiveUntil) {
+    stopSnapLive("即時畫面已自動停止（120 秒），要再看再按一次。"); return;
+  }
+  try {
+    const r = await fetch(api + "/companion/home-camera-frame?camera=" +
+      encodeURIComponent(cam), { headers: authHeaders() });
+    if (cam !== snapLiveCamera) return;
+    if (!r.ok) {
+      $("snapStatus").textContent = "等家裡攝影機畫面…（HA 未接會一直等不到，120 秒自動停）";
+      return;
+    }
+    const u = URL.createObjectURL(await r.blob());
+    if (cam !== snapLiveCamera) { URL.revokeObjectURL(u); return; }
+    const img = $("snapImg");
+    img.src = u; img.classList.remove("hidden");
+    if (snapLiveUrl) URL.revokeObjectURL(snapLiveUrl);
+    snapLiveUrl = u;
+    const ts = Number(r.headers.get("X-Frame-Ts")) || Date.now();
+    $("snapStatus").textContent = "即時畫面 " + snapTimeText(ts) +
+      "（每約 2 秒更新，120 秒自動停）";
+  } catch (e) { /* 單幀失敗下一輪再抓 */ }
+}
+async function toggleSnapLive() {
+  if (snapLiveTimer) { stopSnapLive("即時畫面已停止。"); return; }
+  const cam = snapCamera;
+  $("snapStatus").textContent = "開啟即時畫面中…";
+  try {
+    const r = await fetch(api + "/companion/home-camera-live", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...bodyAuth(), camera: cam }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "開啟失敗");
+    snapLiveCamera = cam;
+    snapLiveUntil = Number(d.expiresAt) || (Date.now() + 120000);
+    snapLiveSetBtn(true);
+    pollSnapLiveFrame();
+    snapLiveTimer = setInterval(pollSnapLiveFrame, 2000);
+  } catch (e) {
+    $("snapStatus").textContent = (e.message || "開啟失敗") + "，再按一次重試。";
+  }
+}
+$("snapLiveBtn").onclick = toggleSnapLive;
 $("alertBtn").onclick = () => { $("hubMenu").classList.add("hidden"); openAlerts(); };
-$("alertClose").onclick = () => { snapPollToken++; $("snapBtn").disabled = false; $("alertSheet").classList.add("hidden"); };
+$("alertClose").onclick = () => { snapPollToken++; stopSnapLive(); $("snapBtn").disabled = false; $("alertSheet").classList.add("hidden"); }; // v86 關警報頁停即時畫面
 // ---------- v34 車庫（爸媽限定）：三鈕＋確認窗＋操作後自動截圖 ----------
 const GARAGE_ACTIONS = {
   open: { label: "全開", confirm: "確定要「全開」車庫門嗎？", wait: 10 },
@@ -11162,6 +11244,8 @@ function enterChat(data) {
   if (pendingFamilyView) { pendingFamilyView = false; openFamilyPage(); } // v85 SOS 推播全家可開
   startBadgePolling(); // v23 綠點輪詢 /badges
   setupPush(false).then(() => setTimeout(() => maybeShowPushPrompt(false), 800));
+  ackReleaseWeb(JIAHUA_VERSION); // v86 已在新版登入=收到，回執停補送
+  if (jiahuaUpdateFoundVer > JIAHUA_VERSION) ackReleaseWeb(jiahuaUpdateFoundVer); // 登入前已顯示新版橫幅也回執
   setTimeout(() => checkGuanjiaVersion(), 1500); // v82 開佳話查管家版本（切回佳話也會查） // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
 }
