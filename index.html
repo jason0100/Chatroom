@@ -504,10 +504,18 @@
   .adminRow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
   .adminRow input, .adminRow select { flex: 1 1 150px; box-sizing: border-box; }
   .adminRow button { flex: 1 1 auto; }
-  /* v79 家人頁標題旁大頭照快捷（手機不擠：頭像 42px、標題同列、放不下自動換行） */
-  .familyHead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  /* v82 家人頁大頭照靠左排列：標題＋頭像同列靠左（頭像 42px、放不下自動換行） */
+  .familyHead { display: flex; align-items: center; justify-content: flex-start; gap: 8px; flex-wrap: wrap; }
   .familyHead h2 { margin: 0; flex: none; }
-  #familyAvatars { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  #familyAvatars { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-start; margin-left: 0; }
+  /* v82 管家待更新橫幅（簡約一列：文字＋更新鈕＋關閉） */
+  #guanjiaBanner { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 14px;
+    background: var(--peach); border-bottom: 1px solid var(--line); font-size: 14px; }
+  #guanjiaBanner .guanjiaBannerText { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #guanjiaBannerUpdate { flex: none; padding: 4px 14px; border-radius: 999px; font-weight: 700; }
+  #guanjiaBannerClose { flex: none; background: none; box-shadow: none; color: var(--muted); padding: 2px 6px; font-size: 16px; }
+  #guanjiaPending { margin: 6px 0; font-size: 14px; }
+  #guanjiaPending .pendingItem { padding: 2px 0; }
   .familyAvatarBtn { width: 42px; height: 42px; padding: 0; border-radius: 50%; overflow: hidden;
     background: var(--peach); border: 2px solid var(--line); box-shadow: none; flex: none; }
   .familyAvatarBtn img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -829,7 +837,7 @@
   #snowCanvas.on { display: block; }
   #app { z-index: 3; }
   #composer, #panelWrap, #tangyuanComposer { position: relative; z-index: 5; }
-  header, #presenceBar, #pinBar, #calBanner, #searchBar { position: relative; z-index: 4; }
+  header, #presenceBar, #pinBar, #calBanner, #guanjiaBanner, #searchBar { position: relative; z-index: 4; }
   #messages, #tangyuanView { position: relative; z-index: 3; }
   .bubble { background: color-mix(in srgb, var(--card) 92%, transparent); }
   /* ---------- v19 湯圓房間（僅爸爸，無頂部分頁，工具列湯圓 logo 進入） ---------- */
@@ -909,6 +917,7 @@
   .todoItem .noPerm { font-size: 12px; color: var(--muted); flex: none; }
 
   html[data-room="tangyuan"] #presenceBar, html[data-room="tangyuan"] #calBanner,
+  html[data-room="tangyuan"] #guanjiaBanner,
   html[data-room="tangyuan"] #pinBar, html[data-room="tangyuan"] #searchBar,
   html[data-room="tangyuan"] #messages, html[data-room="tangyuan"] #toBottom,
   html[data-room="tangyuan"] #panelWrap, html[data-room="tangyuan"] #composer { display: none !important; }
@@ -1828,11 +1837,12 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v81</div>
+    <div class="versionTag">佳話 v82</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
   <div id="calBanner" class="hidden"><span class="calIcon today" id="calBannerIcon"><b id="calBannerMon"></b><span id="calBannerDay"></span></span><span class="calBannerText" id="calBannerText"></span><button id="calBannerClose" aria-label="關閉提示">✕</button></div>
+  <div id="guanjiaBanner" class="hidden"><span class="guanjiaBannerText" id="guanjiaBannerText"></span><button id="guanjiaBannerUpdate">更新</button><button id="guanjiaBannerClose" aria-label="關閉提示">✕</button></div>
   <div id="pinBar" class="hidden" aria-label="置頂訊息"></div>
   <div id="searchBar" class="hidden">
     <input id="searchInput" placeholder="搜尋" maxlength="100" autocomplete="off">
@@ -2082,8 +2092,8 @@
           🔔 通知是佳話全家圖；來電全螢幕響鈴，戴藍牙耳機走耳機、手機不吵<br>
           🎵 鈴聲：小圓管家 → 設定 → 通知與鈴聲 → 換鈴聲/聽聽看<br>
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
-          📍 選單「家人」（爸媽合併一頁）：標題旁有大家大頭照，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。一人可以綁多台（手機＋平板），每台各自解綁、解一台不影響其他台，來電和訊息多台都會響；只有同台重複綁定才會清掉舊筆。地點顯示四種：在家／在公司／外面／未知（Wi-Fi 關或判不出來是未知，不會假裝在外面）。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
-          📸 照片牆：拍照/SOS拍照/關機拍照多張保存 7 天，依日期分組（今天展開、其他摺疊），一鍵下載逐張存，點開放大可左右滑、點一下或下滑關閉。截圖功能已移除<br>
+          📍 選單「家人」（爸媽合併一頁）：標題旁大頭照靠左排列，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機響鈴＋同時拍照、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。爸爸在家人頁上方看得到「管家未更新」名單（誰的哪台還沒更新到最新版，都更新會顯示已全更新）一人可以綁多台（手機＋平板），每台各自解綁、解一台不影響其他台，來電和訊息多台都會響；只有同台重複綁定才會清掉舊筆。地點顯示四種：在家／在公司／外面／未知（Wi-Fi 關或判不出來是未知，不會假裝在外面）。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
+          📸 照片牆：拍照/找手機拍照/SOS拍照/關機拍照多張保存 7 天（找手機會響鈴並同時拍照回傳到照片牆），依日期分組（今天展開、其他摺疊），一鍵下載逐張存，點開放大可左右滑、點一下或下滑關閉。截圖功能已移除<br>
           🪫 電量≤20%沒充電 → 推爸媽（6 小時一次）<br>
           🆘 管家按求助 → 全家全螢幕警報＋聊天室顯示最近地址/地圖連結，拍照與一分鐘錄音回傳後到家人頁一鍵下載（保留 7 天）<br>
           ⏻ 關機前會先拍照＋定位回傳才關機；遺失模式鎖定回不了首頁，只有爸爸能解除，撥打號碼鎖定不能改<br>
@@ -2096,7 +2106,7 @@
           🔕 管家優先推播：有綁定小圓管家且管家通知送成功，就不再送網頁推播（一般訊息連爸爸桌機也不重複跳）；管家送失敗才改走網頁推播保底，不漏通知。來電例外：爸爸桌機仍會響（公司要接），手機只響管家。佳話開著只響佳話<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽<br>
-          ⬆️ 自動更新：每次開佳話都會自動檢查管家版本（同一次開啟只提示一次，下次開再查），最新版不跳提示，沒裝/舊版才跳下載；綁定裝置超過 6 小時沒回報也會跳「管家沒回報，可能沒裝或被刪」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼，已綁定舊版會先確認再下載。開小圓管家也會提示更新。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
+          ⬆️ 自動更新：爸爸上傳管家新版後，後端立刻自動推播還沒更新的綁定裝置（管家通知優先、送不到才網頁推播；已是最新版不推），沒更新每天再提醒一次（最多一天一次，不用一直開佳話）。開佳話、或切回佳話時也會檢查版本：舊版/沒裝跳短提示＋上方橫幅可點更新，最新版不跳不吵；同一版關掉提示後這次開啟不再跳、橫幅還在，下次開再提醒。綁定裝置超過 6 小時沒回報也會提示「沒回報，可能沒裝或被刪」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼。開小圓管家也會提示更新。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
           📲 裝管家：爸爸選身分點「安裝小圓管家」直接下載到這台手機，裝好點「自動綁定」或輸入綁定碼（60 分鐘一次失效）；沒登入爸爸帳號下載不了<br>
           🏠 家裡捷徑：小圓管家首頁兩欄車庫／桌機／掃地機／燈／排風扇，長按放桌面；爸爸在小圓管家設定 → 進階「功能開放」勾選給媽媽/小孩<br>
           🔑 鑰匙自動帶入：爸爸手機綁好小圓管家後，轉發與在不在公司的鑰匙會自動帶入加密存好，不用手填；媽媽/小孩拿不到。回家開車庫接管家地點，不用鑰匙
@@ -2203,7 +2213,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v81</div>
+      <div class="versionTag">佳話 v82</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2553,7 +2563,8 @@
   <div id="memberSheet" class="sheetOverlay hidden" role="dialog" aria-label="家人">
     <div class="sheet">
       <div class="familyHead"><h2>家人</h2><div id="familyAvatars" aria-label="點大頭照看誰的位置"></div></div>
-      <p class="hint">爸媽專用：點上方大頭照，地圖就跳到那個人（沒位置會提示）；點地圖開 Google Maps，下面是裝置卡片。定位顯示最近地址，地址來源會標示；查不到地址只顯示座標。</p>
+      <p class="hint">點大頭照看位置；點地圖開 Google Maps。</p>
+      <div id="guanjiaPending" class="hidden" aria-label="管家未更新名單"></div>
       <div id="familyMapHint" class="hint hidden"></div>
       <div id="familyPlaceMap"></div>
       <label style="display:block;font-weight:700">裝置（點卡片展開詳情，功能在選單裡）</label>
@@ -2585,7 +2596,7 @@
           </div>
           <div id="companionInstallOut" style="text-align:center"></div>
           <div id="companionCodeOut" style="font-size:22px;font-weight:700;text-align:center;letter-spacing:.3em"></div>
-          <p class="hint">選好身分：綁定碼 10 分鐘一次失效；安裝直接下載到這台手機，裝好自動綁身分（或輸入綁定碼）。</p>
+          <p class="hint">綁定碼 10 分鐘失效；安裝裝好自動綁身分。</p>
         </details>
         <details class="adminSection"><summary>🆘 遺失模式電話</summary>
           <div class="adminRow">
@@ -2594,7 +2605,7 @@
           </div>
           <p class="hint">僅爸爸填；解除遺失也只有爸爸。</p>
         </details>
-        <p class="hint">功能開放等管理在小圓管家爸爸頁。解除裝置綁定只有爸爸在佳話網頁可以（含爸爸自己的裝置），小孩/媽媽/管家 App 都不行。</p>
+        <p class="hint">解除綁定只有爸爸網頁可以。</p>
       </div>
       <button id="memberClose" style="width:100%;margin-top:12px">關閉</button>
     </div>
@@ -7766,7 +7777,7 @@ $("companionCodeBtn").onclick = async () => {
     body: JSON.stringify({ ...bodyAuth(), person }) });
   const d = await r.json().catch(() => ({}));
   $("companionCodeOut").textContent = r.ok ? d.code : "";
-  alert(r.ok ? person + " 的綁定碼：" + d.code + "（10 分鐘內在小圓管家輸入）" : (d.error || "產生失敗"));
+  alert(r.ok ? person + " 綁定碼：" + d.code + "（10 分鐘內輸入）" : (d.error || "產生失敗"));
 };
 
 // v74 安裝小圓管家：爸爸選身分點了直接下載（後端產生綁定碼 60 分鐘一次失效），
@@ -7787,12 +7798,12 @@ $("companionInstallBtn").onclick = async () => {
   codeEl.textContent = d.code;
   const hint = document.createElement("div");
   hint.style.cssText = "font-size:13px;color:var(--muted)";
-  hint.textContent = person + " 的綁定碼（60 分鐘一次失效）；裝好後點下面自動綁定，或開小圓管家選身分輸入這組碼。";
+  hint.textContent = person + " 綁定碼（60 分鐘失效）；裝好點自動綁定，或輸入這組碼。";
   const bind = document.createElement("a");
   bind.href = d.deepLink; bind.textContent = "裝好了，點我自動綁定";
   bind.style.cssText = "display:block;margin-top:8px;font-weight:700";
   box.appendChild(codeEl); box.appendChild(hint); box.appendChild(bind);
-  if (!d.apkAvailable) { alert("新版還沒上傳到後端，先用已有的安裝檔，綁定碼照樣可用"); return; }
+  if (!d.apkAvailable) { alert("新版還沒上傳，綁定碼照樣可用"); return; }
   const a = document.createElement("a");
   a.href = d.apkUrl; a.download = "xiaoyuan-guanjia.apk";
   document.body.appendChild(a); a.click(); a.remove();
@@ -7805,7 +7816,7 @@ function fmtLastSeen(ts) {
   return (d.toDateString() === now.toDateString() ? "今天 " : (d.getMonth() + 1) + "/" + d.getDate() + " ") + hm;
 }
 async function companionDeviceCommand(dev, action, btn) {
-  const labels = { locate: "靜默定位（不響鈴）", find: "找手機（響鈴）", lost: "遺失模式", "lost-off": "解除遺失", lock: "遠端鎖定", photo: "拍照" };
+  const labels = { locate: "靜默定位", find: "找手機（響鈴＋拍照）", lost: "遺失模式", "lost-off": "解除遺失", lock: "遠端鎖定", photo: "拍照" };
   if (!["find", "locate"].includes(action) && !confirm("對「" + dev.person + "」的裝置執行" + labels[action] + "？")) return;
   btn.disabled = true;
   const r = await fetch(api + "/companion/device-command", { method: "POST",
@@ -7813,7 +7824,7 @@ async function companionDeviceCommand(dev, action, btn) {
     body: JSON.stringify({ ...bodyAuth(), deviceId: dev.deviceId, action }) }).catch(() => null);
   const d = r ? await r.json().catch(() => ({})) : {};
   btn.disabled = false;
-  alert(r && r.ok ? labels[action] + "指令已送出，等裝置回報" : (d.error || "送出失敗，裝置可能離線"));
+  alert(r && r.ok ? labels[action] + "已送出" + (action === "find" ? (d.photoSent ? "，照片回來在照片牆" : "（拍照沒送到）") : "") : (d.error || "送出失敗"));
   if (r && r.ok) setTimeout(() => loadCompanionDevices(true), 4000);
 }
 const devMediaUrlCache = new Map();
@@ -7879,7 +7890,7 @@ function renderPhotoWall(main, dev) {
       const loadGroup = () => { if (loaded) return; loaded = true;
       items.forEach((item) => {
         const img = document.createElement("img");
-        img.alt = item.kind === "sos-photo" ? "SOS拍照" : item.kind === "shutdown" ? "關機拍照" : "裝置照片";
+        img.alt = item.kind === "sos-photo" ? "SOS拍照" : item.kind === "shutdown" ? "關機拍照" : item.kind === "find-photo" ? "找手機拍照" : "裝置照片";
         img.loading = "lazy";
         img.title = fmtLastSeen(item.ts);
         devMediaObjectUrl(dev, item).then((u) => { img.src = u; }).catch(() => img.remove());
@@ -7955,7 +7966,9 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
       (dev.battery != null ? "・🔋" + dev.battery + "%" + (dev.charging ? "⚡充電中" : "") : "") +
       (dev.usageTodayMin != null ? "・⏱今日 " + dev.usageTodayMin + " 分" +
         (dev.limitMin ? "／上限 " + dev.limitMin + " 分" : "") : "") +
-      (dev.statusTs ? "・更新 " + fmtLastSeen(dev.statusTs) : "");
+      (dev.statusTs ? "・更新 " + fmtLastSeen(dev.statusTs) : "") +
+      (dev.appVersionName ? "・管家 v" + dev.appVersionName : "・管家版本未回報") +
+      (dev.needsUpdate ? "・⬆️待更新" + (dev.latestVersionName ? " v" + dev.latestVersionName : "") : "");
     const head = document.createElement("button");
     head.type = "button"; head.className = "devHead";
     head.setAttribute("aria-expanded", expanded ? "true" : "false");
@@ -8004,7 +8017,7 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
     // v79 功能改選單：全部功能保留，選了就執行、選單自動歸位
     const menu = document.createElement("select");
     menu.className = "devActionMenu"; menu.setAttribute("aria-label", dev.person + "裝置功能選單");
-    const actionList = [["locate", "📍 靜默定位"], ["find", "🔔 找手機"],
+    const actionList = [["locate", "📍 靜默定位"], ["find", "🔔 找手機（響鈴＋拍照）"],
       dev.lostMode && canRevoke ? ["lost-off", "✅ 解除遺失"] : ["lost", "🆘 遺失模式"],
       ["lock", "🔒 遠端鎖定"], ["photo", "📸 拍照"]];
     const ph = document.createElement("option");
@@ -8047,7 +8060,7 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
       const btn = document.createElement("button"); btn.className = "secondary revokeBtn";
       btn.textContent = "解除綁定";
       btn.onclick = async () => {
-        if (!confirm("只解除這一台與「" + dev.person + "」的綁定？之後來電/通知不再推到這台，其他台不受影響。")) return;
+        if (!confirm("解除這台與「" + dev.person + "」的綁定？其他台不受影響。")) return;
         btn.disabled = true;
         const rr = await fetch(api + "/companion/revoke", { method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -8124,6 +8137,27 @@ function focusFamilyPerson(person) {
   renderFamilyMap(familyDevsCache, person); // 置中該人
   $("familyPlaceMap").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+// v82 家人頁未更新名單：只有爸爸看得到（後端也只給爸爸名單）
+function renderGuanjiaPending(d) {
+  const box = $("guanjiaPending"); if (!box) return;
+  if (name !== "爸爸" || !d || !d.apk) { box.classList.add("hidden"); box.textContent = ""; return; }
+  const list = d.updatePending || [];
+  box.textContent = "";
+  const head = document.createElement("div");
+  head.style.fontWeight = "700";
+  head.textContent = list.length
+    ? "⬆️ 管家未更新（最新 v" + d.apk.versionName + "，共 " + list.length + " 台）"
+    : "✅ 管家都已更新 v" + d.apk.versionName;
+  box.appendChild(head);
+  for (const it of list) {
+    const row = document.createElement("div"); row.className = "pendingItem";
+    row.textContent = "・" + it.person + (it.deviceName ? "（" + it.deviceName + "）" : "") +
+      "：" + (it.appVersionName ? "v" + it.appVersionName : "版本未回報") +
+      "・最後上線 " + fmtLastSeen(it.lastSeen);
+    box.appendChild(row);
+  }
+  box.classList.remove("hidden");
+}
 async function loadCompanionDevices(quiet) {
   const box = $("companionDevices");
   if (!box) return;
@@ -8136,7 +8170,8 @@ async function loadCompanionDevices(quiet) {
     const devs = (d.devices || []).slice().sort((a, b) =>
       order.indexOf(a.person) - order.indexOf(b.person) || (b.lastSeen || 0) - (a.lastSeen || 0)); // v81 一人多台全列、同人最新在前
     familyDevsCache = devs;
-    renderFamilyAvatars(devs); // v79 標題旁大頭照快捷
+    renderGuanjiaPending(d); // v82 爸爸看誰未更新
+    renderFamilyAvatars(devs); // v79 標題旁大頭照快捷（v82 靠左排列）
     renderFamilyMap(devs, familyFocusPerson || ""); // 地圖上（有選人就維持置中）
     renderCompanionDevices(box, devs, name === "爸爸", () => loadCompanionDevices(true)); // 裝置卡片下
   } catch (e) { if (!quiet) box.textContent = "載入失敗，請關閉再開一次"; }
@@ -10686,15 +10721,19 @@ function enterChat(data) {
   if (pendingFamilyView && isParent()) { pendingFamilyView = false; openFamilyPage(); }
   startBadgePolling(); // v23 綠點輪詢 /badges
   setupPush(false).then(() => setTimeout(() => maybeShowPushPrompt(false), 800));
-  setTimeout(() => checkGuanjiaVersion(), 1500); // v75 開佳話偵測管家版本 // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
+  setTimeout(() => checkGuanjiaVersion(), 1500); // v82 開佳話查管家版本（切回佳話也會查） // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
   if (window.matchMedia("(pointer: fine)").matches) $("text").focus();
 }
 
-// v75 開佳話自動偵測管家版本；v78 最新版不跳、舊版/沒裝才跳。
-// v79 每次登入/開啟佳話都查（不留「同版只提示一次」本機門檻），
-// 同一 session（這次開啟）只跳一次避免重複吵；沒綁定/舊版/stale 才跳下載提示。
-// stale = 綁定裝置逾 6 小時沒回報：管家沒回報，可能沒裝或被刪（刪 App 後端無法即時知道）。
-let guanjiaCheckDoneThisSession = false;
+// v82 開佳話／切回佳話（visibilitychange）查管家版本：
+// 舊版/沒裝/沒回報 → 上方橫幅＋短彈窗（點更新直接下載）；最新版不跳、橫幅收起。
+// 同一版彈窗這次開啟只跳一次（關掉不再吵，橫幅還在）；有更新的版上傳、切回佳話會再跳。
+// stale = 綁定裝置逾 6 小時沒回報（刪 App 後端無法即時知道，只能靠沒回報發現）。
+let guanjiaPopupKey = ""; // 這次開啟已跳過的 status+最新版
+let guanjiaBannerDismissedKey = "";
+let guanjiaChecking = false;
+let guanjiaLastCheckAt = 0; // v82 切回節流：15 秒內不重查（省請求）
+let guanjiaLastStatus = null;
 // v79 線上自動更新：後端 config（文案/開關/規則/捷徑清單）開佳話檢查、存本機套用，
 // 改文案/規則不用更新 App；config 不含密鑰。管家開 App 走 update-check 同一份。
 let companionOnlineConfig = null;
@@ -10709,36 +10748,71 @@ function applyCompanionConfig(d) {
   companionOnlineConfig = { configVersion: d.configVersion, config: d.config };
   try { localStorage.setItem("fc_companion_config", JSON.stringify(companionOnlineConfig)); } catch (e) {}
 }
+function downloadGuanjia(d) {
+  if (!d || !d.apkUrl) return;
+  const a = document.createElement("a");
+  a.href = d.apkUrl; a.download = "xiaoyuan-guanjia.apk";
+  document.body.appendChild(a); a.click(); a.remove();
+  if (d.code) alert("下載好點開安裝。綁定碼：" + d.code);
+}
+function renderGuanjiaBanner(d, isAndroid) {
+  const bar = $("guanjiaBanner"); if (!bar) return;
+  const key = d ? d.status + ":" + (d.latestVersionCode || 0) + ":" + (d.pendingCount || 0) : "";
+  const show = !!d && key !== guanjiaBannerDismissedKey &&
+    (d.status === "old" || d.status === "stale" || (d.pendingCount || 0) > 0 ||
+     (isAndroid && d.status === "not-bound"));
+  if (!show) { bar.classList.add("hidden"); return; }
+  $("guanjiaBannerText").textContent = d.status === "not-bound"
+    ? "⬆️ 還沒裝小圓管家"
+    : d.status === "stale" ? "⬆️ 小圓管家沒回報，可能沒裝或被刪"
+    : "⬆️ 小圓管家 v" + d.latestVersionName + " 待更新" +
+      ((d.pendingCount || 0) > 1 ? "（" + d.pendingCount + " 台）" : "");
+  const btn = $("guanjiaBannerUpdate");
+  btn.textContent = d.status === "not-bound" ? "安裝" : "更新";
+  btn.classList.toggle("hidden", !d.apkUrl);
+  btn.onclick = () => downloadGuanjia(d);
+  $("guanjiaBannerClose").onclick = () => {
+    guanjiaBannerDismissedKey = key; bar.classList.add("hidden");
+  };
+  bar.classList.remove("hidden");
+}
 async function checkGuanjiaVersion() {
+  if (guanjiaChecking || !name) return; // 未登入不查；同時只查一次
+  if (Date.now() - guanjiaLastCheckAt < 15000) return;
+  guanjiaLastCheckAt = Date.now();
+  guanjiaChecking = true;
   try {
-    if (guanjiaCheckDoneThisSession) return;
-    guanjiaCheckDoneThisSession = true; // 這次開啟查過就不再跳，下次開佳話重新查
     const isAndroid = /Android/i.test(navigator.userAgent);
     const r = await fetch(api + "/companion/my-version-status", { method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...bodyAuth(),
         configVersion: companionOnlineConfig ? companionOnlineConfig.configVersion : 0,
-        configOnly: !isAndroid }) }).catch(() => null); // 桌機只查線上設定，不產生綁定碼
+        configOnly: !isAndroid }) }).catch(() => null); // 桌機只查設定＋橫幅，不產生綁定碼
     if (!r || !r.ok) return;
     const d = await r.json().catch(() => ({}));
     applyCompanionConfig(d); // 線上設定先套用（文案/開關/規則/捷徑清單）
-    if (!isAndroid) return; // 安裝/更新提示只在 Android 手機跳
+    guanjiaLastStatus = d;
+    renderGuanjiaBanner(d, isAndroid); // 最新版自動收起橫幅
+    if (!isAndroid) return; // 安裝/更新彈窗只在 Android 手機跳
     if (d.status !== "not-bound" && d.status !== "old" && d.status !== "stale") return; // current/no-apk 不跳
-    const codeText = d.code ? "綁定碼：" + d.code + "（裝好點自動綁定，或輸入這組碼；不用爸爸密碼）" : "";
+    const key = d.status + ":" + (d.latestVersionCode || 0);
+    if (key === guanjiaPopupKey) return; // 同一版這次開啟跳過就不再吵（橫幅還在）
+    guanjiaPopupKey = key;
+    const codeText = d.code ? "\n綁定碼：" + d.code : "";
     const msg = d.status === "not-bound"
-      ? "這台還沒裝小圓管家，裝了來電才會全螢幕響鈴。要現在下載安裝嗎？" + (codeText ? "\n" + codeText : "")
+      ? "還沒裝小圓管家，現在安裝？" + codeText
       : d.status === "stale"
-        ? "小圓管家沒回報（超過 6 小時），可能沒裝或被刪了，來電/通知可能收不到。要現在下載重新安裝嗎？" +
-          (codeText ? "\n" + codeText : "")
-        : "小圓管家有新版 v" + d.latestVersionName + "，這台已綁定，更新後綁定設定保留。要現在下載更新嗎？" +
-          (codeText ? "\n" + codeText : "");
-    if (!confirm(msg)) return;
-    const a = document.createElement("a");
-    a.href = d.apkUrl; a.download = "xiaoyuan-guanjia.apk";
-    document.body.appendChild(a); a.click(); a.remove();
-    alert("下載好點開安裝，裝好後點自動綁定或輸入綁定碼：" + d.code);
+        ? "小圓管家沒回報，重新安裝？" + codeText
+        : "小圓管家有新版 v" + d.latestVersionName + "，現在更新？" + codeText;
+    if (confirm(msg)) downloadGuanjia(d);
   } catch (e) { /* 偵測失敗不吵 */ }
+  finally { guanjiaChecking = false; }
 }
+// v82 切回佳話也查版本（新版上傳後不用重開佳話；最新不跳、同版不重跳）
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && name && !$("messages").classList.contains("hidden"))
+    checkGuanjiaVersion();
+});
 async function fetchInitialList() {
   const r = await fetch(api + "/list?since=0", { headers: authHeaders() }).catch(() => null);
   if (!r || !r.ok) return null;
