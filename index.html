@@ -255,7 +255,10 @@
     padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
   #diffSheet h2 { margin: 0 0 2px; font-size: 17px; flex: none; }
   #diffSheet .findStatus { font-size: 18px; flex: none; }
-  #diffSheet .findWrap { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; align-items: flex-start; }
+  #diffSheet .findWrap { flex: 1 1 auto; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  /* v85 找不同上下圖一次看完：圖 1100x1375，寬依可用高度自動縮放，不捲動 */
+  #diffWrap { width: min(100%, calc((94dvh - 210px) * 0.8)); max-height: 100%; margin: 0 auto; }
+  #diffWrap img { max-height: calc(94dvh - 210px); object-fit: contain; }
   #diffSheet .findResults { flex: none; max-height: 18dvh; overflow-y: auto; margin-top: 8px; font-size: 15px; line-height: 1.7; }
   .levelPick { display: flex; gap: 6px; margin: 8px 0 4px; }
   .levelPick button { flex: 1; padding: 9px 2px; border-radius: 999px; background: var(--card); color: var(--ink);
@@ -558,6 +561,7 @@
   .mrCard .mrThumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .mrCard .mrThumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px;
     background: var(--peach); cursor: zoom-in; display: block; }
+  .mrAudioThumb { width: 56px; height: 56px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 28px; background: var(--card2, #eee); }
   .mrCard .mrAudios { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
   .mrCard .mrPlay { padding: 7px 14px; font-size: 13px; border-radius: 999px; }
   .mrCard .mrDl { padding: 7px 10px; font-size: 13px; border-radius: 999px; }
@@ -1875,7 +1879,7 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v84</div>
+    <div class="versionTag">佳話 v85</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1981,7 +1985,7 @@
       <details>
         <summary>🧒 小孩語音</summary>
         <div class="body">
-          按 🎤 錄音、按送出，家人點播放圖示就能聽，播放中點暫停圖示暫停、再點播放圖示從原位置繼續播放（都是圖示、沒有文字按鈕）；播放時有進度條和時間，點進度條可以跳到那個位置聽，暫停時跳完仍是暫停、按播放圖示才繼續；同時只會播一則語音，播別則時前一則自動暫停；下方會自動辨識成文字（第一次要允許麥克風），辨識出來是亂碼或聽不清楚時就不顯示文字，語音本身照常能聽。<br>
+          按 🎤 錄音、按送出，家人點播放圖示就能聽，播放中點暫停圖示暫停、再點播放圖示從原位置繼續播放（都是圖示、沒有文字按鈕）；播放時有進度條和時間，點進度條可以跳到那個位置聽，暫停時跳完仍是暫停、按播放圖示才繼續；同時只會播一則語音，播別則時前一則自動暫停；下方會自動辨識成文字（第一次要允許麥克風）：一台辨識完就存後端、全家同步看同一份，不用每台重辨識；辨識出來是亂碼或聽不清楚時就不顯示文字（也不存），語音本身照常能聽。<br>
           語音檔只保留 7 天自動刪除，辨識文字會留著。<br>
           點任何一則文字訊息就會用手機語音唸出來，再點一次停止；點貼圖會唸「○○傳了××貼圖」。
         </div>
@@ -2052,7 +2056,7 @@
         <summary>🖼️ 找不同</summary>
         <div class="body">
           頂欄選單遊戲 →「找不同」→ 開始，全家一起找，不用選對手。<br>
-          上下兩張圖幾乎一樣，有 5 處不同，點不同處（上圖或下圖都可以）就圈起來並顯示找到幾處；點錯打叉繼續找。AI 圖已預產快取，每次隨機換一組。5 處全找到顯示完成時間，按「下一局」再換一組。放著 30 分鐘自動取消。
+          上下兩張圖一次看完（自動縮放一屏，不用捲），幾乎一樣，有 5 處不同，點不同處（上圖或下圖都可以）就圈起來並顯示找到幾處；點錯打叉繼續找。AI 圖已預產快取，每次隨機換一組。5 處全找到顯示完成時間，按「下一局」再換一組。放著 30 分鐘自動取消。
         </div>
       </details>
       <details>
@@ -2131,18 +2135,18 @@
           🔔 通知是佳話全家圖；來電全螢幕響鈴，戴藍牙耳機走耳機、手機不吵<br>
           🎵 鈴聲：小圓管家 → 設定 → 通知與鈴聲 → 換鈴聲/聽聽看<br>
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
-          📍 選單「家人」（爸媽合併一頁）：標題旁大頭照靠左排列，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機響鈴＋同時拍照、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。爸爸在家人頁上方看得到「管家未更新」名單（誰的哪台還沒更新到最新版，都更新會顯示已全更新）一人可以綁多台（手機＋平板），每台各自解綁、解一台不影響其他台，來電和訊息多台都會響；只有同台重複綁定才會清掉舊筆。地點顯示四種：在家／在公司／外面／未知（Wi-Fi 關或判不出來是未知，不會假裝在外面）。爸爸在小圓管家設的家裡／公司 Wi-Fi 與自訂地點會自動同步到全家裝置，不用每台重填；某台掃不到 Wi-Fi 時，裝置卡會顯示掃描失敗原因（例如權限沒開、系統限流），掃描恢復後自動消失。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
+          📍 選單「家人」（爸媽合併一頁）：標題旁大頭照靠左排列，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機響鈴＋同時拍照、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。爸爸在家人頁上方看得到「管家未更新」名單（誰的哪台還沒更新到最新版，都更新會顯示已全更新）一人可以綁多台（手機＋平板），每台各自解綁、解一台不影響其他台，來電和訊息多台都會響；只有同台重複綁定才會清掉舊筆。地點顯示四種：在家／在公司／外面／未知（Wi-Fi 關或判不出來是未知，不會假裝在外面）。家裡 Wi-Fi 與自訂地點由爸爸設定、自動同步到全家裝置；公司 Wi-Fi 各人自己設（媽媽在自己管家設定填自己的公司，不跟爸爸同步，爸爸改公司也不會蓋掉媽媽的）；某台掃不到 Wi-Fi 時，裝置卡會顯示掃描失敗原因（例如權限沒開、系統限流），掃描恢復後自動消失。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
           📸 照片牆：拍照/找手機拍照/SOS拍照/關機拍照多張保存 7 天（找手機會響鈴並同時拍照回傳到照片牆），依日期分組（今天展開、其他摺疊），一鍵下載逐張存，點開放大可左右滑、點一下或下滑關閉。截圖功能已移除<br>
-          📸🎙 錄音拍照清單：家人頁裝置下方（爸媽限定），依日期列出（今天展開、其他摺疊，保留 7 天）；一次事件一張卡（同一次 SOS 的照片＋錄音、前後鏡頭照片合在同一卡），照片小圖點開放大下載、錄音按播放（旁邊 ⬇ 下載），刪除在卡片右上角 🗑、刪整次（刪除救不回來，聊天室的檔案泡泡也會取不到）<br>
+          📸🎙 錄音拍照清單：家人頁裝置下方（SOS 照片錄音全家可看，小孩開家人頁只看 SOS；其他拍照錄音爸媽限定），依日期列出（今天展開、其他摺疊，保留 7 天）；一次事件一張卡（同一次 SOS 的照片＋錄音、前後鏡頭照片合在同一卡），照片小圖點開放大下載、錄音按播放（旁邊 ⬇ 下載），刪除在卡片右上角 🗑、刪整次（刪除救不回來，聊天室的檔案泡泡也會取不到）<br>
           🪫 電量≤20%沒充電 → 推爸媽（6 小時一次）<br>
-          🆘 管家按求助 → 全家全螢幕聲光警報（大聲響＋閃光＋震動，確認才停）＋聊天室顯示最近地址/地圖連結，拍照與一分鐘錄音回來會直接貼在聊天室，照片點開看、錄音按播放、都有下載鈕（爸媽登入才可看/下載，保留 7 天；家人頁照片牆也看得到）<br>
+          🆘 管家按求助 → 全家全螢幕聲光警報（大聲響＋閃光＋震動，確認才停）＋聊天室顯示最近地址/地圖連結，拍照與一分鐘錄音回來會直接貼在聊天室，照片點開看、錄音按播放、都有下載鈕（全家登入可看/下載 SOS，保留 7 天；家人頁清單錄音有 🎙 縮圖、依日期摺疊同照片）<br>
           ⏻ 關機前會先拍照＋定位回傳才關機；遺失模式鎖定回不了首頁，只有爸爸能解除，撥打號碼鎖定不能改<br>
           ⏱ 使用上限（分鐘，0=不限），超過跳休息畫面，只能按 SOS 求助；爸媽在家人頁設定，設定後立刻推到小孩裝置生效/解除<br>
           🆘 遺失電話：爸爸在家人頁填，顯示在遺失手機上<br>
           🔒 遠端鎖定：鎖住後要用手機主人自己的密碼／指紋解鎖，爸爸也不能遠端解開<br>
           🛡 防刪（裝置管理員）：開著時不能直接刪小圓管家，要先停用防刪才能刪；一停用就會通知爸爸（推播＋聊天室訊息），家人頁裝置卡也會顯示「防刪：開/關」，關了標紅。不是完全刪不掉，是刪之前爸爸會知道<br>
-          🧭 小圓管家三分頁：首頁（守護狀態＋家裡捷徑兩欄＋SOS，右上 ↻ 重新看一次）／自動化／設定（這支手機、權限檢查、通知與鈴聲、地點 Wi-Fi、更新、進階摺疊）；看家人位置在佳話家人頁，管家不再放定位按鈕<br>
-          ⚙️ 管理在管家：功能開放等設定在小圓管家設定 → 進階勾選；佳話家人頁合併成員管理、家人在哪、裝置清單。解除綁定只有爸爸在佳話網頁家人頁可以（含爸爸自己的裝置），小孩/媽媽/管家 App 都不能自己解綁<br>
+          🏠 小圓管家首頁我家儀表板：一屏看誰在家、室溫／濕度／PM2.5／車庫四個數字、異常紅字（門窗開著、煙霧、濾芯、離線，點紅字跳處理）、三欄小卡、攝影機五台（車道／車庫／廚房／2F／3F，只爸媽顯示操控，小孩不顯示也不可控）、底部常用開關（常用的自動排前面）；打開首頁才抓家裡資料、不常駐，夜間自動變暗；查不到的顯示未接／離線，不會假裝有數字。濾芯換好按「已換」就不吵。媽媽找自己手機：佳話家人頁自己裝置卡按「🔔 找我的手機」。🧭 小圓管家三分頁：首頁（我家儀表板＋守護狀態＋家裡捷徑＋SOS，右上 ↻ 重新看一次）／自動化／設定（這支手機、權限檢查、通知與鈴聲、地點 Wi-Fi、更新、進階摺疊）；看家人位置在佳話家人頁，管家不再放定位按鈕<br>
+          ⚙️ 日常家人管理在小圓管家首頁「家人管理」（找手機／定位／拍照／遺失／解綁／照片）；佳話網頁家人頁是爸爸緊急入口（找手機、遺失、解綁、看位置、照片錄音），同一份資料兩個入口。媽媽找自己手機：管家家人管理或佳話自己裝置卡「🔔 找我的手機」都可以。小孩不能解綁、不能看儀表板（我家只爸媽）<br>
           🔕 管家優先推播：有綁定小圓管家且管家通知送成功，就不再送網頁推播（一般訊息連爸爸桌機也不重複跳）；管家送失敗才改走網頁推播保底，不漏通知。來電例外：爸爸桌機仍會響（公司要接），手機只響管家。佳話開著只響佳話；掛斷後再撥第二通照樣跳管家全螢幕，不會只剩網頁通知<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽<br>
@@ -2253,7 +2257,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v84</div>
+      <div class="versionTag">佳話 v85</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2603,7 +2607,7 @@
   <div id="memberSheet" class="sheetOverlay hidden" role="dialog" aria-label="家人">
     <div class="sheet">
       <div class="familyHead"><h2>家人</h2><div id="familyAvatars" aria-label="點大頭照看誰的位置"></div></div>
-      <p class="hint">點大頭照看位置；點地圖開 Google Maps。</p>
+      <p class="hint">緊急入口：找手機／遺失／解綁／看位置／照片錄音。日常家人管理在小圓管家首頁，同一份資料。點大頭照看位置。</p>
       <div id="guanjiaPending" class="hidden" aria-label="管家未更新名單"></div>
       <div id="familyMapHint" class="hint hidden"></div>
       <div id="familyPlaceMap"></div>
@@ -3078,7 +3082,7 @@ let pushSubscribed = false;
 const swReady = ("serviceWorker" in navigator)
   ? navigator.serviceWorker.register("sw.js").catch(() => null)
   : Promise.resolve(null);
-const JIAHUA_VERSION = 84; // v84 本機佳話版本（切回查新版比對用，改版同步 +1）
+const JIAHUA_VERSION = 85; // v84 本機佳話版本（切回查新版比對用，改版同步 +1）
 // v83 行事曆圖示顯示當天日期：頂欄圖示上格月份、下格日期，分頁標今天 M/D；
 // 開佳話、切回佳話、跨午夜（每分鐘本機檢查、零請求）自動換，不再是固定圖案。
 function renderCalBtnDate(now) {
@@ -5171,7 +5175,9 @@ function buildRow(m, grouped) {
       tr.className = "transcript";
       appendFoldableText(tr, m.transcript, false); // 長辨識文字摺疊
       body.appendChild(tr);
-    } else if (Date.now() - m.ts < 3 * 60 * 1000) {
+    } else if ((!m.transcript_state || m.transcript_state === "pending") &&
+        Date.now() - m.ts < 3 * 60 * 1000) {
+      // v85 辨識完存後端同步全家；亂碼 rejected/failed 不顯示文字也不再顯示辨識中
       // v66 超過 3 分鐘還沒辨識文字＝辨識失敗或亂碼被擋，不再永遠顯示「辨識文字中…」
       const tr = document.createElement("div");
       tr.className = "transcript pending";
@@ -5852,6 +5858,7 @@ function ingest(m, opts) {
   if (idx >= 0) {
     const changed = JSON.stringify(allMessages[idx]) !== JSON.stringify(m);
     allMessages[idx] = m;
+    if (Number(m.transcript_ts) > lastTs) lastTs = Number(m.transcript_ts); // v85 辨識更新同步後推進 since，不重複帶回
     if (changed && !opts.defer) rebuildMessages(true);
     return false;
   }
@@ -7925,6 +7932,10 @@ async function openFamilyPage() {
   $("menuPanel").classList.add("hidden");
   $("memberSheet").classList.remove("hidden");
   $("dadMemberAdmin").classList.toggle("hidden", name !== "爸爸");
+  // v85 小孩只看 SOS 照片錄音：地圖/裝置/未更新名單全藏（後端也擋）
+  for (const id of ["familyAvatars", "familyMapHint", "familyPlaceMap",
+      "companionDevices", "guanjiaPending"])
+    if ($(id)) $(id).classList.toggle("hidden", !isParent());
   loadCompanionDevices(); // v78 合併家人頁：地圖上＋裝置卡片下，30 秒自動更新回報/失敗原因
   if (familyPageTimer) clearInterval(familyPageTimer);
   familyPageTimer = setInterval(() => {
@@ -7947,6 +7958,7 @@ async function openFamilyPage() {
       div.appendChild(mid);
       if (d.isAdmin && n !== name && n !== "媽媽") {
         const del = document.createElement("button");
+        if (!isParent()) del.classList.add("hidden"); // v85 刪除仍爸媽限定
         del.textContent = "刪除";
         del.onclick = async () => {
           if (!confirm("刪除成員「" + n + "」？他將無法再登入。")) return;
@@ -8208,8 +8220,7 @@ async function downloadDevMedia(dev, item) {
 function renderMediaResults(devs, mediaResults, reload) {
   const box = $("mediaResults"); if (!box) return;
   box.textContent = "";
-  if (!isParent()) { box.classList.add("hidden"); return; } // 爸媽限定（後端也擋）
-  box.classList.remove("hidden");
+  box.classList.remove("hidden"); // v85 全家可看 SOS；非 SOS 清單後端只給爸媽
   const devById = new Map(devs.map((d) => [d.deviceId, d]));
   // 後端 mediaResults 優先；舊後端沒給就從裝置 photos/audios 合併（相容）
   let items = Array.isArray(mediaResults) ? mediaResults.slice() : [];
@@ -8282,7 +8293,14 @@ function renderMediaResults(devs, mediaResults, reload) {
           card.appendChild(thumbs);
         }
         const audios = ev.items.filter((m) => m.isAudio);
-        if (audios.length) {
+        if (audios.length) { // v85 錄音縮圖同照片：🎙 小圖排一起，日期摺疊同照片
+          const athumbs = document.createElement("div"); athumbs.className = "mrThumbs";
+          for (const item of audios) {
+            const th = document.createElement("div"); th.className = "mrAudioThumb";
+            th.textContent = "🎙"; th.title = "SOS錄音 " + fmtLastSeen(item.ts);
+            athumbs.appendChild(th);
+          }
+          card.appendChild(athumbs);
           const row = document.createElement("div"); row.className = "mrAudios";
           for (const item of audios) {
             const play = document.createElement("button");
@@ -8433,6 +8451,13 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
       if (action) companionDeviceCommand(dev, action, menu);
     };
     detail.appendChild(menu);
+    if (dev.person === name && isParent()) { // v85 媽媽（爸媽）網頁找自己手機：一顆大按鈕
+      const findMine = document.createElement("button");
+      findMine.type = "button"; findMine.className = "secondary";
+      findMine.textContent = "🔔 找我的手機（響鈴＋拍照）";
+      findMine.onclick = () => companionDeviceCommand(dev, "find", findMine);
+      detail.appendChild(findMine);
+    }
     if (["子彤", "筠棋", "銘晨"].includes(dev.person)) {
       const lim = document.createElement("div"); lim.className = "devSub";
       lim.style.cssText = "display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap";
@@ -8563,6 +8588,19 @@ function renderGuanjiaPending(d) {
 async function loadCompanionDevices(quiet) {
   const box = $("companionDevices");
   if (!box) return;
+  if (!isParent()) { // v85 小孩：只載 SOS 照片錄音（錄音縮圖日期摺疊同照片）
+    try {
+      const r = await fetch(api + "/companion/sos-media", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...bodyAuth() }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "載入失敗");
+      const devs = [...new Map((d.mediaResults || []).map((m) =>
+        [m.deviceId, { deviceId: m.deviceId, person: m.person || "" }])).values()];
+      renderMediaResults(devs, d.mediaResults, () => loadCompanionDevices(true));
+    } catch (e) { if (!quiet) box.textContent = "載入失敗，請關閉再開一次"; }
+    return;
+  }
   if (!quiet) box.textContent = "載入中…";
   try {
     const d = await fetchCompanionDevices();
@@ -8589,7 +8627,7 @@ $("companionLostPhoneBtn").onclick = async () => {
 };
 function updateFamilyPlaceEntry() {
   $("familyPlaceBtn").classList.add("hidden"); // v78 已合併進「家人」頁，不再分開
-  $("memberBtn").classList.toggle("hidden", !isParent());
+  $("memberBtn").classList.remove("hidden"); // v85 全家可開：小孩只看 SOS 照片錄音，爸媽看全部
 }
 // v77 家人位置地圖：OSM tile 拼圖（同位置訊息做法，免金鑰無 CDN），標每人＋電量
 function renderFamilyMap(devs, focusPerson) {
@@ -9393,7 +9431,7 @@ function renderAlertMerged() { // v19 依日期篩選重繪（不重抓後端）
 // 即時截圖（爸爸媽媽）：下指令 → HA 輪詢取指令拍圖上傳 → 前端中斷長輪詢改每 1 秒查（v59），60 秒逾時可重試；等完恢復長輪詢
 // 攝影機清單（可擴充）：加第二台時這裡加一筆，Worker SNAP_CAMERAS 與 HA 對照表同步加同一個 id。
 // 只有一台時不顯示下拉選單，介面不顯空；兩台以上自動出現選擇。
-const SNAP_CAMERAS = [{ id: "driveway", name: "車道" }, { id: "garage", name: "車庫" }]; // v34 加車庫
+const SNAP_CAMERAS = [{ id: "driveway", name: "車道" }, { id: "garage", name: "車庫" }, { id: "kitchen", name: "廚房" }, { id: "floor2", name: "2F走廊" }, { id: "floor3", name: "3F走廊" }]; // v85 五台爸媽限定，未接的拍不到會顯示未接
 let snapCamera = SNAP_CAMERAS[0].id;
 let snapPollToken = 0;
 (function initSnapCameras() {
@@ -11121,7 +11159,7 @@ function enterChat(data) {
   if (pendingPointsView) { pendingPointsView = false; $("pointsSheet").classList.remove("hidden"); loadPoints(); }
   if (pendingNotifyView && name === "爸爸") { pendingNotifyView = false; openNotifications(); }
   if (pendingTangyuanView && name === "爸爸") { pendingTangyuanView = false; switchRoom("tangyuan"); }
-  if (pendingFamilyView && isParent()) { pendingFamilyView = false; openFamilyPage(); }
+  if (pendingFamilyView) { pendingFamilyView = false; openFamilyPage(); } // v85 SOS 推播全家可開
   startBadgePolling(); // v23 綠點輪詢 /badges
   setupPush(false).then(() => setTimeout(() => maybeShowPushPrompt(false), 800));
   setTimeout(() => checkGuanjiaVersion(), 1500); // v82 開佳話查管家版本（切回佳話也會查） // v38 登入後檢查通知，未開彈窗提示（當天關過不再彈）
