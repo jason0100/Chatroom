@@ -459,6 +459,9 @@
     font-size: 15px; vertical-align: middle; margin-right: 8px;
   }
   .voiceLabel { font-size: 14px; vertical-align: middle; }
+  /* v81 語音暫停/繼續：純圖示（SVG），按鈕維持 38px 圓形不擠壓版面 */
+  .voicePlay svg { width: 18px; height: 18px; display: block; pointer-events: none; }
+  .voicePlay:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
   .transcript {
     margin-top: 7px; padding-top: 7px; border-top: 1px solid var(--line);
     font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
@@ -1474,7 +1477,7 @@
   .sideMeta .msgTime { margin: 0 1px; }
   .sideMeta .moreBtn { min-width: 22px; height: 22px; padding: 0 2px; font-size: 13px; }
   .row .meta.nameOnly { margin-bottom: 2px; }
-  @media (max-width: 420px) { .msgLine .bubble { max-width: 74vw; } .sideMeta .readBy { max-width: 72px; overflow: hidden; text-overflow: ellipsis; } }
+  @media (max-width: 420px) { .msgLine .bubble { max-width: 74vw; } } /* v81 已讀人名不截斷 */
   /* v38 通知未開：頭像泡泡 */
   #avatarMenuBtn { position: relative; overflow: visible; }
   #pushBubble { position: absolute; top: -7px; left: 30px; z-index: 3; pointer-events: auto;
@@ -1612,11 +1615,11 @@
   .msgLine{align-items:flex-end}
   .sideMeta{flex-direction:column!important;align-items:flex-end;justify-content:flex-end;gap:0!important;padding-bottom:1px;line-height:1.3}
   .row:not(.me) .sideMeta{align-items:flex-start}
-  .sideMeta .readBy{display:block;min-height:14px;line-height:14px;white-space:nowrap}
+  .sideMeta .readBy{display:block;min-height:14px;line-height:1.45;white-space:normal}
   .sideMeta .sideBottom{display:flex;align-items:center;gap:1px;line-height:1}
   .sideMeta .msgTime{line-height:22px}
   .sideMeta .moreBtn{min-width:24px;width:24px;height:22px;padding:0!important;font-size:14px;line-height:1}
-  @media(max-width:420px){.msgLine .bubble{max-width:74vw}.sideMeta .readBy{max-width:84px}}
+  @media(max-width:420px){.msgLine .bubble{max-width:74vw}}
   /* 齒輪移左避開右上✕（警報/我的通知同規格）；sheet標題也留✕空間 */
   .sheetHead{padding-right:50px;box-sizing:border-box}
   .sheetHead .gearBtn{flex:none;width:38px;height:38px;padding:0!important;border-radius:50%}
@@ -1656,6 +1659,13 @@
 
   /* v41 時間上已讀下/待辦表單修復+編輯/用量歷史清單 */
   .sideMeta .readBy{min-height:0}
+  /* v81 已讀人全部並列：泡泡下方整列顯示、可換行、不省略號截斷、不擠壓泡泡寬度 */
+  .row .readBy{display:block;align-self:stretch;max-width:100%;box-sizing:border-box;
+    white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;
+    line-height:1.45;margin:1px 4px 0}
+  .row.me .readBy{text-align:right}
+  .row:not(.me) .readBy{text-align:left}
+  .row .readBy:empty{display:none}
   .todoForm{display:flex!important;flex-direction:column;gap:8px}
   .todoForm #todoTitle{width:100%;height:46px;box-sizing:border-box}
   .todoForm .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -1818,7 +1828,7 @@
     <button id="familyPlaceBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>家人</span></button>
     <button id="switchKidBtn" class="hidden"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 2.8-4.5 5.5-4.5S13.7 16 14.5 19"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.8M17.5 14.7c1.6.6 2.7 2 3.2 4.3"/></svg><span>切換小孩</span></button>
     <button id="logoutBtn"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-4"/><path d="m10 8-4 4 4 4M6 12h9"/></svg><span>登出</span></button>
-    <div class="versionTag">佳話 v79</div>
+    <div class="versionTag">佳話 v81</div>
   </div>
   <div id="presenceBar" class="hidden" aria-label="家人活躍狀態"></div>
   <div id="personMenu" class="hidden" role="menu" aria-label="視訊選單"></div>
@@ -1910,7 +1920,7 @@
         <summary>💬 基本操作</summary>
         <div class="body">
           打字按「送出」，Enter 送出、Shift+Enter 換行。<br>
-          😊 貼圖分「常用／上班苦水／心情」三類，常用最前面是 🆗OK／✅打勾／❌打叉，點貼圖會唸出誰傳了什麼圖案；貼圖面板上方可以搜尋，打「愛心」「上班」「難過」就只顯示相關貼圖。訊息旁邊同列顯示已讀和時間，點「已讀」可以看到誰幾點讀的，照片點開看大圖。自己剛送出的訊息 5 秒內旁邊會出現「↩ 收回」按鈕，點了馬上收回不用確認（超過 5 秒就長按訊息選「收回」）。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
+          😊 貼圖分「常用／上班苦水／心情」三類，常用最前面是 🆗OK／✅打勾／❌打叉，點貼圖會唸出誰傳了什麼圖案；貼圖面板上方可以搜尋，打「愛心」「上班」「難過」就只顯示相關貼圖。訊息旁邊顯示時間，泡泡下方並列全部已讀名字（可換行、不截斷），點「已讀」可以看到誰幾點讀的，照片點開看大圖。自己剛送出的訊息 5 秒內旁邊會出現「↩ 收回」按鈕，點了馬上收回不用確認（超過 5 秒就長按訊息選「收回」）。📍 分享我的位置在頂欄選單（按了才定位，不背景追蹤），位置訊息顯示靜態地圖，點「開啟地圖」看大圖。<br>
           輸入 @ 可以標註家人，對方會收到特別通知。<br>
           往上翻看舊訊息，右下角「↓ 回到最新」跳回底部（按鈕在工具列上方，不會被擋住）。<br>
           很長的訊息（超過約 120 字）會先摺起來只顯示一小段，點「展開全文」看全部、再點「收起」摺回去；語音辨識文字也一樣。點訊息唸出來不受影響。手機長按訊息會跳出選單（表情／回覆／更多），電腦版用右鍵點訊息。<br>
@@ -1922,7 +1932,7 @@
       <details>
         <summary>🧒 小孩語音</summary>
         <div class="body">
-          按 🎤 錄音、按送出，家人點 ▶ 就能聽，播放時有進度條和時間，點進度條可以跳到那個位置聽；下方會自動辨識成文字（第一次要允許麥克風），辨識出來是亂碼或聽不清楚時就不顯示文字，語音本身照常能聽。<br>
+          按 🎤 錄音、按送出，家人點播放圖示就能聽，播放中點暫停圖示暫停、再點播放圖示從原位置繼續播放（都是圖示、沒有文字按鈕）；播放時有進度條和時間，點進度條可以跳到那個位置聽，暫停時跳完仍是暫停、按播放圖示才繼續；同時只會播一則語音，播別則時前一則自動暫停；下方會自動辨識成文字（第一次要允許麥克風），辨識出來是亂碼或聽不清楚時就不顯示文字，語音本身照常能聽。<br>
           語音檔只保留 7 天自動刪除，辨識文字會留著。<br>
           點任何一則文字訊息就會用手機語音唸出來，再點一次停止；點貼圖會唸「○○傳了××貼圖」。
         </div>
@@ -1932,7 +1942,7 @@
         <div class="body">
           手機長按訊息（按住約半秒、不要滑動）會跳出選單：上方一排表情（🆗✅❌❤️👍😆😮😢🙏）點了會掛在訊息下方（像 LINE 的反應，不會多一則訊息），同一個表情再點一次取消、點別的直接換；訊息下方會顯示 ❤️2 這種彙總，點彙總看誰按的。電腦版用右鍵點訊息。長按不會唸出來、也不會跳出系統選字。<br>
           回覆：選單選「回覆」，輸入區上方會出現引用條，按 ✕ 可取消；取消回覆列出現時「回到最新」會自動上移，不會重疊。<br>
-          選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂／放上佈告欄，照片訊息另有下載／分享／精選（多張可精選全部）。放上佈告欄的訊息會出現在行事曆「佈告欄」的「家人」分類，全家看得到、點了跳回原訊息，爸爸媽媽可以移除；原訊息收回時佈告一起消失。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。原訊息被收回後，引用文會一起消失。
+          選單裡還有：唸出來／複製文字／收回（自己的訊息）／置頂／放上佈告欄，照片訊息另有下載／分享／精選（多張可精選全部）。放上佈告欄的訊息會出現在行事曆「佈告欄」的「家人」分類，全家看得到、點了跳回原訊息，爸爸媽媽可以移除；原訊息收回時佈告一起消失。系統提醒的文字訊息（例如 📌 今日提醒）也可以置頂、也可以放上佈告欄，手動置頂的不會被隔天的自動置頂清掉；天氣卡、遊戲、語音這類卡片不能放佈告欄。訊息文字不能直接反白選取，要複製就用「複製文字」。點引用區塊跳到原訊息。原訊息被收回後，引用文會一起消失。
         </div>
       </details>
       <details>
@@ -2022,7 +2032,7 @@
       <details>
         <summary>✅ 待辦清單與置頂</summary>
         <div class="body">
-          頂欄待辦圖示（今日有未完成待辦時圖示有綠點，完成後消失）：分購物／待辦、可指定負責人、到期預設明日上午 10 點；清單上方可用負責人篩選；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，置頂當日有效、隔天自動取消，打勾完成。<br>
+          頂欄待辦圖示（今日有未完成待辦時圖示有綠點，完成後消失）：分購物／待辦、可指定負責人、到期預設明日上午 10 點；清單上方可用負責人篩選；前一天晚上系統通知＋推播，當天早上系統發置頂訊息（今日行程＋到期待辦，@負責人）＋推播，系統自動置頂當日有效、隔天自動取消；家人自己手動置頂的（包含 📌 今日提醒）會留著，要自己按取消才消失。打勾完成。<br>
           長按訊息（電腦版右鍵）選「置頂訊息」，上方常駐顯示（最多 3 則，系統每日提醒只占一則、不顯示「系統提醒」字樣）；點置頂跳出小視窗看完整內容，可再跳到原訊息。置頂提醒每約 30 秒會輕輕抖一下提醒（背景或減少動態設定時不抖）。原訊息被收回或刪除，置頂會自動消失。<br>
           整個待辦選單可以上下滑動查看（滑到最頂再往下滑才會收摺面板）；選單開著時點選單外只會關閉選單，不會誤開其他選單；清單上方「排序」可切換加入順序／到期時間，已選的那個再點一次切換正序↑／倒序↓，會記住你的選擇。<br>
           待辦只有加入的人或負責人可以勾選完成、編輯和刪除（負責人是「全家」時全家人都可以）；點待辦旁「編輯」可改文字、分類、負責人和到期時間，按「儲存」同步全家。完成的項目會摺疊起來，點「已完成」展開看。
@@ -2070,9 +2080,9 @@
           </svg>
           📱 裝小圓管家 → 爸爸在家人頁選身分、點「安裝小圓管家」直接下載 → 裝好自動綁身分（或輸入綁定碼）→ 訊息/來電叫得醒<br>
           🔔 通知是佳話全家圖；來電全螢幕響鈴，戴藍牙耳機走耳機、手機不吵<br>
-          🎵 鈴聲：小圓管家 → 來電鈴聲 → 選鈴聲/試聽<br>
+          🎵 鈴聲：小圓管家 → 設定 → 通知與鈴聲 → 換鈴聲/聽聽看<br>
           🔋 家人手機各開一次：通知、全螢幕、電池不受限制<br>
-          📍 選單「家人」（爸媽合併一頁）：標題旁有大家大頭照，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
+          📍 選單「家人」（爸媽合併一頁）：標題旁有大家大頭照，點誰地圖就跳到誰（沒位置會提示、頭像半透明；再點一次回全家地圖）；地圖在上（多人標籤、點地圖開 Google Maps、最近地址標來源）＋裝置卡片在下，卡片預設摺疊、點開看詳情，功能在「功能選單」裡選（📍靜默定位不響鈴、🔔找手機、🆘遺失、🔒鎖定、📸拍照，使用上限也在詳情裡）；解除綁定在詳情最下方大按鈕、只有爸爸看得到。一人可以綁多台（手機＋平板），每台各自解綁、解一台不影響其他台，來電和訊息多台都會響；只有同台重複綁定才會清掉舊筆。地點顯示四種：在家／在公司／外面／未知（Wi-Fi 關或判不出來是未知，不會假裝在外面）。成員管理（僅爸爸）摺疊分區：成員與邀請碼／平板免密碼／綁定與安裝／遺失電話，點標題展開<br>
           📸 照片牆：拍照/SOS拍照/關機拍照多張保存 7 天，依日期分組（今天展開、其他摺疊），一鍵下載逐張存，點開放大可左右滑、點一下或下滑關閉。截圖功能已移除<br>
           🪫 電量≤20%沒充電 → 推爸媽（6 小時一次）<br>
           🆘 管家按求助 → 全家全螢幕警報＋聊天室顯示最近地址/地圖連結，拍照與一分鐘錄音回傳後到家人頁一鍵下載（保留 7 天）<br>
@@ -2081,13 +2091,14 @@
           🆘 遺失電話：爸爸在家人頁填，顯示在遺失手機上<br>
           🔒 遠端鎖定：鎖住後要用手機主人自己的密碼／指紋解鎖，爸爸也不能遠端解開<br>
           🛡 防刪（裝置管理員）：開著時不能直接刪小圓管家，要先停用防刪才能刪；一停用就會通知爸爸（推播＋聊天室訊息），家人頁裝置卡也會顯示「防刪：開/關」，關了標紅。不是完全刪不掉，是刪之前爸爸會知道<br>
-          ⚙️ 管理在管家：功能開放等設定在小圓管家爸爸頁勾選；佳話家人頁合併成員管理、家人在哪、裝置清單。解除綁定只有爸爸在佳話網頁家人頁可以（含爸爸自己的裝置），小孩/媽媽/管家 App 都不能自己解綁<br>
+          🧭 小圓管家三分頁：首頁（守護狀態＋家裡捷徑兩欄＋SOS，右上 ↻ 重新看一次）／自動化／設定（這支手機、權限檢查、通知與鈴聲、地點 Wi-Fi、更新、進階摺疊）；看家人位置在佳話家人頁，管家不再放定位按鈕<br>
+          ⚙️ 管理在管家：功能開放等設定在小圓管家設定 → 進階勾選；佳話家人頁合併成員管理、家人在哪、裝置清單。解除綁定只有爸爸在佳話網頁家人頁可以（含爸爸自己的裝置），小孩/媽媽/管家 App 都不能自己解綁<br>
           🔕 管家優先推播：有綁定小圓管家且管家通知送成功，就不再送網頁推播（一般訊息連爸爸桌機也不重複跳）；管家送失敗才改走網頁推播保底，不漏通知。來電例外：爸爸桌機仍會響（公司要接），手機只響管家。佳話開著只響佳話<br>
           👧 平板共用：登出後開小圓管家點「開啟佳話」自動登入綁定的人；長按頭像切換小孩<br>
           📞 管家按接聽自動進佳話接通，不用再登入、不用再按接聽<br>
           ⬆️ 自動更新：每次開佳話都會自動檢查管家版本（同一次開啟只提示一次，下次開再查），最新版不跳提示，沒裝/舊版才跳下載；綁定裝置超過 6 小時沒回報也會跳「管家沒回報，可能沒裝或被刪」（刪掉 App 後端沒辦法馬上知道，只能靠沒回報發現）。提示附綁定碼、不用爸爸密碼，已綁定舊版會先確認再下載。開小圓管家也會提示更新。線上設定更新：文案、開關、規則、捷徑清單放在後端，開佳話或開小圓管家時自動檢查版本（configVersion）並套用，改這些不用更新 App；線上設定不含任何密鑰<br>
           📲 裝管家：爸爸選身分點「安裝小圓管家」直接下載到這台手機，裝好點「自動綁定」或輸入綁定碼（60 分鐘一次失效）；沒登入爸爸帳號下載不了<br>
-          🏠 家裡捷徑：小圓管家首頁車庫／桌機／掃地機／燈／排風扇，長按放桌面；爸爸在小圓管家爸爸頁「功能開放」勾選給媽媽/小孩<br>
+          🏠 家裡捷徑：小圓管家首頁兩欄車庫／桌機／掃地機／燈／排風扇，長按放桌面；爸爸在小圓管家設定 → 進階「功能開放」勾選給媽媽/小孩<br>
           🔑 鑰匙自動帶入：爸爸手機綁好小圓管家後，轉發與在不在公司的鑰匙會自動帶入加密存好，不用手填；媽媽/小孩拿不到。回家開車庫接管家地點，不用鑰匙
         </div>
       </details>
@@ -2106,7 +2117,7 @@
         <div class="body">
           車道攝影機偵測到人時推播通知並附截圖，不會出現在聊天室；爸爸媽媽可看，小孩看不到。<br>
           頂欄四格選單「警報」看紀錄（爸爸媽媽可看，小孩看不到）；有新警報圖示會出現綠點，打開看過就消失，點截圖放大（大圖左右滑切換、向下滑關閉）；打開預設看今天，上方可用全部／今天／昨天／近 7 天或點七日內日期篩選（有圖片的日期有綠點）。截圖和紀錄保留 7 天自動刪除。<br>
-          警報推播每人自己開關（預設爸爸開、媽媽關）：點警報頁右上齒輪，在設定裡切換「警報推播通知」，關掉仍可進來查看紀錄。<br>
+          警報推播每人自己開關（預設爸爸開、媽媽關）：點警報頁右上齒輪，在設定裡切換「警報推播通知」，關掉仍可進來查看紀錄。警報頁上方會顯示目前判定（在公司／不在公司／逾 12 小時保險／尚未回報）與最後變化時間，查得到為什麼抓或不抓圖。<br>
           同一支攝影機 5 分鐘內只通知一次，避免一直跳。<br>
           警報頁上方「即時截圖」：按一下，車道攝影機拍一張現在的畫面回來（通常幾秒、慢時約 30 秒，不是即時串流）；最新一張顯示在上方，下方有截圖歷史（保留 7 天，點圖放大），不進警報紀錄。
         </div>
@@ -2117,7 +2128,7 @@
           頂欄選單「車庫」（爸爸媽媽才看得到，小孩看不到）：<b>全開</b>／<b>開一半</b>（開 6 秒停，方便人或機車進出）／<b>關閉</b>三個按鈕。<br>
           按下去會先跳確認窗寫明動作，確認才會送出，避免誤觸。指令 90 秒內有效，家裡 HA 離線太久就不執行、要重按。<br>
           操作後會自動等車庫門動作，再拍一張車庫攝影機截圖顯示在下方確認；等不到截圖會提示逾時，按「重拍」再拍一次。也可以隨時按「拍一張確認」只看畫面不動門。<br>
-          車庫截圖也可在警報頁即時截圖選「車庫」看。<br>手機捷徑也可下指令（1F 掃地、1F 回充、2F 回充、1F 餐廳、1F 客廳、2F 書房、2F 臥室、開車庫、關車庫）：指令排隊等家裡 HA 每 3 秒來取，2 分鐘內沒取走就過期不執行，連點同一指令不會重複排。
+          車庫截圖也可在警報頁即時截圖選「車庫」看。車庫頁下方有最近事件紀錄（手動、管家捷徑、回家/離家/22:00 自動、完成/失敗/過期，保留 30 天），查得到誰在何時開關。<br>家裡捷徑（掃地、桌機、燈、排風扇、車庫）改用小圓管家首頁兩欄（長按放桌面）：指令排隊等家裡 HA 每 3 秒來取，2 分鐘內沒取走就過期不執行，連點同一指令不會重複排。<b>舊捷徑密鑰匯入檔已停用失效</b>，按了不會動作，請改用小圓管家（用綁定權杖，不用匯入檔）。
         </div>
       </details>
       <details id="manualTangyuan" class="hidden">
@@ -2132,13 +2143,13 @@
       <details id="manualNotify" class="hidden">
         <summary>🔔 我的通知（僅爸爸，LINE／簡訊轉發）</summary>
         <div class="body">
-          頂欄四格選單「我的通知」（僅爸爸）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙會在畫面正中間開設定窗，填好按「儲存」會自動關閉；開「只在公司推播」並填公司 Wi-Fi 關鍵字（SSID 模糊比對，含關鍵字就算）：手機偵測到公司 SSID 才轉發＋推播，不在公司不轉發也不推播，沒有時間日期限制。家裡警報右上小齒輪⚙設定窗同樣置中、儲存後自動關閉，也可設同樣條件：不在公司爸爸不推播、不抓警報圖（媽媽開警報通知時照常抓圖推播媽媽）。<br><br>
+          頂欄四格選單「我的通知」（僅爸爸）：有新通知會出現綠點，打開看過就消失。手機收到的 LINE 通知與簡訊轉到這裡，家人看不到，保留 7 天，可依 LINE／簡訊分類和搜尋。點右上小齒輪⚙會在畫面正中間開設定窗，填好按「儲存」會自動關閉；開「只在公司推播」並填公司 Wi-Fi 關鍵字（SSID 模糊比對，含關鍵字就算）：手機偵測到公司 SSID 才轉發＋推播，不在公司不轉發也不推播；在公司有 12 小時長期限保險，超過 12 小時沒再確認就視為不在公司（防離開事件漏送整天誤判），警報頁看得到目前判定與最後變化。家裡警報右上小齒輪⚙設定窗同樣置中、儲存後自動關閉，也可設同樣條件：不在公司爸爸不推播、不抓警報圖（媽媽開警報通知時照常抓圖推播媽媽）。<br><br>
           <b>手機設定一次（MacroDroid）</b><br>
           1. 新增巨集「LINE 轉佳話」：觸發選「通知已接收」→ 應用程式選 LINE。<br>
           2. 動作選「HTTP 請求」→ POST，網址貼湯圓給你的專屬網址（/notify?key=密鑰），內容類型選 JSON，內容填 {"source":"line","title":"[notification_title]","text":"[notification_text]"}（方括號是 MacroDroid 變數，用插入變數選）。<br>
           3. 再新增巨集「簡訊轉佳話」：觸發選「收到簡訊」→ 任何號碼；動作同上，內容填 {"source":"sms","title":"[sms_number]","text":"[sms_message]"}。<br>
           4. 允許 MacroDroid 通知存取與簡訊權限，電池設「不受限制」；LINE 通知預覽要開著，不然只抓得到「您有新訊息」。<br>
-          <b>公司 SSID 偵測（MacroDroid）</b>：新增巨集，觸發選 Wi-Fi「SSID 在範圍內」選公司 Wi-Fi，動作 HTTP 請求 POST 到專屬網址把 /notify 換成 /notify-presence（密鑰同一把），內容類型 JSON，內容填 {"atCompany":true,"ssid":"公司Wi-Fi名稱"}；再新增巨集，觸發選「SSID 不在範圍內」，內容填 {"atCompany":false}。不用連上公司網路，偵測得到就好。在場狀態不設期限：回報在公司後一直有效，直到手機回報離開公司（atCompany:false）才解除，不用定時續報。<br>
+          <b>公司 SSID 偵測（MacroDroid）</b>：新增巨集，觸發選 Wi-Fi「SSID 在範圍內」選公司 Wi-Fi，動作 HTTP 請求 POST 到專屬網址把 /notify 換成 /notify-presence（密鑰同一把），內容類型 JSON，內容填 {"atCompany":true,"ssid":"公司Wi-Fi名稱"}；再新增巨集，觸發選「SSID 不在範圍內」，內容填 {"atCompany":false}。不用連上公司網路，偵測得到就好。在場有 12 小時保險：回報在公司後 12 小時內有效，手機回報離開公司（atCompany:false）立刻解除，不用定時續報；離開事件漏送可補送（帶事件時間，舊事件不會蓋掉新狀態）。試送加 test:true 只回判定、不會改掉目前狀態。小圓管家地點也會校正：在公司＝在公司、回家/外面＝不在公司、地點未知不覆寫。<br>
           專屬網址和密鑰不要給別人，知道的人就能假傳通知進來。
         </div>
       </details>
@@ -2192,7 +2203,7 @@
           名字顯示不對：名字由專屬密碼決定，指紋暱稱要和密碼對應的名字相同。
         </div>
       </details>
-      <div class="versionTag">佳話 v79</div>
+      <div class="versionTag">佳話 v81</div>
       <button id="manualClose">關閉</button>
     </div>
   </div>
@@ -2472,6 +2483,7 @@
     <div class="sheet">
       <div class="sheetHead"><h2>家裡警報</h2><button class="gearBtn" id="alertGear" aria-label="警報推播設定">⚙</button></div>
       <p class="hint">最新在最上面，點縮圖看大圖。爸媽可看，保留 7 天。</p>
+      <p class="hint" id="alertPresenceStatus">目前判定：讀取中…</p>
       <div class="alertCompany hidden" id="alertCompany">
         <div class="alertPrefRow">
           <span class="apText"><span class="apTitle">警報推播通知</span><span class="apStatus" id="alertPrefStatus" style="display:block">讀取中…</span></span>
@@ -2515,6 +2527,7 @@
         <button id="garageCloseDoorBtn" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9.5L12 3l8 6.5V21"/><path d="M7 21v-8.5h10V21"/><path d="M7 15.5h10M7 18.2h10"/></svg><span>關閉</span><small>車庫門關上</small></button>
       </div>
       <div id="garageStatus">還沒有操作紀錄。</div>
+      <div id="garageEvents" class="hint" style="margin-top:8px"></div>
       <div class="garageSnapBox">
         <div class="garageSnapHead">
           <span class="snapTitle">車庫截圖確認</span>
@@ -4871,6 +4884,7 @@ async function votePoll(pollId, choice) {
   } catch (e) { alert("投票失敗，檢查網路"); }
 }
 
+let activeVoicePause = null; // v81 語音同時只播一則：播新的先暫停舊的（舊的圖示切回繼續播放）
 function buildRow(m, grouped) {
   const row = document.createElement("div");
   row.className = "row" + (m.name === name ? " me" : "") + (grouped ? " grouped" : "");
@@ -4892,7 +4906,7 @@ function buildRow(m, grouped) {
   const sideBottom = document.createElement("span");
   sideBottom.className = "sideBottom";
   sideBottom.appendChild(msgTime);
-  sideMeta.append(sideBottom, rb); // v41 時間上、已讀下
+  sideMeta.append(sideBottom); // v81 時間貼泡泡旁；已讀人名移到泡泡下方整列（見組裝處）
   // v54 訊息列三點移除，選單改手機長按／電腦右鍵（見下方 body 事件）
   // 引用回覆區塊：點了跳轉到原訊息
   if (m.reply_to && !m.reply_deleted) {
@@ -4937,8 +4951,23 @@ function buildRow(m, grouped) {
     const vp = voiceParts(m.text);
     const playBtn = document.createElement("button");
     playBtn.className = "voicePlay";
-    playBtn.textContent = "▶";
-    playBtn.setAttribute("aria-label", "播放語音訊息");
+    playBtn.type = "button";
+    // v81 暫停/繼續純圖示（SVG，不用文字按鈕）：play=播放/繼續、pause=暫停、loading=載入中
+    const voiceIconSvg = (kind) => kind === "pause"
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>'
+      : kind === "loading"
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg>';
+    const setVoiceBtn = (state) => { // state: play|resume|pause|loading
+      playBtn.innerHTML = voiceIconSvg(state === "pause" ? "pause" : state === "loading" ? "loading" : "play");
+      playBtn.dataset.state = state;
+      const label2 = state === "pause" ? "暫停播放" : state === "resume" ? "繼續播放"
+        : state === "loading" ? "語音載入中" : "播放語音訊息";
+      playBtn.setAttribute("aria-label", label2);
+      playBtn.title = label2;
+      playBtn.setAttribute("aria-pressed", state === "pause" ? "true" : "false");
+    };
+    setVoiceBtn("play");
     const label = document.createElement("span");
     label.className = "voiceLabel";
     const voiceExpired = Date.now() - m.ts > 7 * 24 * 3600 * 1000;
@@ -4957,7 +4986,7 @@ function buildRow(m, grouped) {
     vpTrack.appendChild(vpFill);
     vpBar.appendChild(vpTrack);
     body.appendChild(vpBar);
-    let audio = null, objectUrl = null;
+    let audio = null, objectUrl = null, voiceLoading = false, voicePausedByUser = false;
     const vpDur = () => (audio && isFinite(audio.duration) && audio.duration > 0) ? audio.duration : vp.duration;
     const vpPaint = () => {
       const d = vpDur();
@@ -4969,7 +4998,9 @@ function buildRow(m, grouped) {
       if (!r.ok) throw new Error("expired");
       objectUrl = URL.createObjectURL(await r.blob());
       audio = new Audio(objectUrl);
-      audio.onended = () => { playBtn.textContent = "▶"; vpPaint(); };
+      audio.onended = () => { voicePausedByUser = false; setVoiceBtn("play"); vpPaint(); };
+      audio.onplay = () => setVoiceBtn("pause");
+      audio.onpause = () => { if (!audio.ended) setVoiceBtn(audio.currentTime > 0 ? "resume" : "play"); };
       audio.ontimeupdate = vpPaint;
       audio.onloadedmetadata = vpPaint;
       vpBar.classList.remove("hidden"); // v66 載入後顯示進度條
@@ -4980,26 +5011,44 @@ function buildRow(m, grouped) {
       const rect = vpTrack.getBoundingClientRect();
       const ratio = rect.width > 0 ? Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)) : 0;
       try {
+        const wasPausedByUser = voicePausedByUser;
         if (!audio) await vpLoad();
         audio.currentTime = ratio * vpDur(); // v66 點進度條跳播
         vpPaint();
-        if (audio.paused) { audio.play(); playBtn.textContent = "⏸"; }
+        // v81 暫停中跳進度條仍暫停（按繼續圖示才播）；沒播過直接點進度條維持原本自動播放
+        if (audio.paused && !wasPausedByUser) await voicePlay();
+        else if (audio.paused) setVoiceBtn(audio.currentTime > 0 ? "resume" : "play");
       } catch (err) { label.textContent = "🎙 語音已過期（只保留 7 天）"; }
+    };
+    const voicePause = () => { // v81 暫停：保留位置，圖示切繼續播放
+      if (!audio || audio.paused) return;
+      voicePausedByUser = true;
+      audio.pause();
+      setVoiceBtn(audio.currentTime > 0 && !audio.ended ? "resume" : "play");
+      vpPaint();
+    };
+    const voicePlay = async () => { // v81 播放/繼續：從暫停位置接著播；播完再按從頭播
+      if (activeVoicePause && activeVoicePause !== voicePause) activeVoicePause();
+      activeVoicePause = voicePause;
+      voicePausedByUser = false;
+      if (audio.ended) audio.currentTime = 0;
+      try { await audio.play(); setVoiceBtn("pause"); }
+      catch (err) { setVoiceBtn(audio.currentTime > 0 ? "resume" : "play"); }
     };
     playBtn.onclick = async (e) => {
       e.stopPropagation();
-      if (audio && !audio.paused) { audio.pause(); playBtn.textContent = "▶"; vpPaint(); return; }
+      if (voiceLoading) return;
+      if (audio && !audio.paused) { voicePause(); return; }
       if (!audio) {
-        playBtn.textContent = "…";
+        voiceLoading = true; setVoiceBtn("loading");
         try { await vpLoad(); }
         catch (err) {
-          playBtn.textContent = "▶";
+          setVoiceBtn("play");
           label.textContent = "🎙 語音已過期（只保留 7 天）";
           return;
-        }
+        } finally { voiceLoading = false; }
       }
-      audio.play();
-      playBtn.textContent = "⏸";
+      await voicePlay();
     };
     if (m.transcript) {
       const tr = document.createElement("div");
@@ -5217,7 +5266,7 @@ function buildRow(m, grouped) {
   const msgLine = document.createElement("div");
   msgLine.className = "msgLine";
   if (m.name === name) msgLine.append(sideMeta, body); else msgLine.append(body, sideMeta);
-  row.appendChild(msgLine);
+  row.append(msgLine, rb); // v81 已讀全部名字並列在泡泡下方，可換行不截斷、不擠泡泡
   // v66 反應彙總（泡泡下方；沒反應就不顯示，點了看誰按的）
   if (!m.deleted) {
     const rbar = document.createElement("div");
@@ -5301,7 +5350,8 @@ function openMsgMenu(m, anchor) {
   $("msgMenuPin").querySelector("span").textContent =
     pinnedIds.includes(m.id) ? "取消置頂" : "置頂";
   const pids = photoIdsOf(m.text);
-  // v60 照片（含多張）可精選；文字/照片可放上佈告欄（系統/遊戲/語音/貼圖/位置不放）
+  // v60 照片（含多張）可精選；v81 文字/照片可放上佈告欄，含系統提醒文字（📌 今日提醒等，
+  // 後端回傳系統訊息作者名為空字串，不可用名字判斷擋掉）；遊戲/語音/貼圖/位置等 :: 卡片不放
   $("msgMenuFeature").classList.toggle("hidden", !pids.length);
   if (pids.length) {
     const allFeat = pids.every((pid) => featuredIds.includes(pid));
@@ -5309,7 +5359,7 @@ function openMsgMenu(m, anchor) {
       allFeat ? "取消精選" : (pids.length > 1 ? "精選全部" : "精選");
   }
   const canBulletin = !m.deleted && (pids.length > 0 ||
-    (m.text && !m.text.startsWith("::") && !["系統提醒", "佳話提醒"].includes(m.name)));
+    (m.text && !m.text.startsWith("::"))); // v81 系統提醒文字訊息也可放佈告欄
   $("msgMenuBulletin").classList.toggle("hidden", !canBulletin);
   $("msgMenuDownload").classList.toggle("hidden", !pids.length);
   $("msgMenuShare").classList.toggle("hidden", !pids.length);
@@ -7298,7 +7348,8 @@ $("msgMenuPin").onclick = async () => {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ ...bodyAuth(), msgId: m.id, on }) });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) alert(d.error || "置頂失敗");
+  if (!r.ok) { alert(d.error || "置頂失敗"); return; }
+  showCopyToast(on ? (d.already ? "已在置頂 📌" : "已置頂 📌") : "已取消置頂");
   refreshPins();
 };
 $("msgMenuDownload").onclick = () => { const m = menuMsg; closeMsgMenu(); if (m) downloadPhotos(photoIdsOf(m.text).slice(0, 1)); };
@@ -7875,6 +7926,15 @@ function renderPhotoWall(main, dev) {
   main.appendChild(wall);
 }
 const expandedDeviceIds = new Set(); // v79 摺疊狀態跨 30 秒自動更新保留，不會自己收起來
+// v81 地點四狀態顯示：在家／在公司／外面／未知（自訂地點名照顯示）
+function placeStateLabel(dev) {
+  const st = dev.placeState || (dev.place ? "" : "unknown");
+  if (st === "home") return "在家" + (dev.place && dev.place !== "家裡" ? "（" + dev.place + "）" : "");
+  if (st === "company") return "在公司" + (dev.place && dev.place !== "公司" ? "（" + dev.place + "）" : "");
+  if (st === "outside") return dev.place ? "在" + dev.place : "外面";
+  if (st === "unknown") return "地點未知";
+  return dev.place ? "在" + dev.place : "外面";
+}
 function renderCompanionDevices(box, devices, canRevoke, reload) {
   box.textContent = "";
   if (!devices.length) { box.textContent = "還沒有裝置綁定。"; return; }
@@ -7891,7 +7951,7 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
       (dev.lostMode ? "・🆘遺失模式中" : "");
     const sub = document.createElement("div"); sub.className = "devSub";
     sub.textContent = "最後上線 " + fmtLastSeen(dev.lastSeen) +
-      (dev.place ? "・在" + dev.place : "・外面") + (dev.hasFcm ? "" : "・通知未接通") +
+      "・" + placeStateLabel(dev) + (dev.hasFcm ? "" : "・通知未接通") +
       (dev.battery != null ? "・🔋" + dev.battery + "%" + (dev.charging ? "⚡充電中" : "") : "") +
       (dev.usageTodayMin != null ? "・⏱今日 " + dev.usageTodayMin + " 分" +
         (dev.limitMin ? "／上限 " + dev.limitMin + " 分" : "") : "") +
@@ -7987,7 +8047,7 @@ function renderCompanionDevices(box, devices, canRevoke, reload) {
       const btn = document.createElement("button"); btn.className = "secondary revokeBtn";
       btn.textContent = "解除綁定";
       btn.onclick = async () => {
-        if (!confirm("解除這台裝置與「" + dev.person + "」的綁定？之後來電/通知不再推到這台。")) return;
+        if (!confirm("只解除這一台與「" + dev.person + "」的綁定？之後來電/通知不再推到這台，其他台不受影響。")) return;
         btn.disabled = true;
         const rr = await fetch(api + "/companion/revoke", { method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -8015,7 +8075,7 @@ function renderFamilyAvatars(devs) {
   box.textContent = "";
   const order = ["爸爸", "媽媽", "子彤", "筠棋", "銘晨"];
   for (const person of order) {
-    const dev = devs.find((d) => d.person === person);
+    const dev = devs.find((d) => d.person === person && d.reportLat != null && d.reportLng != null) || devs.find((d) => d.person === person);
     const hasLoc = !!(dev && dev.reportLat != null && dev.reportLng != null);
     const b = document.createElement("button");
     b.type = "button";
@@ -8040,7 +8100,7 @@ function focusFamilyPerson(person) {
     renderFamilyMap(familyDevsCache, "");
     return;
   }
-  const dev = familyDevsCache.find((d) => d.person === person);
+  const dev = familyDevsCache.find((d) => d.person === person && d.reportLat != null && d.reportLng != null) || familyDevsCache.find((d) => d.person === person);
   const hint = $("familyMapHint");
   if (!dev || dev.reportLat == null || dev.reportLng == null) {
     familyFocusPerson = "";
@@ -8074,7 +8134,7 @@ async function loadCompanionDevices(quiet) {
       $("companionLostPhone").value = d.lostPhone;
     const order = ["爸爸", "媽媽", "子彤", "筠棋", "銘晨"];
     const devs = (d.devices || []).slice().sort((a, b) =>
-      order.indexOf(a.person) - order.indexOf(b.person));
+      order.indexOf(a.person) - order.indexOf(b.person) || (b.lastSeen || 0) - (a.lastSeen || 0)); // v81 一人多台全列、同人最新在前
     familyDevsCache = devs;
     renderFamilyAvatars(devs); // v79 標題旁大頭照快捷
     renderFamilyMap(devs, familyFocusPerson || ""); // 地圖上（有選人就維持置中）
@@ -8690,6 +8750,25 @@ let alertRange = "today"; // v40 打開預設今日 all/today/yesterday/7d/date
 let alertDate = "";     // yyyy-mm-dd（date 篩選）
 let alertItemsCache = [];
 let alertPrefEnabled = false;
+// v81 警報頁顯示目前判定與最後變化（在公司/不在/逾12h保險/未回報＋來源）
+function presenceJudgmentText(presence, company) {
+  if (!presence || !presence.ts) return "目前判定：尚未回報（手機還沒回報在不在公司）";
+  const when = fmtLastSeen(presence.changedTs || presence.ts);
+  const src = presence.source === "companion-location" ? "管家地點校正"
+    : presence.source === "notify-presence-resend" ? "離開補送" : "手機 SSID 回報";
+  let head;
+  if (presence.judgment === "expired" || presence.expired)
+    head = "目前判定：不在公司（在公司回報已逾 12 小時保險）";
+  else if (presence.atCompany) head = "目前判定：在公司";
+  else head = "目前判定：不在公司";
+  return head + "・最後變化 " + when + "（" + src + "）" +
+    (company ? "・只在公司抓圖推播爸爸：" + (company.companyOnly ? "開" : "關") : "");
+}
+function renderAlertPresence(presence, company) {
+  const el = $("alertPresenceStatus"); if (el) el.textContent = presenceJudgmentText(presence, company);
+  const hint = $("alertCompanyHint");
+  if (hint && presence) hint.textContent = presenceJudgmentText(presence, company) + "，與我的通知共用回報。";
+}
 function renderAlertPref(statusText) {
   const btn = $("alertPrefBtn");
   btn.textContent = alertPrefEnabled ? "開" : "關";
@@ -8705,6 +8784,7 @@ async function loadAlertPref() {
     const d = await r.json().catch(() => ({}));
     if (r.ok && d.ok && typeof d.enabled === "boolean") {
       alertPrefEnabled = d.enabled;
+      renderAlertPresence(d.presence, d.company); // v81 警報頁判定與最後變化
       renderAlertPref(alertPrefEnabled ? "有警報時推播通知你" : "不會推播通知你（仍可進來查看）");
       return;
     }
@@ -8975,11 +9055,30 @@ function garageStatusLine(st) {
   if (st.status === "expired") return "⚠️ 「" + label + "」指令已過期（家裡 HA 可能離線），沒有執行，請再按一次。";
   return "狀態：" + st.status;
 }
+function renderGarageEvents(events) {
+  const box = $("garageEvents"); if (!box) return;
+  box.textContent = "";
+  if (!events || !events.length) { box.textContent = "最近事件紀錄：還沒有。"; return; }
+  const title = document.createElement("div");
+  title.style.fontWeight = "700"; title.textContent = "最近事件紀錄（保留 30 天）";
+  box.appendChild(title);
+  const actLabel = { open: "開車庫", close: "關車庫", half: "開一半" };
+  const phaseLabel = { pending: "已送出", queued: "已排隊", running: "執行中", done: "完成",
+    failed: "失敗", expired: "過期未執行", before: "即將自動", "wait-person": "有人等待",
+    "not-closed": "還沒關" };
+  for (const ev of events.slice(0, 10)) {
+    const row = document.createElement("div");
+    row.textContent = "・" + snapTimeText(ev.ts) + " " + (actLabel[ev.action] || ev.action || "車庫") +
+      "（" + (phaseLabel[ev.phase] || ev.phase || "") + "）" +
+      (ev.actor ? "・" + ev.actor : "") + (ev.reason ? "・" + ev.reason : "");
+    box.appendChild(row);
+  }
+}
 async function loadGarageStatus() {
   try {
     const r = await fetch(api + "/garage/status", { headers: authHeaders() });
     const d = await r.json().catch(() => ({}));
-    if (r.ok) $("garageStatus").textContent = garageStatusLine(d);
+    if (r.ok) { $("garageStatus").textContent = garageStatusLine(d); renderGarageEvents(d.events); }
   } catch (e) { /* 讀不到維持原文字 */ }
 }
 function openGarage() {
@@ -9130,13 +9229,12 @@ let notifyPresence = null;
 function renderNotifyPresence() {
   const el = $("notifyPresenceHint"); if (!el) return;
   if (!notifyPresence || !notifyPresence.ts) {
-    el.textContent = "手機 MacroDroid 偵測到公司 SSID 就回報在公司，不用連上公司網路。目前尚未回報。";
+    el.textContent = "手機偵測到公司 SSID 就回報在公司，不用連上公司網路。目前尚未回報。";
     return;
   }
-  const mins = Math.max(0, Math.round((Date.now() - notifyPresence.ts) / 60000));
-  el.textContent = "目前：" + (notifyPresence.atCompany ? "在公司" : "不在公司") +
-    (notifyPresence.ssid ? "（" + notifyPresence.ssid + "）" : "") + "，" + mins + " 分鐘前回報" +
-    (notifyPresence.atCompany ? "（無期限，離開公司回報後才解除）。" : "。");
+  el.textContent = presenceJudgmentText(notifyPresence, null) +
+    (notifyPresence.ssid ? "（" + notifyPresence.ssid + "）" : "") +
+    "。在公司有 12 小時保險，離開回報立刻解除。";
 }
 function renderNotifySchedule() {
   $("notifyCompanyOnly").checked = notifySchedule.companyOnly === true;
@@ -11084,7 +11182,7 @@ $("logoutBtn").onclick = async () => {
       if(d.company){ alertCompany=d.company;
         $("alertCompanyOnly").checked=alertCompany.companyOnly===true;
         $("alertCompanySsid").value=alertCompany.companySsid||"";
-        if(d.presence) $("alertCompanyHint").textContent="目前："+(d.presence.atCompany?"在公司":"不在公司")+"，與我的通知共用 SSID 回報，模糊比對。";
+        if(d.presence) renderAlertPresence(d.presence, d.company); // v81 判定與最後變化
       } }catch(e){}
   }
   $("alertGear").onclick=(e)=>{ e.stopPropagation(); $("alertCompanyDad").classList.toggle("hidden", name!=="爸爸"); $("alertCompany").classList.toggle("hidden"); loadAlertPref(); if(name==="爸爸") loadAlertCompany(); };
